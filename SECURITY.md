@@ -2,7 +2,8 @@
 
 fingerprint-me is an educational website that shows visitors what a website can learn about their browser. It
 has no accounts and no database. Collected values are shown to the visitor only; the only thing kept is the
-visitor's own display preferences, in their browser's localStorage.
+visitor's own display preferences, in their browser's localStorage. A small stateless API on the edge
+(`GET /api/info`) reflects what the server sees about a request back to the visitor and stores nothing.
 
 ## Supported versions
 
@@ -29,6 +30,8 @@ In scope: the code in this repository and the app as built from it, in particula
 - **Persisted data**: tampered localStorage contents that are not rejected on load or that crash the app;
 - **Script execution**: anything that bypasses the Content Security Policy or the Trusted Types policy;
 - **Data leaving the browser**: collected values sent anywhere, or stored beyond the visitor's preferences;
+- **Edge API**: echoing credentials (cookies, authorization), logging or storing request data, requests to
+  hosts other than Cloudflare's DNS-over-HTTPS resolver, or error responses that leak internals;
 - **Supply chain**: a vulnerable or malicious dependency, or weaknesses in the CI workflows.
 
 Out of scope: attacks that need full control of the device or browser profile; vulnerabilities in browsers or
@@ -43,6 +46,9 @@ techniques themselves, which the app demonstrates on purpose.
 - **Security headers** on the deployment (https://fingerprint-me.mnrv.cc, `public/_headers`): the same CSP as a
   header plus `frame-ancestors 'none'`, HSTS, `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: no-referrer`, COOP/CORP and a restrictive `Permissions-Policy`.
+- **Stateless edge API** ([ADR 0006](docs/decisions/0006-stateless-edge-api.md)): GET only, no logs
+  (Workers observability off), `no-store`, no CORS, credentials and access tokens never echoed, its own
+  security headers, and a reverse DNS lookup only for the validated connecting IP, to a fixed host.
 - **No HTML or code injection sinks**: React renders all text escaped; `dangerouslySetInnerHTML` and `eval`
   are lint errors.
 - **Persisted data is untrusted**: it is validated against an allowlist on load; anything invalid falls back

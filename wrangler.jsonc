@@ -1,11 +1,17 @@
 {
   "name": "fingerprint-me",
+  "main": "edge/app/main.ts",
+  "tsconfig": "./tsconfig.edge.json",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   },
   "routes": [{ "pattern": "fingerprint-me.mnrv.cc", "custom_domain": true }],
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "send_metrics": false
 }

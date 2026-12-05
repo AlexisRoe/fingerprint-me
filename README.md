@@ -11,7 +11,8 @@ Production: https://fingerprint-me.mnrv.cc
 ## Stack
 
 React 19, zustand 5 (persisted to localStorage), i18next + react-i18next, TypeScript 7, Vite 8, Vitest 5 +
-Testing Library, Playwright, Biome, self-hosted Overpass fonts, deployed as static assets on Cloudflare Workers.
+Testing Library, Playwright, Biome, self-hosted Overpass fonts, deployed on Cloudflare Workers (static assets
+plus a small stateless API in `edge/`, run locally with wrangler).
 
 ## Setup
 
@@ -22,12 +23,14 @@ Requirements: Node.js 26 (exact version in `.nvmrc`, e.g. `nvm use`) and
 npm ci               # install from the lockfile (also installs the git hooks)
 npm run e2e:install  # download the Playwright browser (once)
 npm run dev          # start the dev server
+npm run dev:edge     # in a second terminal: build and run the worker locally, so /api/* works in dev
 ```
 
 ## Commands
 
 ```bash
-npm run dev          # vite dev server
+npm run dev          # vite dev server (forwards /api to the local worker)
+npm run dev:edge     # build, then run the Cloudflare Worker locally on port 8787 (wrangler dev)
 npm run build        # tsc -b && vite build
 npm run typecheck    # tsc -b
 npm run lint         # biome check
@@ -36,7 +39,7 @@ npm run format       # biome format --write .
 npm test             # vitest run
 npm run test:watch   # vitest in watch mode
 npm run coverage     # vitest with coverage thresholds
-npm run e2e          # playwright end-to-end tests against the production build
+npm run e2e          # playwright end-to-end tests against the production build, served by wrangler dev
 npm run security     # npm audit + npm audit signatures
 npm run check        # lint + typecheck + coverage + build (definition of done)
 ```
@@ -55,6 +58,7 @@ src/
   settings/   persisted visitor preferences (store, schema, hook)
   shared/     cross-domain hooks, constants and utilities
   test/       test setup and the code-conventions guard
+edge/         the Cloudflare Worker: GET /api/info (what the server sees) with reverse DNS
 e2e/          Playwright tests
 ```
 
@@ -70,6 +74,7 @@ files: a test fails when keys or `{{placeholders}}` differ.
 - [0003 State in localStorage](docs/decisions/0003-state-in-localstorage.md)
 - [0004 Deploy via Cloudflare Workers](docs/decisions/0004-deploy-via-cloudflare-workers.md)
 - [0005 Translations with react-i18next](docs/decisions/0005-i18n-with-react-i18next.md)
+- [0006 A stateless edge API](docs/decisions/0006-stateless-edge-api.md)
 
 ## Security
 

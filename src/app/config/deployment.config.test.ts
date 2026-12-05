@@ -26,18 +26,48 @@ function parseHeaders(text: string): Map<string, Map<string, string>> {
 const headers = parseHeaders(headersFile);
 const allPaths = headers.get("/*");
 const wrangler = JSON.parse(wranglerFile) as {
-  assets: { directory: string; not_found_handling: string };
+  main: string;
+  assets: {
+    directory: string;
+    binding: string;
+    not_found_handling: string;
+    run_worker_first: string[];
+  };
   routes: { pattern: string; custom_domain: boolean }[];
   workers_dev: boolean;
   preview_urls: boolean;
+  observability: { enabled: boolean };
+  send_metrics: boolean;
 };
 
 describe("Cloudflare deployment", () => {
   it("serves the built app from dist with the index page as fallback", () => {
-    expect(wrangler.assets).toEqual({
+    expect(wrangler.assets).toMatchObject({
       directory: "./dist",
+      binding: "ASSETS",
       not_found_handling: "single-page-application",
     });
+  });
+
+  it("runs the worker only for API calls; every other path is a static asset", () => {
+    expect(wrangler.main).toBe("edge/app/main.ts");
+    expect(wrangler.assets.run_worker_first).toEqual(["/api/*"]);
+  });
+
+  it("keeps no logs of visitors' requests and sends no tooling telemetry", () => {
+    expect(wrangler.observability).toEqual({ enabled: false });
+    expect(wrangler.send_metrics).toBe(false);
+  });
+
+  it("asks Chromium browsers for the high-entropy client hints the server part shows", () => {
+    expect(allPaths?.get("accept-ch")?.split(", ")).toEqual([
+      "Sec-CH-UA-Full-Version-List",
+      "Sec-CH-UA-Platform-Version",
+      "Sec-CH-UA-Arch",
+      "Sec-CH-UA-Bitness",
+      "Sec-CH-UA-Model",
+      "Sec-CH-UA-Form-Factors",
+    ]);
   });
 
   it("is reachable only on its own custom domain", () => {

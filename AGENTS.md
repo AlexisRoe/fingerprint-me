@@ -11,7 +11,8 @@ task, whether it is a feature, a fix or a refactor.
 
 ```bash
 npm ci             # install from the lockfile
-npm run dev        # vite dev server
+npm run dev        # vite dev server (forwards /api to the local worker)
+npm run dev:edge   # build, then run the Cloudflare Worker locally (wrangler dev, port 8787)
 npm run build      # tsc -b && vite build
 npm run typecheck  # tsc -b (incremental, both projects)
 npm run lint       # biome check
@@ -77,6 +78,8 @@ src/
     types/ constants/ schema/ utils/ errors/ fixtures/ clients/ workers/   one kind per folder
     <name>.integration.test.ts  tests across modules
   shared/                       hooks/, store/, types/, utils/, constants/ (never imports a domain)
+edge/                           the Cloudflare Worker (`/api/*`), same domain/kind rules, `@edge/*` alias;
+                                API types shared with the app live in src/shared/types/api.types.ts
 ```
 
 - Create a kind folder only when it has files. A test sits next to the file it tests (`foo.ts` <-> `foo.test.ts`).
