@@ -1,0 +1,29 @@
+import { fileURLToPath, URL } from "node:url";
+import react from "@vitejs/plugin-react";
+import { defineConfig, type Plugin } from "vite";
+import { CONTENT_SECURITY_POLICY_DIRECTIVES } from "./src/app/config/deployment.config.ts";
+
+/** Content Security Policy of the production build; see `src/app/config/deployment.config.ts`. */
+const CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY_DIRECTIVES.join("; ");
+
+/** Adds the CSP meta tag to `index.html` in production builds only. */
+function contentSecurityPolicy(): Plugin {
+  return {
+    name: "fingerprint-me:content-security-policy",
+    apply: "build",
+    transformIndexHtml: () => [
+      {
+        tag: "meta",
+        attrs: { "http-equiv": "Content-Security-Policy", content: CONTENT_SECURITY_POLICY },
+        injectTo: "head-prepend",
+      },
+    ],
+  };
+}
+
+export default defineConfig({
+  resolve: {
+    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+  },
+  plugins: [react(), contentSecurityPolicy()],
+});

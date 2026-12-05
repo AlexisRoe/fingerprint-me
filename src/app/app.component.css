@@ -1,0 +1,5 @@
+.fpm-app {
+  max-width: var(--fpm-size-content);
+  margin: 0 auto;
+  padding: var(--fpm-size-8) var(--fpm-size-4);
+}
