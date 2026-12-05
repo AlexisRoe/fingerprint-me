@@ -1,4 +1,3 @@
-<!-- myskill:begin base content=3350a4504119 template=3350a4504119 -->
 # AGENTS.md
 
 This file tells coding agents (Claude Code and others) how to work in this repository. It applies to every
@@ -40,10 +39,10 @@ operations (PRs, issues, checks).
 2. **Branch**, then write the tests that prove the acceptance criteria (they fail first), then implement.
 3. **Prove it.** Run `npm run check`; it must pass. Done means tests demonstrate that the task works. Files that
    exist or code that compiles prove nothing.
-4. **Commit, push, open a pull request** as described under Git and Pull requests.
-<!-- myskill:end base -->
+4. **Prepare the release** in the same pull request: version bump, `CHANGELOG.md`, release notes and a draft
+   GitHub release ([docs/agents/releases.md](docs/agents/releases.md)).
+5. **Commit, push, open a pull request** as described under Git and Pull requests.
 
-<!-- myskill:begin security content=bfb2dda67c82 template=bfb2dda67c82 -->
 ## Security by design (non-negotiable)
 
 Security is part of every task from the first design decision, for the architecture, the code **and** the
@@ -59,9 +58,7 @@ containers, read [docs/agents/security-checklist.md](docs/agents/security-checkl
 - Fail closed; errors never leak internals. Secrets never in code, commits, logs, errors or URLs.
 - Pin exact dependency versions, install from the lockfile, justify every new dependency, run the audit.
 - Security behaviour gets tests like any other behaviour.
-<!-- myskill:end security -->
 
-<!-- myskill:begin code-conventions-ts content=0ed2c6edbd8a template=0ed2c6edbd8a -->
 ## Code structure and naming
 
 Code is organized **by domain** (the business concept it serves), then **by kind** inside each domain; every
@@ -95,9 +92,7 @@ src/
   exported functions and types; `shared/` never imports from a domain.
 - Direct imports, no `index.ts` barrels, `@/*` alias. Strict TypeScript: no `any`, `import type`, no enums
   (`as const` objects + unions). Biome lints and formats (2 spaces, double quotes, semicolons, 100 columns).
-<!-- myskill:end code-conventions-ts -->
 
-<!-- myskill:begin testing content=9f7d504d37e9 template=9f7d504d37e9 -->
 ## Testing: proof that the task is done
 
 A task is done when tests prove the code does what the task asked. Name tests after the requirement they prove
@@ -116,9 +111,7 @@ real or in-memory implementations instead of mocking the code under test), **end
 - Bugs first get a failing test that reproduces them.
 - Mock only the system boundary (network, clock, randomness, third parties); tests are deterministic.
 - Never weaken, skip or delete a test to make it pass; if a test looks wrong, say so.
-<!-- myskill:end testing -->
 
-<!-- myskill:begin testing-vitest content=bc9cf487031b template=bc9cf487031b -->
 ## Test tooling: Vitest
 
 - Vitest + Testing Library + jsdom. Import from `vitest` explicitly.
@@ -128,9 +121,7 @@ real or in-memory implementations instead of mocking the code under test), **end
 - Integration tests that cross modules live in `<domain>/<name>.integration.test.ts`; end-to-end tests use
   Playwright in `e2e/`.
 - When moving files, also update the string specifiers in `vi.mock("...")` calls; tooling won't.
-<!-- myskill:end testing-vitest -->
 
-<!-- myskill:begin documentation content=e41b7aadea10 template=e41b7aadea10 -->
 ## Documentation: intention, not implementation
 
 Doc comments explain **what something is for and how to use it**, so a human or AI reviewer can judge whether
@@ -146,9 +137,7 @@ the code does what it should without reading it. Examples: [docs/agents/document
 - Non-trivial functions include a usage example. Link `@see <url>` for external libraries.
 - Inline comments only explain **why** something non-obvious is done, never what.
 - Architectural and tooling decisions get an ADR in `docs/decisions/NNNN-title.md`; keep `README.md` current.
-<!-- myskill:end documentation -->
 
-<!-- myskill:begin css-bem content=7c549dc34167 template=7c549dc34167 -->
 ## CSS conventions
 
 - **BEM** classes prefixed `fpm-`: block `.fpm-button`, element
@@ -158,9 +147,7 @@ the code does what it should without reading it. Examples: [docs/agents/document
 - One `<name>.component.css` per component, imported directly by its `<name>.component.tsx`.
 - App-level CSS is for layout only (grid/flex, spacing, positioning).
 - Merge conditional classes with the shared `cx` helper; never reimplement `.filter(Boolean).join(" ")`.
-<!-- myskill:end css-bem -->
 
-<!-- myskill:begin git content=8e287ea0b05f template=8e287ea0b05f -->
 ## Git and pull requests
 
 - **One task, one commit**, message per [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
@@ -170,12 +157,14 @@ the code does what it should without reading it. Examples: [docs/agents/document
   `BREAKING CHANGE:` footer. Run `npm run check` before committing.
 - Each task on its own branch (`feat/<short-name>`, `fix/<short-name>`); never commit to `main`.
 - **After the first commit, push** (`git push -u origin <branch>`) **and open a pull request** against `main`
-  with `gh pr create`; later commits for the task go to the same PR.
+  with `gh pr create --assignee <login>`, **assigned to the person who requested the task** (see
+  [docs/agents/pull-requests.md](docs/agents/pull-requests.md#assignee)); later commits for the task go to the
+  same PR.
 - **Before opening or updating a PR, read [docs/agents/pull-requests.md](docs/agents/pull-requests.md)**: the
   description must quote the task and list what was implemented, the proof per requirement and how it was verified.
-- **Every merged change is released**: after the merge, update `CHANGELOG.md` and the release notes, then `git tag`
-  the version and publish it with `gh release create`, as described in
+- **Every pull request ships its release**: the version bump, `CHANGELOG.md` entry, release notes and a draft
+  GitHub release are part of the PR. After the merge, only `git tag` the merge commit, push the tag and publish
+  the draft (`gh release edit vX.Y.Z --draft=false`), as described in
   [docs/agents/releases.md](docs/agents/releases.md).
 - Git hooks and the PR checks enforce this; never bypass them with `--no-verify`.
 - Never force-push, rebase or amend pushed commits unless asked; never edit files under `.git/`.
-<!-- myskill:end git -->

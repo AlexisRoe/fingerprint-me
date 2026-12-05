@@ -24,6 +24,14 @@
 
 -
 
+## Release
+
+<!-- Version and why (commit types), changelog section, release notes file, draft release URL. -->
+
+- Version:
+- Changelog / notes:
+- Draft release:
+
 ## Security and risks
 
 <!-- Threats considered, mitigations, breaking changes, migrations. "None" is a valid answer. -->
