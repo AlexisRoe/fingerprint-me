@@ -1,0 +1,20 @@
+{
+  "name": "fingerprint-me",
+  "version": "0.1.0",
+  "description": "A small a application to demonstrate fingerprinting technologies",
+  "keywords": [
+    "vite",
+    "fingerprinting",
+    "react"
+  ],
+  "homepage": "https://github.com/AlexisRoe/fingerprint-me#readme",
+  "bugs": {
+    "url": "https://github.com/AlexisRoe/fingerprint-me/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlexisRoe/fingerprint-me.git"
+  },
+  "license": "MIT",
+  "author": "Alexis Roehrling"
+}
