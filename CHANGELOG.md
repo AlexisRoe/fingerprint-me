@@ -6,6 +6,19 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-05
+
+### Changed
+
+- Every pull request now ships its own release: version bump, changelog entry, release notes and a draft
+  GitHub release are part of the PR, so after the merge only the tag is pushed and the draft is published
+  (`docs/agents/pull-requests.md`, `docs/agents/releases.md`, AGENTS.md, PR template with a Release section).
+
+### Removed
+
+- The myskill generator config (`.myskill.toml`) and its markers in AGENTS.md and `docs/agents/`; these files
+  are maintained by hand.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
@@ -25,5 +38,6 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/AlexisRoe/fingerprint-me/releases/tag/v0.1.0

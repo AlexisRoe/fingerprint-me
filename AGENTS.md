@@ -39,7 +39,9 @@ operations (PRs, issues, checks).
 2. **Branch**, then write the tests that prove the acceptance criteria (they fail first), then implement.
 3. **Prove it.** Run `npm run check`; it must pass. Done means tests demonstrate that the task works. Files that
    exist or code that compiles prove nothing.
-4. **Commit, push, open a pull request** as described under Git and Pull requests.
+4. **Prepare the release** in the same pull request: version bump, `CHANGELOG.md`, release notes and a draft
+   GitHub release ([docs/agents/releases.md](docs/agents/releases.md)).
+5. **Commit, push, open a pull request** as described under Git and Pull requests.
 
 ## Security by design (non-negotiable)
 
@@ -158,8 +160,9 @@ the code does what it should without reading it. Examples: [docs/agents/document
   with `gh pr create`; later commits for the task go to the same PR.
 - **Before opening or updating a PR, read [docs/agents/pull-requests.md](docs/agents/pull-requests.md)**: the
   description must quote the task and list what was implemented, the proof per requirement and how it was verified.
-- **Every merged change is released**: after the merge, update `CHANGELOG.md` and the release notes, then `git tag`
-  the version and publish it with `gh release create`, as described in
+- **Every pull request ships its release**: the version bump, `CHANGELOG.md` entry, release notes and a draft
+  GitHub release are part of the PR. After the merge, only `git tag` the merge commit, push the tag and publish
+  the draft (`gh release edit vX.Y.Z --draft=false`), as described in
   [docs/agents/releases.md](docs/agents/releases.md).
 - Git hooks and the PR checks enforce this; never bypass them with `--no-verify`.
 - Never force-push, rebase or amend pushed commits unless asked; never edit files under `.git/`.
