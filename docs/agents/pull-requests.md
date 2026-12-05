@@ -28,7 +28,12 @@ after the merge only the tag is pushed and the draft is published
    gh release create vX.Y.Z --draft --target main --title "vX.Y.Z" --notes-file docs/releases/vX.Y.Z.md
    ```
 
-5. Open the PR and fill in the description below, including the **Release** section.
+5. Open the PR, **assigned to the person who requested the task** (see [Assignee](#assignee)), and fill in
+   the description below, including the **Release** section:
+
+   ```bash
+   gh pr create --base main --assignee <requester-login> --title "<first commit header>" --body-file <file>
+   ```
 
 When a later commit changes what the PR does, update the changelog entry, the release notes and the draft
 (`gh release edit vX.Y.Z --notes-file docs/releases/vX.Y.Z.md`) in the same push.
@@ -36,6 +41,18 @@ When a later commit changes what the PR does, update the changelog entry, the re
 If another PR claims the same version and is merged first, merge `main` into this branch, take the next free
 version, and rename the draft (`gh release edit vX.Y.Z --tag vX.Y.Z+1 --title "vX.Y.Z+1"` with the new number)
 along with the changelog, notes file and `package.json`.
+
+## Assignee
+
+The person who requested the feature or fix is assigned to the PR, so it shows up in their GitHub queue and
+they know it is waiting for their review and merge.
+
+- Task from a GitHub issue: the issue's author (`gh issue view <n> --json author -q .author.login`).
+- Task given directly in the agent session: the GitHub user running the session, `--assignee @me`
+  (check with `gh api user -q .login`).
+- Requested by someone else on their behalf: that person's login, if it is named; otherwise ask instead of
+  guessing.
+- A PR opened without an assignee is fixed with `gh pr edit <n> --add-assignee <login>`.
 
 ## Description template
 

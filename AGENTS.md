@@ -157,7 +157,9 @@ the code does what it should without reading it. Examples: [docs/agents/document
   `BREAKING CHANGE:` footer. Run `npm run check` before committing.
 - Each task on its own branch (`feat/<short-name>`, `fix/<short-name>`); never commit to `main`.
 - **After the first commit, push** (`git push -u origin <branch>`) **and open a pull request** against `main`
-  with `gh pr create`; later commits for the task go to the same PR.
+  with `gh pr create --assignee <login>`, **assigned to the person who requested the task** (see
+  [docs/agents/pull-requests.md](docs/agents/pull-requests.md#assignee)); later commits for the task go to the
+  same PR.
 - **Before opening or updating a PR, read [docs/agents/pull-requests.md](docs/agents/pull-requests.md)**: the
   description must quote the task and list what was implemented, the proof per requirement and how it was verified.
 - **Every pull request ships its release**: the version bump, `CHANGELOG.md` entry, release notes and a draft

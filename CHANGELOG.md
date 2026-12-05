@@ -13,6 +13,7 @@ All notable changes to this project are documented in this file. The format foll
 - Every pull request now ships its own release: version bump, changelog entry, release notes and a draft
   GitHub release are part of the PR, so after the merge only the tag is pushed and the draft is published
   (`docs/agents/pull-requests.md`, `docs/agents/releases.md`, AGENTS.md, PR template with a Release section).
+- Every pull request is assigned to the person who requested the task (`gh pr create --assignee`).
 
 ### Removed
 
