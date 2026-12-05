@@ -1,0 +1,86 @@
+.fpm-site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--fpm-size-1) var(--fpm-size-4);
+  padding: var(--fpm-size-3) var(--fpm-space-gutter);
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
+}
+
+.fpm-site-header__skip {
+  position: absolute;
+  inset-block-start: var(--fpm-size-2);
+  inset-inline-start: var(--fpm-size-2);
+  padding: var(--fpm-size-2) var(--fpm-size-4);
+  border-radius: var(--fpm-radius-button);
+  background: var(--fpm-color-on-dark);
+  color: var(--fpm-color-ink);
+  font-weight: var(--fpm-font-weight-semibold);
+  transform: translateY(-200%);
+}
+
+.fpm-site-header__skip:focus {
+  transform: none;
+}
+
+.fpm-site-header__brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--fpm-size-2-5);
+  min-block-size: var(--fpm-size-touch);
+  color: var(--fpm-color-on-dark);
+  font-size: var(--fpm-font-size-title-sm);
+  font-weight: var(--fpm-font-weight-heavy);
+  text-decoration: none;
+}
+
+.fpm-site-header__brand:hover {
+  color: var(--fpm-color-on-dark);
+}
+
+.fpm-site-header__logo {
+  inline-size: var(--fpm-size-logo);
+  block-size: var(--fpm-size-logo);
+}
+
+.fpm-site-header__nav {
+  display: flex;
+  gap: var(--fpm-size-6);
+  min-inline-size: 0;
+  font-size: var(--fpm-font-size-card);
+}
+
+.fpm-site-header__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--fpm-size-touch);
+  color: var(--fpm-color-on-dark);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.fpm-site-header__link:hover {
+  color: var(--fpm-color-sky);
+  text-decoration: underline;
+}
+
+/* Tablet: the links get their own row below logo and switcher, scrolling sideways if they must. */
+@media (max-width: 1024px) {
+  .fpm-site-header__nav {
+    flex: 1 0 100%;
+    order: 1;
+    gap: var(--fpm-size-5);
+    overflow-x: auto;
+  }
+}
+
+/* Phone: logo and language flag only; the sections follow each other on one scrolling page. */
+@media (max-width: 600px) {
+  .fpm-site-header__nav {
+    display: none;
+  }
+}

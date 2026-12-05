@@ -2,14 +2,16 @@
 
 A small application to demonstrate fingerprinting technologies: it shows visitors, live and transparently, what
 a website can learn about their browser **without cookies, logins or permission prompts**. Nothing is stored or
-tracked; only the visitor's own display preferences are kept in their browser.
+tracked; only the visitor's own display preferences (the interface language) are kept in their browser.
+
+The interface is available in English (default), German and Spanish and works on phones, tablets and desktops.
 
 Production: https://fingerprint-me.mnrv.cc
 
 ## Stack
 
-React 19, zustand 5 (persisted to localStorage), TypeScript 7, Vite 8, Vitest 5 + Testing Library,
-Playwright, Biome, deployed as static assets on Cloudflare Workers.
+React 19, zustand 5 (persisted to localStorage), i18next + react-i18next, TypeScript 7, Vite 8, Vitest 5 +
+Testing Library, Playwright, Biome, self-hosted Overpass fonts, deployed as static assets on Cloudflare Workers.
 
 ## Setup
 
@@ -47,12 +49,19 @@ Code is organized by domain, then by kind (see [AGENTS.md](AGENTS.md) and
 ```
 src/
   app/        entry, composition root, config, Trusted Types policy, design tokens
-  home/       start screen
+  home/       the page sections (hero, how it works, what it means, protection ladder)
+  i18n/       translations (locales/*.json), language detection, language switcher
+  layout/     header (navigation, language switcher) and footer
   settings/   persisted visitor preferences (store, schema, hook)
-  shared/     cross-domain utilities
+  shared/     cross-domain hooks, constants and utilities
   test/       test setup and the code-conventions guard
 e2e/          Playwright tests
 ```
+
+## Translations
+
+Texts live in `src/i18n/locales/{en,de,es}.json`; English is the reference. Add or change a key in all three
+files: a test fails when keys or `{{placeholders}}` differ.
 
 ## Decisions
 
@@ -60,6 +69,7 @@ e2e/          Playwright tests
 - [0002 Code structure and documentation](docs/decisions/0002-code-structure-and-documentation.md)
 - [0003 State in localStorage](docs/decisions/0003-state-in-localstorage.md)
 - [0004 Deploy via Cloudflare Workers](docs/decisions/0004-deploy-via-cloudflare-workers.md)
+- [0005 Translations with react-i18next](docs/decisions/0005-i18n-with-react-i18next.md)
 
 ## Security
 

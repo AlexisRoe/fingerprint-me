@@ -1,3 +1,4 @@
+import { isLanguage } from "@/i18n/services/language-detection.service";
 import { DEFAULT_SETTINGS } from "@/settings/constants/settings.constants";
 import type { Settings } from "@/settings/types/settings.types";
 
@@ -7,14 +8,14 @@ import type { Settings } from "@/settings/types/settings.types";
  * of known settings with the right types. Unknown keys are dropped; missing keys get their default.
  *
  * @example
- * parseSettings({ showRawValues: true }); // { showRawValues: true }
- * parseSettings({ showRawValues: "yes" }); // null
+ * parseSettings({ language: "de" }); // { language: "de" }
+ * parseSettings({ language: "fr" }); // null
  */
 export function parseSettings(input: unknown): Settings | null {
   if (typeof input !== "object" || input === null || Array.isArray(input)) return null;
 
-  const { showRawValues = DEFAULT_SETTINGS.showRawValues } = input as Record<string, unknown>;
-  if (typeof showRawValues !== "boolean") return null;
+  const { language = DEFAULT_SETTINGS.language } = input as Record<string, unknown>;
+  if (language !== null && !isLanguage(language)) return null;
 
-  return { showRawValues };
+  return { language };
 }

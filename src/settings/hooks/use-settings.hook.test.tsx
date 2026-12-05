@@ -13,9 +13,9 @@ describe("useSettings", () => {
     );
     const { result } = renderHook(() => useSettings(), { wrapper });
 
-    act(() => result.current.setSetting("showRawValues", true));
+    act(() => result.current.setSetting("language", "es"));
 
-    expect(result.current.settings).toEqual({ showRawValues: true });
+    expect(result.current.settings).toEqual({ language: "es" });
   });
 
   it("fails loudly when the app forgot to provide the settings store", () => {

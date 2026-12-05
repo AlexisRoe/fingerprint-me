@@ -1,0 +1,27 @@
+import { screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { HomeView } from "@/home/home.view";
+import { renderWithProviders } from "@/test/render.utils";
+
+describe("HomeView", () => {
+  it("shows one main heading and the sections in page order", () => {
+    renderWithProviders(<HomeView />);
+
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(
+      screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
+    ).toEqual([
+      "How this page works",
+      "What fingerprinting means for you",
+      "Ways to avoid it, from extreme to light",
+    ]);
+  });
+
+  it("has a target for every navigation link", () => {
+    const { container } = renderWithProviders(<HomeView />);
+
+    for (const id of ["fingerprint", "how", "meaning", "protect"]) {
+      expect(container.querySelector(`#${id}`), id).not.toBeNull();
+    }
+  });
+});

@@ -1,28 +1,134 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
-test("loads under the production Content Security Policy without errors", async ({ page }) => {
+/** The main heading in each language. */
+const TITLES = {
+  en: "This is what your browser tells every website you visit",
+  de: "Das verrät dein Browser jeder Website, die du besuchst",
+  es: "Esto es lo que tu navegador cuenta a cada web que visitas",
+} as const;
+
+/** Viewports the layout must work on, named by device class. */
+const VIEWPORTS = [
+  { name: "phone", width: 390, height: 844 },
+  { name: "tablet", width: 768, height: 1024 },
+  { name: "desktop", width: 1440, height: 900 },
+] as const;
+
+/** Collects console errors and uncaught exceptions, e.g. CSP or Trusted Types violations. */
+function collectErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
   page.on("pageerror", (error) => errors.push(error.message));
+  return errors;
+}
+
+test.use({ locale: "en-US" });
+
+test("loads under the production Content Security Policy without errors", async ({ page }) => {
+  const errors = collectErrors(page);
 
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { level: 1, name: "fingerprint-me" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: TITLES.en })).toBeVisible();
   const csp = await page
     .locator('meta[http-equiv="Content-Security-Policy"]')
     .getAttribute("content");
   expect(csp).toContain("require-trusted-types-for 'script'");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(errors).toEqual([]);
 });
 
-test("remembers the show raw values choice after a reload", async ({ page }) => {
+test("serves both fonts from its own origin under the CSP", async ({ page }) => {
+  const errors = collectErrors(page);
   await page.goto("/");
-  const toggle = page.getByRole("switch", { name: "Show raw values" });
 
-  await toggle.check();
+  // The mono font is only used for values that later sections show, so load it explicitly.
+  const loadedFaces = await page.evaluate(async () => {
+    const families = ["Overpass Variable", "Overpass Mono"];
+    const faces = await Promise.all(
+      families.map((family) => document.fonts.load(`16px "${family}"`)),
+    );
+    return faces.map((list) => list.length);
+  });
+
+  expect(loadedFaces.every((count) => count > 0)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+for (const viewport of VIEWPORTS) {
+  test(`fits the ${viewport.name} screen without sideways scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { level: 1, name: TITLES.en })).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test("hides the section links and switches language through the flag menu", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("navigation", { name: "Sections" })).toBeHidden();
+    await page.getByRole("button", { name: "Language: English" }).click();
+    await page.getByRole("menuitemradio", { name: "Deutsch" }).click();
+
+    await expect(page.getByRole("heading", { level: 1, name: TITLES.de })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.getByRole("button", { name: "Sprache: Deutsch" })).toBeVisible();
+  });
+});
+
+test.describe("on a desktop", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("shows the section links and switches language with the EN / DE / ES buttons", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("navigation", { name: "Sections" })).toBeVisible();
+    await page.getByRole("button", { name: "ES" }).click();
+
+    await expect(page.getByRole("heading", { level: 1, name: TITLES.es })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  });
+
+  test("jumps to a section from the navigation", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByRole("link", { name: "Protect yourself" }).click();
+
+    await expect(page).toHaveURL(/#protect$/);
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Ways to avoid it, from extreme to light" }),
+    ).toBeInViewport();
+  });
+});
+
+test("remembers the picked language after a reload", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  await page.getByRole("button", { name: "DE" }).click();
   await page.reload();
 
-  await expect(page.getByRole("switch", { name: "Show raw values" })).toBeChecked();
+  await expect(page.getByRole("heading", { level: 1, name: TITLES.de })).toBeVisible();
+});
+
+test.describe("for a Spanish-speaking browser", () => {
+  test.use({ locale: "es-ES" });
+
+  test("speaks Spanish on the first visit", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { level: 1, name: TITLES.es })).toBeVisible();
+  });
 });

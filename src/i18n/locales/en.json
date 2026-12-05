@@ -1,0 +1,103 @@
+{
+  "app": {
+    "name": "Fingerprint Inspector",
+    "skipToContent": "Skip to content"
+  },
+  "language": {
+    "label": "Language",
+    "choose": "Choose language",
+    "current": "Language: {{language}}"
+  },
+  "nav": {
+    "label": "Sections",
+    "fingerprint": "Your fingerprint",
+    "signals": "Signals",
+    "meaning": "What it means",
+    "protect": "Protect yourself",
+    "how": "How this works"
+  },
+  "hero": {
+    "title": "This is what your browser tells every website you visit",
+    "lead": "Without a cookie, without asking, a site can read dozens of small facts about your device. Together they form a fingerprint that can recognise you again. Here is yours, read just now, and what you can do about it.",
+    "ctaAvoid": "How to avoid it"
+  },
+  "how": {
+    "title": "How this page works",
+    "items": {
+      "tracker": {
+        "title": "Made like a real tracker, shown to you",
+        "text": "This page uses the same checks that tracking and anti-fraud services run quietly on many websites. The difference: it shows you every result and explains it. Some checks use only page styling, no scripts at all."
+      },
+      "nothingStored": {
+        "title": "Nothing is logged or stored",
+        "text": "Your results exist only in this browser tab. We keep no database, no logs and no cookies, and nothing is shared with anyone. Close the tab and it is gone. Your ID is calculated fresh on every visit."
+      },
+      "server": {
+        "title": "The small server part",
+        "text": "Some facts are only visible from the other end of the connection, such as your network and rough location. A tiny program on Cloudflare's network, running in the data centre nearest you, looks at your request, sends what it sees straight back to this page and forgets it."
+      }
+    }
+  },
+  "meaning": {
+    "title": "What fingerprinting means for you",
+    "lead": "Unlike a cookie, a fingerprint is not stored on your device. You cannot see it, delete it or easily refuse it.",
+    "items": {
+      "survivesClearing": {
+        "title": "It survives clearing cookies",
+        "text": "Deleting your history or opening a private window does not change your graphics chip, fonts or screen. A site can recognise you again within seconds."
+      },
+      "linksSites": {
+        "title": "It links you across websites",
+        "text": "When the same tracking script runs on a shop, a news site and a forum, it can join your visits into one profile, even if you never log in."
+      },
+      "silent": {
+        "title": "It happens silently",
+        "text": "There is no prompt and no icon. In the EU and UK it legally needs your consent, but it is hard to check whether a site asks honestly."
+      },
+      "protects": {
+        "title": "It also protects you",
+        "text": "Banks and shops use the same signals to spot stolen accounts and bots. A sudden new fingerprint on your account can trigger an extra security check."
+      }
+    }
+  },
+  "protect": {
+    "title": "Ways to avoid it, from extreme to light",
+    "lead": "The best defence is to look like many other people, not to hide. Combine one browser step with one network step: either alone leaves the other side open.",
+    "strength": "Protection: {{value}} %",
+    "rungs": {
+      "tor": {
+        "name": "Tor Browser",
+        "description": "Every user looks identical and your address changes constantly. Nearly impossible to track.",
+        "cost": "Slow; many sites ask for puzzles or block you."
+      },
+      "mullvad": {
+        "name": "Mullvad Browser with a VPN",
+        "description": "Tor's look-alike browser without the slow network; the VPN hides your address and location.",
+        "cost": "VPN costs money; sites can see you use Mullvad."
+      },
+      "brave": {
+        "name": "Brave",
+        "description": "Shows each website a slightly different fingerprint, so sites cannot join your visits.",
+        "cost": "Little breakage; one site still sees you for a session."
+      },
+      "safariFirefox": {
+        "name": "Safari, or Firefox set to Strict",
+        "description": "Adds noise to graphics and sound checks and blocks known trackers. On by default in Safari 26.",
+        "cost": "Free; Firefox Strict breaks a few sites."
+      },
+      "blocker": {
+        "name": "A content blocker",
+        "description": "uBlock Origin or a built-in blocker stops known tracking scripts before they run.",
+        "cost": "Misses new or first-party scripts."
+      },
+      "habits": {
+        "name": "Everyday habits",
+        "description": "Clear site data often, keep browser defaults, and skip “fake my browser” extensions: they make you rarer.",
+        "cost": "No cost, small effect on its own."
+      }
+    }
+  },
+  "footer": {
+    "note": "Nothing about you is stored: no database, no logs, no cookies. Based on public research by Mozilla, Apple, Brave, CISPA and UC San Diego."
+  }
+}

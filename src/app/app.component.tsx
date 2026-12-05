@@ -1,6 +1,14 @@
+import type { i18n } from "i18next";
+import { I18nextProvider } from "react-i18next";
 import { HomeView } from "@/home/home.view";
+import { SiteFooter } from "@/layout/components/site-footer/site-footer.component";
+import { SiteHeader } from "@/layout/components/site-header/site-header.component";
 import type { SettingsStore } from "@/settings/store/settings.store";
 import { SettingsStoreContext } from "@/settings/store/settings-store.context";
+import { MAIN_CONTENT_ID } from "@/shared/constants/sections.constants";
+import "@fontsource-variable/overpass/wght.css";
+import "@fontsource/overpass-mono/400.css";
+import "@fontsource/overpass-mono/600.css";
 import "@/app/tokens.css";
 import "@/app/app.component.css";
 
@@ -8,20 +16,30 @@ import "@/app/app.component.css";
 export interface AppProps {
   /** The visitor's settings, already loaded from storage. */
   settingsStore: SettingsStore;
+  /** The translations, already set to the visitor's language (see `createI18n`). */
+  i18n: i18n;
 }
 
 /**
- * The app: provides the stores to every screen and shows the home screen.
+ * The app: provides translations and the stores to every screen and lays out header, page and footer.
  *
  * @example
- * createRoot(element).render(<App settingsStore={createSettingsStore()} />);
+ * const settingsStore = createSettingsStore();
+ * const i18n = createI18n(resolveLanguage(settingsStore.getState().settings.language, navigator.languages));
+ * createRoot(element).render(<App settingsStore={settingsStore} i18n={i18n} />);
  */
-export function App({ settingsStore }: AppProps) {
+export function App({ settingsStore, i18n }: AppProps) {
   return (
-    <SettingsStoreContext value={settingsStore}>
-      <main className="fpm-app">
-        <HomeView />
-      </main>
-    </SettingsStoreContext>
+    <I18nextProvider i18n={i18n}>
+      <SettingsStoreContext value={settingsStore}>
+        <div className="fpm-app">
+          <SiteHeader />
+          <main id={MAIN_CONTENT_ID} className="fpm-app__main" tabIndex={-1}>
+            <HomeView />
+          </main>
+          <SiteFooter />
+        </div>
+      </SettingsStoreContext>
+    </I18nextProvider>
   );
 }

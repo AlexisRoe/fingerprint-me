@@ -1,0 +1,103 @@
+{
+  "app": {
+    "name": "Fingerprint Inspector",
+    "skipToContent": "Saltar al contenido"
+  },
+  "language": {
+    "label": "Idioma",
+    "choose": "Elegir idioma",
+    "current": "Idioma: {{language}}"
+  },
+  "nav": {
+    "label": "Secciones",
+    "fingerprint": "Tu huella",
+    "signals": "Señales",
+    "meaning": "Qué significa",
+    "protect": "Protégete",
+    "how": "Cómo funciona"
+  },
+  "hero": {
+    "title": "Esto es lo que tu navegador cuenta a cada web que visitas",
+    "lead": "Sin cookies y sin preguntar, una web puede leer decenas de pequeños datos de tu dispositivo. Juntos forman una huella que permite reconocerte de nuevo. Aquí está la tuya, leída ahora mismo, y lo que puedes hacer al respecto.",
+    "ctaAvoid": "Cómo evitarlo"
+  },
+  "how": {
+    "title": "Cómo funciona esta página",
+    "items": {
+      "tracker": {
+        "title": "Hecha como un rastreador real, pero a la vista",
+        "text": "Esta página usa las mismas comprobaciones que los servicios de rastreo y antifraude ejecutan en silencio en muchas webs. La diferencia: te muestra cada resultado y lo explica. Algunas comprobaciones usan solo el estilo de la página, sin scripts."
+      },
+      "nothingStored": {
+        "title": "No se registra ni se guarda nada",
+        "text": "Tus resultados solo existen en esta pestaña. No tenemos base de datos, registros ni cookies, y no compartimos nada. Al cerrar la pestaña, desaparece. Tu ID se calcula de nuevo en cada visita."
+      },
+      "server": {
+        "title": "La pequeña parte del servidor",
+        "text": "Algunos datos solo se ven desde el otro extremo de la conexión, como tu red y tu ubicación aproximada. Un pequeño programa en la red de Cloudflare, en el centro de datos más cercano, mira tu petición, devuelve lo que ve a esta página y lo olvida."
+      }
+    }
+  },
+  "meaning": {
+    "title": "Qué significa la huella digital para ti",
+    "lead": "A diferencia de una cookie, la huella no se guarda en tu dispositivo. No puedes verla, borrarla ni rechazarla fácilmente.",
+    "items": {
+      "survivesClearing": {
+        "title": "Sobrevive al borrado de cookies",
+        "text": "Borrar el historial o abrir una ventana privada no cambia tu chip gráfico, tus fuentes ni tu pantalla. Una web puede reconocerte en segundos."
+      },
+      "linksSites": {
+        "title": "Te sigue entre webs",
+        "text": "Si el mismo script de rastreo está en una tienda, un periódico y un foro, puede unir tus visitas en un perfil, aunque nunca inicies sesión."
+      },
+      "silent": {
+        "title": "Ocurre en silencio",
+        "text": "No hay aviso ni icono. En la UE y el Reino Unido necesita tu consentimiento, pero es difícil comprobar si una web lo pide con honestidad."
+      },
+      "protects": {
+        "title": "También te protege",
+        "text": "Bancos y tiendas usan las mismas señales para detectar cuentas robadas y bots. Una huella nueva de repente puede activar una comprobación de seguridad extra."
+      }
+    }
+  },
+  "protect": {
+    "title": "Formas de evitarlo, de extremas a ligeras",
+    "lead": "La mejor defensa es parecerse a mucha gente, no esconderse. Combina un paso en el navegador con uno en la red: uno solo deja abierto el otro lado.",
+    "strength": "Protección: {{value}} %",
+    "rungs": {
+      "tor": {
+        "name": "Tor Browser",
+        "description": "Todos los usuarios parecen idénticos y tu dirección cambia constantemente. Casi imposible de rastrear.",
+        "cost": "Lento; muchas webs piden acertijos o te bloquean."
+      },
+      "mullvad": {
+        "name": "Mullvad Browser con VPN",
+        "description": "El navegador parecido a Tor sin su red lenta; la VPN oculta tu dirección y ubicación.",
+        "cost": "La VPN cuesta dinero; las webs ven que usas Mullvad."
+      },
+      "brave": {
+        "name": "Brave",
+        "description": "Muestra a cada web una huella algo distinta, así que no pueden unir tus visitas.",
+        "cost": "Pocos fallos; una web te reconoce durante una sesión."
+      },
+      "safariFirefox": {
+        "name": "Safari, o Firefox en modo Estricto",
+        "description": "Añade ruido a las pruebas de gráficos y sonido y bloquea rastreadores conocidos. Activado por defecto en Safari 26.",
+        "cost": "Gratis; el modo Estricto rompe algunas webs."
+      },
+      "blocker": {
+        "name": "Un bloqueador de contenido",
+        "description": "uBlock Origin o un bloqueador integrado frena scripts de rastreo conocidos antes de que se ejecuten.",
+        "cost": "No detecta scripts nuevos ni propios de la web."
+      },
+      "habits": {
+        "name": "Hábitos diarios",
+        "description": "Borra a menudo los datos de las webs, mantén los ajustes por defecto y evita extensiones que «falsean» el navegador: te hacen más raro.",
+        "cost": "Sin coste, poco efecto por sí solo."
+      }
+    }
+  },
+  "footer": {
+    "note": "No se guarda nada sobre ti: ni base de datos, ni registros, ni cookies. Basado en investigación pública de Mozilla, Apple, Brave, CISPA y UC San Diego."
+  }
+}

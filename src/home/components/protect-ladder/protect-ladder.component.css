@@ -1,0 +1,114 @@
+.fpm-protect-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-6);
+  max-inline-size: var(--fpm-size-content-padded);
+  margin: 0 auto;
+  padding: var(--fpm-space-section) var(--fpm-space-gutter);
+}
+
+.fpm-protect-ladder__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-2);
+  max-inline-size: var(--fpm-size-measure);
+}
+
+.fpm-protect-ladder__title {
+  margin: 0;
+  font-size: var(--fpm-font-size-h2);
+  font-weight: var(--fpm-font-weight-heavy);
+  line-height: var(--fpm-line-height-heading);
+}
+
+.fpm-protect-ladder__lead {
+  margin: 0;
+  color: var(--fpm-color-ink-soft);
+}
+
+.fpm-protect-ladder__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--fpm-border-width-heavy) solid var(--fpm-color-ink);
+}
+
+.fpm-protect-ladder__rung {
+  display: grid;
+  grid-template-columns:
+    var(--fpm-size-rank-column) minmax(0, 1.3fr) minmax(0, 1fr)
+    var(--fpm-size-strength-column);
+  gap: var(--fpm-size-6);
+  align-items: center;
+  padding: var(--fpm-size-5) 0;
+  border-block-end: var(--fpm-border-default);
+}
+
+.fpm-protect-ladder__rank {
+  color: var(--fpm-color-accent);
+  font-size: var(--fpm-font-size-rank);
+  font-weight: var(--fpm-font-weight-heavy);
+}
+
+.fpm-protect-ladder__name {
+  margin: 0;
+  font-size: var(--fpm-font-size-title);
+  font-weight: var(--fpm-font-weight-heavy);
+}
+
+.fpm-protect-ladder__description {
+  margin: var(--fpm-size-1) 0 0;
+  font-size: var(--fpm-font-size-card);
+}
+
+.fpm-protect-ladder__cost {
+  margin: 0;
+  color: var(--fpm-color-muted);
+  font-size: var(--fpm-font-size-md);
+}
+
+.fpm-protect-ladder__bar {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--fpm-size-bar);
+  border: 0;
+  border-radius: var(--fpm-radius-bar);
+  background: var(--fpm-color-track);
+  overflow: hidden;
+  appearance: none;
+}
+
+.fpm-protect-ladder__bar::-webkit-meter-bar {
+  block-size: var(--fpm-size-bar);
+  border: 0;
+  border-radius: var(--fpm-radius-bar);
+  background: var(--fpm-color-track);
+}
+
+.fpm-protect-ladder__bar::-webkit-meter-optimum-value {
+  border-radius: var(--fpm-radius-bar);
+  background: var(--fpm-color-accent);
+}
+
+.fpm-protect-ladder__bar::-moz-meter-bar {
+  border-radius: var(--fpm-radius-bar);
+  background: var(--fpm-color-accent);
+}
+
+/* Tablet and phone: cost and bar move below the description. */
+@media (max-width: 1024px) {
+  .fpm-protect-ladder__rung {
+    grid-template-columns: var(--fpm-size-rank-column-phone) minmax(0, 1fr);
+    gap: var(--fpm-size-2) var(--fpm-size-4);
+  }
+
+  .fpm-protect-ladder__rank {
+    grid-row: span 3;
+    align-self: start;
+  }
+
+  .fpm-protect-ladder__cost,
+  .fpm-protect-ladder__bar {
+    grid-column: 2;
+  }
+}

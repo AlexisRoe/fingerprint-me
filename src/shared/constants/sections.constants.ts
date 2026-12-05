@@ -1,0 +1,13 @@
+/**
+ * `id` of each page section, the targets of the header navigation and in-page links. Shared so the
+ * links and the sections cannot drift apart.
+ */
+export const SECTION_IDS = {
+  fingerprint: "fingerprint",
+  how: "how",
+  meaning: "meaning",
+  protect: "protect",
+} as const;
+
+/** `id` of the main content, the target of the "skip to content" link. */
+export const MAIN_CONTENT_ID = "content";
