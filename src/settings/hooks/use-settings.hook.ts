@@ -15,7 +15,7 @@ export interface UseSettingsReturn {
  *
  * @example
  * const { settings, setSetting } = useSettings();
- * setSetting("showRawValues", !settings.showRawValues);
+ * setSetting("language", "de");
  */
 export function useSettings(): UseSettingsReturn {
   const settings = useSettingsStore((state) => state.settings);

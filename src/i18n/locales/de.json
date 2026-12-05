@@ -1,0 +1,103 @@
+{
+  "app": {
+    "name": "Fingerprint Inspector",
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "language": {
+    "label": "Sprache",
+    "choose": "Sprache wählen",
+    "current": "Sprache: {{language}}"
+  },
+  "nav": {
+    "label": "Bereiche",
+    "fingerprint": "Dein Fingerabdruck",
+    "signals": "Signale",
+    "meaning": "Was es bedeutet",
+    "protect": "Schutz",
+    "how": "So funktioniert es"
+  },
+  "hero": {
+    "title": "Das verrät dein Browser jeder Website, die du besuchst",
+    "lead": "Ohne Cookie und ohne zu fragen kann eine Website Dutzende kleiner Details über dein Gerät auslesen. Zusammen ergeben sie einen Fingerabdruck, an dem sie dich wiedererkennt. Hier ist deiner, gerade eben gelesen, und was du dagegen tun kannst.",
+    "ctaAvoid": "So vermeidest du es"
+  },
+  "how": {
+    "title": "So funktioniert diese Seite",
+    "items": {
+      "tracker": {
+        "title": "Gebaut wie ein echter Tracker, aber offen",
+        "text": "Diese Seite nutzt dieselben Prüfungen, die Tracking- und Betrugsschutzdienste unbemerkt auf vielen Websites ausführen. Der Unterschied: Sie zeigt dir jedes Ergebnis und erklärt es. Manche Prüfungen nutzen nur die Seitengestaltung, ganz ohne Skripte."
+      },
+      "nothingStored": {
+        "title": "Nichts wird protokolliert oder gespeichert",
+        "text": "Deine Ergebnisse existieren nur in diesem Browser-Tab. Wir haben keine Datenbank, keine Logs und keine Cookies und geben nichts weiter. Schließt du den Tab, ist alles weg. Deine ID wird bei jedem Besuch neu berechnet."
+      },
+      "server": {
+        "title": "Der kleine Server-Teil",
+        "text": "Manche Details sieht man nur vom anderen Ende der Verbindung, etwa dein Netz und deinen ungefähren Ort. Ein kleines Programm im Netz von Cloudflare, im Rechenzentrum nahe bei dir, schaut sich deine Anfrage an, schickt das Gesehene direkt an diese Seite zurück und vergisst es."
+      }
+    }
+  },
+  "meaning": {
+    "title": "Was Fingerprinting für dich bedeutet",
+    "lead": "Anders als ein Cookie wird ein Fingerabdruck nicht auf deinem Gerät gespeichert. Du kannst ihn nicht sehen, nicht löschen und kaum ablehnen.",
+    "items": {
+      "survivesClearing": {
+        "title": "Er übersteht das Löschen von Cookies",
+        "text": "Verlauf löschen oder ein privates Fenster ändert nichts an Grafikchip, Schriften oder Bildschirm. Eine Website erkennt dich in Sekunden wieder."
+      },
+      "linksSites": {
+        "title": "Er verbindet dich über Websites hinweg",
+        "text": "Läuft dasselbe Tracking-Skript in einem Shop, auf einer Nachrichtenseite und in einem Forum, kann es deine Besuche zu einem Profil verknüpfen, auch ohne Login."
+      },
+      "silent": {
+        "title": "Es passiert unbemerkt",
+        "text": "Es gibt keine Abfrage und kein Symbol. In der EU und im Vereinigten Königreich braucht es deine Einwilligung, doch ob eine Seite ehrlich fragt, ist schwer zu prüfen."
+      },
+      "protects": {
+        "title": "Er schützt dich auch",
+        "text": "Banken und Shops erkennen mit denselben Signalen gestohlene Konten und Bots. Ein plötzlich neuer Fingerabdruck kann eine zusätzliche Sicherheitsprüfung auslösen."
+      }
+    }
+  },
+  "protect": {
+    "title": "Wege, es zu vermeiden, von extrem bis leicht",
+    "lead": "Der beste Schutz ist, wie viele andere auszusehen, nicht sich zu verstecken. Kombiniere einen Schritt im Browser mit einem im Netzwerk: Einer allein lässt die andere Seite offen.",
+    "strength": "Schutz: {{value}} %",
+    "rungs": {
+      "tor": {
+        "name": "Tor Browser",
+        "description": "Alle Nutzer sehen gleich aus und deine Adresse wechselt ständig. Fast nicht zu verfolgen.",
+        "cost": "Langsam; viele Seiten zeigen Rätsel oder sperren dich."
+      },
+      "mullvad": {
+        "name": "Mullvad Browser mit VPN",
+        "description": "Der Tor-ähnliche Browser ohne das langsame Netz; das VPN verbirgt Adresse und Standort.",
+        "cost": "VPN kostet Geld; Seiten sehen, dass du Mullvad nutzt."
+      },
+      "brave": {
+        "name": "Brave",
+        "description": "Zeigt jeder Website einen leicht anderen Fingerabdruck, sodass Seiten deine Besuche nicht verknüpfen können.",
+        "cost": "Kaum Probleme; eine Seite erkennt dich für eine Sitzung."
+      },
+      "safariFirefox": {
+        "name": "Safari oder Firefox auf „Streng“",
+        "description": "Verrauscht Grafik- und Tonprüfungen und blockiert bekannte Tracker. In Safari 26 standardmäßig an.",
+        "cost": "Kostenlos; Firefox „Streng“ stört einige Seiten."
+      },
+      "blocker": {
+        "name": "Ein Inhaltsblocker",
+        "description": "uBlock Origin oder ein eingebauter Blocker stoppt bekannte Tracking-Skripte, bevor sie laufen.",
+        "cost": "Übersieht neue oder seiteneigene Skripte."
+      },
+      "habits": {
+        "name": "Alltagsgewohnheiten",
+        "description": "Websitedaten oft löschen, Standardeinstellungen behalten und auf „Browser fälschen“-Erweiterungen verzichten: Sie machen dich seltener.",
+        "cost": "Kostenlos, allein mit kleiner Wirkung."
+      }
+    }
+  },
+  "footer": {
+    "note": "Nichts über dich wird gespeichert: keine Datenbank, keine Logs, keine Cookies. Grundlage ist öffentliche Forschung von Mozilla, Apple, Brave, CISPA und UC San Diego."
+  }
+}

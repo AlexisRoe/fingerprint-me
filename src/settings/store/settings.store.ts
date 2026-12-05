@@ -13,7 +13,7 @@ import { createSafeStorage } from "@/shared/utils/safe-storage.utils";
 export interface SettingsState {
   /** The current settings, valid and complete. */
   settings: Settings;
-  /** Changes one setting, e.g. switches raw values on. */
+  /** Changes one setting, e.g. saves the picked language. */
   setSetting: <K extends SettingKey>(key: K, value: Settings[K]) => void;
 }
 
@@ -31,7 +31,7 @@ export type SettingsStore = ReturnType<typeof createSettingsStore>;
  *
  * @example
  * const store = createSettingsStore();
- * store.getState().setSetting("showRawValues", true);
+ * store.getState().setSetting("language", "de");
  */
 export function createSettingsStore() {
   return createStore<SettingsState>()(
@@ -48,7 +48,8 @@ export function createSettingsStore() {
         ),
         version: SETTINGS_SCHEMA_VERSION,
         partialize: (state): PersistedSettings => ({ settings: state.settings }),
-        // No older format exists yet; data of any other version is discarded.
+        // Version 1 only held the retired `showRawValues` flag, so nothing of it carries over; data of
+        // any other (unknown or future) version is discarded too.
         migrate: (): PersistedSettings => ({ settings: { ...DEFAULT_SETTINGS } }),
         merge: (persisted, current) => {
           const settings = parseSettings((persisted as { settings?: unknown } | null)?.settings);

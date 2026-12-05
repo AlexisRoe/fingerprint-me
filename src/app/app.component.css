@@ -1,5 +1,13 @@
 .fpm-app {
-  max-width: var(--fpm-size-content);
-  margin: 0 auto;
-  padding: var(--fpm-size-8) var(--fpm-size-4);
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+.fpm-app__main {
+  flex: 1 0 auto;
+}
+
+.fpm-app__main:focus {
+  outline: none;
 }

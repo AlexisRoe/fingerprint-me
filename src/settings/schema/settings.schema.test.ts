@@ -2,33 +2,40 @@ import { describe, expect, it } from "vitest";
 import { parseSettings } from "@/settings/schema/settings.schema";
 
 describe("parseSettings", () => {
-  it("accepts valid settings", () => {
-    expect(parseSettings({ showRawValues: true })).toEqual({ showRawValues: true });
+  it.each(["en", "de", "es"] as const)("accepts the picked language %s", (language) => {
+    expect(parseSettings({ language })).toEqual({ language });
+  });
+
+  it("accepts settings where no language was picked yet", () => {
+    expect(parseSettings({ language: null })).toEqual({ language: null });
   });
 
   it("fills in the default for a missing setting", () => {
-    expect(parseSettings({})).toEqual({ showRawValues: false });
+    expect(parseSettings({})).toEqual({ language: null });
   });
 
   it("drops unknown keys, including prototype pollution attempts", () => {
-    const hostile = JSON.parse('{"showRawValues":true,"__proto__":{"admin":true},"extra":1}');
+    const hostile = JSON.parse('{"language":"de","__proto__":{"admin":true},"extra":1}');
     const settings = parseSettings(hostile);
 
-    expect(settings).toEqual({ showRawValues: true });
-    expect(Object.keys(settings ?? {})).toEqual(["showRawValues"]);
+    expect(settings).toEqual({ language: "de" });
+    expect(Object.keys(settings ?? {})).toEqual(["language"]);
     expect(({} as Record<string, unknown>).admin).toBeUndefined();
   });
 
   it.each([
     ["null", null],
     ["undefined", undefined],
-    ["a string", "showRawValues"],
+    ["a string", "language"],
     ["a number", 1],
-    ["an array", [true]],
-    ["a string flag", { showRawValues: "true" }],
-    ["a number flag", { showRawValues: 1 }],
-    ["a null flag", { showRawValues: null }],
-    ["a script payload", { showRawValues: "<script>alert(1)</script>" }],
+    ["an array", ["de"]],
+    ["an unsupported language", { language: "fr" }],
+    ["a region tag", { language: "de-DE" }],
+    ["an uppercase code", { language: "DE" }],
+    ["a number language", { language: 1 }],
+    ["an empty language", { language: "" }],
+    ["a script payload", { language: "<script>alert(1)</script>" }],
+    ["a path traversal payload", { language: "../../etc/passwd" }],
   ])("rejects %s", (_, input) => {
     expect(parseSettings(input)).toBeNull();
   });

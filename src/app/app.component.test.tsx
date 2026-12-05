@@ -1,32 +1,75 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "@/app/app.component";
+import { resolveLanguage } from "@/i18n/services/language-detection.service";
+import { createI18n } from "@/i18n/utils/create-i18n.utils";
 import { createSettingsStore } from "@/settings/store/settings.store";
+import { installMatchMedia } from "@/test/match-media.utils";
 
-/** Renders the app the way `main.tsx` does on a page load, with settings loaded from storage. */
-function loadPage() {
-  return render(<App settingsStore={createSettingsStore()} />);
+/**
+ * Loads the page the way `main.tsx` does: settings from storage, then the language from the saved
+ * choice or the browser's languages.
+ */
+function loadPage(browserLanguages: readonly string[] = ["en-US"]) {
+  const settingsStore = createSettingsStore();
+  const language = resolveLanguage(settingsStore.getState().settings.language, browserLanguages);
+  return render(<App settingsStore={settingsStore} i18n={createI18n(language)} />);
 }
 
-describe("App", () => {
-  it("explains what the app is for and hides raw values on a first visit", () => {
-    loadPage();
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
-    expect(screen.getByRole("heading", { level: 1, name: "fingerprint-me" })).toBeInTheDocument();
-    expect(screen.getByText(/without cookies, logins or permission prompts/)).toBeInTheDocument();
-    expect(screen.getByRole("switch", { name: "Show raw values" })).not.toBeChecked();
+describe("App", () => {
+  it("shows header, page and footer in English by default", () => {
+    installMatchMedia(false);
+    loadPage(["fr-FR"]);
+
+    expect(screen.getByRole("banner")).toBeInTheDocument();
+    expect(screen.getByRole("main")).toHaveAttribute("id", "content");
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "This is what your browser tells every website you visit",
+      }),
+    ).toBeInTheDocument();
   });
 
-  it("keeps the show raw values choice after a reload", async () => {
-    const user = userEvent.setup();
-    const firstVisit = loadPage();
+  it("speaks the browser's language on a first visit", () => {
+    installMatchMedia(false);
+    loadPage(["de-AT", "en"]);
 
-    await user.click(screen.getByRole("switch", { name: "Show raw values" }));
-    expect(screen.getByRole("switch", { name: "Show raw values" })).toBeChecked();
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Das verrät dein Browser jeder Website, die du besuchst",
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the picked language after a reload, whatever the browser prefers", async () => {
+    installMatchMedia(false);
+    const user = userEvent.setup();
+    const firstVisit = loadPage(["en-US"]);
+
+    await user.click(screen.getByRole("button", { name: "ES" }));
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Esto es lo que tu navegador cuenta a cada web que visitas",
+      }),
+    ).toBeInTheDocument();
     firstVisit.unmount();
 
-    loadPage();
-    expect(screen.getByRole("switch", { name: "Show raw values" })).toBeChecked();
+    loadPage(["de-DE"]);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Esto es lo que tu navegador cuenta a cada web que visitas",
+      }),
+    ).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe("es");
   });
 });

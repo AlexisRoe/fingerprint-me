@@ -6,6 +6,31 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-05
+
+### Added
+
+- Fingerprint Inspector design: header with section navigation, hero, "How this page works", "What
+  fingerprinting means for you" and the "Ways to avoid it" protection ladder, built from the prototype's design
+  tokens (colours, type scale, spacing, radii) with self-hosted Overpass and Overpass Mono fonts.
+- Interface in English (default), German and Spanish with react-i18next. The first visit follows the browser's
+  languages; a picked language is remembered on the device and sets `<html lang>`.
+- Language switcher: EN / DE / ES toggle buttons on tablets and desktops, a flag button with a keyboard-operable
+  menu on phones.
+- Responsive layouts for phone (up to 600 px), tablet (up to 1024 px) and desktop; skip-to-content link.
+- App icons from `resources/icons` and a web app manifest.
+- ADR 0005 (translations with react-i18next, bundled).
+
+### Changed
+
+- Settings schema version 2: `language` replaces `showRawValues`; saved version 1 settings fall back to the
+  defaults.
+- The light design replaces the previous automatic dark colour scheme.
+
+### Removed
+
+- The placeholder start screen and its **Show raw values** switch.
+
 ## [0.1.1] - 2026-12-05
 
 ### Changed
@@ -39,6 +64,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/AlexisRoe/fingerprint-me/releases/tag/v0.1.0

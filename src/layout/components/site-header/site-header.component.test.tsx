@@ -1,0 +1,61 @@
+import { screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { SiteHeader } from "@/layout/components/site-header/site-header.component";
+import { installMatchMedia } from "@/test/match-media.utils";
+import { renderWithProviders } from "@/test/render.utils";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("SiteHeader", () => {
+  it("names the app and links back to the top of the page", () => {
+    installMatchMedia(false);
+    renderWithProviders(<SiteHeader />);
+
+    expect(screen.getByRole("link", { name: "Fingerprint Inspector" })).toHaveAttribute(
+      "href",
+      "#fingerprint",
+    );
+  });
+
+  it("offers a skip link to the main content for keyboard users", () => {
+    installMatchMedia(false);
+    renderWithProviders(<SiteHeader />);
+
+    expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute(
+      "href",
+      "#content",
+    );
+  });
+
+  it("links every section in page order", () => {
+    installMatchMedia(false);
+    renderWithProviders(<SiteHeader />);
+
+    const nav = screen.getByRole("navigation", { name: "Sections" });
+    const links = within(nav).getAllByRole("link");
+    expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+      ["Your fingerprint", "#fingerprint"],
+      ["What it means", "#meaning"],
+      ["Protect yourself", "#protect"],
+      ["How this works", "#how"],
+    ]);
+  });
+
+  it("shows the navigation and the language switcher in the chosen language", () => {
+    installMatchMedia(false);
+    renderWithProviders(<SiteHeader />, { language: "es" });
+
+    expect(screen.getByRole("navigation", { name: "Secciones" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Protégete" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Idioma" })).toBeInTheDocument();
+  });
+
+  it("uses the compact flag switcher on phones", () => {
+    installMatchMedia(true);
+    renderWithProviders(<SiteHeader />);
+
+    expect(screen.getByRole("button", { name: "Language: English" })).toBeInTheDocument();
+  });
+});
