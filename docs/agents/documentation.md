@@ -1,4 +1,3 @@
-<!-- myskill:begin documentation content=71e1e509bab8 template=71e1e509bab8 -->
 # Documentation examples
 
 The rule: document the intention and the contract, never the implementation or what the types already say.
@@ -32,4 +31,3 @@ retries++;
 // Good: says why
 // The provider rate-limits bursts; back off before the third attempt instead of failing the import.
 ```
-<!-- myskill:end documentation -->

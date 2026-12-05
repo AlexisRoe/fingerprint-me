@@ -1,4 +1,3 @@
-<!-- myskill:begin security-checklist content=5195568de7dc template=5195568de7dc -->
 # Security checklist
 
 Read before designing a feature or changing input handling, authentication, data access, dependencies, CI or
@@ -43,4 +42,3 @@ containers. Record the threat model and anything relevant from this list in the 
 - Rejected injection payloads (SQL, shell, HTML/script, path traversal) wherever input reaches such a sink.
 - Denied access: other users' data, missing or expired credentials, insufficient roles.
 - Oversized, malformed and wrongly typed input is rejected with the expected error.
-<!-- myskill:end security-checklist -->

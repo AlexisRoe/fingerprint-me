@@ -1,4 +1,3 @@
-<!-- myskill:begin releases content=a5563b225b4b template=a5563b225b4b -->
 # Releases
 
 Every change merged into `main` ends up in a release: a version tag, a `CHANGELOG.md` entry, release notes in
@@ -51,4 +50,3 @@ Never move, delete or re-push an existing tag; a broken release is fixed by the 
 ## Verification
 <`npm run check` result and the manual checks done>
 ```
-<!-- myskill:end releases -->

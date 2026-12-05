@@ -1,4 +1,3 @@
-<!-- myskill:begin pull-requests content=c1a8e0eff8d1 template=c1a8e0eff8d1 -->
 # Pull requests
 
 A reviewer, human or AI, must be able to check the work from the description alone. Fill in every section; the
