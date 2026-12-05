@@ -1,7 +1,7 @@
 .fpm-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--fpm-size-12);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--fpm-size-hero-gap);
   align-items: center;
   max-inline-size: var(--fpm-size-content-padded);
   margin: 0 auto;
@@ -48,7 +48,26 @@
   text-decoration: none;
 }
 
-.fpm-hero__action:hover {
+.fpm-hero__action--primary {
+  border-color: var(--fpm-color-accent);
+  background: var(--fpm-color-accent);
+  color: var(--fpm-color-on-accent);
+}
+
+.fpm-hero__action--primary:hover {
+  border-color: var(--fpm-color-accent-strong);
+  background: var(--fpm-color-accent-strong);
+  color: var(--fpm-color-on-accent);
+}
+
+.fpm-hero__action:not(.fpm-hero__action--primary):hover {
   background: var(--fpm-color-ink);
   color: var(--fpm-color-on-dark);
+}
+
+/* Tablet and phone: the ID card moves below the introduction. */
+@media (max-width: 1024px) {
+  .fpm-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

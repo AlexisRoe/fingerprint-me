@@ -5,6 +5,7 @@
 export const SECTION_IDS = {
   fingerprint: "fingerprint",
   how: "how",
+  signals: "signals",
   meaning: "meaning",
   protect: "protect",
 } as const;

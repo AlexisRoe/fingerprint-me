@@ -1,0 +1,291 @@
+.fpm-signal-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-5-5);
+  max-inline-size: var(--fpm-size-content-padded);
+  margin: 0 auto;
+  padding: var(--fpm-space-section) var(--fpm-space-gutter);
+}
+
+.fpm-signal-explorer__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-1-5);
+  max-inline-size: var(--fpm-size-measure);
+}
+
+.fpm-signal-explorer__title {
+  margin: 0;
+  font-size: var(--fpm-font-size-h2);
+  font-weight: var(--fpm-font-weight-heavy);
+  line-height: var(--fpm-line-height-heading);
+}
+
+.fpm-signal-explorer__lead {
+  margin: 0;
+  color: var(--fpm-color-ink-soft);
+}
+
+.fpm-signal-explorer__tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto auto;
+  gap: var(--fpm-size-3);
+  align-items: end;
+}
+
+.fpm-signal-explorer__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-1-5);
+  min-inline-size: 0;
+}
+
+.fpm-signal-explorer__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.fpm-signal-explorer__label {
+  padding: 0;
+  font-size: var(--fpm-font-size-md);
+  font-weight: var(--fpm-font-weight-semibold);
+}
+
+/* The legend sits in the flex flow only when the fieldset is a flex container. */
+.fpm-signal-explorer__fieldset > .fpm-signal-explorer__label {
+  margin-block-end: var(--fpm-size-1-5);
+}
+
+.fpm-signal-explorer__legend-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fpm-signal-explorer__search {
+  position: relative;
+}
+
+.fpm-signal-explorer__search-icon {
+  position: absolute;
+  inset-block-start: var(--fpm-size-3-5);
+  inset-inline-start: var(--fpm-size-3-5);
+  inline-size: var(--fpm-size-icon);
+  block-size: var(--fpm-size-icon);
+  color: var(--fpm-color-muted);
+  pointer-events: none;
+}
+
+.fpm-signal-explorer__input,
+.fpm-signal-explorer__select {
+  inline-size: 100%;
+  min-block-size: var(--fpm-size-touch-lg);
+  border: var(--fpm-border-control);
+  border-radius: var(--fpm-radius-input);
+  background: var(--fpm-color-surface);
+  color: var(--fpm-color-ink);
+  font-size: var(--fpm-font-size-body);
+}
+
+.fpm-signal-explorer__input {
+  padding: 0 var(--fpm-size-touch);
+}
+
+.fpm-signal-explorer__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.fpm-signal-explorer__select {
+  padding: 0 var(--fpm-size-3);
+}
+
+.fpm-signal-explorer__clear {
+  position: absolute;
+  inset-block-start: var(--fpm-size-1);
+  inset-inline-end: var(--fpm-size-1);
+  inline-size: var(--fpm-size-touch-sm);
+  block-size: var(--fpm-size-touch-sm);
+  border: 0;
+  background: transparent;
+  color: var(--fpm-color-muted);
+  font-size: var(--fpm-font-size-stat);
+  cursor: pointer;
+}
+
+.fpm-signal-explorer__segments {
+  display: flex;
+  overflow: hidden;
+  border: var(--fpm-border-control);
+  border-radius: var(--fpm-radius-input);
+  background: var(--fpm-color-surface);
+}
+
+.fpm-signal-explorer__segment {
+  display: inline-flex;
+  flex: 1 0 auto;
+  gap: var(--fpm-size-1-5);
+  justify-content: center;
+  align-items: center;
+  min-block-size: var(--fpm-size-touch);
+  padding: 0 var(--fpm-size-3-5);
+  border: 0;
+  background: var(--fpm-color-surface);
+  color: var(--fpm-color-ink);
+  font-size: var(--fpm-font-size-md);
+  font-weight: var(--fpm-font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fpm-signal-explorer__segment--active {
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
+}
+
+.fpm-signal-explorer__segment:focus-visible {
+  outline-offset: calc(-1 * var(--fpm-border-width-focus));
+}
+
+.fpm-signal-explorer__dot {
+  inline-size: var(--fpm-size-source-dot);
+  block-size: var(--fpm-size-source-dot);
+  border-radius: var(--fpm-radius-xs);
+}
+
+.fpm-signal-explorer__dot--script {
+  background: var(--fpm-color-source-script-fg);
+}
+
+.fpm-signal-explorer__dot--css {
+  background: var(--fpm-color-source-css-dot);
+}
+
+.fpm-signal-explorer__dot--server {
+  background: var(--fpm-color-accent);
+}
+
+.fpm-signal-explorer__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fpm-size-2);
+}
+
+.fpm-signal-explorer__chip {
+  display: inline-flex;
+  gap: var(--fpm-size-2);
+  align-items: center;
+  min-block-size: var(--fpm-size-touch);
+  padding: 0 var(--fpm-size-4);
+  border: var(--fpm-border-width-strong) solid var(--fpm-color-border-chip);
+  border-radius: var(--fpm-radius-pill);
+  background: var(--fpm-color-surface);
+  color: var(--fpm-color-ink);
+  font-weight: var(--fpm-font-weight-semibold);
+  cursor: pointer;
+}
+
+.fpm-signal-explorer__chip--active {
+  border-color: var(--fpm-color-ink);
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
+}
+
+.fpm-signal-explorer__count {
+  font-size: var(--fpm-font-size-sm);
+  opacity: 0.8;
+}
+
+.fpm-signal-explorer__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fpm-size-3);
+  justify-content: space-between;
+  align-items: center;
+  color: var(--fpm-color-muted);
+  font-size: var(--fpm-font-size-md);
+}
+
+.fpm-signal-explorer__showing {
+  margin: 0;
+}
+
+.fpm-signal-explorer__reset {
+  min-block-size: var(--fpm-size-touch-sm);
+  padding: 0 var(--fpm-size-3-5);
+  border: 0;
+  background: transparent;
+  color: var(--fpm-color-accent);
+  font-weight: var(--fpm-font-weight-semibold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fpm-signal-explorer__empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-3);
+  align-items: center;
+  padding: var(--fpm-size-10) var(--fpm-size-6);
+  border: var(--fpm-border-dashed);
+  border-radius: var(--fpm-radius-card);
+  background: var(--fpm-color-surface);
+  text-align: center;
+}
+
+.fpm-signal-explorer__empty-title {
+  margin: 0;
+  font-size: var(--fpm-font-size-lead);
+  font-weight: var(--fpm-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.fpm-signal-explorer__empty-hint {
+  margin: 0;
+  color: var(--fpm-color-muted);
+}
+
+.fpm-signal-explorer__empty-reset {
+  min-block-size: var(--fpm-size-touch);
+  padding: 0 var(--fpm-size-5);
+  border: var(--fpm-border-width-strong) solid var(--fpm-color-ink);
+  border-radius: var(--fpm-radius-button);
+  background: transparent;
+  color: var(--fpm-color-ink);
+  font-weight: var(--fpm-font-weight-semibold);
+  cursor: pointer;
+}
+
+.fpm-signal-explorer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--fpm-size-card-min)), 1fr));
+  gap: var(--fpm-size-3);
+  align-items: start;
+}
+
+/* Tablet: search gets its own row, source filter and sort share the next. */
+@media (max-width: 1024px) {
+  .fpm-signal-explorer__tools {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .fpm-signal-explorer__tools > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phone: everything stacks; the source buttons share the full width. */
+@media (max-width: 600px) {
+  .fpm-signal-explorer__tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fpm-signal-explorer__segment {
+    flex: 1 1 0;
+    padding: 0 var(--fpm-size-2);
+  }
+}
