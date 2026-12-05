@@ -6,6 +6,32 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-05
+
+### Added
+
+- Edge API in the Cloudflare Worker (`edge/`): `GET /api/info` echoes what the server side sees about the
+  request: IP address and version, reverse DNS name, IP-based location, network (ASN, hosting-provider flag,
+  data centre, TCP/QUIC round-trip time), HTTP and TLS details, client hints and the request headers. Nothing is
+  logged, cached or stored.
+- Reverse DNS of the visitor's IP via Cloudflare DNS-over-HTTPS (fixed host, 1.5 s timeout, validated answer).
+- `Accept-CH` for the high-entropy User-Agent Client Hints.
+- `npm run dev:edge` runs the worker locally; the dev server forwards `/api` to it.
+- ADR 0006 (stateless edge API).
+
+### Changed
+
+- The worker runs only for `/api/*` (`run_worker_first`); static assets are served as before.
+- End-to-end tests run against `wrangler dev`, so they cover the real API routes next to the app.
+- The convention test, TypeScript (`tsconfig.edge.json`) and Vitest (`edge` project) also cover `edge/`.
+
+### Security
+
+- API responses: GET only, no CORS, `no-store`, own security headers, credentials and Cloudflare Access tokens
+  never echoed, generic error bodies. Workers observability and wrangler telemetry are off.
+- `ws` is pinned to 8.23.1 under `miniflare` (npm `overrides`) to fix GHSA-37g9-w4hg-h9qr in the local
+  development server until a wrangler release with the fix passes the 7-day cooldown.
+
 ## [0.2.0] - 2026-12-05
 
 ### Added
@@ -64,7 +90,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/AlexisRoe/fingerprint-me/releases/tag/v0.1.0

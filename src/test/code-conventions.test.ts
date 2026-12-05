@@ -7,13 +7,22 @@ import { describe, expect, it } from "vitest";
  * reach business logic only through hooks, and every type and property carries a JSDoc comment.
  */
 
-/** Every TypeScript file of `src/` with its content, keyed `/src/<path>`; read at test time by Vite. */
+/**
+ * Every TypeScript file of the app (`src/`) and the Cloudflare Worker (`edge/`) with its content, keyed
+ * by its path from the repository root (`/src/<path>`, `/edge/<path>`); read at test time by Vite.
+ */
 const SOURCES: Readonly<Record<string, string>> = import.meta.glob(
-  ["/src/**/*.{ts,tsx}", "!/src/**/*.d.ts"],
+  ["/src/**/*.{ts,tsx}", "!/src/**/*.d.ts", "/edge/**/*.ts", "!/edge/**/*.d.ts"],
   { query: "?raw", import: "default", eager: true },
 );
 
-/** A file of `src/`, relative to it with `/` separators, e.g. `game/hooks/use-game.hook.ts`. */
+/** Root of the worker's sources; its files keep this prefix in a `SourcePath`. */
+const EDGE_ROOT = "edge/";
+
+/**
+ * A file relative to `src/` with `/` separators, e.g. `game/hooks/use-game.hook.ts`; worker files keep
+ * their `edge/` prefix, e.g. `edge/info/services/request-info.service.ts`.
+ */
 type SourcePath = string;
 
 /** The folder a file with a role suffix has to live in; `null` means the domain root. */
@@ -44,11 +53,13 @@ const COMPOSITION_ROOT = "app/app.component.tsx";
 const TEST_HELPERS = "test/";
 
 function listSources(): SourcePath[] {
-  return Object.keys(SOURCES).map((key) => key.slice("/src/".length));
+  return Object.keys(SOURCES).map((key) =>
+    key.startsWith("/src/") ? key.slice("/src/".length) : key.slice(1),
+  );
 }
 
 function contentOf(path: SourcePath): string {
-  return SOURCES[`/src/${path}`] ?? "";
+  return SOURCES[path.startsWith(EDGE_ROOT) ? `/${path}` : `/src/${path}`] ?? "";
 }
 
 function basename(path: string): string {
@@ -265,6 +276,10 @@ describe("code conventions (ADR 0002)", () => {
 
     it("finds the source files", () => {
       expect(files.length).toBeGreaterThan(5);
+    });
+
+    it("also guards the Cloudflare Worker's files", () => {
+      expect(files.filter((path) => path.startsWith(EDGE_ROOT)).length).toBeGreaterThan(5);
     });
 
     it("keeps every file in the folder of its kind", () => {

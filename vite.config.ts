@@ -21,7 +21,13 @@ function contentSecurityPolicy(): Plugin {
   };
 }
 
+/** Where `npm run dev:edge` serves the worker locally; the dev server forwards `/api` to it. */
+const EDGE_DEV_ORIGIN = "http://localhost:8787";
+
 export default defineConfig({
+  server: {
+    proxy: { "/api": EDGE_DEV_ORIGIN },
+  },
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },

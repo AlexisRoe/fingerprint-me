@@ -5,19 +5,46 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+    alias: {
+      "@edge": fileURLToPath(new URL("./edge", import.meta.url)),
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
   },
   test: {
-    environment: "jsdom",
-    include: ["src/**/*.test.{ts,tsx}"],
-    setupFiles: ["./src/test/setup-tests.ts"],
     restoreMocks: true,
     testTimeout: 30_000,
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "app",
+          environment: "jsdom",
+          include: ["src/**/*.test.{ts,tsx}"],
+          setupFiles: ["./src/test/setup-tests.ts"],
+        },
+      },
+      {
+        // The Cloudflare Worker: web-standard Request/Response/fetch, no DOM.
+        extends: true,
+        test: {
+          name: "edge",
+          environment: "node",
+          include: ["edge/**/*.test.ts"],
+        },
+      },
+    ],
     coverage: {
       provider: "v8",
       reporter: ["text", "html", "json-summary"],
-      include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/app/main.tsx", "src/**/*.types.ts"],
+      include: ["src/**/*.{ts,tsx}", "edge/**/*.ts"],
+      exclude: [
+        "**/*.test.{ts,tsx}",
+        "src/test/**",
+        "src/app/main.tsx",
+        "edge/app/main.ts",
+        "**/*.types.ts",
+        "**/*.d.ts",
+      ],
       thresholds: { lines: 80, statements: 80, functions: 80, branches: 70 },
     },
   },

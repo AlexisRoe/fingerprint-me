@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-/** Port of the local preview server the end-to-end tests run against (localhost only). */
+/** Port of the local worker the end-to-end tests run against (localhost only). */
 const PORT = 4173;
 
 /**
@@ -9,8 +9,11 @@ const PORT = 4173;
  */
 const PREBUILT = process.env.E2E_PREBUILT === "1";
 
-/** Serves the production build; builds it first unless a build was provided. */
-const PREVIEW = `npx vite preview --host localhost --port ${PORT} --strictPort`;
+/**
+ * Serves the production build through the Cloudflare Worker running locally (wrangler dev), so the
+ * tests reach the real `/api/*` routes next to the static app; builds first unless a build was provided.
+ */
+const PREVIEW = `npx wrangler dev --ip localhost --port ${PORT} --show-interactive-dev-session=false`;
 
 /**
  * End-to-end tests against the production build (CSP and Trusted Types included) in Chromium.
