@@ -1,4 +1,4 @@
-<!-- myskill:begin base content=71090e6ad382 template=71090e6ad382 -->
+<!-- myskill:begin base content=3350a4504119 template=3350a4504119 -->
 # AGENTS.md
 
 This file tells coding agents (Claude Code and others) how to work in this repository. It applies to every
@@ -6,7 +6,32 @@ task, whether it is a feature, a fix or a refactor.
 
 ## What this is
 
-**fingerprint-me**: A small a application to demonstrate fingerprinting technologies
+**fingerprint-me**: A small application to demonstrate fingerprinting technologies
+
+## Commands
+
+```bash
+npm ci             # install from the lockfile
+npm run dev        # vite dev server
+npm run build      # tsc -b && vite build
+npm run typecheck  # tsc -b (incremental, both projects)
+npm run lint       # biome check
+npm run lint:fix   # biome check --write (apply safe fixes and formatting)
+npm run format     # biome format --write .
+npm test           # vitest run
+npm run test:watch # vitest in watch mode
+npm run test:changed  # vitest run --changed (only tests affected by uncommitted changes)
+npm run coverage   # vitest run --coverage (fails below the thresholds)
+npm run e2e:install  # download the Playwright browser (once)
+npm run e2e        # playwright end-to-end tests
+npm run security   # npm audit + npm audit signatures
+npm run check      # lint + typecheck + coverage + build
+```
+
+Run a single test: `npx vitest run path/to/file.test.ts`
+
+Always use these commands directly rather than reimplementing what they do, and use `gh` for GitHub
+operations (PRs, issues, checks).
 
 ## How every task is done
 
@@ -16,7 +41,9 @@ task, whether it is a feature, a fix or a refactor.
 3. **Prove it.** Run `npm run check`; it must pass. Done means tests demonstrate that the task works. Files that
    exist or code that compiles prove nothing.
 4. **Commit, push, open a pull request** as described under Git and Pull requests.
+<!-- myskill:end base -->
 
+<!-- myskill:begin security content=bfb2dda67c82 template=bfb2dda67c82 -->
 ## Security by design (non-negotiable)
 
 Security is part of every task from the first design decision, for the architecture, the code **and** the
@@ -32,37 +59,45 @@ containers, read [docs/agents/security-checklist.md](docs/agents/security-checkl
 - Fail closed; errors never leak internals. Secrets never in code, commits, logs, errors or URLs.
 - Pin exact dependency versions, install from the lockfile, justify every new dependency, run the audit.
 - Security behaviour gets tests like any other behaviour.
+<!-- myskill:end security -->
 
+<!-- myskill:begin code-conventions-ts content=0ed2c6edbd8a template=0ed2c6edbd8a -->
 ## Code structure and naming
 
-Code is organized **by domain** (the business concept it serves), not by technical kind; every file name says
-what is inside.
+Code is organized **by domain** (the business concept it serves), then **by kind** inside each domain; every
+file name says what is inside. Enforced by `src/test/code-conventions.test.ts`
+([ADR 0002](docs/decisions/0002-code-structure-and-documentation.md)).
 
 ```
 src/
-  app/                        entry, routing, providers, app-wide *.config.ts
-  <domain>/                   e.g. tasks/, billing/, auth/
-    components/
-      task-list.component.tsx   UI (+ .component.css, .component.test.tsx); route screens are *.view.tsx
-    hooks/
-      use-tasks.hook.ts         UI state and data access for components
-    service/
-      tasks.service.ts          business logic, framework-free
-    tasks.types.ts            domain types and interfaces
-    tasks.constants.ts        fixed values of this domain
-    tasks.schema.ts / tasks.errors.ts / tasks.utils.ts   validation, domain errors, pure helpers
-  shared/                     cross-domain ui/, utils/, types/, constants/
+  app/                          entry, app.component.tsx (composition root), config/*.config.ts, types/
+  <domain>/                     e.g. home/, settings/
+    home.view.tsx               route screen at the domain root (+ .view.css, .view.test.tsx)
+    components/<name>/          <name>.component.tsx (+ .component.css, .component.test.tsx)
+    hooks/                      use-<name>.hook.ts: all UI state, orchestration and data access
+    services/                   <name>.service.ts: business rules, pure and framework-free
+    store/                      <name>.store.ts (zustand) and <name>-store.context.ts
+    types/ constants/ schema/ utils/ errors/ fixtures/ clients/ workers/   one kind per folder
+    <name>.integration.test.ts  tests across modules
+  shared/                       hooks/, store/, types/, utils/, constants/ (never imports a domain)
 ```
 
+- Create a kind folder only when it has files. A test sits next to the file it tests (`foo.ts` <-> `foo.test.ts`).
+- **Views and components only render.** They never import `*.service`, `*.store`, `*.context`, `*.schema`,
+  `*.client` or `*.worker` modules; what they show and do comes from a hook. Pure UI state (an open menu page)
+  may stay in the component. Business rules stay in pure services that hooks call.
 - Filenames: lowercase kebab-case plus role suffix; hooks are `use-<something>.hook.ts`. Components and types
   PascalCase, functions camelCase, constants `SCREAMING_SNAKE_CASE`; `<Component>Props`, `Use<Hook>Return`.
-- Types live in their domain's `*.types.ts` (only a component's own props stay in the component file).
-- No magic values: `<domain>.constants.ts`, `shared/constants/`, or `app/*.config.ts` for tunables.
-- Dependencies point inward (component -> hook -> service -> repository); domains use each other only through
+- Types live in their domain's `types/*.types.ts` (only a component's own `Props` and a hook's own `Use<Hook>Return`
+  stay in their file).
+- No magic values: `<domain>/constants/`, `shared/constants/`, or `app/config/*.config.ts` for tunables.
+- Dependencies point inward (view/component -> hook -> service -> store); domains use each other only through
   exported functions and types; `shared/` never imports from a domain.
 - Direct imports, no `index.ts` barrels, `@/*` alias. Strict TypeScript: no `any`, `import type`, no enums
   (`as const` objects + unions). Biome lints and formats (2 spaces, double quotes, semicolons, 100 columns).
+<!-- myskill:end code-conventions-ts -->
 
+<!-- myskill:begin testing content=9f7d504d37e9 template=9f7d504d37e9 -->
 ## Testing: proof that the task is done
 
 A task is done when tests prove the code does what the task asked. Name tests after the requirement they prove
@@ -81,7 +116,21 @@ real or in-memory implementations instead of mocking the code under test), **end
 - Bugs first get a failing test that reproduces them.
 - Mock only the system boundary (network, clock, randomness, third parties); tests are deterministic.
 - Never weaken, skip or delete a test to make it pass; if a test looks wrong, say so.
+<!-- myskill:end testing -->
 
+<!-- myskill:begin testing-vitest content=bc9cf487031b template=bc9cf487031b -->
+## Test tooling: Vitest
+
+- Vitest + Testing Library + jsdom. Import from `vitest` explicitly.
+- Tests are co-located: `foo.test.ts(x)` next to `foo.ts(x)`, 1:1 for every component, hook, service and util.
+- Use `it.each` for tables of edge cases and invalid input.
+- Query as a user would (`getByRole`, `getByText`); use `userEvent` for interaction.
+- Integration tests that cross modules live in `<domain>/<name>.integration.test.ts`; end-to-end tests use
+  Playwright in `e2e/`.
+- When moving files, also update the string specifiers in `vi.mock("...")` calls; tooling won't.
+<!-- myskill:end testing-vitest -->
+
+<!-- myskill:begin documentation content=e41b7aadea10 template=e41b7aadea10 -->
 ## Documentation: intention, not implementation
 
 Doc comments explain **what something is for and how to use it**, so a human or AI reviewer can judge whether
@@ -90,12 +139,16 @@ the code does what it should without reading it. Examples: [docs/agents/document
 - Every exported or public type, constant, function, method, hook, component and class states what it
   represents or does and why, when to use it, and its contract: results per situation, errors and when, side
   effects.
+- **Every** type and interface (exported or not), **every** property and method signature, every component prop
+  and every field of every union variant has its own JSDoc comment. Name inline object types instead of nesting them.
 - **Never describe the inner structure** (steps, loops, helper calls) and **never restate the types**; document
   a parameter only when it means more than its type says (unit, format, range, default).
 - Non-trivial functions include a usage example. Link `@see <url>` for external libraries.
 - Inline comments only explain **why** something non-obvious is done, never what.
 - Architectural and tooling decisions get an ADR in `docs/decisions/NNNN-title.md`; keep `README.md` current.
+<!-- myskill:end documentation -->
 
+<!-- myskill:begin css-bem content=7c549dc34167 template=7c549dc34167 -->
 ## CSS conventions
 
 - **BEM** classes prefixed `fpm-`: block `.fpm-button`, element
@@ -105,12 +158,14 @@ the code does what it should without reading it. Examples: [docs/agents/document
 - One `<name>.component.css` per component, imported directly by its `<name>.component.tsx`.
 - App-level CSS is for layout only (grid/flex, spacing, positioning).
 - Merge conditional classes with the shared `cx` helper; never reimplement `.filter(Boolean).join(" ")`.
+<!-- myskill:end css-bem -->
 
+<!-- myskill:begin git content=8e287ea0b05f template=8e287ea0b05f -->
 ## Git and pull requests
 
 - **One task, one commit**, message per [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
   `<type>[(scope)][!]: <description>`, optional body (why) and footers. Types: `feat`, `fix`, `build`, `chore`,
-  `ci`, `docs`, `perf`, `refactor`, `style`, `test`. The description is imperative, lowercase, specific
+  `ci`, `docs`, `perf`, `refactor`, `revert`, `style`, `test`. The description is imperative, lowercase, specific
   (`fix(auth): reject expired refresh tokens`, not `fix: bug`). Breaking changes: `!` and/or a
   `BREAKING CHANGE:` footer. Run `npm run check` before committing.
 - Each task on its own branch (`feat/<short-name>`, `fix/<short-name>`); never commit to `main`.

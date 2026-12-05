@@ -1,5 +1,5 @@
 # Guardrails for every pull request: the description documents the task and its proof, every commit
-# follows Conventional Commits 1.0.0, and no commit adds a secret.
+# follows Conventional Commits 1.0.0 (checked by commitlint, as in the local hook), and no commit adds a secret.
 # Actions are pinned to commit SHAs; untrusted PR data only reaches scripts through environment variables.
 name: PR checks
 
@@ -10,10 +10,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   description:
     name: Description has the required sections
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check PR description sections
         env:
@@ -31,31 +36,24 @@ jobs:
   commits:
     name: Commits follow Conventional Commits
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Check commit messages
+      - uses: $/.github/actions/setup
+      # The same rules as the local commit-msg hook (commitlint.config.mjs): subject, body and footers.
+      - name: Check commit messages with commitlint
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([[:alnum:]._/-]+\))?!?: [^[:space:]].*$'
-          bad=0
-          while IFS= read -r sha; do
-            subject=$(git log -1 --format=%s "$sha")
-            if ! [[ $subject =~ $pattern ]]; then
-              echo "::error::Commit ${sha} does not follow Conventional Commits (https://www.conventionalcommits.org/en/v1.0.0/):"
-              printf '    %s\n' "$subject"
-              bad=1
-            fi
-          done < <(git rev-list --no-merges "${BASE}..${HEAD}")
-          exit "$bad"
+        run: npx --no -- commitlint --from "$BASE" --to "$HEAD" --verbose
 
   secrets:
     name: No secrets in the commits
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

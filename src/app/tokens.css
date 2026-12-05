@@ -1,0 +1,40 @@
+/* Design tokens of fingerprint-me. Components use these variables only, never literal values. */
+:root {
+  --fpm-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fpm-font-size-body: 1rem;
+  --fpm-font-size-title: 2rem;
+  --fpm-line-height: 1.5;
+
+  --fpm-size-1: 0.25rem;
+  --fpm-size-2: 0.5rem;
+  --fpm-size-4: 1rem;
+  --fpm-size-8: 2rem;
+  --fpm-size-content: 48rem;
+
+  --fpm-color-text: #111111;
+  --fpm-color-muted: #555555;
+  --fpm-color-background: #ffffff;
+  --fpm-color-accent: #0b57d0;
+
+  --fpm-border-width: 1px;
+  --fpm-border-radius: 0.5rem;
+  --fpm-border-default: var(--fpm-border-width) solid var(--fpm-color-muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fpm-color-text: #eeeeee;
+    --fpm-color-muted: #aaaaaa;
+    --fpm-color-background: #121212;
+    --fpm-color-accent: #8ab4f8;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--fpm-font-family);
+  font-size: var(--fpm-font-size-body);
+  line-height: var(--fpm-line-height);
+  color: var(--fpm-color-text);
+  background: var(--fpm-color-background);
+}
