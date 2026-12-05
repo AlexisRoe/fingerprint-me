@@ -6,6 +6,19 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-05
+
+### Changed
+
+- wrangler 4.169.0 -> 4.171.0 and @cloudflare/workers-types 5.20261128.1 -> 5.20261203.1 (installed once
+  without the 7-day cooldown, as an approved exception, to pick up the `ws` fix).
+- Node.js 26.13.1 -> 26.14.0 (`.nvmrc`).
+
+### Removed
+
+- The temporary npm `overrides` pin of `ws` under `miniflare`; wrangler 4.171.0 ships `ws` 8.23.1, which fixes
+  GHSA-37g9-w4hg-h9qr.
+
 ## [0.3.0] - 2026-12-05
 
 ### Added
@@ -90,7 +103,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.0...v0.1.1
