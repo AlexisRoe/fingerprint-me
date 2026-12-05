@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
 ### Added
 
 - Start screen explaining what the app is for, with a **Show raw values** switch that is remembered on the
@@ -23,4 +25,5 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/commits/main
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/AlexisRoe/fingerprint-me/releases/tag/v0.1.0
