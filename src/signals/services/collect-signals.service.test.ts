@@ -3,7 +3,7 @@ import { collectSignals } from "@/signals/services/collect-signals.service";
 import type { CollectContext, SignalDefinition, SignalReading } from "@/signals/types/signal.types";
 
 /** A run context whose server is unreachable. */
-const CONTEXT: CollectContext = { serverInfo: async () => null };
+const CONTEXT: CollectContext = { serverInfo: async () => null, cssProbe: async () => null };
 
 /** Runs the signals with {@link CONTEXT}. */
 const run = (definitions: SignalDefinition[], timeoutMs: number) =>

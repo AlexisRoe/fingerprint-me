@@ -8,7 +8,9 @@ import type { CollectContext, SignalReading } from "@/signals/types/signal.types
  * @example
  * await collectLocation({ serverInfo: createServerInfoLoader() });
  */
-export async function collectLocation(context: CollectContext): Promise<SignalReading> {
+export async function collectLocation(
+  context: Pick<CollectContext, "serverInfo">,
+): Promise<SignalReading> {
   const info = await context.serverInfo();
   if (!info) return { status: "failed" };
   const { city, region, country, timezone, latitude, longitude } = info.location;

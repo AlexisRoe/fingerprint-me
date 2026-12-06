@@ -38,6 +38,8 @@ const wrangler = JSON.parse(wranglerFile) as {
   preview_urls: boolean;
   observability: { enabled: boolean };
   send_metrics: boolean;
+  durable_objects: unknown;
+  migrations: unknown;
 };
 
 describe("Cloudflare deployment", () => {
@@ -52,6 +54,13 @@ describe("Cloudflare deployment", () => {
   it("runs the worker only for API calls; every other path is a static asset", () => {
     expect(wrangler.main).toBe("edge/app/main.ts");
     expect(wrangler.assets.run_worker_first).toEqual(["/api/*"]);
+  });
+
+  it("binds the memory-only CSS probe sessions as a Durable Object (free-plan SQLite class)", () => {
+    expect(wrangler.durable_objects).toEqual({
+      bindings: [{ name: "CSS_PROBE", class_name: "CssProbeSession" }],
+    });
+    expect(wrangler.migrations).toEqual([{ tag: "v1", new_sqlite_classes: ["CssProbeSession"] }]);
   });
 
   it("keeps no logs of visitors' requests and sends no tooling telemetry", () => {

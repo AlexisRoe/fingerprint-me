@@ -1,3 +1,4 @@
+import { VOICES_POLL_MS, VOICES_WAIT_MS } from "@/app/config/fingerprint.config";
 import type { SignalReading } from "@/signals/types/signal.types";
 
 /** The parts of a speech synthesis voice that identify the system. */
@@ -28,19 +29,28 @@ export interface VoicesSource {
   speechSynthesis?: SpeechSource;
 }
 
-/** Voices now, or once `voiceschanged` fires, or an empty list after `waitMs`. */
+/**
+ * Voices as soon as the list is filled (after a `voiceschanged` event or found on a regular look, as
+ * Chromium may fire the event while the list is still empty), or an empty list after `waitMs`.
+ */
 function loadVoices(speech: SpeechSource, waitMs: number): Promise<readonly VoiceInfo[]> {
   const now = speech.getVoices();
   if (now.length > 0 || !speech.addEventListener) return Promise.resolve(now);
 
   return new Promise((resolve) => {
-    const finish = () => {
+    const finish = (voices: readonly VoiceInfo[]) => {
       clearTimeout(timer);
-      speech.removeEventListener?.("voiceschanged", finish);
-      resolve(speech.getVoices());
+      clearInterval(poll);
+      speech.removeEventListener?.("voiceschanged", check);
+      resolve(voices);
     };
-    const timer = setTimeout(finish, waitMs);
-    speech.addEventListener?.("voiceschanged", finish);
+    const check = () => {
+      const voices = speech.getVoices();
+      if (voices.length > 0) finish(voices);
+    };
+    const timer = setTimeout(() => finish(speech.getVoices()), waitMs);
+    const poll = setInterval(check, VOICES_POLL_MS);
+    speech.addEventListener?.("voiceschanged", check);
   });
 }
 
@@ -50,13 +60,13 @@ function loadVoices(speech: SpeechSource, waitMs: number): Promise<readonly Voic
  * then counts as `blocked` (Tor and Firefox resistFingerprinting hide voices). `unsupported` without
  * speech synthesis.
  *
- * @param waitMs How long to wait for lazily loaded voices, in milliseconds.
+ * @param waitMs How long to wait for lazily loaded voices, in milliseconds; `VOICES_WAIT_MS` by default.
  * @example
  * await collectVoices(); // summary "176 voices installed"
  */
 export async function collectVoices(
   source: VoicesSource = globalThis as unknown as VoicesSource,
-  waitMs = 1000,
+  waitMs = VOICES_WAIT_MS,
 ): Promise<SignalReading> {
   const speech = source.speechSynthesis;
   if (!speech) return { status: "unsupported" };

@@ -6,6 +6,22 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-06
+
+### Added
+
+- CSS-only signals: CSS feature support (44 `@supports` tests) and dark mode and display (13 `@media`
+  settings), decided by the browser's styling alone. A probe stylesheet from the worker loads tiny images for
+  the conditions that hold; script only starts the probe and reads the answer.
+- `GET /api/css/<token>/probe.css`, `/hit/<test>/<value>` and `/result` on the worker, with a memory-only
+  Durable Object per reading that accepts only catalogue hits and forgets them once read or after two minutes
+  (ADR 0007). The footer discloses it.
+
+### Fixed
+
+- The speech voices signal waits up to 2.5 s and keeps looking until Chromium has filled the list; before, a
+  busy first load could read it as blocked and change the browser ID.
+
 ## [0.5.0] - 2026-12-06
 
 ### Added
@@ -141,7 +157,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.0...v0.3.1

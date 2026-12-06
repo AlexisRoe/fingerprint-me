@@ -9,7 +9,9 @@ import type { CollectContext, SignalReading } from "@/signals/types/signal.types
  * @example
  * await collectIp({ serverInfo: createServerInfoLoader() });
  */
-export async function collectIp(context: CollectContext): Promise<SignalReading> {
+export async function collectIp(
+  context: Pick<CollectContext, "serverInfo">,
+): Promise<SignalReading> {
   const info = await context.serverInfo();
   if (!info) return { status: "failed" };
   const { address, version, reverseDns } = info.ip;

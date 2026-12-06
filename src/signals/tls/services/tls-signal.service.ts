@@ -9,7 +9,9 @@ import type { CollectContext, SignalReading } from "@/signals/types/signal.types
  * @example
  * await collectTls({ serverInfo: createServerInfoLoader() });
  */
-export async function collectTls(context: CollectContext): Promise<SignalReading> {
+export async function collectTls(
+  context: Pick<CollectContext, "serverInfo">,
+): Promise<SignalReading> {
   const info = await context.serverInfo();
   if (!info) return { status: "failed" };
   const connection = info.connection;

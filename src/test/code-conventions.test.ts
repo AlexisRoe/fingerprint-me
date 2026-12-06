@@ -40,6 +40,7 @@ const ROLE_FOLDERS: ReadonlyArray<readonly [suffix: RegExp, folder: string | nul
   [/\.config\.ts$/, "config"],
   [/\.client\.ts$/, "clients"],
   [/\.worker\.ts$/, "workers"],
+  [/\.durable-object\.ts$/, "durable-objects"],
   [/\.view\.tsx$/, null],
 ];
 

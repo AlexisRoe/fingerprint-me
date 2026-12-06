@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { MAX_IDENTIFYING_BITS, SIGNAL_TIMEOUT_MS } from "@/app/config/fingerprint.config";
+import { createCssProbeLoader } from "@/css-probe/clients/css-probe.client";
 import { PLACEHOLDER_DRAWING_SEED } from "@/fingerprint/constants/fingerprint-drawing.constants";
 import { drawFingerprint } from "@/fingerprint/services/fingerprint-drawing.service";
 import {
@@ -73,6 +74,7 @@ export function useFingerprint(): UseFingerprintReturn {
     try {
       readings = await collectSignals(state.definitions, SIGNAL_TIMEOUT_MS, {
         serverInfo: createServerInfoLoader(),
+        cssProbe: createCssProbeLoader(),
       });
       id = await computeFingerprintId(state.definitions, readings);
     } catch {
