@@ -1,0 +1,70 @@
+/* The popover opens above the trigger, centred on it, so it never runs past the page's bottom edge. */
+.fpm-disclaimer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.fpm-disclaimer__trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fpm-color-ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fpm-disclaimer__popover {
+  position: absolute;
+  inset-block-end: calc(100% + var(--fpm-size-3));
+  z-index: var(--fpm-z-menu);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-3);
+  inline-size: min(var(--fpm-size-measure-lead), calc(100vw - 2 * var(--fpm-space-gutter)));
+  padding: var(--fpm-size-5);
+  border: var(--fpm-border-default);
+  background: var(--fpm-color-surface);
+  box-shadow: var(--fpm-shadow-ink);
+  color: var(--fpm-color-ink);
+  font-family: var(--fpm-font-family);
+  font-size: var(--fpm-font-size-sm);
+  text-align: start;
+}
+
+.fpm-disclaimer__popover[hidden] {
+  display: none;
+}
+
+/* The × sits in the top right corner; the title leaves room for it. */
+.fpm-disclaimer__close {
+  position: absolute;
+  inset-block-start: var(--fpm-size-2);
+  inset-inline-end: var(--fpm-size-2);
+  display: grid;
+  place-items: center;
+  inline-size: var(--fpm-size-touch-sm);
+  block-size: var(--fpm-size-touch-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fpm-color-ink);
+  font-size: var(--fpm-font-size-chevron);
+  font-weight: var(--fpm-font-weight-black);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fpm-disclaimer__title {
+  margin: 0;
+  padding-inline-end: var(--fpm-size-touch-sm);
+  font-size: var(--fpm-font-size-title-sm);
+  font-weight: var(--fpm-font-weight-heavy);
+  font-stretch: var(--fpm-font-stretch-title);
+  line-height: var(--fpm-line-height-tight);
+}
+
+.fpm-disclaimer__text {
+  margin: 0;
+}

@@ -64,7 +64,7 @@ test("shows which build is served: build date, commit and version, centred in th
   await expect(build).toHaveCSS("text-align", "center");
 });
 
-test("ends the page with centred report buttons and the build line 1rem above the bottom", async ({
+test("ends the page with centred report buttons, the build line and the disclaimer 1rem above the bottom", async ({
   page,
 }) => {
   await page.goto("/");
@@ -73,20 +73,30 @@ test("ends the page with centred report buttons and the build line 1rem above th
   const copy = footer.getByRole("button", { name: "Copy my report" });
   const again = footer.getByRole("button", { name: "Read again" });
 
-  await expect(footer.getByText(/Nothing about you is stored/)).toHaveCount(0);
+  // The notes live in the closed disclaimer, not on the page.
+  await expect(footer.getByText(/Nothing about you is stored/)).toBeHidden();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
 
   const footerBox = await footer.boundingBox();
   const buildBox = await build.boundingBox();
   const copyBox = await copy.boundingBox();
   const againBox = await again.boundingBox();
-  if (!footerBox || !buildBox || !copyBox || !againBox) throw new Error("footer not laid out");
+  const disclaimerBox = await footer
+    .getByRole("button", { name: "Disclaimer", exact: true })
+    .boundingBox();
+  if (!footerBox || !buildBox || !copyBox || !againBox || !disclaimerBox) {
+    throw new Error("footer not laid out");
+  }
 
-  // The footer is the end of the page and its build line sits 1rem (16px) above the footer's bottom.
+  // The footer is the end of the page.
   const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
   const scrollY = await page.evaluate(() => window.scrollY);
   expect(Math.round(scrollY + footerBox.y + footerBox.height)).toBe(pageHeight);
-  expect(Math.round(footerBox.y + footerBox.height - (buildBox.y + buildBox.height))).toBe(16);
+  // The disclaimer is the line right under the build line, the last one, 1rem (16px) above the bottom.
+  expect(disclaimerBox.y).toBeGreaterThanOrEqual(buildBox.y + buildBox.height);
+  expect(
+    Math.round(footerBox.y + footerBox.height - (disclaimerBox.y + disclaimerBox.height)),
+  ).toBe(16);
   // Well apart from the buttons above it.
   expect(buildBox.y - (copyBox.y + copyBox.height)).toBeGreaterThanOrEqual(48);
   // The two buttons are centred in the footer.
@@ -217,4 +227,38 @@ test.describe("with reduced motion", () => {
     await expect(overlay).toBeHidden({ timeout: 10_000 });
     await expect(page.getByRole("heading", { level: 1, name: TITLES.en })).toBeVisible();
   });
+});
+
+test("opens the disclaimer above its link, fully on screen", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  const trigger = footer.getByRole("button", { name: "Disclaimer", exact: true });
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+
+  await trigger.click();
+
+  const popover = page.getByRole("region", { name: "Disclaimer" });
+  await expect(popover).toBeVisible();
+  await expect(popover).toContainText("Nothing about you is stored");
+  await expect(popover).toContainText("stun.cloudflare.com");
+  await expect(popover).toBeInViewport({ ratio: 1 });
+  const popoverBox = await popover.boundingBox();
+  const triggerBox = await trigger.boundingBox();
+  if (!popoverBox || !triggerBox) throw new Error("disclaimer not laid out");
+  expect(popoverBox.y + popoverBox.height).toBeLessThanOrEqual(triggerBox.y);
+
+  const close = popover.getByRole("button", { name: "Close disclaimer" });
+  const closeBox = await close.boundingBox();
+  if (!closeBox) throw new Error("close button not laid out");
+  // The × sits in the popover's top right corner.
+  expect(closeBox.x + closeBox.width).toBeGreaterThan(popoverBox.x + popoverBox.width - 24);
+  expect(closeBox.y).toBeLessThan(popoverBox.y + 24);
+  await close.click();
+  await expect(popover).toBeHidden();
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await page.keyboard.press("Escape");
+  await expect(popover).toBeHidden();
+  await expect(trigger).toBeFocused();
 });
