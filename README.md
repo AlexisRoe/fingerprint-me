@@ -32,6 +32,24 @@ moves there. It keeps key timings, never which keys, and shows:
 It stays in memory (its own store, never persisted) and enters the copied report only when the visitor ticks the
 box.
 
+### Signals this app cannot read
+
+Fingerprinting vendors also read the network layers below HTTP. On Cloudflare Workers, Cloudflare ends the
+TCP, TLS and HTTP connections before the worker runs, so these never reach it:
+
+- **TCP/IP stack (p0f):** initial TTL, window size and scale, MSS, TCP option order, DF bit and IP ID.
+- **Raw TLS ClientHello:** the ordered cipher and extension lists, supported groups, EC point formats, ALPN,
+  GREASE, ECH and session tickets. Only SHA-1 hashes of the ciphers and extensions are available (shown in the
+  TLS signal); JA3 and JA4 need Cloudflare's Enterprise Bot Management.
+- **HTTP/2 and HTTP/3 framing:** SETTINGS, WINDOW_UPDATE, pseudo-header order, priorities, HPACK/QPACK and QUIC
+  transport parameters. The original header order is lost too.
+- **Network type** beyond the built-in list of hosting networks (residential, mobile, VPN): needs a commercial IP
+  intelligence database.
+
+`Accept-Encoding` is shown only as echoed, since Cloudflare may rewrite it. Old history leaks (`:visited`
+timing, HSTS and favicon cache probes) are left out: browsers have closed or partitioned them, and probing a
+visitor's history does not fit a transparent demo.
+
 Production: https://fingerprint-me.mnrv.cc
 
 ## Stack

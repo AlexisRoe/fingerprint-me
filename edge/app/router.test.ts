@@ -63,9 +63,34 @@ describe("routeRequest", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
     const body = (await response.json()) as InfoResponse;
-    expect(body.ip).toEqual({ address: "192.0.2.10", version: 4, reverseDns: "host.example.net" });
+    expect(body.ip).toEqual({
+      address: "192.0.2.10",
+      version: 4,
+      prefix64: null,
+      reverseDns: "host.example.net",
+    });
     expect(body.location.city).toBe("Berlin");
     expect(body.network.colo).toBe("FRA");
+  });
+
+  it("tells the browser how long the worker took, so the page can subtract it from its timing", async () => {
+    vi.spyOn(Date, "now").mockReturnValueOnce(1000).mockReturnValueOnce(1042);
+
+    const response = await routeRequest(edgeRequest("/api/info"), fakeEnv(), {
+      fetchFunction: resolver("host.example.net"),
+    });
+
+    expect(response.headers.get("server-timing")).toBe("edge;dur=42");
+  });
+
+  it("never reports a negative worker time", async () => {
+    vi.spyOn(Date, "now").mockReturnValueOnce(1000).mockReturnValueOnce(990);
+
+    const response = await routeRequest(edgeRequest("/api/info"), fakeEnv(), {
+      fetchFunction: resolver("host.example.net"),
+    });
+
+    expect(response.headers.get("server-timing")).toBe("edge;dur=0");
   });
 
   it("looks up the reverse DNS name of the visitor's own IP only", async () => {

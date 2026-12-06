@@ -1,3 +1,4 @@
+import { RTT_GAP_THRESHOLD_MS } from "@/checks/constants/checks.constants";
 import type { CheckFinding, CheckInput } from "@/checks/types/check.types";
 import { formatUtcOffset, zoneOffsetMinutes } from "@/checks/utils/check-text.utils";
 import { canonicalIp, isLocalIp } from "@/checks/utils/ip-address.utils";
@@ -137,4 +138,26 @@ export function checkCountryLanguage({ results, serverInfo }: CheckInput): Check
     message: "countryDifferent",
     params: { country, regions: regions.join(", ") },
   };
+}
+
+/**
+ * Whether the page waited for `/api/info` about as long as the round trip Cloudflare measured on the
+ * same connection. Cloudflare's measurement ends at whatever opened the connection; behind a proxy
+ * that is the proxy, while the page waits for the whole way, so a gap above `RTT_GAP_THRESHOLD_MS` is
+ * a hint (`info`, as a busy page can also add time). VPNs tunnel the whole connection and show no gap.
+ *
+ * @example
+ * checkRttGap({ results, serverInfo, now: new Date(), gpuTiming: null });
+ */
+export function checkRttGap(input: CheckInput): CheckFinding {
+  const value = readingValue(input.results, "rtt");
+  const { rtt, browserRtt } =
+    typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {};
+  if (typeof rtt !== "number" || typeof browserRtt !== "number" || rtt < 0 || browserRtt < 0) {
+    return { outcome: "unknown", message: "notEnoughData" };
+  }
+  const params = { edge: rtt, browser: browserRtt };
+  return browserRtt - rtt > RTT_GAP_THRESHOLD_MS
+    ? { outcome: "info", message: "rttGap", params }
+    : { outcome: "consistent", message: "rttClose", params };
 }

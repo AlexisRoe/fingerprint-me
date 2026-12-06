@@ -55,3 +55,23 @@ export function ipVersion(address: string): 4 | 6 | null {
   if (IPV4.test(address)) return 4;
   return address.includes(":") && ipv6Nibbles(address) ? 6 : null;
 }
+
+/** 16-bit groups that make up an IPv6 network prefix of /64 (the part an ISP assigns to one line). */
+const PREFIX_64_GROUPS = 4;
+
+/**
+ * The /64 network an IPv6 address belongs to, written as its first four groups without leading zeros
+ * plus `::/64`, or `null` for IPv4 and anything that is not a valid IPv6 address. An ISP gives one
+ * home or phone line one /64, and browsers rotate only the last 64 bits (privacy addresses), so the
+ * prefix stays the same for a line while the address changes daily.
+ *
+ * @example
+ * ipv6Prefix64("2003:e1:5f2a:9b00::1"); // "2003:e1:5f2a:9b00::/64"
+ * ipv6Prefix64("192.0.2.10"); // null
+ */
+export function ipv6Prefix64(address: string): string | null {
+  const nibbles = address.includes(":") ? ipv6Nibbles(address) : null;
+  if (!nibbles) return null;
+  const groups = nibbles.match(/.{4}/g)?.slice(0, PREFIX_64_GROUPS) ?? [];
+  return `${groups.map((group) => group.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}

@@ -9,13 +9,13 @@ async function readId(page: Page): Promise<string> {
   return (await id.textContent()) ?? "";
 }
 
-test("compares the browser with what the server saw, in eleven checks", async ({ page }) => {
+test("compares the browser with what the server saw, in twelve checks", async ({ page }) => {
   await page.goto("/");
   await readId(page);
   const section = page.getByRole("region", { name: "Does your browser tell a consistent story?" });
 
-  await expect(section.getByRole("listitem")).toHaveCount(11);
-  await expect(section.getByText(/^\d+ of 11 checks consistent$/)).toBeVisible();
+  await expect(section.getByRole("listitem")).toHaveCount(12);
+  await expect(section.getByText(/^\d+ of 12 checks consistent$/)).toBeVisible();
   const userAgent = section
     .getByRole("listitem")
     .filter({ has: page.getByRole("heading", { name: "Browser description: server vs. script" }) });
@@ -93,7 +93,7 @@ test("copies the report to the clipboard as JSON, only on click", async ({ page,
   const report = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
   expect(report.browserId).toBe(id.replaceAll(" ", ""));
   expect(report.signals.length).toBeGreaterThanOrEqual(31);
-  expect(report.checks).toHaveLength(11);
+  expect(report.checks).toHaveLength(12);
   expect(report.server).not.toBeNull();
 });
 

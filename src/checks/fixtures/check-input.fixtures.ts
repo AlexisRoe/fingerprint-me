@@ -47,6 +47,7 @@ export function checkInput(
     languages: ["de-DE", "de", "en"],
     version: { userAgent: CHROME_143_UA, webdriver: false },
     storage: { cookies: true, quotaGb: 10.7 },
+    rtt: { rtt: 24, colo: "FRA", transport: "tcp", browserRtt: 31 },
     tampering: { patched: [], checked: 20, stackStyle: "v8", globalCount: 1000 },
     ...overrides.results,
   };

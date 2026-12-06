@@ -5,6 +5,7 @@ export const INFO_GERMAN_HOME_LINE: InfoResponse = {
   ip: {
     address: "2003:e1:5f2a:1200::1",
     version: 6,
+    prefix64: "2003:e1:5f2a:1200::/64",
     reverseDns: "p200300e15f2a1200.dip0.t-ipconnect.de",
   },
   location: {

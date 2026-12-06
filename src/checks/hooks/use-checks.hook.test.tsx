@@ -35,7 +35,7 @@ describe("useChecks", () => {
     await waitFor(() => expect(result.current.ready).toBe(true));
 
     expect(result.current.pending).toEqual([]);
-    expect(result.current.checks).toHaveLength(11);
+    expect(result.current.checks).toHaveLength(12);
     expect(result.current.checks.find((check) => check.id === "automation")).toMatchObject({
       outcome: "mismatch",
     });

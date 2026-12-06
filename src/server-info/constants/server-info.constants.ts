@@ -9,3 +9,9 @@ export const MAX_INFO_TEXT_LENGTH = 2048;
 
 /** Most request headers accepted from `/api/info` (the worker echoes at most 100). */
 export const MAX_INFO_HEADERS = 100;
+
+/** An IPv6 /64 prefix as the worker writes it, e.g. `"2003:e1:5f2a:9b00::/64"`. */
+export const PREFIX_64_PATTERN = /^[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){3}::\/64$/;
+
+/** Name of the worker's `Server-Timing` entry on `/api/info`: how long the worker itself took. */
+export const EDGE_SERVER_TIMING_NAME = "edge";

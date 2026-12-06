@@ -645,6 +645,7 @@
     "locationCountry": "{{country}}",
     "tls": "{{tls}} · {{http}}",
     "rtt": "{{rtt}} ms to {{colo}}",
+    "rttCompared": "{{rtt}} ms to {{colo}} · {{browser}} ms seen by the page",
     "canvas": "hash {{hash}}",
     "canvasRandomised": "hash {{hash}} · changes on every read",
     "webgl": "{{renderer}}",
@@ -711,6 +712,10 @@
         "title": "Home network or data centre",
         "why": "VPNs, proxies and bots mostly run in data centres."
       },
+      "rttGap": {
+        "title": "Network delay: server vs. page",
+        "why": "A proxy shortens the delay the server measures, but not the one the page waits."
+      },
       "acceptLanguage": {
         "title": "Language sent vs. language reported",
         "why": "Spoofing extensions often change only one of the two."
@@ -767,6 +772,8 @@
       "automationNo": "The browser does not say it is remote-controlled.",
       "tamperingYes": "Browser functions look replaced ({{apis}}; {{count}} in total): typical of a user agent switcher, an anti-fingerprinting extension or a bot.",
       "tamperingNo": "All {{checked}} checked browser functions are the browser's own.",
+      "rttClose": "The page waited {{browser}} ms, about the {{edge}} ms Cloudflare measured: no sign of a proxy in between.",
+      "rttGap": "The page waited {{browser}} ms, but Cloudflare measured only {{edge}} ms to the connection's end: a hint of a proxy, or of a busy page.",
       "countrySame": "Your languages include a region of {{country}}, where your address is.",
       "countryDifferent": "Your address is in {{country}}, your languages name {{regions}}: common when travelling, so only a hint.",
       "countryNoRegion": "Your languages name no region, so they cannot be compared with {{country}}.",

@@ -34,6 +34,7 @@ describe("buildRequestInfo", () => {
     expect(info.ip).toEqual({
       address: "2003:e1:5f2a:9b00::1",
       version: 6,
+      prefix64: "2003:e1:5f2a:9b00::/64",
       reverseDns: "p5b.dip0.t-ipconnect.de",
     });
   });
@@ -41,7 +42,12 @@ describe("buildRequestInfo", () => {
   it("recognises an IPv4 visitor", () => {
     const info = buildRequestInfo(requestWith({ "cf-connecting-ip": "192.0.2.10" }), {}, null);
 
-    expect(info.ip).toEqual({ address: "192.0.2.10", version: 4, reverseDns: null });
+    expect(info.ip).toEqual({
+      address: "192.0.2.10",
+      version: 4,
+      prefix64: null,
+      reverseDns: null,
+    });
   });
 
   it("reports the IP-based location with numbers and flags converted", () => {
@@ -184,7 +190,7 @@ describe("buildRequestInfo", () => {
   it("answers with nulls outside Cloudflare, where there is no cf object", () => {
     const info = buildRequestInfo(requestWith({}), undefined, null);
 
-    expect(info.ip).toEqual({ address: null, version: null, reverseDns: null });
+    expect(info.ip).toEqual({ address: null, version: null, prefix64: null, reverseDns: null });
     expect(Object.values(info.location).every((value) => value === null)).toBe(true);
     expect(Object.values(info.network).every((value) => value === null)).toBe(true);
     expect(Object.values(info.connection).every((value) => value === null)).toBe(true);
@@ -208,6 +214,6 @@ describe("buildRequestInfo", () => {
   it("does not trust a connecting IP header that is not an IP address", () => {
     const info = buildRequestInfo(requestWith({ "cf-connecting-ip": "<script>" }), {}, null);
 
-    expect(info.ip).toEqual({ address: null, version: null, reverseDns: null });
+    expect(info.ip).toEqual({ address: null, version: null, prefix64: null, reverseDns: null });
   });
 });

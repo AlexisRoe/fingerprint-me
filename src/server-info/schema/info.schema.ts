@@ -1,6 +1,7 @@
 import {
   MAX_INFO_HEADERS,
   MAX_INFO_TEXT_LENGTH,
+  PREFIX_64_PATTERN,
 } from "@/server-info/constants/server-info.constants";
 import type {
   BotManagementInfo,
@@ -56,7 +57,9 @@ function parseIp(value: unknown): IpInfo {
   const source = object(value);
   const version = source.version;
   if (version !== null && version !== 4 && version !== 6) throw new InvalidInfo();
-  return { address: text(source.address), version, reverseDns: text(source.reverseDns) };
+  const prefix64 = text(source.prefix64);
+  if (prefix64 !== null && !PREFIX_64_PATTERN.test(prefix64)) throw new InvalidInfo();
+  return { address: text(source.address), version, prefix64, reverseDns: text(source.reverseDns) };
 }
 
 function parseLocation(value: unknown): LocationInfo {
