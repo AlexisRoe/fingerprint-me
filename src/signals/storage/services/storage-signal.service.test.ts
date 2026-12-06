@@ -21,6 +21,7 @@ describe("collectStorage", () => {
         sessionStorage: true,
         indexedDB: true,
         quotaGb: 299.4,
+        usageBytes: 1234,
       },
       summary: { key: "storageQuota", params: { cookies: { token: "on" }, quota: 299.4 } },
     });
@@ -48,6 +49,7 @@ describe("collectStorage", () => {
         sessionStorage: false,
         indexedDB: false,
         quotaGb: null,
+        usageBytes: null,
       },
       summary: { key: "storageNoQuota", params: { cookies: { token: "off" } } },
     });
@@ -76,7 +78,24 @@ describe("collectStorage", () => {
       },
     });
 
-    expect(reading.status === "ok" && reading.value).toMatchObject({ quotaGb: null });
+    expect(reading.status === "ok" && reading.value).toMatchObject({
+      quotaGb: null,
+      usageBytes: null,
+    });
+  });
+
+  it.each([
+    ["negative", -1],
+    ["NaN", Number.NaN],
+    ["a string", "1234"],
+  ])("ignores a usage that is %s", async (_, usage) => {
+    const reading = await collectStorage({
+      navigator: {
+        storage: { estimate: async () => ({ quota: 1e9, usage: usage as number }) },
+      },
+    });
+
+    expect(reading.status === "ok" && reading.value).toMatchObject({ usageBytes: null });
   });
 
   it("is unsupported without a navigator", async () => {

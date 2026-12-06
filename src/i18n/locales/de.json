@@ -194,6 +194,15 @@
           "Chrome und Edge bieten keine Einstellung dafür."
         ]
       },
+      "webglRender": {
+        "name": "WebGL-3D-Zeichnung",
+        "where": "Die Seite lässt deinen Grafikchip unsichtbar eine kleine schattierte 3D-Szene zeichnen und liest die Pixel zurück. Rundungen in Chip und Treiber machen das Ergebnis selbst bei Geräten mit derselben Grafikkarte verschieden.",
+        "reliability": "Stabil bis zu einem Treiber- oder Browser-Update. Ergänzt Details, wo viele denselben Grafikkartennamen teilen.",
+        "block": [
+          "Brave und Firefox mit resistFingerprinting fügen den Pixeln Rauschen hinzu.",
+          "Tor Browser und Safari schränken ein, was WebGL verrät."
+        ]
+      },
       "webgpu": {
         "name": "WebGPU-Adapter",
         "where": "Die neueste Grafikschnittstelle beschreibt Chipfamilie und Grenzen. Zeitmessungen damit können sogar zwei Chips desselben Modells unterscheiden.",
@@ -212,6 +221,24 @@
           "Brave und Safari fügen winziges Rauschen hinzu.",
           "Firefox „Streng“ vereinheitlicht ihn.",
           "Tor Browser liefert allen denselben Wert."
+        ]
+      },
+      "audioDevice": {
+        "name": "Audioausgabe",
+        "where": "Die Seite fragt das Audiosystem nach deinen Lautsprechern oder Kopfhörern: Abtastrate, Verzögerung und Zahl der Kanäle. Nichts wird abgespielt, keine Erlaubnis nötig.",
+        "reliability": "Ändert sich, wenn du Kopfhörer einsteckst oder einen Bluetooth-Lautsprecher verbindest, darum nicht Teil der ID. Eine lange Verzögerung verrät Bluetooth-Audio.",
+        "block": [
+          "Tor Browser und Firefox mit resistFingerprinting melden feste Werte.",
+          "In Chrome und Safari nicht zu verbergen."
+        ]
+      },
+      "window": {
+        "name": "Browserfenster",
+        "where": "Die Größe der Seite und des ganzen Fensters, wo das Fenster auf dem Bildschirm liegt und wie der Bildschirm gedreht ist. Der Unterschied beider Größen ist die Höhe deiner Tabs und Symbolleisten.",
+        "reliability": "Ändert sich, sobald du das Fenster verschiebst oder seine Größe änderst, darum nicht Teil der ID. Innerhalb eines Besuchs verbindet es Tabs desselben Fensters.",
+        "block": [
+          "Tor und Mullvad Browser runden die Fenstergröße (Letterboxing).",
+          "Maximierte Fenster sind schwerer zu unterscheiden."
         ]
       },
       "screen": {
@@ -590,6 +617,11 @@
     "webgpu_other": "{{vendor}} · {{architecture}} · {{count}} Funktionen",
     "audio": "{{sum}}",
     "audioRandomised": "{{sum}} · ändert sich bei jedem Lesen",
+    "webglRender": "Hash {{hash}}",
+    "webglRenderRandomised": "Hash {{hash}} · ändert sich bei jedem Lesen",
+    "audioDevice_one": "{{rate}} Hz · {{count}} Kanal",
+    "audioDevice_other": "{{rate}} Hz · {{count}} Kanäle",
+    "window": "Seite {{width}} × {{height}} · {{chromeHeight}} px Browserleisten · bei {{x}}, {{y}}",
     "emoji_one": "{{count}} Größe für {{emojis}} Emoji · 😀 {{width}} × {{height}} px",
     "emoji_other": "{{count}} Größen für {{emojis}} Emoji · 😀 {{width}} × {{height}} px",
     "fonts": "{{found}} von {{tested}} geprüften gefunden",

@@ -1,8 +1,20 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { collectVoices, type VoiceInfo } from "@/signals/voices/services/voices-signal.service";
 
-const ANNA: VoiceInfo = { name: "Anna", lang: "de-DE", localService: true, default: true };
-const SAMANTHA: VoiceInfo = { name: "Samantha", lang: "en-US", localService: true, default: false };
+const ANNA: VoiceInfo = {
+  name: "Anna",
+  lang: "de-DE",
+  localService: true,
+  default: true,
+  voiceURI: "com.apple.voice.compact.de-DE.Anna",
+};
+const SAMANTHA: VoiceInfo = {
+  name: "Samantha",
+  lang: "en-US",
+  localService: true,
+  default: false,
+  voiceURI: "com.apple.voice.compact.en-US.Samantha",
+};
 
 afterEach(() => {
   vi.useRealTimers();
@@ -17,6 +29,14 @@ describe("collectVoices", () => {
       value: [ANNA, SAMANTHA],
       summary: { key: "voices", params: { count: 2 } },
     });
+  });
+
+  it("keeps only the identifying fields and stores a missing voice address as null", async () => {
+    const extra = { ...ANNA, voiceURI: undefined, extra: "ignored" } as unknown as VoiceInfo;
+
+    const reading = await collectVoices({ speechSynthesis: { getVoices: () => [extra] } });
+
+    expect(reading.status === "ok" && reading.value).toEqual([{ ...ANNA, voiceURI: null }]);
   });
 
   it("waits for voices that load later (Chrome)", async () => {

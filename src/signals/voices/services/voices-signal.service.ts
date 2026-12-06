@@ -1,5 +1,6 @@
 import { VOICES_POLL_MS, VOICES_WAIT_MS } from "@/app/config/fingerprint.config";
 import type { SignalReading } from "@/signals/types/signal.types";
+import { textOrNull } from "@/signals/utils/value-guards.utils";
 
 /** The parts of a speech synthesis voice that identify the system. */
 export interface VoiceInfo {
@@ -11,6 +12,8 @@ export interface VoiceInfo {
   localService: boolean;
   /** Whether it is the system's default voice. */
   default: boolean;
+  /** The voice's address, e.g. `"com.apple.voice.compact.de-DE.Anna"`; reveals the speech engine. */
+  voiceURI?: string;
 }
 
 /** The speech synthesis object the signal reads. */
@@ -55,7 +58,8 @@ function loadVoices(speech: SpeechSource, waitMs: number): Promise<readonly Voic
 }
 
 /**
- * Reads the installed text-to-speech voices. Their list reflects the operating system, its language
+ * Reads the installed text-to-speech voices (name, language, local or online, default, address).
+ * Their list reflects the operating system, its language
  * packs and extra downloads. Waits up to `waitMs` for browsers that load voices lazily; an empty list
  * then counts as `blocked` (Tor and Firefox resistFingerprinting hide voices). `unsupported` without
  * speech synthesis.
@@ -80,6 +84,7 @@ export async function collectVoices(
       lang: voice.lang,
       localService: voice.localService,
       default: voice.default,
+      voiceURI: textOrNull(voice.voiceURI),
     })),
     summary: { key: "voices", params: { count: voices.length } },
   };

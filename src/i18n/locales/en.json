@@ -194,6 +194,15 @@
           "Chrome and Edge have no setting to hide it."
         ]
       },
+      "webglRender": {
+        "name": "WebGL 3D drawing",
+        "where": "The page has your graphics chip draw a small shaded 3D scene off screen and reads the pixels back. Rounding inside the chip and driver makes the result differ even between devices that report the same graphics card.",
+        "reliability": "Stable until a driver or browser update. Adds detail where the graphics card name alone is shared by many.",
+        "block": [
+          "Brave and Firefox with resistFingerprinting add noise to the pixels.",
+          "Tor Browser and Safari limit what WebGL reveals."
+        ]
+      },
       "webgpu": {
         "name": "WebGPU adapter",
         "where": "The newest graphics interface describes the chip family and its limits. Timing tests on it can even tell apart two chips of the same model.",
@@ -212,6 +221,24 @@
           "Brave and Safari add tiny noise.",
           "Firefox Strict normalises it.",
           "Tor Browser gives everyone the same value."
+        ]
+      },
+      "audioDevice": {
+        "name": "Audio output",
+        "where": "The page asks the audio system about your speakers or headphones: sample rate, delay and number of channels. Nothing is played and no permission is needed.",
+        "reliability": "Changes when you plug in headphones or connect a Bluetooth speaker, so it is not part of the ID. A long delay reveals Bluetooth audio.",
+        "block": [
+          "Tor Browser and Firefox with resistFingerprinting report fixed values.",
+          "Cannot be hidden in Chrome or Safari."
+        ]
+      },
+      "window": {
+        "name": "Browser window",
+        "where": "The size of the page and of the whole window, where the window sits on the screen and how the screen is rotated. The difference between both sizes is the height of your tabs and toolbars.",
+        "reliability": "Changes whenever you move or resize the window, so it is not part of the ID. Within one visit it links tabs of the same window.",
+        "block": [
+          "Tor and Mullvad Browser round the window size (letterboxing).",
+          "Maximised windows are harder to tell apart."
         ]
       },
       "screen": {
@@ -584,6 +611,11 @@
     "webgpu_other": "{{vendor}} · {{architecture}} · {{count}} features",
     "audio": "{{sum}}",
     "audioRandomised": "{{sum}} · changes on every read",
+    "webglRender": "hash {{hash}}",
+    "webglRenderRandomised": "hash {{hash}} · changes on every read",
+    "audioDevice_one": "{{rate}} Hz · {{count}} channel",
+    "audioDevice_other": "{{rate}} Hz · {{count}} channels",
+    "window": "{{width}} × {{height}} page · {{chromeHeight}} px of browser bars · at {{x}}, {{y}}",
     "emoji_one": "{{count}} size for {{emojis}} emoji · 😀 {{width}} × {{height}} px",
     "emoji_other": "{{count}} sizes for {{emojis}} emoji · 😀 {{width}} × {{height}} px",
     "fonts": "{{found}} of {{tested}} tested found",

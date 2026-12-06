@@ -18,3 +18,19 @@ export const WEBGL_PARAMETERS = [
   "ALIASED_LINE_WIDTH_RANGE",
   "ALIASED_POINT_SIZE_RANGE",
 ] as const;
+
+/** Shader stages whose number precision is read, keyed by the name used in the reading. */
+export const WEBGL_SHADER_STAGES = {
+  vertex: "VERTEX_SHADER",
+  fragment: "FRAGMENT_SHADER",
+} as const;
+
+/** Number types whose range and precision are read per shader stage; GPUs differ in what they offer. */
+export const WEBGL_PRECISION_TYPES = [
+  "LOW_FLOAT",
+  "MEDIUM_FLOAT",
+  "HIGH_FLOAT",
+  "LOW_INT",
+  "MEDIUM_INT",
+  "HIGH_INT",
+] as const;
