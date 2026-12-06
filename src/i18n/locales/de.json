@@ -101,9 +101,6 @@
     }
   },
   "footer": {
-    "note": "Nichts über dich wird gespeichert: keine Datenbank, keine Logs, keine Cookies. Grundlage ist öffentliche Forschung von Mozilla, Apple, Brave, CISPA und UC San Diego.",
-    "requests": "Für die WebRTC-Adresse fragt dein Browser den öffentlichen STUN-Server von Cloudflare (stun.cloudflare.com), welche Adresse er sieht, und diese Seite fragt einmal ihren eigenen Server. Keine Antwort wird gespeichert.",
-    "cssProbe": "Die zwei „Nur CSS“-Signale laden ein Stylesheet vom eigenen Server dieser Seite; allein die Darstellung deines Browsers entscheidet, welche winzigen Bilder er dann anfordert. Der Server hält die Antworten höchstens zwei Minuten im Speicher und vergisst sie, sobald sie gelesen wurden.",
     "builtAt": "Gebaut am {{date}}",
     "version": "v{{version}}"
   },
@@ -979,8 +976,7 @@
   "technical": {
     "underTheHood": {
       "title": "Unter der Haube",
-      "lead": "Wie diese Seite technisch funktioniert, für Entwicklerinnen, Entwickler und Neugierige. Jeder Teil verlinkt seinen Quellcode genau in dem Build, den du gerade ansiehst. Es gibt keine Geheimnisse zu verbergen: Die App nutzt keine API-Schlüssel oder Tokens, und alles hier Beschriebene ist im Repository öffentlich.",
-      "sources": "Quellcode",
+      "lead": "Wie diese Seite technisch funktioniert, für Entwicklerinnen, Entwickler und Neugierige. Es gibt keine Geheimnisse zu verbergen: Die App nutzt keine API-Schlüssel oder Tokens, und alles hier Beschriebene ist im Repository öffentlich.",
       "items": {
         "pipeline": {
           "title": "Die Signale lesen",

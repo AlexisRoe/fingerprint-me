@@ -140,9 +140,10 @@ describe("IdCard", () => {
     expect(await screen.findByText("Navegador desconocido")).toBeInTheDocument();
   });
 
-  it("shows a drawing of the ID", () => {
+  it("shows a drawing of the ID without a visible caption", () => {
     renderCard([CPU]);
 
     expect(screen.getByRole("img", { name: "drawn from your ID" })).toBeInTheDocument();
+    expect(screen.queryByText("drawn from your ID")).not.toBeInTheDocument();
   });
 });

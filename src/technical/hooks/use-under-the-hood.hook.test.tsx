@@ -17,16 +17,6 @@ describe("useUnderTheHood", () => {
     for (const item of items) expect(item.text).not.toBe("");
   });
 
-  it("links each source file at the running build's commit", () => {
-    // The test build's commit is fixed in vitest.config.ts.
-    const security = renderUnderTheHood().result.current.items.at(-1);
-
-    expect(security?.sources).toContainEqual({
-      path: "public/_headers",
-      url: "https://github.com/AlexisRoe/fingerprint-me/blob/0000000/public/_headers",
-    });
-  });
-
   it("is translated", () => {
     const { items } = renderUnderTheHood("es").result.current;
 

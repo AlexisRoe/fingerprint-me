@@ -1,28 +1,17 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { SiteFooter } from "@/layout/components/site-footer/site-footer.component";
 import { renderWithProviders } from "@/test/render.utils";
 
 describe("SiteFooter", () => {
-  it("promises that nothing about the visitor is stored", () => {
+  it("offers only the report actions and the build line, no notes", () => {
     renderWithProviders(<SiteFooter />);
+    const footer = screen.getByRole("contentinfo");
 
-    expect(screen.getByRole("contentinfo")).toHaveTextContent(
-      "Nothing about you is stored: no database, no logs, no cookies.",
-    );
-  });
-
-  it("discloses the STUN request to Cloudflare and the request to its own server", () => {
-    renderWithProviders(<SiteFooter />);
-
-    expect(screen.getByText(/stun\.cloudflare\.com/)).toBeInTheDocument();
-    expect(screen.getByText(/asks its own server once/)).toBeInTheDocument();
-  });
-
-  it("discloses that the CSS-only probe keeps its answers in memory for two minutes at most", () => {
-    renderWithProviders(<SiteFooter />);
-
-    expect(screen.getByText(/at most two minutes and forgets them once read/)).toBeInTheDocument();
+    expect(within(footer).getByRole("button", { name: "Copy my report" })).toBeInTheDocument();
+    expect(footer).not.toHaveTextContent("Nothing about you is stored");
+    expect(footer).not.toHaveTextContent("stun.cloudflare.com");
+    expect(footer.lastElementChild).toHaveClass("fpm-site-footer__build");
   });
 
   it("shows which build is served: build date, commit in parentheses and version, centred", () => {
@@ -59,6 +48,6 @@ describe("SiteFooter", () => {
   it("is translated", () => {
     renderWithProviders(<SiteFooter />, { language: "de" });
 
-    expect(screen.getByRole("contentinfo")).toHaveTextContent("Nichts über dich wird gespeichert");
+    expect(screen.getByRole("button", { name: "Bericht kopieren" })).toBeInTheDocument();
   });
 });

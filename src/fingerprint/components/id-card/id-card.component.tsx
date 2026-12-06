@@ -24,9 +24,6 @@ export function IdCard() {
     <div className="fpm-id-card" aria-busy={reading}>
       <div className="fpm-id-card__drawing">
         <FingerprintDrawing strokes={fingerprint.strokes} pending={reading} />
-        <span className="fpm-id-card__drawing-label" aria-hidden="true">
-          {t("card.drawn")}
-        </span>
       </div>
       <div className="fpm-id-card__body" aria-live="polite">
         <div className="fpm-id-card__identity">

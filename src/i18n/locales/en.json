@@ -101,9 +101,6 @@
     }
   },
   "footer": {
-    "note": "Nothing about you is stored: no database, no logs, no cookies. Based on public research by Mozilla, Apple, Brave, CISPA and UC San Diego.",
-    "requests": "To test the WebRTC address, your browser asks Cloudflare's public STUN server (stun.cloudflare.com) which address it sees, and this page asks its own server once. Neither answer is stored.",
-    "cssProbe": "The two “CSS only” signals load a style sheet from this page's own server; your browser's styling alone decides which tiny images it then requests. The server keeps the answers in memory for at most two minutes and forgets them once read.",
     "builtAt": "Built {{date}}",
     "version": "v{{version}}"
   },
@@ -970,8 +967,7 @@
   "technical": {
     "underTheHood": {
       "title": "Under the hood",
-      "lead": "How this page works technically, for developers and the curious. Each part links to its source code at the exact build you are looking at. There are no secrets to hide: the app uses no API keys or tokens, and everything described here is public in the repository.",
-      "sources": "Source code",
+      "lead": "How this page works technically, for developers and the curious. There are no secrets to hide: the app uses no API keys or tokens, and everything described here is public in the repository.",
       "items": {
         "pipeline": {
           "title": "Reading the signals",

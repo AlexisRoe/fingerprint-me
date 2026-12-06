@@ -64,6 +64,36 @@ test("shows which build is served: build date, commit and version, centred in th
   await expect(build).toHaveCSS("text-align", "center");
 });
 
+test("ends the page with centred report buttons and the build line 1rem above the bottom", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  const build = footer.getByText(/^Built /);
+  const copy = footer.getByRole("button", { name: "Copy my report" });
+  const again = footer.getByRole("button", { name: "Read again" });
+
+  await expect(footer.getByText(/Nothing about you is stored/)).toHaveCount(0);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+
+  const footerBox = await footer.boundingBox();
+  const buildBox = await build.boundingBox();
+  const copyBox = await copy.boundingBox();
+  const againBox = await again.boundingBox();
+  if (!footerBox || !buildBox || !copyBox || !againBox) throw new Error("footer not laid out");
+
+  // The footer is the end of the page and its build line sits 1rem (16px) above the footer's bottom.
+  const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  const scrollY = await page.evaluate(() => window.scrollY);
+  expect(Math.round(scrollY + footerBox.y + footerBox.height)).toBe(pageHeight);
+  expect(Math.round(footerBox.y + footerBox.height - (buildBox.y + buildBox.height))).toBe(16);
+  // Well apart from the buttons above it.
+  expect(buildBox.y - (copyBox.y + copyBox.height)).toBeGreaterThanOrEqual(48);
+  // The two buttons are centred in the footer.
+  const buttonsCentre = (copyBox.x + againBox.x + againBox.width) / 2;
+  expect(Math.abs(buttonsCentre - (footerBox.x + footerBox.width / 2))).toBeLessThan(2);
+});
+
 test("serves both fonts from its own origin under the CSP", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/");

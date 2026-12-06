@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { UnderTheHood } from "@/technical/components/under-the-hood/under-the-hood.component";
 import { renderWithProviders } from "@/test/render.utils";
@@ -31,28 +31,11 @@ describe("UnderTheHood", () => {
     );
   });
 
-  it("links each topic's source files on GitHub, opened safely in a new tab", () => {
-    renderWithProviders(<UnderTheHood />);
-    const security = screen.getByRole("heading", { level: 3, name: "Security model" })
-      .parentElement as HTMLElement;
-    const link = within(security).getByRole("link", { name: "src/app/trusted-types.ts" });
-
-    expect(link).toHaveAttribute(
-      "href",
-      "https://github.com/AlexisRoe/fingerprint-me/blob/0000000/src/app/trusted-types.ts",
-    );
-    expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noopener noreferrer");
-  });
-
-  it("links only to the public repository over https", () => {
+  it("links no source code", () => {
     renderWithProviders(<UnderTheHood />);
 
-    for (const link of screen.getAllByRole("link")) {
-      expect(link.getAttribute("href")).toMatch(
-        /^https:\/\/github\.com\/AlexisRoe\/fingerprint-me\/blob\/0000000\//,
-      );
-    }
+    expect(screen.queryAllByRole("link")).toEqual([]);
+    expect(screen.queryByText("Source code")).not.toBeInTheDocument();
   });
 
   it("mentions no secrets, tokens or environment values beyond saying there are none", () => {

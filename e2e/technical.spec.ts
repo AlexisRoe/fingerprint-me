@@ -69,12 +69,8 @@ test("ends with 'Under the hood' and 'Further reading', reachable from the heade
   await expect(page).toHaveURL(/#technical$/);
   const underTheHood = page.getByRole("region", { name: "Under the hood" });
   await expect(underTheHood).toBeInViewport();
-  await expect(
-    underTheHood.getByRole("link", { name: "src/app/trusted-types.ts" }),
-  ).toHaveAttribute(
-    "href",
-    /^https:\/\/github\.com\/AlexisRoe\/fingerprint-me\/blob\/([0-9a-f]{7}|main)\/src\/app\/trusted-types\.ts$/,
-  );
+  await expect(underTheHood.getByRole("heading", { name: "Security model" })).toBeVisible();
+  await expect(underTheHood.getByRole("link")).toHaveCount(0);
 
   const reading = page.getByRole("region", { name: "Further reading" });
   await expect(

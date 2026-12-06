@@ -1,52 +1,30 @@
-/* Accent band: the report actions on the left, the notes in the right column. */
+/*
+ * Accent band: the report actions centred, the build line at the very bottom of the band, 1rem from
+ * the window's edge and well apart from the buttons.
+ */
 .fpm-site-footer {
   --fpm-color-focus: var(--fpm-color-ink);
 
-  padding: var(--fpm-space-section-compact) var(--fpm-space-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-16);
+  padding: var(--fpm-space-section-compact) var(--fpm-space-gutter) var(--fpm-size-4);
   border-block-start: var(--fpm-border-rule);
   background: var(--fpm-color-accent);
   color: var(--fpm-color-ink);
 }
 
 .fpm-site-footer__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--fpm-size-3) var(--fpm-size-12);
-  align-items: start;
-  max-inline-size: var(--fpm-size-content);
-  margin: 0 auto;
+  display: flex;
+  justify-content: center;
 }
 
-.fpm-site-footer__inner > :first-child {
-  grid-row: span 3;
-}
-
-.fpm-site-footer__note {
-  max-inline-size: var(--fpm-size-measure);
-  margin: 0;
-  font-size: var(--fpm-font-size-md);
-  font-weight: var(--fpm-font-weight-semibold);
-}
-
-/* Which build is served: small, centred under everything else. */
+/* Which build is served: small, centred, the last line of the page. */
 .fpm-site-footer__build {
-  max-inline-size: var(--fpm-size-content);
-  margin: var(--fpm-size-6) auto 0;
+  margin: 0;
   font-family: var(--fpm-font-family-mono);
   font-size: var(--fpm-font-size-xs);
   text-align: center;
-}
-
-/* Tablet and phone: actions above the notes. */
-@media (max-width: 1024px) {
-  .fpm-site-footer__inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .fpm-site-footer__inner > :first-child {
-    grid-row: auto;
-    margin-block-end: var(--fpm-size-5);
-  }
 }
 
 .fpm-site-footer__commit {

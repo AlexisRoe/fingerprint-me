@@ -102,9 +102,6 @@
     }
   },
   "footer": {
-    "note": "No se guarda nada sobre ti: ni base de datos, ni registros, ni cookies. Basado en investigación pública de Mozilla, Apple, Brave, CISPA y UC San Diego.",
-    "requests": "Para probar la dirección WebRTC, tu navegador pregunta al servidor STUN público de Cloudflare (stun.cloudflare.com) qué dirección ve, y esta página consulta una vez su propio servidor. No se guarda ninguna respuesta.",
-    "cssProbe": "Las dos señales «solo CSS» cargan una hoja de estilos del propio servidor de esta página; solo el estilo de tu navegador decide qué imágenes diminutas pide después. El servidor guarda las respuestas en memoria como máximo dos minutos y las olvida en cuanto se leen.",
     "builtAt": "Compilado el {{date}}",
     "version": "v{{version}}"
   },
@@ -1004,8 +1001,7 @@
   "technical": {
     "underTheHood": {
       "title": "Bajo el capó",
-      "lead": "Cómo funciona esta página por dentro, para desarrolladores y curiosos. Cada parte enlaza su código fuente en la versión exacta que estás viendo. No hay secretos que ocultar: la aplicación no usa claves de API ni tokens, y todo lo descrito aquí es público en el repositorio.",
-      "sources": "Código fuente",
+      "lead": "Cómo funciona esta página por dentro, para desarrolladores y curiosos. No hay secretos que ocultar: la aplicación no usa claves de API ni tokens, y todo lo descrito aquí es público en el repositorio.",
       "items": {
         "pipeline": {
           "title": "Leer las señales",

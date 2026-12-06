@@ -2,6 +2,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--fpm-size-4);
+  justify-content: center;
 }
 
 .fpm-report-actions__button {

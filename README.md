@@ -9,7 +9,7 @@ The interface is available in English (default), German and Spanish and works on
 Each signal lives in its own folder under `src/signals/` with a collector that takes the browser globals as a
 parameter (so it can be tested with fakes) and returns `ok`, `unsupported`, `blocked` or `failed`. The browser ID is
 a SHA-256 over the stable signals, computed in the page and never sent anywhere. The page makes two outside
-requests, both disclosed in its footer: one to its own edge worker (`/api/info`) and one WebRTC STUN request to
+requests, both explained on the page (the WebRTC signal card and "Under the hood"): one to its own edge worker (`/api/info`) and one WebRTC STUN request to
 Cloudflare's public server (`stun.cloudflare.com`). Two signals are read by CSS alone: a probe stylesheet from the
 worker loads tiny images whose `@supports` and `@media` conditions hold, and a memory-only Durable Object keeps
 the hits for at most two minutes ([ADR 0007](docs/decisions/0007-css-probes-in-memory-durable-object.md)).
@@ -38,8 +38,7 @@ For developers and the curious there is a technical layer on the same page:
   links to the official specifications in `src/signals/constants/signal-references.constants.ts`) and an **All
   data received** panel with the complete raw value, its SHA-256 and whether it counts towards the ID;
 - **Under the hood** (`src/technical/`) explains the reading pipeline, hashing, entropy, the edge worker, reverse
-  DNS, the CSS-only probe, the consistency checks and the security model, each linking its source files on
-  GitHub at the running build's commit;
+  DNS, the CSS-only probe, the consistency checks and the security model;
 - **Further reading**, the last section, lists studies, standards and guides with the day each link was added;
 - the footer's build line links its commit hash to the commit on GitHub.
 

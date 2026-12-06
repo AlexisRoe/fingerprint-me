@@ -55,34 +55,8 @@
 }
 
 .fpm-under-the-hood__item-text {
-  flex: 1;
   margin: 0;
   font-size: var(--fpm-font-size-card);
-}
-
-.fpm-under-the-hood__sources-label {
-  margin: 0;
-  font-size: var(--fpm-font-size-2xs);
-  font-weight: var(--fpm-font-weight-heavy);
-  font-stretch: var(--fpm-font-stretch-wide);
-  letter-spacing: var(--fpm-letter-spacing-label);
-  text-transform: uppercase;
-}
-
-.fpm-under-the-hood__sources {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fpm-size-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.fpm-under-the-hood__source {
-  color: var(--fpm-color-accent-text);
-  font-family: var(--fpm-font-family-mono);
-  font-size: var(--fpm-font-size-xs);
-  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1024px) {

@@ -20,11 +20,23 @@ All notable changes to this project are documented in this file. The format foll
   say that no data was received. Values are shown as plain text only.
 - **"Under the hood" section (#20):** how the page works technically: reading pipeline, hashing and the browser
   ID, entropy, the edge worker, reverse DNS, the CSS-only probe, the consistency checks and the security model.
-  Each topic links its source files on GitHub at the build's commit. Reachable from the header navigation.
+  Reachable from the header navigation.
 - **"Further reading" section (#20):** the last section of the page lists 14 studies, standards and guides (EFF,
   UC San Diego, Inria, IEEE S&P, NDSS, W3C, Google Chrome, Mozilla, WebKit, Tor Project), each with publisher,
   description and the day the link was added, in the visitor's language.
 - The footer's build hash now links to its commit on GitHub.
+
+### Changed
+
+- **Simpler footer:** the report buttons are centred, and the build line is always the last line of the page,
+  inside the orange band, 1rem above the bottom edge and well apart from the buttons.
+- The ID card no longer shows the "drawn from your ID" caption under the drawing (screen readers still get it
+  as the drawing's name).
+
+### Removed
+
+- The three notes in the footer (nothing stored, the STUN and server requests, the CSS probe's memory). The
+  same facts are explained in "Under the hood" and in the WebRTC signal's technical details.
 
 All new texts are available in English, German and Spanish.
 
