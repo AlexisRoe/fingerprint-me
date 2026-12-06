@@ -5,6 +5,8 @@ import { collectBlocker } from "@/signals/blocker/services/blocker-signal.servic
 import { collectCanvas } from "@/signals/canvas/services/canvas-signal.service";
 import { collectCodecs } from "@/signals/codecs/services/codecs-signal.service";
 import { collectCpu } from "@/signals/cpu/services/cpu-signal.service";
+import { collectCssFeatures } from "@/signals/css-features/services/css-features-signal.service";
+import { collectDisplay } from "@/signals/display/services/display-signal.service";
 import { collectEmoji } from "@/signals/emoji/services/emoji-signal.service";
 import { collectFonts } from "@/signals/fonts/services/fonts-signal.service";
 import { collectIp } from "@/signals/ip/services/ip-signal.service";
@@ -216,6 +218,17 @@ export const SIGNAL_DEFINITIONS: readonly SignalDefinition[] = [
     collect: () => collectVersion(),
   },
   {
+    id: "cssFeatures",
+    category: "browser",
+    source: "css",
+    identifies: 3,
+    stability: 1,
+    entropyBits: 3,
+    partOfId: true,
+    keywords: "css supports",
+    collect: (context) => collectCssFeatures(context),
+  },
+  {
     id: "voices",
     category: "browser",
     source: "script",
@@ -295,6 +308,18 @@ export const SIGNAL_DEFINITIONS: readonly SignalDefinition[] = [
     entropyBits: 2,
     partOfId: true,
     collect: () => collectKeyboard(),
+  },
+  {
+    id: "display",
+    category: "settings",
+    source: "css",
+    identifies: 2,
+    stability: 3,
+    entropyBits: 2,
+    // Out of the ID: an automatic light/dark switch at sunset would change it.
+    partOfId: false,
+    keywords: "dark mode dunkel oscuro css",
+    collect: (context) => collectDisplay(context),
   },
   {
     id: "privacy",

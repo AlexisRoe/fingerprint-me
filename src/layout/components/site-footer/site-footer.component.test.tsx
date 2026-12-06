@@ -19,6 +19,12 @@ describe("SiteFooter", () => {
     expect(screen.getByText(/asks its own server once/)).toBeInTheDocument();
   });
 
+  it("discloses that the CSS-only probe keeps its answers in memory for two minutes at most", () => {
+    renderWithProviders(<SiteFooter />);
+
+    expect(screen.getByText(/at most two minutes and forgets them once read/)).toBeInTheDocument();
+  });
+
   it("is translated", () => {
     renderWithProviders(<SiteFooter />, { language: "de" });
 

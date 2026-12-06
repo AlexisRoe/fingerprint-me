@@ -10,7 +10,9 @@ Each signal lives in its own folder under `src/signals/` with a collector that t
 parameter (so it can be tested with fakes) and returns `ok`, `unsupported`, `blocked` or `failed`. The browser ID is
 a SHA-256 over the stable signals, computed in the page and never sent anywhere. The page makes two outside
 requests, both disclosed in its footer: one to its own edge worker (`/api/info`) and one WebRTC STUN request to
-Cloudflare's public server (`stun.cloudflare.com`).
+Cloudflare's public server (`stun.cloudflare.com`). Two signals are read by CSS alone: a probe stylesheet from the
+worker loads tiny images whose `@supports` and `@media` conditions hold, and a memory-only Durable Object keeps
+the hits for at most two minutes ([ADR 0007](docs/decisions/0007-css-probes-in-memory-durable-object.md)).
 
 Production: https://fingerprint-me.mnrv.cc
 
@@ -18,7 +20,7 @@ Production: https://fingerprint-me.mnrv.cc
 
 React 19, zustand 5 (persisted to localStorage), i18next + react-i18next, TypeScript 7, Vite 8, Vitest 5 +
 Testing Library, Playwright, Biome, self-hosted Overpass fonts, deployed on Cloudflare Workers (static assets
-plus a small stateless API in `edge/`, run locally with wrangler).
+plus a small API in `edge/`, run locally with wrangler).
 
 ## Setup
 
@@ -58,6 +60,7 @@ Code is organized by domain, then by kind (see [AGENTS.md](AGENTS.md) and
 ```
 src/
   app/        entry, composition root, config, Trusted Types policy, design tokens
+  css-probe/  client and validator of the CSS-only probe (/api/css/<token>/…)
   fingerprint/ the reading of the browser: ID, identifying bits, protections, drawing, ID card
   home/       the page sections (hero, how it works, what it means, protection ladder)
   i18n/       translations (locales/*.json), language detection, language switcher
@@ -67,7 +70,8 @@ src/
   shared/     cross-domain hooks, constants and utilities
   signals/    signal contract, registry, runner, explorer; one folder per signal (signals/<id>/)
   test/       test setup and the code-conventions guard
-edge/         the Cloudflare Worker: GET /api/info (what the server sees) with reverse DNS
+edge/         the Cloudflare Worker: GET /api/info (what the server sees) with reverse DNS, and the CSS probe
+              (stylesheet, hits, result) with its memory-only Durable Object
 e2e/          Playwright tests
 ```
 
@@ -84,6 +88,7 @@ files: a test fails when keys or `{{placeholders}}` differ.
 - [0004 Deploy via Cloudflare Workers](docs/decisions/0004-deploy-via-cloudflare-workers.md)
 - [0005 Translations with react-i18next](docs/decisions/0005-i18n-with-react-i18next.md)
 - [0006 A stateless edge API](docs/decisions/0006-stateless-edge-api.md)
+- [0007 CSS-only probes with a memory-only Durable Object](docs/decisions/0007-css-probes-in-memory-durable-object.md)
 
 ## Security
 

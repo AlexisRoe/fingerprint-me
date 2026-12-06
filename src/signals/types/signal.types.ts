@@ -1,3 +1,4 @@
+import type { CssProbeHits } from "@/css-probe/types/css-probe.types";
 import type { TranslationResource } from "@/i18n/types/translation.types";
 import type { InfoResponse } from "@/shared/types/api.types";
 
@@ -113,4 +114,9 @@ export interface CollectContext {
    * server could not be reached or answered something invalid. Fetched at most once per run.
    */
   serverInfo: () => Promise<InfoResponse | null>;
+  /**
+   * The CSS-only probe's hits for this reading (the browser's styling alone decided them), shared by
+   * the CSS signals; `null` when the probe could not run. Runs at most once per reading.
+   */
+  cssProbe: () => Promise<CssProbeHits | null>;
 }

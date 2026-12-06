@@ -40,6 +40,46 @@ describe("collectVoices", () => {
     expect(removed).toHaveBeenCalledWith("voiceschanged", listener);
   });
 
+  it("keeps waiting when voiceschanged fires before the list is filled", async () => {
+    vi.useFakeTimers();
+    let voices: VoiceInfo[] = [];
+    let listener: (() => void) | undefined;
+    const pending = collectVoices({
+      speechSynthesis: {
+        getVoices: () => voices,
+        addEventListener: (_, callback) => {
+          listener = callback;
+        },
+        removeEventListener: () => {},
+      },
+    });
+
+    listener?.();
+    voices = [ANNA];
+    listener?.();
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect((await pending).status).toBe("ok");
+  });
+
+  it("picks up voices that appear without an event, and waits long enough on a busy page", async () => {
+    vi.useFakeTimers();
+    let voices: VoiceInfo[] = [];
+    const pending = collectVoices({
+      speechSynthesis: {
+        getVoices: () => voices,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      },
+    });
+
+    await vi.advanceTimersByTimeAsync(1500);
+    voices = [ANNA];
+    await vi.advanceTimersByTimeAsync(200);
+
+    expect(await pending).toMatchObject({ status: "ok", value: [ANNA] });
+  });
+
   it("is blocked when no voices appear in time", async () => {
     vi.useFakeTimers();
     const pending = collectVoices(

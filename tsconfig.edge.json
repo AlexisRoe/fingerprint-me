@@ -19,5 +19,10 @@
     "noEmit": true,
     "paths": { "@edge/*": ["./edge/*"], "@/*": ["./src/*"] }
   },
-  "include": ["edge", "src/shared/types/api.types.ts"]
+  "include": [
+    "edge",
+    "src/shared/types/api.types.ts",
+    "src/shared/constants/css-probe-catalogue.constants.ts",
+    "src/shared/utils/css-probe-catalogue.utils.ts"
+  ]
 }

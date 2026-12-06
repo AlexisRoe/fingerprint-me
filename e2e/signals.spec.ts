@@ -51,7 +51,7 @@ test("finishes every signal: read, unsupported, blocked or failed, never stuck",
 
   await expect(explorer.getByText("reading…")).toHaveCount(0);
   const cards = explorer.locator(".fpm-signal-card");
-  expect(await cards.count()).toBeGreaterThanOrEqual(29);
+  expect(await cards.count()).toBeGreaterThanOrEqual(31);
   await expect(explorer.getByText(/^\d+ cores/)).toBeVisible();
 });
 
@@ -87,7 +87,7 @@ test("jumps from the hero to the signals", async ({ page }) => {
 test("asks its own server once and shows what it saw", async ({ page }) => {
   const infoRequests: string[] = [];
   page.on("request", (request) => {
-    if (new URL(request.url()).pathname.startsWith("/api/")) infoRequests.push(request.url());
+    if (new URL(request.url()).pathname === "/api/info") infoRequests.push(request.url());
   });
   await page.goto("/");
   await readId(page);
@@ -137,4 +137,46 @@ test("draws with canvas, WebGL and audio in a real browser", async ({ page }) =>
   await expect(
     explorer.locator(".fpm-signal-card").filter({ hasText: "Installed fonts" }),
   ).toContainText(/\d+ of \d+ tested found/);
+});
+
+test("reads display settings with CSS alone, matching what the browser reports", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce" });
+  const page = await context.newPage();
+  await page.goto("/");
+  await readId(page);
+  const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
+  const matches = await page.evaluate(() => ({
+    dark: matchMedia("(prefers-color-scheme: dark)").matches,
+    reduce: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  }));
+
+  expect(matches).toEqual({ dark: true, reduce: true });
+  await expect(
+    explorer
+      .locator(".fpm-signal-card")
+      .filter({ has: page.getByRole("heading", { name: /^Dark mode and display/ }) }),
+  ).toContainText("dark · reduced motion");
+  await expect(
+    explorer
+      .locator(".fpm-signal-card")
+      .filter({ has: page.getByRole("heading", { name: /^CSS feature support/ }) }),
+  ).toContainText(/\d+ of \d+ new features/);
+  await expect(page.locator(".fpm-css-probe")).toHaveCount(0);
+  await context.close();
+});
+
+test("marks only the CSS-only signals when the probe stylesheet cannot load", async ({ page }) => {
+  await page.route("**/api/css/**", (route) => route.abort());
+  await page.goto("/");
+  await readId(page);
+  const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
+
+  await explorer
+    .getByRole("group", { name: "Seen by" })
+    .getByRole("button", { name: "CSS only" })
+    .click();
+  await expect(explorer.locator(".fpm-signal-card")).toHaveCount(2);
+  await expect(explorer.getByText("could not be read")).toHaveCount(2);
 });

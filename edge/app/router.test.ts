@@ -1,5 +1,11 @@
 import { routeRequest } from "@edge/app/router";
 import type { Env } from "@edge/app/types/env.types";
+import {
+  createProbeSession,
+  type ProbeSession,
+  recordHit,
+  takeHits,
+} from "@edge/css-probe/services/probe-session.service";
 import { CF_GERMAN_HOME_LINE } from "@edge/info/fixtures/cf.fixtures";
 import { describe, expect, it, vi } from "vitest";
 import type { InfoResponse } from "@/shared/types/api.types";
@@ -16,9 +22,29 @@ function edgeRequest(path: string, init: RequestInit = {}, cf: unknown = CF_GERM
   return request;
 }
 
-/** Bindings whose static assets answer every request with "asset". */
+/**
+ * Bindings whose static assets answer every request with "asset" and whose CSS probe namespace keeps
+ * one in-memory session per token, like the real Durable Objects.
+ */
 function fakeEnv(): Env {
-  return { ASSETS: { fetch: vi.fn(async () => new Response("asset")) } as unknown as Fetcher };
+  const sessions = new Map<string, ProbeSession>();
+  const sessionFor = (name: string) => {
+    const session = sessions.get(name) ?? createProbeSession(Date.now());
+    sessions.set(name, session);
+    return session;
+  };
+  const namespace = {
+    idFromName: (name: string) => name,
+    get: (name: string) => ({
+      recordHit: async (test: string, value: string) =>
+        recordHit(sessionFor(name), test, value, Date.now()),
+      takeHits: async () => takeHits(sessionFor(name), Date.now()),
+    }),
+  };
+  return {
+    ASSETS: { fetch: vi.fn(async () => new Response("asset")) } as unknown as Fetcher,
+    CSS_PROBE: namespace as unknown as Env["CSS_PROBE"],
+  };
 }
 
 /** A DoH resolver answering every lookup with `hostname`. */
@@ -131,5 +157,74 @@ describe("routeRequest", () => {
 
     expect(response.status).toBe(200);
     expect(((await response.json()) as InfoResponse).location.country).toBeNull();
+  });
+});
+
+describe("routeRequest: CSS probe", () => {
+  const PROBE_SESSION = "3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b";
+
+  it("serves the probe stylesheet for a valid token, never cached", async () => {
+    const response = await routeRequest(
+      edgeRequest(`/api/css/${PROBE_SESSION}/probe.css`),
+      fakeEnv(),
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("text/css; charset=utf-8");
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(await response.text()).toContain(`/api/css/${PROBE_SESSION}/hit/grid/yes`);
+  });
+
+  it("records hits and returns them once", async () => {
+    const env = fakeEnv();
+
+    const hit = await routeRequest(
+      edgeRequest(`/api/css/${PROBE_SESSION}/hit/color-scheme/dark`),
+      env,
+    );
+    await routeRequest(edgeRequest(`/api/css/${PROBE_SESSION}/hit/grid/yes`), env);
+    const first = await routeRequest(edgeRequest(`/api/css/${PROBE_SESSION}/result`), env);
+    const second = await routeRequest(edgeRequest(`/api/css/${PROBE_SESSION}/result`), env);
+
+    expect(hit.status).toBe(204);
+    expect(hit.headers.get("cache-control")).toBe("no-store");
+    expect(first.headers.get("cache-control")).toBe("no-store");
+    expect(await first.json()).toEqual({ hits: { "color-scheme": ["dark"], grid: ["yes"] } });
+    expect(await second.json()).toEqual({ hits: {} });
+  });
+
+  it("keeps sessions apart", async () => {
+    const env = fakeEnv();
+    const other = "0a1b2c3d-4e5f-4a6b-9c8d-7e6f5a4b3c2d";
+
+    await routeRequest(edgeRequest(`/api/css/${PROBE_SESSION}/hit/grid/yes`), env);
+    const result = await routeRequest(edgeRequest(`/api/css/${other}/result`), env);
+
+    expect(await result.json()).toEqual({ hits: {} });
+  });
+
+  it.each([
+    ["an invalid token", "/api/css/not-a-token/probe.css"],
+    ["an uppercase token", `/api/css/${PROBE_SESSION.toUpperCase()}/result`],
+    ["an unknown test", `/api/css/${PROBE_SESSION}/hit/evil/yes`],
+    ["an unknown value", `/api/css/${PROBE_SESSION}/hit/grid/maybe`],
+    ["an encoded path traversal", `/api/css/${PROBE_SESSION}/hit/grid/%2e%2e%2fresult`],
+    ["an unknown sub-path", `/api/css/${PROBE_SESSION}/other`],
+    ["a missing value", `/api/css/${PROBE_SESSION}/hit/grid`],
+  ])("answers 404 without internals for %s", async (_, path) => {
+    const response = await routeRequest(edgeRequest(path), fakeEnv());
+
+    expect(response.status).toBe(404);
+    expect(await response.json()).toEqual({ error: "not_found" });
+  });
+
+  it("accepts GET only", async () => {
+    const response = await routeRequest(
+      edgeRequest(`/api/css/${PROBE_SESSION}/hit/grid/yes`, { method: "POST" }),
+      fakeEnv(),
+    );
+
+    expect(response.status).toBe(405);
   });
 });

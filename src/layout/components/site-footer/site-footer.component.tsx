@@ -13,6 +13,7 @@ export function SiteFooter() {
       <div className="fpm-site-footer__inner">
         <p className="fpm-site-footer__note">{t("footer.note")}</p>
         <p className="fpm-site-footer__note">{t("footer.requests")}</p>
+        <p className="fpm-site-footer__note">{t("footer.cssProbe")}</p>
       </div>
     </footer>
   );

@@ -9,7 +9,9 @@ import type { CollectContext, SignalReading } from "@/signals/types/signal.types
  * @example
  * await collectRtt({ serverInfo: createServerInfoLoader() });
  */
-export async function collectRtt(context: CollectContext): Promise<SignalReading> {
+export async function collectRtt(
+  context: Pick<CollectContext, "serverInfo">,
+): Promise<SignalReading> {
   const info = await context.serverInfo();
   if (!info) return { status: "failed" };
   const { clientQuicRtt, clientTcpRtt, colo } = info.network;
