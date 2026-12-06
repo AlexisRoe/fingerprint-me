@@ -156,7 +156,14 @@
   --fpm-focus-offset: 2px;
   --fpm-z-menu: 10;
   --fpm-z-toast: 20;
+  --fpm-z-overlay: 30;
   --fpm-opacity-disabled: 0.6;
+
+  /* Motion (the fade matches LOADING_OVERLAY_FADE_MS in app/config/ui.config.ts; 22 ridges x step
+     + draw stays within INITIAL_LOADING_MIN_MS) */
+  --fpm-duration-fade: 300ms;
+  --fpm-duration-ridge-draw: 400ms;
+  --fpm-duration-ridge-step: 50ms;
 }
 
 *,

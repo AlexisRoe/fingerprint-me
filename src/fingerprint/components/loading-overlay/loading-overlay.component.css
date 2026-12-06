@@ -1,0 +1,34 @@
+.fpm-loading-overlay__page {
+  display: contents;
+}
+
+.fpm-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--fpm-z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fpm-size-4);
+  background: var(--fpm-color-background);
+  transition: opacity var(--fpm-duration-fade) ease;
+}
+
+.fpm-loading-overlay--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fpm-loading-overlay__text {
+  margin: 0;
+  color: var(--fpm-color-muted);
+  font-family: var(--fpm-font-family-mono);
+  font-size: var(--fpm-font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fpm-loading-overlay {
+    transition: none;
+  }
+}

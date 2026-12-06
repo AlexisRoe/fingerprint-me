@@ -2,6 +2,7 @@ import type { i18n } from "i18next";
 import { I18nextProvider } from "react-i18next";
 import type { BehaviourStore } from "@/behaviour/store/behaviour.store";
 import { BehaviourStoreContext } from "@/behaviour/store/behaviour-store.context";
+import { LoadingOverlay } from "@/fingerprint/components/loading-overlay/loading-overlay.component";
 import type { FingerprintStore } from "@/fingerprint/store/fingerprint.store";
 import { FingerprintStoreContext } from "@/fingerprint/store/fingerprint-store.context";
 import { HomeView } from "@/home/home.view";
@@ -29,7 +30,8 @@ export interface AppProps {
 }
 
 /**
- * The app: provides translations and the stores to every screen and lays out header, page and footer.
+ * The app: provides translations and the stores to every screen and lays out header, page and footer,
+ * covered by the loading overlay until the first reading of the browser is shown.
  *
  * @example
  * const settingsStore = createSettingsStore();
@@ -51,13 +53,15 @@ export function App({ settingsStore, fingerprintStore, behaviourStore, i18n }: A
       <SettingsStoreContext value={settingsStore}>
         <FingerprintStoreContext value={fingerprintStore}>
           <BehaviourStoreContext value={behaviourStore}>
-            <div className="fpm-app">
-              <SiteHeader />
-              <main id={MAIN_CONTENT_ID} className="fpm-app__main" tabIndex={-1}>
-                <HomeView />
-              </main>
-              <SiteFooter />
-            </div>
+            <LoadingOverlay>
+              <div className="fpm-app">
+                <SiteHeader />
+                <main id={MAIN_CONTENT_ID} className="fpm-app__main" tabIndex={-1}>
+                  <HomeView />
+                </main>
+                <SiteFooter />
+              </div>
+            </LoadingOverlay>
           </BehaviourStoreContext>
         </FingerprintStoreContext>
       </SettingsStoreContext>

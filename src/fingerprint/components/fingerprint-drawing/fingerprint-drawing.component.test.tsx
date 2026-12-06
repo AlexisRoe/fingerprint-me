@@ -33,4 +33,25 @@ describe("FingerprintDrawing", () => {
 
     expect(screen.getByRole("img")).toHaveClass("fpm-fingerprint-drawing--pending");
   });
+
+  it("draws its ridges one after another when animated", () => {
+    const { container } = renderWithProviders(<FingerprintDrawing strokes={STROKES} animated />);
+    const paths = [...container.querySelectorAll("path")];
+
+    expect(screen.getByRole("img")).toHaveClass("fpm-fingerprint-drawing--animated");
+    expect(paths.map((path) => path.getAttribute("pathLength"))).toEqual(["1", "1"]);
+    expect(paths.map((path) => path.style.getPropertyValue("--fpm-ridge-index"))).toEqual([
+      "0",
+      "1",
+    ]);
+  });
+
+  it("draws every ridge at once when not animated", () => {
+    const { container } = renderWithProviders(<FingerprintDrawing strokes={STROKES} />);
+    const paths = [...container.querySelectorAll("path")];
+
+    expect(screen.getByRole("img")).not.toHaveClass("fpm-fingerprint-drawing--animated");
+    expect(paths.every((path) => !path.hasAttribute("pathLength"))).toBe(true);
+    expect(paths.every((path) => !path.hasAttribute("style"))).toBe(true);
+  });
 });
