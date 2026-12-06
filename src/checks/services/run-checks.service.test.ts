@@ -16,6 +16,7 @@ describe("runChecks", () => {
       "userAgent",
       "clientHints",
       "automation",
+      "tampering",
       "gpuTiming",
       "countryLanguage",
       "privateMode",

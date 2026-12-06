@@ -3,6 +3,7 @@ import {
   checkAutomation,
   checkClientHints,
   checkPrivateMode,
+  checkTampering,
   checkUserAgent,
 } from "@/checks/services/browser-checks.service";
 import { checkGpuTiming } from "@/checks/services/gpu-checks.service";
@@ -27,6 +28,7 @@ export const CHECK_DEFINITIONS: readonly CheckDefinition[] = [
   { id: "userAgent", run: checkUserAgent },
   { id: "clientHints", run: checkClientHints },
   { id: "automation", run: checkAutomation },
+  { id: "tampering", run: checkTampering },
   { id: "gpuTiming", run: checkGpuTiming },
   { id: "countryLanguage", run: checkCountryLanguage },
   { id: "privateMode", run: checkPrivateMode },

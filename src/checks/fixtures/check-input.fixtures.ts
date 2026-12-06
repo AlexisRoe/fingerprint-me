@@ -47,6 +47,7 @@ export function checkInput(
     languages: ["de-DE", "de", "en"],
     version: { userAgent: CHROME_143_UA, webdriver: false },
     storage: { cookies: true, quotaGb: 10.7 },
+    tampering: { patched: [], checked: 20, stackStyle: "v8", globalCount: 1000 },
     ...overrides.results,
   };
   const results = Object.entries(values).map(([id, value]) =>

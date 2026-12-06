@@ -118,7 +118,8 @@
   color: var(--fpm-color-check-info-fg);
 }
 
-.fpm-check-list__item--unknown :is(.fpm-check-list__symbol, .fpm-check-list__badge) {
+.fpm-check-list__item--unknown :is(.fpm-check-list__symbol, .fpm-check-list__badge),
+.fpm-check-list__item--pending :is(.fpm-check-list__symbol, .fpm-check-list__badge) {
   background: var(--fpm-color-check-unknown-bg);
   color: var(--fpm-color-check-unknown-fg);
 }

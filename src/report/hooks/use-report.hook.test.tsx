@@ -59,7 +59,7 @@ describe("useReport", () => {
       signals: [{ id: "cpu", status: "ok", value: 8, partOfId: true }],
       server: null,
     });
-    expect(report.checks).toHaveLength(10);
+    expect(report.checks).toHaveLength(11);
   });
 
   it("copies the behaviour demo only when the visitor ticked the box", async () => {

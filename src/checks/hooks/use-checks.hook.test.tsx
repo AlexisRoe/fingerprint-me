@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { CHECK_DEFINITIONS } from "@/checks/constants/check-registry.constants";
 import { useChecks } from "@/checks/hooks/use-checks.hook";
 import { createFingerprintStore } from "@/fingerprint/store/fingerprint.store";
 import { createTestProviders } from "@/test/render.utils";
@@ -25,10 +26,16 @@ describe("useChecks", () => {
     const { wrapper } = createTestProviders({ fingerprintStore });
     const { result } = renderHook(() => useChecks(), { wrapper });
 
-    expect(result.current).toEqual({ ready: false, checks: [], consistent: 0 });
+    expect(result.current).toEqual({
+      ready: false,
+      checks: [],
+      consistent: 0,
+      pending: CHECK_DEFINITIONS.map((definition) => definition.id),
+    });
     await waitFor(() => expect(result.current.ready).toBe(true));
 
-    expect(result.current.checks).toHaveLength(10);
+    expect(result.current.pending).toEqual([]);
+    expect(result.current.checks).toHaveLength(11);
     expect(result.current.checks.find((check) => check.id === "automation")).toMatchObject({
       outcome: "mismatch",
     });

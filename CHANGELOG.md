@@ -6,6 +6,34 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-06
+
+### Added
+
+- Five new signals from the review of the usual and experimental fingerprinting signals (#23):
+  - **WebAssembly features:** which of twelve newer engine features (SIMD, threads, exceptions, garbage
+    collection, tail calls, 64-bit memory and more) the engine supports. Tested by validating tiny built-in
+    modules; nothing is compiled or run. Part of the ID.
+  - **Video hardware and DRM:** how well six video and audio formats decode (in hardware, smoothly or at all),
+    how four record, and which copy-protection systems (Widevine, PlayReady, FairPlay, Clear Key) the browser
+    offers. Each question has a time limit. Not part of the ID.
+  - **Timer precision:** the smallest step of `performance.now()` (Chrome 100 µs, Firefox and Safari 1 ms,
+    Tor 100 ms) and whether the page is cross-origin isolated. Not part of the ID.
+  - **System colours:** how the system draws 19 CSS system colours (accent, highlight, buttons, fields) and
+    the small, large and dynamic viewport heights. Not part of the ID, because dark mode changes it.
+  - **Patched browser functions:** checks whether 21 functions fingerprinting scripts read are still the
+    browser's own code, by their name, source text and `prototype`, and looks for copies put directly on
+    `navigator` and `screen`. It also records the stack trace format and the number of globals. Not part of
+    the ID.
+- A new consistency check, "Patched browser functions": a mismatch names the replaced functions, as left
+  by user agent switchers, anti-fingerprinting extensions and bots. There are now 11 checks.
+
+### Fixed
+
+- Clicking a section link while the browser was still being read could stop the scroll short of the
+  section: the check list grew from a short note to all its checks during the scroll. Each check now
+  shows its title as "Waiting" while the browser is read, so the page keeps its height.
+
 ## [0.10.0] - 2026-12-06
 
 ### Added
@@ -264,7 +292,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.8.0...v0.9.0

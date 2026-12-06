@@ -18,3 +18,9 @@ export const OUTCOME_SYMBOLS = {
   info: "i",
   unknown: "–",
 } as const;
+
+/** Decorative symbol of a check that waits for the reading. */
+export const PENDING_SYMBOL = "…";
+
+/** Patched API names a check explanation lists before it shortens the list with "…". */
+export const SHOWN_PATCHED_APIS = 3;

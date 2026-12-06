@@ -5,6 +5,7 @@ import {
   checkAutomation,
   checkClientHints,
   checkPrivateMode,
+  checkTampering,
   checkUserAgent,
 } from "@/checks/services/browser-checks.service";
 
@@ -183,5 +184,41 @@ describe("checkPrivateMode", () => {
     ["no storage reading", null],
   ])("cannot tell with %s", (_, storage) => {
     expect(checkPrivateMode(checkInput({ results: { storage } }))).toEqual(UNKNOWN);
+  });
+});
+
+describe("checkTampering", () => {
+  it("is consistent when no checked API looks patched", () => {
+    expect(checkTampering(checkInput())).toEqual({
+      outcome: "consistent",
+      message: "tamperingNo",
+      params: { checked: 20 },
+    });
+  });
+
+  it("finds patched APIs and names the first few", () => {
+    const input = checkInput({
+      results: {
+        tampering: {
+          patched: ["Navigator.userAgent", "Navigator.platform", "Screen.width", "Screen.height"],
+          checked: 20,
+        },
+      },
+    });
+
+    expect(checkTampering(input)).toEqual({
+      outcome: "mismatch",
+      message: "tamperingYes",
+      params: { count: 4, apis: "Navigator.userAgent, Navigator.platform, Screen.width …" },
+    });
+  });
+
+  it.each([
+    ["the signal was not read", { patched: undefined, checked: 20 }],
+    ["the list is not a list", { patched: "Navigator.userAgent", checked: 20 }],
+    ["an entry is not text", { patched: [7], checked: 20 }],
+    ["nothing could be checked", { patched: [], checked: 0 }],
+  ])("cannot tell when %s", (_, tampering) => {
+    expect(checkTampering(checkInput({ results: { tampering } as never }))).toEqual(UNKNOWN);
   });
 });

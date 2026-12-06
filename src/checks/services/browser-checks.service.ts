@@ -1,4 +1,8 @@
-import { GREASE_BRAND_PATTERN, PRIVATE_WINDOW_QUOTA_GB } from "@/checks/constants/checks.constants";
+import {
+  GREASE_BRAND_PATTERN,
+  PRIVATE_WINDOW_QUOTA_GB,
+  SHOWN_PATCHED_APIS,
+} from "@/checks/constants/checks.constants";
 import type { CheckFinding, CheckInput } from "@/checks/types/check.types";
 import { shortenText } from "@/checks/utils/check-text.utils";
 import type { InfoResponse } from "@/shared/types/api.types";
@@ -126,4 +130,38 @@ export function checkPrivateMode(input: CheckInput): CheckFinding {
   return quota < PRIVATE_WINDOW_QUOTA_GB
     ? { outcome: "info", message: "privateLikely", params: { quota } }
     : { outcome: "consistent", message: "privateUnlikely", params: { quota } };
+}
+
+/**
+ * Whether the APIs fingerprinting scripts read are still the browser's own (from the tampering
+ * signal). A patched one means a user agent switcher, an anti-fingerprinting extension or a bot
+ * framework rewrites what the page sees, which anti-fraud systems treat as lying.
+ *
+ * @example
+ * checkTampering({ results, serverInfo, now: new Date(), gpuTiming: null });
+ */
+export function checkTampering(input: CheckInput): CheckFinding {
+  const value = readingValue(input.results, "tampering");
+  const { patched, checked } =
+    typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {};
+  if (
+    !Array.isArray(patched) ||
+    !patched.every((name) => typeof name === "string") ||
+    typeof checked !== "number" ||
+    checked === 0
+  ) {
+    return NOT_ENOUGH_DATA;
+  }
+  if (patched.length === 0) {
+    return { outcome: "consistent", message: "tamperingNo", params: { checked } };
+  }
+  const shown = patched.slice(0, SHOWN_PATCHED_APIS).join(", ");
+  return {
+    outcome: "mismatch",
+    message: "tamperingYes",
+    params: {
+      count: patched.length,
+      apis: patched.length > SHOWN_PATCHED_APIS ? `${shown} …` : shown,
+    },
+  };
 }

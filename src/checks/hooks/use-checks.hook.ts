@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { CHECK_DEFINITIONS } from "@/checks/constants/check-registry.constants";
 import { runChecks } from "@/checks/services/run-checks.service";
-import type { CheckResult } from "@/checks/types/check.types";
+import type { CheckId, CheckResult } from "@/checks/types/check.types";
 import { useFingerprint } from "@/fingerprint/hooks/use-fingerprint.hook";
 import { useFingerprintStore } from "@/fingerprint/store/fingerprint-store.context";
 
@@ -13,7 +13,15 @@ export interface UseChecksReturn {
   checks: readonly CheckResult[];
   /** How many checks came out consistent. */
   consistent: number;
+  /**
+   * Every check still waiting for the reading, in page order; empty once ready. Lets the page show
+   * each check's place before its result, so the page does not grow under a visitor who scrolls on.
+   */
+  pending: readonly CheckId[];
 }
+
+/** Every check's id, in page order. */
+const ALL_CHECK_IDS: readonly CheckId[] = CHECK_DEFINITIONS.map((definition) => definition.id);
 
 /**
  * The consistency checks over the page's reading of the browser and what the server saw of it,
@@ -21,7 +29,7 @@ export interface UseChecksReturn {
  * comparisons in the browser: nothing is sent.
  *
  * @example
- * const { ready, checks, consistent } = useChecks();
+ * const { ready, checks, consistent, pending } = useChecks();
  */
 export function useChecks(): UseChecksReturn {
   const { status, results, serverInfo } = useFingerprint();
@@ -38,6 +46,7 @@ export function useChecks(): UseChecksReturn {
       ready,
       checks,
       consistent: checks.filter((check) => check.outcome === "consistent").length,
+      pending: ready ? [] : ALL_CHECK_IDS,
     };
   }, [ready, results, serverInfo, gpuTiming]);
 }
