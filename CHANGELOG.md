@@ -6,6 +6,21 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-06
+
+### Added
+
+- **Disclaimer in the footer:** under the build line, in the same small type, a "Disclaimer" link opens a
+  popover above it with the notes the footer used to show: nothing about you is stored, the WebRTC STUN
+  request to Cloudflare and the single request to this page's own server, and the CSS probe's two-minute
+  memory. Close it with the × in its top right corner, Escape, the link itself or a click elsewhere. English,
+  German and Spanish.
+
+### Changed
+
+- **"Under the hood" on a dark band:** the section now sits on a full-width black band under an orange rule,
+  like "How this page works", with its topics as outlined cards.
+
 ## [0.18.0] - 2026-12-06
 
 ### Added
@@ -416,7 +431,8 @@ All new texts are available in English, German and Spanish.
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.18.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.15.0...v0.16.0

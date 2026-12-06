@@ -1,10 +1,17 @@
+/* A full-width dark band under an accent rule, like "How this page works". */
 .fpm-under-the-hood {
+  padding: var(--fpm-space-section) var(--fpm-space-gutter);
+  border-block-start: var(--fpm-border-width-heavy) solid var(--fpm-color-accent);
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
+}
+
+.fpm-under-the-hood__inner {
   display: flex;
   flex-direction: column;
   gap: var(--fpm-size-10);
-  max-inline-size: var(--fpm-size-content-padded);
+  max-inline-size: var(--fpm-size-content);
   margin: 0 auto;
-  padding: var(--fpm-space-section) var(--fpm-space-gutter);
 }
 
 .fpm-under-the-hood__intro {
@@ -41,9 +48,8 @@
   flex-direction: column;
   gap: var(--fpm-size-3);
   padding: var(--fpm-size-6);
-  border: var(--fpm-border-default);
+  border: var(--fpm-border-on-dark);
   border-radius: var(--fpm-radius);
-  background: var(--fpm-color-surface);
 }
 
 .fpm-under-the-hood__item-title {
@@ -56,6 +62,7 @@
 
 .fpm-under-the-hood__item-text {
   margin: 0;
+  color: var(--fpm-color-on-dark-muted);
   font-size: var(--fpm-font-size-card);
 }
 

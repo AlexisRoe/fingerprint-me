@@ -4,14 +4,21 @@ import { SiteFooter } from "@/layout/components/site-footer/site-footer.componen
 import { renderWithProviders } from "@/test/render.utils";
 
 describe("SiteFooter", () => {
-  it("offers only the report actions and the build line, no notes", () => {
+  it("shows the report actions, then the build line and the disclaimer as its last lines", () => {
     renderWithProviders(<SiteFooter />);
     const footer = screen.getByRole("contentinfo");
+    const bottom = footer.lastElementChild as HTMLElement;
 
     expect(within(footer).getByRole("button", { name: "Copy my report" })).toBeInTheDocument();
-    expect(footer).not.toHaveTextContent("Nothing about you is stored");
-    expect(footer).not.toHaveTextContent("stun.cloudflare.com");
-    expect(footer.lastElementChild).toHaveClass("fpm-site-footer__build");
+    expect(bottom).toHaveClass("fpm-site-footer__bottom");
+    expect(bottom.firstElementChild).toHaveClass("fpm-site-footer__build");
+    expect(within(bottom).getByRole("button", { name: "Disclaimer" })).toBeInTheDocument();
+  });
+
+  it("keeps the notes in the closed disclaimer, not on the page", () => {
+    renderWithProviders(<SiteFooter />);
+
+    expect(screen.getByText(/Nothing about you is stored/)).not.toBeVisible();
   });
 
   it("shows which build is served: build date, commit in parentheses and version, centred", () => {
