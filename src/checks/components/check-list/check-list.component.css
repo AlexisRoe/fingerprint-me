@@ -141,3 +141,10 @@
     padding: var(--fpm-size-4) var(--fpm-size-4-5);
   }
 }
+
+/* Wide: four columns. */
+@media (min-width: 1440px) {
+  .fpm-check-list__items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

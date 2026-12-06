@@ -11,7 +11,9 @@ const TITLES = {
 const VIEWPORTS = [
   { name: "phone", width: 390, height: 844 },
   { name: "tablet", width: 768, height: 1024 },
-  { name: "desktop", width: 1440, height: 900 },
+  { name: "desktop", width: 1280, height: 800 },
+  { name: "wide", width: 1440, height: 900 },
+  { name: "extra-wide", width: 1920, height: 1080 },
 ] as const;
 
 /** Collects console errors and uncaught exceptions, e.g. CSP or Trusted Types violations. */

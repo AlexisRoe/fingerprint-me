@@ -19,12 +19,57 @@ interface LayoutViewport {
   meaningColumns: number;
   /** "How this page works" items per row. */
   howColumns: number;
+  /** Consistency checks per row. */
+  checkColumns: number;
 }
 
+/** Breakpoints: phone <= 600px, tablet <= 1024px, desktop, wide >= 1440px (see app/tokens.css). */
 const VIEWPORTS: readonly LayoutViewport[] = [
-  { name: "phone", width: 390, height: 844, signalColumns: 1, meaningColumns: 1, howColumns: 1 },
-  { name: "tablet", width: 768, height: 1024, signalColumns: 2, meaningColumns: 2, howColumns: 1 },
-  { name: "desktop", width: 1440, height: 900, signalColumns: 3, meaningColumns: 4, howColumns: 3 },
+  {
+    name: "phone",
+    width: 390,
+    height: 844,
+    signalColumns: 1,
+    meaningColumns: 1,
+    howColumns: 1,
+    checkColumns: 1,
+  },
+  {
+    name: "tablet",
+    width: 768,
+    height: 1024,
+    signalColumns: 2,
+    meaningColumns: 2,
+    howColumns: 1,
+    checkColumns: 2,
+  },
+  {
+    name: "desktop",
+    width: 1280,
+    height: 800,
+    signalColumns: 3,
+    meaningColumns: 4,
+    howColumns: 3,
+    checkColumns: 3,
+  },
+  {
+    name: "wide",
+    width: 1440,
+    height: 900,
+    signalColumns: 4,
+    meaningColumns: 4,
+    howColumns: 3,
+    checkColumns: 4,
+  },
+  {
+    name: "extra-wide",
+    width: 1920,
+    height: 1080,
+    signalColumns: 4,
+    meaningColumns: 4,
+    howColumns: 3,
+    checkColumns: 4,
+  },
 ];
 
 /** Allowed difference in CSS pixels between two positions or sizes that should match. */
@@ -141,6 +186,8 @@ for (const viewport of VIEWPORTS) {
       const above = (await boxes(closedCards(page))).filter((card) => card.y < open.y);
 
       expect(Math.abs(open.width - grid.width)).toBeLessThanOrEqual(TOLERANCE);
+      const value = await firstBox(page.locator(".fpm-signal-card--open .fpm-signal-card__value"));
+      expect(value.height, "the open card shows its value").toBeGreaterThan(0);
       expect(above.length % viewport.signalColumns).toBe(0);
     });
 
@@ -206,10 +253,13 @@ for (const viewport of VIEWPORTS) {
       expect(Math.abs(band.width - viewportWidth)).toBeLessThanOrEqual(TOLERANCE);
     });
 
-    test("gives every consistency check the same size", async ({ page }) => {
+    test(`gives every consistency check the same size, ${viewport.checkColumns} per row`, async ({
+      page,
+    }) => {
       await openPage(page, viewport);
       const items = await boxes(page.locator(".fpm-check-list__item"));
 
+      expect(columnCount(items)).toBe(viewport.checkColumns);
       expectAllEqual(
         items.map((item) => item.width),
         "check widths",

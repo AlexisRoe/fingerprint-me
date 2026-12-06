@@ -8,6 +8,7 @@
  *   phone  : (max-width: 600px)
  *   tablet : (max-width: 1024px)   (601-1024px once the phone rule has applied)
  *   desktop: wider than 1024px
+ *   wide   : (min-width: 1440px)   (4 card columns, wider content)
  */
 :root {
   /* Typography: Archivo's width axis gives condensed display headings and wide labels from one
@@ -34,6 +35,7 @@
   --fpm-font-size-title-sm: 1.125rem;
   --fpm-font-size-title: 1.25rem;
   --fpm-font-size-card-name: clamp(1rem, 0.85rem + 0.4vw, 1.1875rem);
+  --fpm-font-size-card-name-compact: 0.9375rem;
   --fpm-font-size-stat: clamp(2rem, 4vw, 3rem);
   --fpm-font-size-detail-title: clamp(1.375rem, 2.2vw, 1.75rem);
   --fpm-font-size-card-display: clamp(1.75rem, 2.6vw, 2.25rem);
@@ -169,6 +171,14 @@
   --fpm-duration-fade: 300ms;
   --fpm-duration-ridge-draw: 400ms;
   --fpm-duration-ridge-step: 50ms;
+}
+
+/* Wide screens: the content grows so four card columns keep the width of three on a laptop. */
+@media (min-width: 1440px) {
+  :root {
+    --fpm-size-content: 100rem;
+    --fpm-space-gutter: max(2.5vw, 1rem);
+  }
 }
 
 *,

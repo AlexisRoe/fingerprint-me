@@ -218,3 +218,22 @@
     margin: 0 var(--fpm-size-4-5);
   }
 }
+
+/*
+ * Wide screens up to 1799px: four columns make cards narrow, so the padding and the name tighten and
+ * every name still fits in its two reserved lines. A container query would be more direct, but
+ * containment stops the card from being a subgrid, which the row alignment depends on.
+ */
+@media (min-width: 1440px) and (max-width: 1799px) {
+  .fpm-signal-card__toggle {
+    padding: var(--fpm-size-4) var(--fpm-size-4-5);
+  }
+
+  .fpm-signal-card__name {
+    font-size: var(--fpm-font-size-card-name-compact);
+  }
+
+  .fpm-signal-card__meta {
+    gap: var(--fpm-size-1-5);
+  }
+}

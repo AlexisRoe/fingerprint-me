@@ -28,12 +28,16 @@ their content, so cards in one row had different heights and an opened card left
 - **Dense packing.** `grid-auto-flow: row dense` lets the closed cards after an open card fill the row it
   would leave half empty. This places those cards before the open card visually, while Tab order follows the
   document. The issue's mockup shows this behaviour, so the trade-off is accepted.
+- **Four breakpoints.** Phone (≤600px), tablet (≤1024px), desktop and wide (≥1440px). The wide breakpoint
+  raises `--fpm-size-content` to 100rem and shows signal cards and checks in 4 columns. Between 1440px and
+  1799px those cards are narrow, so a media range tightens their padding and name size. A container query
+  would be more direct, but containment stops the card from being a subgrid.
 - **Other grids.** "What it means" and the consistency checks use `grid-auto-rows: 1fr`, so all their cards
   are as tall as the tallest. The protection ladder is one grid with a subgrid per rung, so its columns line
   up on every rung.
 - **Dark bands.** "How this page works", "How you type and move" and "What it means" are full-width ink
   sections with their content in an inner, width-limited wrapper; cards inside them stay light.
-- **Proof.** `e2e/layout.spec.ts` measures the rendered page at 390, 768 and 1440 pixels. It checks column
+- **Proof.** `e2e/layout.spec.ts` measures the rendered page at 390, 768, 1280, 1440 and 1920 pixels. It checks column
   counts, equal card sizes, aligned names, values and bars, the open card filling the width without a hole,
   and the aligned columns of the other sections.
 
