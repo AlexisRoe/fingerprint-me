@@ -28,8 +28,10 @@ const POINTER_TOKENS: Readonly<Record<PointerKind, ValueKey>> = {
 };
 
 /**
- * Reads touch support (number of touch points) and the primary pointer (fine mouse, coarse finger, or
- * none) and whether it can hover. Together they tell phones, tablets and desktops apart. `unsupported`
+ * Reads touch support (number of touch points), the primary pointer (fine mouse, coarse finger, or
+ * none) and whether it can hover, and the most precise pointer and hover of any attached device
+ * (`any-pointer`, `any-hover`), which reveal a mouse or pen attached to a tablet. Together they tell
+ * phones, tablets and desktops apart. `unsupported`
  * without `navigator`.
  *
  * @param source Defaults to the browser window; tests pass a fake.
@@ -42,16 +44,20 @@ export async function collectTouch(
   if (!source.navigator) return { status: "unsupported" };
   const points = source.navigator.maxTouchPoints ?? 0;
   const matches = (query: string) => source.matchMedia?.(query).matches ?? false;
-  const pointer: PointerKind = matches("(pointer: fine)")
-    ? "fine"
-    : matches("(pointer: coarse)")
-      ? "coarse"
-      : "none";
+  const pointerOf = (feature: "pointer" | "any-pointer"): PointerKind =>
+    matches(`(${feature}: fine)`) ? "fine" : matches(`(${feature}: coarse)`) ? "coarse" : "none";
+  const pointer = pointerOf("pointer");
   const params = { count: points, pointer: { token: POINTER_TOKENS[pointer] } };
 
   return {
     status: "ok",
-    value: { maxTouchPoints: points, pointer, hover: matches("(hover: hover)") },
+    value: {
+      maxTouchPoints: points,
+      pointer,
+      hover: matches("(hover: hover)"),
+      anyPointer: pointerOf("any-pointer"),
+      anyHover: matches("(any-hover: hover)"),
+    },
     summary: points > 0 ? { key: "touchPoints", params } : { key: "touchNone", params },
   };
 }

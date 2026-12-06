@@ -32,6 +32,20 @@ function fakeGl(debug: boolean) {
       return null;
     },
     getSupportedExtensions: () => ["WEBGL_lose_context", "ANGLE_instanced_arrays"],
+    VERTEX_SHADER: 10,
+    FRAGMENT_SHADER: 11,
+    LOW_FLOAT: 20,
+    MEDIUM_FLOAT: 21,
+    HIGH_FLOAT: 22,
+    LOW_INT: 23,
+    MEDIUM_INT: 24,
+    HIGH_INT: 25,
+    getShaderPrecisionFormat: (shader: number, precision: number) =>
+      shader === 11 && precision === 22
+        ? { rangeMin: 127, rangeMax: 127, precision: 23 }
+        : precision === 25
+          ? null
+          : { rangeMin: 15, rangeMax: 15, precision: 10 },
   };
   return { gl, loseContext };
 }
@@ -64,6 +78,40 @@ describe("collectWebGl", () => {
       extensions: ["ANGLE_instanced_arrays", "WEBGL_lose_context"],
     });
     expect(loseContext).toHaveBeenCalledOnce();
+  });
+
+  it("reads the shader precision of every number type in vertex and fragment shaders", async () => {
+    const reading = await collectWebGl({ document: documentWith(fakeGl(true).gl) });
+
+    expect(reading.status === "ok" && reading.value).toMatchObject({
+      shaderPrecision: {
+        vertex: { LOW_FLOAT: [15, 15, 10], HIGH_FLOAT: [15, 15, 10], HIGH_INT: null },
+        fragment: { HIGH_FLOAT: [127, 127, 23], MEDIUM_INT: [15, 15, 10], HIGH_INT: null },
+      },
+    });
+  });
+
+  it("stores the shader precision as null where the browser cannot report it", async () => {
+    const { gl } = fakeGl(true);
+    const reading = await collectWebGl({
+      document: documentWith({ ...gl, getShaderPrecisionFormat: undefined }),
+    });
+
+    expect(reading.status === "ok" && reading.value).toMatchObject({ shaderPrecision: null });
+  });
+
+  it("stores a precision format that throws as null", async () => {
+    const { gl } = fakeGl(true);
+    const reading = await collectWebGl({
+      document: documentWith({
+        ...gl,
+        getShaderPrecisionFormat: () => {
+          throw new Error("context lost");
+        },
+      }),
+    });
+
+    expect(reading.status === "ok" && reading.value).toMatchObject({ shaderPrecision: null });
   });
 
   it("shows only the vendor when the browser hides the model", async () => {

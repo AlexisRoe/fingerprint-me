@@ -73,6 +73,57 @@ describe("collectVersion", () => {
     });
   });
 
+  it("reads the legacy navigator fields Firefox and Safari still fill in", async () => {
+    const reading = await collectVersion({
+      navigator: {
+        userAgent: "Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0",
+        appVersion: "5.0 (X11)",
+        productSub: "20100101",
+        buildID: "20181001000000",
+        vendor: "",
+        vendorSub: "",
+        pdfViewerEnabled: true,
+      },
+    });
+
+    expect(reading.status === "ok" && reading.value).toMatchObject({
+      appVersion: "5.0 (X11)",
+      productSub: "20100101",
+      buildID: "20181001000000",
+      vendor: null,
+      vendorSub: null,
+      pdfViewerEnabled: true,
+    });
+  });
+
+  it("stores missing legacy fields as null (Chromium has no buildID)", async () => {
+    const reading = await collectVersion({ navigator: { userAgent: CHROME_UA } });
+
+    expect(reading.status === "ok" && reading.value).toMatchObject({
+      appVersion: null,
+      productSub: null,
+      buildID: null,
+      vendorSub: null,
+      pdfViewerEnabled: null,
+    });
+  });
+
+  it.each([
+    ["a number as build id", { buildID: 20181001 }],
+    ["a string as pdf flag", { pdfViewerEnabled: "true" }],
+    ["an object as app version", { appVersion: { toString: () => "5.0" } }],
+  ])("ignores %s", async (_, fields) => {
+    const reading = await collectVersion({
+      navigator: { userAgent: CHROME_UA, ...(fields as object) },
+    });
+
+    expect(reading.status === "ok" && reading.value).toMatchObject({
+      appVersion: null,
+      buildID: null,
+      pdfViewerEnabled: null,
+    });
+  });
+
   it("keeps the low-entropy hints when detailed hints are refused", async () => {
     const reading = await collectVersion({
       navigator: {

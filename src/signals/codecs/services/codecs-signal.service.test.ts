@@ -27,6 +27,67 @@ describe("collectCodecs", () => {
     });
   });
 
+  it("lists the codecs WebRTC calls can use, in the browser's order, without duplicates", async () => {
+    const reading = await collectCodecs({
+      document: documentPlaying(),
+      RTCRtpSender: {
+        getCapabilities: (kind) =>
+          kind === "audio"
+            ? { codecs: [{ mimeType: "audio/opus" }, { mimeType: "audio/G722" }] }
+            : {
+                codecs: [
+                  { mimeType: "video/VP8" },
+                  { mimeType: "video/rtx" },
+                  { mimeType: "video/H264" },
+                  { mimeType: "video/rtx" },
+                  { mimeType: "video/AV1" },
+                ],
+              },
+      },
+    });
+
+    expect(reading.status === "ok" && reading.value).toMatchObject({
+      rtc: {
+        audio: ["audio/opus", "audio/G722"],
+        video: ["video/VP8", "video/rtx", "video/H264", "video/AV1"],
+      },
+    });
+  });
+
+  it.each([
+    ["no RTCRtpSender", {}],
+    [
+      "capabilities that throw",
+      {
+        RTCRtpSender: {
+          getCapabilities: () => {
+            throw new Error("no");
+          },
+        },
+      },
+    ],
+    ["null capabilities", { RTCRtpSender: { getCapabilities: () => null } }],
+  ])("stores the WebRTC codecs as null with %s", async (_, rtc) => {
+    const reading = await collectCodecs({ document: documentPlaying(), ...rtc });
+
+    expect(reading.status === "ok" && reading.value).toMatchObject({ rtc: null });
+  });
+
+  it("skips codec entries that are not text", async () => {
+    const reading = await collectCodecs({
+      document: documentPlaying(),
+      RTCRtpSender: {
+        getCapabilities: () => ({
+          codecs: [{ mimeType: "audio/opus" }, { mimeType: 7 as unknown as string }, {} as never],
+        }),
+      },
+    });
+
+    expect(reading.status === "ok" && reading.value).toMatchObject({
+      rtc: { audio: ["audio/opus"], video: ["audio/opus"] },
+    });
+  });
+
   it("tests playback only where recording is unavailable", async () => {
     const reading = await collectCodecs({ document: documentPlaying() });
 

@@ -199,6 +199,15 @@
           "Chrome y Edge no permiten ocultarlo."
         ]
       },
+      "webglRender": {
+        "name": "Dibujo 3D con WebGL",
+        "where": "La página hace que tu chip gráfico dibuje fuera de la pantalla una pequeña escena 3D sombreada y lee los píxeles. El redondeo del chip y del controlador hace que el resultado difiera incluso entre dispositivos con la misma tarjeta gráfica.",
+        "reliability": "Estable hasta una actualización del controlador o del navegador. Añade detalle donde muchos comparten el mismo nombre de tarjeta gráfica.",
+        "block": [
+          "Brave y Firefox con resistFingerprinting añaden ruido a los píxeles.",
+          "Tor Browser y Safari limitan lo que revela WebGL."
+        ]
+      },
       "webgpu": {
         "name": "Adaptador WebGPU",
         "where": "La interfaz gráfica más nueva describe la familia del chip y sus límites. Las pruebas de tiempo pueden distinguir dos chips del mismo modelo.",
@@ -217,6 +226,24 @@
           "Brave y Safari añaden un ruido mínimo.",
           "Firefox Estricto lo normaliza.",
           "Tor Browser da a todos el mismo valor."
+        ]
+      },
+      "audioDevice": {
+        "name": "Salida de audio",
+        "where": "La página pregunta al sistema de audio por tus altavoces o auriculares: frecuencia de muestreo, retardo y número de canales. No se reproduce nada ni hace falta permiso.",
+        "reliability": "Cambia al conectar auriculares o un altavoz Bluetooth, por eso no forma parte del ID. Un retardo largo delata el audio Bluetooth.",
+        "block": [
+          "Tor Browser y Firefox con resistFingerprinting dan valores fijos.",
+          "No se puede ocultar en Chrome ni en Safari."
+        ]
+      },
+      "window": {
+        "name": "Ventana del navegador",
+        "where": "El tamaño de la página y de toda la ventana, dónde está la ventana en la pantalla y cómo está girada la pantalla. La diferencia entre ambos tamaños es la altura de tus pestañas y barras.",
+        "reliability": "Cambia cada vez que mueves o redimensionas la ventana, por eso no forma parte del ID. Durante una visita enlaza pestañas de la misma ventana.",
+        "block": [
+          "Tor y Mullvad Browser redondean el tamaño de la ventana (letterboxing).",
+          "Las ventanas maximizadas son más difíciles de distinguir."
         ]
       },
       "screen": {
@@ -604,6 +631,12 @@
     "webgpu_other": "{{vendor}} · {{architecture}} · {{count}} funciones",
     "audio": "{{sum}}",
     "audioRandomised": "{{sum}} · cambia en cada lectura",
+    "webglRender": "hash {{hash}}",
+    "webglRenderRandomised": "hash {{hash}} · cambia en cada lectura",
+    "audioDevice_one": "{{rate}} Hz · {{count}} canal",
+    "audioDevice_many": "{{rate}} Hz · {{count}} canales",
+    "audioDevice_other": "{{rate}} Hz · {{count}} canales",
+    "window": "página {{width}} × {{height}} · {{chromeHeight}} px de barras · en {{x}}, {{y}}",
     "emoji_one": "{{count}} tamaño para {{emojis}} emojis · 😀 {{width}} × {{height}} px",
     "emoji_many": "{{count}} tamaños para {{emojis}} emojis · 😀 {{width}} × {{height}} px",
     "emoji_other": "{{count}} tamaños para {{emojis}} emojis · 😀 {{width}} × {{height}} px",
