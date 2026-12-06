@@ -1,5 +1,6 @@
 import type { InfoResponse } from "@/shared/types/api.types";
 import type { SignalResult } from "@/signals/types/signal.types";
+import type { GpuTimingResult } from "@/signals/webgpu-timing/types/gpu-timing.types";
 
 /** Where reading the signals stands: not started, running, or finished. */
 export type ReadStatus = "idle" | "reading" | "done";
@@ -30,3 +31,28 @@ export interface FinishedReading {
  * `first` reading, `noId` (no ID could be computed), or `busy` (a reading was already running).
  */
 export type ReadAgainOutcome = "same" | "changed" | "first" | "noId" | "busy";
+
+/** The opt-in GPU timing test has not been started (since the page loaded). */
+export interface GpuTimingIdle {
+  /** Not started. */
+  phase: "idle";
+}
+
+/** The opt-in GPU timing test is running. */
+export interface GpuTimingRunning {
+  /** Running. */
+  phase: "running";
+  /** Stops this run. */
+  controller: AbortController;
+}
+
+/** The opt-in GPU timing test has finished (in any way, including cancelled). */
+export interface GpuTimingDone {
+  /** Finished. */
+  phase: "done";
+  /** What it found. */
+  result: GpuTimingResult;
+}
+
+/** Where the opt-in GPU timing test stands. It is never part of the ID or the bits. */
+export type GpuTimingState = GpuTimingIdle | GpuTimingRunning | GpuTimingDone;

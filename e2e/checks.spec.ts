@@ -14,8 +14,8 @@ test("compares the browser with what the server saw, in nine checks", async ({ p
   await readId(page);
   const section = page.getByRole("region", { name: "Does your browser tell a consistent story?" });
 
-  await expect(section.getByRole("listitem")).toHaveCount(9);
-  await expect(section.getByText(/^\d of 9 checks consistent$/)).toBeVisible();
+  await expect(section.getByRole("listitem")).toHaveCount(10);
+  await expect(section.getByText(/^\d+ of 10 checks consistent$/)).toBeVisible();
   const userAgent = section
     .getByRole("listitem")
     .filter({ has: page.getByRole("heading", { name: "Browser description: server vs. script" }) });
@@ -57,7 +57,7 @@ test("copies the report to the clipboard as JSON, only on click", async ({ page,
   const report = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
   expect(report.browserId).toBe(id.replaceAll(" ", ""));
   expect(report.signals.length).toBeGreaterThanOrEqual(31);
-  expect(report.checks).toHaveLength(9);
+  expect(report.checks).toHaveLength(10);
   expect(report.server).not.toBeNull();
 });
 

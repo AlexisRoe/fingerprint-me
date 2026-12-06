@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { useChecks } from "@/checks/hooks/use-checks.hook";
 import { createFingerprintStore } from "@/fingerprint/store/fingerprint.store";
@@ -28,10 +28,36 @@ describe("useChecks", () => {
     expect(result.current).toEqual({ ready: false, checks: [], consistent: 0 });
     await waitFor(() => expect(result.current.ready).toBe(true));
 
-    expect(result.current.checks).toHaveLength(9);
+    expect(result.current.checks).toHaveLength(10);
     expect(result.current.checks.find((check) => check.id === "automation")).toMatchObject({
       outcome: "mismatch",
     });
     expect(result.current.consistent).toBe(0);
+  });
+
+  it("compares the GPU timing once the visitor's opt-in test has finished", () => {
+    const fingerprintStore = createFingerprintStore([]);
+    fingerprintStore
+      .getState()
+      .finishReading({ results: [], fingerprintId: null, serverInfo: null });
+    const { wrapper } = createTestProviders({ fingerprintStore });
+    const { result } = renderHook(() => useChecks(), { wrapper });
+    const gpuCheck = () => result.current.checks.find((check) => check.id === "gpuTiming");
+    expect(gpuCheck()).toMatchObject({ outcome: "unknown", message: "gpuNotRun" });
+
+    const controller = new AbortController();
+    act(() => {
+      fingerprintStore.getState().startGpuTiming(controller);
+      fingerprintStore.getState().finishGpuTiming(controller, {
+        status: "ok",
+        runs: [[0.5]],
+        signatures: ["000000000000"],
+        similarity: 1,
+        medianDispatchMs: 0.5,
+        adapter: { vendor: "apple", architecture: "metal-3", software: false },
+      });
+    });
+
+    expect(gpuCheck()).toMatchObject({ outcome: "consistent", message: "gpuHardwareBoth" });
   });
 });

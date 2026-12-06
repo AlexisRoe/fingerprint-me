@@ -4,10 +4,12 @@ import { HowItWorks } from "@/home/components/how-it-works/how-it-works.componen
 import { Meaning } from "@/home/components/meaning/meaning.component";
 import { ProtectLadder } from "@/home/components/protect-ladder/protect-ladder.component";
 import { SignalExplorer } from "@/signals/components/signal-explorer/signal-explorer.component";
+import { GpuTimingCard } from "@/signals/webgpu-timing/components/gpu-timing-card/gpu-timing-card.component";
 
 /**
- * The start screen and only page: what a browser reveals, how this page works, what fingerprinting
- * means for the visitor, every signal in detail, whether the browser's story is consistent, and how to avoid it, as one scrolling page of sections.
+ * The start screen and only page: what a browser reveals, how this page works, every signal in
+ * detail, the opt-in GPU timing test, whether the browser's story is consistent, what fingerprinting
+ * means for the visitor, and how to avoid it, as one scrolling page of sections.
  */
 export function HomeView() {
   return (
@@ -15,6 +17,7 @@ export function HomeView() {
       <Hero />
       <HowItWorks />
       <SignalExplorer />
+      <GpuTimingCard />
       <CheckList />
       <Meaning />
       <ProtectLadder />

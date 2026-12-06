@@ -13,6 +13,7 @@ describe("HomeView", () => {
     ).toEqual([
       "How this page works",
       "0 signals, and where each one comes from",
+      "Experimental: how your graphics chip keeps time",
       "Does your browser tell a consistent story?",
       "What fingerprinting means for you",
       "Ways to avoid it, from extreme to light",

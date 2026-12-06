@@ -448,6 +448,38 @@
       }
     }
   },
+  "gpuTiming": {
+    "title": "Experimental: how your graphics chip keeps time",
+    "badge": "Experimental",
+    "lead": "Researchers time small programs on the graphics chip (DrawnApart, LockedApart, AtomicIncrement). How a chip copes when thousands of tiny programs fight over the same memory can tell apart even two chips of the same model.",
+    "how": "The test runs a small WebGPU program at {{levels}} levels of contention, {{runs}} times, for at most {{seconds}} seconds. It only starts when you press the button. Nothing is sent, and the result is not part of your ID or your bits.",
+    "run": "Run GPU test",
+    "runAgain": "Run the GPU test again",
+    "running": "Testing your graphics chip…",
+    "noWebGpu": "Your browser offers no WebGPU here, so the test cannot run.",
+    "waiting": "The test is available once your browser has been read.",
+    "signature": "Run {{run}}: signature {{signature}}",
+    "similarity": "The runs are {{percent}} % alike.",
+    "median": "One test pass takes {{ms}} ms (median).",
+    "same": "All runs gave the same signature.",
+    "different": "The runs gave different signatures. Such timings are noisy between visits, which is why they work better as a lie check than as an ID.",
+    "adapter": "Graphics adapter: {{adapter}}",
+    "adapterHidden": "Graphics adapter: hidden by your browser",
+    "software": "Your browser says it draws in software, not on a graphics chip.",
+    "status": {
+      "unsupported": "No WebGPU adapter is available in this browser.",
+      "blocked": "Your browser refused access to the graphics chip.",
+      "failed": "The graphics chip stopped the test. Try again.",
+      "timeout": "The test took longer than {{seconds}} seconds and was stopped.",
+      "cancelled": "The test was stopped."
+    },
+    "blockTitle": "How browsers limit it",
+    "block": [
+      "Safari restricts WebGPU and coarsens its timers.",
+      "Brave empties the adapter description; the timing itself still works.",
+      "Tor and Mullvad Browser switch WebGPU off."
+    ]
+  },
   "values": {
     "screen": "{{width}} × {{height}} at {{ratio}}×, {{depth}}-bit colour",
     "cpuCoresMemory": "{{cores}} cores · {{memory}} GB memory class",
@@ -549,6 +581,10 @@
       "privateMode": {
         "title": "Storage space",
         "why": "Private windows offer much less storage."
+      },
+      "gpuTiming": {
+        "title": "GPU timing vs. claimed graphics chip",
+        "why": "Virtual machines and bots often claim a real graphics chip but draw in software, which is far slower."
       }
     },
     "messages": {
@@ -576,7 +612,12 @@
       "countryDifferent": "Your address is in {{country}}, your languages name {{regions}}: common when travelling, so only a hint.",
       "countryNoRegion": "Your languages name no region, so they cannot be compared with {{country}}.",
       "privateLikely": "Only {{quota}} GB of storage offered: typical of a private window.",
-      "privateUnlikely": "{{quota}} GB of storage offered: a normal window."
+      "privateUnlikely": "{{quota}} GB of storage offered: a normal window.",
+      "gpuNotRun": "Run the experimental GPU test above to compare.",
+      "gpuHardwareBoth": "Your graphics chip ({{adapter}}) runs the test in {{ms}} ms, like real hardware.",
+      "gpuSoftwareBoth": "Your browser draws in software ({{adapter}}), and the test's {{ms}} ms fit that.",
+      "gpuSlowerThanClaimed": "Your browser claims {{adapter}}, but the test takes {{ms}} ms, as slow as drawing in software: typical of a virtual machine, a bot or a faked graphics chip.",
+      "gpuFasterThanClaimed": "Your browser claims to draw in software ({{adapter}}), but the test takes only {{ms}} ms, like a real graphics chip: the description may be faked."
     }
   },
   "report": {

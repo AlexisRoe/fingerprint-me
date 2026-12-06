@@ -26,9 +26,9 @@ describe("CheckList", () => {
     const section = screen.getByRole("region", {
       name: "Does your browser tell a consistent story?",
     });
-    expect(within(section).getByText("9 of 9 checks consistent")).toBeInTheDocument();
+    expect(within(section).getByText("9 of 10 checks consistent")).toBeInTheDocument();
     const items = within(section).getAllByRole("listitem");
-    expect(items).toHaveLength(9);
+    expect(items).toHaveLength(10);
     const timezone = items.find((item) =>
       within(item).queryByRole("heading", { name: "Clock time zone vs. address location" }),
     );
@@ -44,7 +44,7 @@ describe("CheckList", () => {
       fingerprintStore: readStore((info) => (info.location.timezone = "America/New_York")),
     });
 
-    expect(screen.getByText("8 of 9 checks consistent")).toBeInTheDocument();
+    expect(screen.getByText("8 of 10 checks consistent")).toBeInTheDocument();
     expect(screen.getByText("Mismatch")).toBeInTheDocument();
     expect(
       screen.getByText(/your address points to America\/New_York \(UTC-05:00\)/),
@@ -81,6 +81,6 @@ describe("CheckList", () => {
     expect(
       screen.getByRole("heading", { name: "Erzählt dein Browser eine stimmige Geschichte?" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("9 von 9 Prüfungen stimmig")).toBeInTheDocument();
+    expect(screen.getByText("9 von 10 Prüfungen stimmig")).toBeInTheDocument();
   });
 });

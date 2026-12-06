@@ -454,6 +454,38 @@
       }
     }
   },
+  "gpuTiming": {
+    "title": "Experimental: cómo marca el tiempo tu chip gráfico",
+    "badge": "Experimental",
+    "lead": "Los investigadores cronometran pequeños programas en el chip gráfico (DrawnApart, LockedApart, AtomicIncrement). Cómo se las arregla un chip cuando miles de programas diminutos se disputan la misma memoria distingue incluso dos chips del mismo modelo.",
+    "how": "La prueba ejecuta un pequeño programa WebGPU en {{levels}} niveles de congestión, {{runs}} veces, durante {{seconds}} segundos como máximo. Solo empieza cuando pulsas el botón. No se envía nada, y el resultado no forma parte de tu ID ni de tus bits.",
+    "run": "Iniciar prueba de GPU",
+    "runAgain": "Repetir la prueba de GPU",
+    "running": "Probando tu chip gráfico…",
+    "noWebGpu": "Tu navegador no ofrece WebGPU aquí, así que la prueba no puede ejecutarse.",
+    "waiting": "La prueba estará disponible cuando se haya leído tu navegador.",
+    "signature": "Pasada {{run}}: firma {{signature}}",
+    "similarity": "Las pasadas se parecen en un {{percent}} %.",
+    "median": "Una pasada de la prueba tarda {{ms}} ms (mediana).",
+    "same": "Todas las pasadas dieron la misma firma.",
+    "different": "Las pasadas dieron firmas distintas. Estos tiempos varían entre visitas, por eso sirven más para detectar mentiras que como ID.",
+    "adapter": "Adaptador gráfico: {{adapter}}",
+    "adapterHidden": "Adaptador gráfico: oculto por tu navegador",
+    "software": "Tu navegador dice que dibuja por software, no en un chip gráfico.",
+    "status": {
+      "unsupported": "No hay ningún adaptador WebGPU disponible en este navegador.",
+      "blocked": "Tu navegador denegó el acceso al chip gráfico.",
+      "failed": "El chip gráfico interrumpió la prueba. Inténtalo de nuevo.",
+      "timeout": "La prueba tardó más de {{seconds}} segundos y se detuvo.",
+      "cancelled": "La prueba se detuvo."
+    },
+    "blockTitle": "Cómo lo limitan los navegadores",
+    "block": [
+      "Safari restringe WebGPU y hace menos precisos sus temporizadores.",
+      "Brave vacía la descripción del adaptador; la medición de tiempos sigue funcionando.",
+      "Tor y Mullvad Browser desactivan WebGPU."
+    ]
+  },
   "values": {
     "screen": "{{width}} × {{height}} a {{ratio}}×, color de {{depth}} bits",
     "cpuCoresMemory": "{{cores}} núcleos · clase de memoria {{memory}} GB",
@@ -555,6 +587,10 @@
       "privateMode": {
         "title": "Espacio de almacenamiento",
         "why": "Las ventanas privadas ofrecen mucho menos almacenamiento."
+      },
+      "gpuTiming": {
+        "title": "Tiempos de la GPU vs. chip gráfico declarado",
+        "why": "Las máquinas virtuales y los bots suelen declarar un chip gráfico real, pero dibujan por software, que es mucho más lento."
       }
     },
     "messages": {
@@ -582,7 +618,12 @@
       "countryDifferent": "Tu dirección está en {{country}} y tus idiomas indican {{regions}}: habitual al viajar, así que solo es un indicio.",
       "countryNoRegion": "Tus idiomas no indican ninguna región, así que no se pueden comparar con {{country}}.",
       "privateLikely": "Solo se ofrecen {{quota}} GB de almacenamiento: típico de una ventana privada.",
-      "privateUnlikely": "Se ofrecen {{quota}} GB de almacenamiento: una ventana normal."
+      "privateUnlikely": "Se ofrecen {{quota}} GB de almacenamiento: una ventana normal.",
+      "gpuNotRun": "Inicia arriba la prueba experimental de GPU para comparar.",
+      "gpuHardwareBoth": "Tu chip gráfico ({{adapter}}) hace la prueba en {{ms}} ms, como un hardware real.",
+      "gpuSoftwareBoth": "Tu navegador dibuja por software ({{adapter}}), y los {{ms}} ms de la prueba encajan con ello.",
+      "gpuSlowerThanClaimed": "Tu navegador declara {{adapter}}, pero la prueba tarda {{ms}} ms, tan lento como dibujar por software: típico de una máquina virtual, un bot o un chip gráfico falsificado.",
+      "gpuFasterThanClaimed": "Tu navegador declara dibujar por software ({{adapter}}), pero la prueba tarda solo {{ms}} ms, como un chip gráfico real: la descripción puede estar falsificada."
     }
   },
   "report": {
