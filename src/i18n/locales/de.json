@@ -507,5 +507,91 @@
     "displayUnknown": "unbekannt",
     "motionNormal": "normale Bewegung",
     "motionReduced": "reduzierte Bewegung"
+  },
+  "checks": {
+    "title": "Erzählt dein Browser eine stimmige Geschichte?",
+    "lead": "Anti-Betrugs-Systeme vergleichen, was dein Browser sagt, mit dem, was deine Verbindung zeigt. Ein Widerspruch beweist allein nichts, aber so fallen VPNs, Tarn-Erweiterungen und Bots auf.",
+    "summary": "{{consistent}} von {{total}} Prüfungen stimmig",
+    "reading": "Wird verglichen, sobald dein Browser gelesen ist …",
+    "outcomes": {
+      "consistent": "Stimmig",
+      "mismatch": "Widerspruch",
+      "info": "Hinweis",
+      "unknown": "Nicht geprüft"
+    },
+    "items": {
+      "webrtcLeak": {
+        "title": "WebRTC-Adresse und Server-Adresse",
+        "why": "Ein VPN, das WebRTC durchlässt, verrät eine andere Adresse."
+      },
+      "timezone": {
+        "title": "Zeitzone der Uhr und Ort der Adresse",
+        "why": "Ein VPN verlegt deine Adresse, aber nicht deine Uhr."
+      },
+      "hostingNetwork": {
+        "title": "Heimnetz oder Rechenzentrum",
+        "why": "VPNs, Proxys und Bots laufen meist in Rechenzentren."
+      },
+      "acceptLanguage": {
+        "title": "Gesendete und gemeldete Sprache",
+        "why": "Tarn-Erweiterungen ändern oft nur eines von beiden."
+      },
+      "userAgent": {
+        "title": "Browser-Kennung: Server und Skript",
+        "why": "User-Agent-Umschalter übersehen oft eine der beiden Stellen."
+      },
+      "clientHints": {
+        "title": "Client Hints und User Agent",
+        "why": "Chrome-basierte Browser senden Hinweise, zu denen ein gefälschter User Agent passen muss."
+      },
+      "automation": {
+        "title": "Fernsteuerung",
+        "why": "Automatisierte Browser müssen das angeben (navigator.webdriver)."
+      },
+      "countryLanguage": {
+        "title": "Land der Adresse und Sprachen",
+        "why": "Nur ein schwacher Hinweis: Reisende und Zugezogene weichen ständig ab."
+      },
+      "privateMode": {
+        "title": "Speicherplatz",
+        "why": "Private Fenster bieten viel weniger Speicher."
+      }
+    },
+    "messages": {
+      "notEnoughData": "In diesem Browser gibt es zu wenig Daten für einen Vergleich.",
+      "webrtcSame": "WebRTC zeigt dieselbe Adresse, die der Server sieht ({{address}}).",
+      "webrtcHidden": "WebRTC hat keine öffentliche Adresse verraten.",
+      "webrtcOtherVersion": "WebRTC zeigt nur IPv{{webrtcVersion}}-Adressen, der Server sah IPv{{httpVersion}}, daher kein Vergleich möglich.",
+      "webrtcDifferent": "WebRTC verrät {{webrtc}}, der Server sieht aber {{address}}: ein VPN oder Proxy, das eine andere Adresse durchsickern lässt.",
+      "timezoneSame": "Deine Uhr ({{browser}}) passt zur Zeitzone deiner Adresse ({{ip}}).",
+      "timezoneDifferent": "Deine Uhr sagt {{browser}} (UTC{{browserOffset}}), deine Adresse zeigt auf {{ip}} (UTC{{ipOffset}}): typisch für ein VPN oder einen Proxy.",
+      "hostingYes": "Deine Adresse gehört {{organisation}}, einem Hosting- oder Cloud-Anbieter: typisch für VPNs, Proxys und Bots.",
+      "hostingNo": "Deine Adresse gehört {{organisation}}, einem Heim- oder Mobilfunknetz.",
+      "languageSame": "Dein Browser sendet „{{header}}“ an Server und meldet {{language}} an Skripte: das passt.",
+      "languageDifferent": "Dein Browser sendet „{{header}}“ an Server, meldet Skripten aber {{language}}: ein Zeichen für eine Tarn-Erweiterung.",
+      "uaSame": "Server und Skripte sehen dieselbe Browser-Kennung.",
+      "uaDifferent": "Server sehen eine andere Browser-Kennung als Skripte: ein User-Agent-Umschalter ist am Werk.",
+      "hintsSame": "Client Hints und User Agent stimmen bei Version {{version}} überein.",
+      "hintsDifferent": "Client Hints nennen Version {{hints}}, der User Agent {{ua}}.",
+      "hintsUnexpected": "Der User Agent gibt einen Browser ohne Client Hints an, trotzdem kamen Client Hints.",
+      "hintsMissing": "Der User Agent gibt Chrome an, aber es kamen keine Client Hints: manche Datenschutz-Werkzeuge entfernen sie.",
+      "hintsNone": "Keine Client Hints und auch keine erwartet: Firefox und Safari senden sie nicht.",
+      "automationYes": "Der Browser gibt an, ferngesteuert zu sein, wie automatisierte Tests und Bots.",
+      "automationNo": "Der Browser gibt nicht an, ferngesteuert zu sein.",
+      "countrySame": "Deine Sprachen nennen eine Region von {{country}}, wo deine Adresse liegt.",
+      "countryDifferent": "Deine Adresse liegt in {{country}}, deine Sprachen nennen {{regions}}: auf Reisen üblich, daher nur ein Hinweis.",
+      "countryNoRegion": "Deine Sprachen nennen keine Region, daher kein Vergleich mit {{country}} möglich.",
+      "privateLikely": "Nur {{quota}} GB Speicher angeboten: typisch für ein privates Fenster.",
+      "privateUnlikely": "{{quota}} GB Speicher angeboten: ein normales Fenster."
+    }
+  },
+  "report": {
+    "copy": "Bericht kopieren",
+    "again": "Neu auslesen",
+    "toastCopied": "Bericht kopiert: eine JSON-Übersicht aller Messwerte liegt in deiner Zwischenablage.",
+    "toastCopyFailed": "Kopieren nicht möglich: dein Browser hat den Zugriff auf die Zwischenablage nicht erlaubt.",
+    "toastSame": "Neu ausgelesen: deine ID hat sich nicht geändert.",
+    "toastChanged": "Neu ausgelesen: deine ID hat sich geändert, etwas verfälscht also deine Signale.",
+    "toastNoId": "Neu ausgelesen, aber es ließ sich keine ID berechnen."
   }
 }

@@ -11,6 +11,7 @@ const ua = (userAgent: string): VersionValue => ({
   mobile: null,
   uaPlatform: null,
   highEntropy: null,
+  webdriver: null,
 });
 
 describe("describeBrowser", () => {

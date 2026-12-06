@@ -1,0 +1,21 @@
+.fpm-toast {
+  position: fixed;
+  inset-block-end: var(--fpm-size-6);
+  inset-inline: var(--fpm-size-4);
+  z-index: var(--fpm-z-toast);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.fpm-toast__message {
+  max-inline-size: var(--fpm-size-measure-lead);
+  margin: 0;
+  padding: var(--fpm-size-3-5) var(--fpm-size-5-5);
+  border-radius: var(--fpm-radius-input);
+  background: var(--fpm-color-ink);
+  box-shadow: var(--fpm-shadow-raised);
+  color: var(--fpm-color-on-dark);
+  font-weight: var(--fpm-font-weight-semibold);
+  pointer-events: auto;
+}

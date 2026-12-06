@@ -1,7 +1,8 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useFingerprint } from "@/fingerprint/hooks/use-fingerprint.hook";
 import { createFingerprintStore } from "@/fingerprint/store/fingerprint.store";
+import { INFO_GERMAN_HOME_LINE } from "@/server-info/fixtures/info.fixtures";
 import type { SignalDefinition, SignalReading } from "@/signals/types/signal.types";
 import { createTestProviders } from "@/test/render.utils";
 
@@ -29,7 +30,12 @@ const FIREFOX = {
   mobile: null,
   uaPlatform: null,
   highEntropy: null,
+  webdriver: false,
 };
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 /** Renders the hook over a store with the given signals. */
 function renderFingerprint(definitions: SignalDefinition[]) {
@@ -89,6 +95,91 @@ describe("useFingerprint", () => {
     await act(() => result.current.readAgain());
 
     expect(result.current.displayId).toBe(first);
+  });
+
+  it("reports whether reading again kept the ID", async () => {
+    let cores = 8;
+    const { result } = renderFingerprint([
+      definition("cpu", async () => ({ status: "ok", value: cores, summary: { key: "cpuCores" } })),
+    ]);
+    await waitFor(() => expect(result.current.status).toBe("done"));
+
+    let outcome: string | undefined;
+    await act(async () => {
+      outcome = await result.current.readAgain();
+    });
+    expect(outcome).toBe("same");
+
+    cores = 4;
+    await act(async () => {
+      outcome = await result.current.readAgain();
+    });
+    expect(outcome).toBe("changed");
+  });
+
+  it("does not start a second reading while one runs", async () => {
+    let release: () => void = () => {};
+    const { result } = renderFingerprint([
+      definition(
+        "cpu",
+        () =>
+          new Promise((resolve) => {
+            release = () => resolve({ status: "blocked" });
+          }),
+      ),
+    ]);
+    await waitFor(() => expect(result.current.status).toBe("reading"));
+
+    let outcome: string | undefined;
+    await act(async () => {
+      outcome = await result.current.readAgain();
+    });
+    release();
+
+    expect(outcome).toBe("busy");
+    await waitFor(() => expect(result.current.status).toBe("done"));
+  });
+
+  it("reports that no ID could be computed when nothing was read", async () => {
+    const { result } = renderFingerprint([definition("cpu", async () => ({ status: "blocked" }))]);
+    await waitFor(() => expect(result.current.status).toBe("done"));
+
+    let outcome: string | undefined;
+    await act(async () => {
+      outcome = await result.current.readAgain();
+    });
+
+    expect(outcome).toBe("noId");
+  });
+
+  it("keeps the server's answer of the reading, asked once, for the checks", async () => {
+    const fetchSpy = vi.fn(async () => Response.json(INFO_GERMAN_HOME_LINE));
+    vi.stubGlobal("fetch", fetchSpy);
+    const { result } = renderFingerprint([
+      {
+        ...definition("ip", async () => ({ status: "blocked" })),
+        collect: async (context) => {
+          await context.serverInfo();
+          return { status: "blocked" };
+        },
+      },
+    ]);
+
+    await waitFor(() => expect(result.current.status).toBe("done"));
+
+    expect(result.current.serverInfo?.network.asn).toBe(3320);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("never asks the server only for the checks when no signal needs it", async () => {
+    const fetchSpy = vi.fn(async () => Response.json(INFO_GERMAN_HOME_LINE));
+    vi.stubGlobal("fetch", fetchSpy);
+    const { result } = renderFingerprint([definition("cpu", async () => ({ status: "blocked" }))]);
+
+    await waitFor(() => expect(result.current.status).toBe("done"));
+
+    expect(result.current.serverInfo).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it("has no ID when nothing could be read, and still finishes", async () => {

@@ -507,5 +507,91 @@
     "displayUnknown": "desconocido",
     "motionNormal": "movimiento normal",
     "motionReduced": "movimiento reducido"
+  },
+  "checks": {
+    "title": "¿Cuenta tu navegador una historia coherente?",
+    "lead": "Los sistemas antifraude comparan lo que dice tu navegador con lo que muestra tu conexión. Una contradicción no prueba nada por sí sola, pero así se detectan VPN, extensiones de camuflaje y bots.",
+    "summary": "{{consistent}} de {{total}} comprobaciones coherentes",
+    "reading": "Se compara en cuanto se haya leído tu navegador…",
+    "outcomes": {
+      "consistent": "Coherente",
+      "mismatch": "Contradicción",
+      "info": "Indicio",
+      "unknown": "Sin comprobar"
+    },
+    "items": {
+      "webrtcLeak": {
+        "title": "Dirección WebRTC frente a dirección del servidor",
+        "why": "Una VPN que deja pasar WebRTC revela otra dirección."
+      },
+      "timezone": {
+        "title": "Zona horaria del reloj frente a ubicación de la dirección",
+        "why": "Una VPN mueve tu dirección, pero no tu reloj."
+      },
+      "hostingNetwork": {
+        "title": "Red doméstica o centro de datos",
+        "why": "Las VPN, los proxies y los bots suelen funcionar en centros de datos."
+      },
+      "acceptLanguage": {
+        "title": "Idioma enviado frente a idioma informado",
+        "why": "Las extensiones de camuflaje a menudo cambian solo uno de los dos."
+      },
+      "userAgent": {
+        "title": "Descripción del navegador: servidor frente a script",
+        "why": "Los cambiadores de user agent a menudo olvidan uno de los dos lugares."
+      },
+      "clientHints": {
+        "title": "Client hints frente a user agent",
+        "why": "Los navegadores basados en Chrome envían pistas con las que un user agent falso debe coincidir."
+      },
+      "automation": {
+        "title": "Control remoto",
+        "why": "Los navegadores automatizados deben indicarlo (navigator.webdriver)."
+      },
+      "countryLanguage": {
+        "title": "País de la dirección frente a idiomas",
+        "why": "Solo un indicio débil: viajeros y expatriados difieren a menudo."
+      },
+      "privateMode": {
+        "title": "Espacio de almacenamiento",
+        "why": "Las ventanas privadas ofrecen mucho menos almacenamiento."
+      }
+    },
+    "messages": {
+      "notEnoughData": "No hay datos suficientes en este navegador para comparar.",
+      "webrtcSame": "WebRTC muestra la misma dirección que ve el servidor ({{address}}).",
+      "webrtcHidden": "WebRTC no reveló ninguna dirección pública.",
+      "webrtcOtherVersion": "WebRTC solo muestra direcciones IPv{{webrtcVersion}} y el servidor vio IPv{{httpVersion}}, así que no se pueden comparar.",
+      "webrtcDifferent": "WebRTC revela {{webrtc}}, pero el servidor ve {{address}}: una VPN o proxy que deja escapar otra dirección.",
+      "timezoneSame": "Tu reloj ({{browser}}) coincide con la zona horaria de tu dirección ({{ip}}).",
+      "timezoneDifferent": "Tu reloj dice {{browser}} (UTC{{browserOffset}}) y tu dirección apunta a {{ip}} (UTC{{ipOffset}}): típico de una VPN o un proxy.",
+      "hostingYes": "Tu dirección pertenece a {{organisation}}, un proveedor de alojamiento o nube: típico de VPN, proxies y bots.",
+      "hostingNo": "Tu dirección pertenece a {{organisation}}, una red doméstica o móvil.",
+      "languageSame": "Tu navegador envía «{{header}}» a los servidores e informa {{language}} a los scripts: coinciden.",
+      "languageDifferent": "Tu navegador envía «{{header}}» a los servidores pero informa {{language}} a los scripts: señal de una extensión de camuflaje.",
+      "uaSame": "Servidores y scripts ven la misma descripción del navegador.",
+      "uaDifferent": "Los servidores ven una descripción del navegador distinta a la de los scripts: hay un cambiador de user agent activo.",
+      "hintsSame": "Las client hints y el user agent coinciden en la versión {{version}}.",
+      "hintsDifferent": "Las client hints dicen versión {{hints}}, el user agent dice {{ua}}.",
+      "hintsUnexpected": "El user agent dice ser un navegador sin client hints, pero se enviaron client hints.",
+      "hintsMissing": "El user agent dice ser Chrome, pero no llegaron client hints: algunas herramientas de privacidad las eliminan.",
+      "hintsNone": "No hay client hints ni se esperaban: Firefox y Safari no las envían.",
+      "automationYes": "El navegador indica que está controlado de forma remota, como las pruebas automatizadas y los bots.",
+      "automationNo": "El navegador no indica que esté controlado de forma remota.",
+      "countrySame": "Tus idiomas incluyen una región de {{country}}, donde está tu dirección.",
+      "countryDifferent": "Tu dirección está en {{country}} y tus idiomas indican {{regions}}: habitual al viajar, así que solo es un indicio.",
+      "countryNoRegion": "Tus idiomas no indican ninguna región, así que no se pueden comparar con {{country}}.",
+      "privateLikely": "Solo se ofrecen {{quota}} GB de almacenamiento: típico de una ventana privada.",
+      "privateUnlikely": "Se ofrecen {{quota}} GB de almacenamiento: una ventana normal."
+    }
+  },
+  "report": {
+    "copy": "Copiar mi informe",
+    "again": "Leer de nuevo",
+    "toastCopied": "Informe copiado: un resumen JSON de todas las lecturas está en tu portapapeles.",
+    "toastCopyFailed": "No se pudo copiar: tu navegador no permitió acceder al portapapeles.",
+    "toastSame": "Leído de nuevo: tu ID no ha cambiado.",
+    "toastChanged": "Leído de nuevo: tu ID ha cambiado, así que algo altera tus señales al azar.",
+    "toastNoId": "Leído de nuevo, pero no se pudo calcular ningún ID."
   }
 }

@@ -501,5 +501,91 @@
     "displayUnknown": "unknown",
     "motionNormal": "normal motion",
     "motionReduced": "reduced motion"
+  },
+  "checks": {
+    "title": "Does your browser tell a consistent story?",
+    "lead": "Anti-fraud systems compare what your browser says with what your connection shows. A mismatch proves nothing on its own, but it is how VPNs, spoofing extensions and bots get noticed.",
+    "summary": "{{consistent}} of {{total}} checks consistent",
+    "reading": "Comparing as soon as your browser has been read…",
+    "outcomes": {
+      "consistent": "Consistent",
+      "mismatch": "Mismatch",
+      "info": "Hint",
+      "unknown": "Not checked"
+    },
+    "items": {
+      "webrtcLeak": {
+        "title": "WebRTC address vs. server address",
+        "why": "A VPN that lets WebRTC through reveals another address."
+      },
+      "timezone": {
+        "title": "Clock time zone vs. address location",
+        "why": "A VPN moves your address, but not your clock."
+      },
+      "hostingNetwork": {
+        "title": "Home network or data centre",
+        "why": "VPNs, proxies and bots mostly run in data centres."
+      },
+      "acceptLanguage": {
+        "title": "Language sent vs. language reported",
+        "why": "Spoofing extensions often change only one of the two."
+      },
+      "userAgent": {
+        "title": "Browser description: server vs. script",
+        "why": "User agent switchers often miss one of the two places."
+      },
+      "clientHints": {
+        "title": "Client hints vs. user agent",
+        "why": "Chrome-based browsers send hints that a fake user agent has to match."
+      },
+      "automation": {
+        "title": "Remote control",
+        "why": "Automated browsers have to say so (navigator.webdriver)."
+      },
+      "countryLanguage": {
+        "title": "Address country vs. languages",
+        "why": "Only a soft hint: travellers and expats differ all the time."
+      },
+      "privateMode": {
+        "title": "Storage space",
+        "why": "Private windows offer much less storage."
+      }
+    },
+    "messages": {
+      "notEnoughData": "Not enough data in this browser to compare.",
+      "webrtcSame": "WebRTC shows the same address the server sees ({{address}}).",
+      "webrtcHidden": "WebRTC revealed no public address.",
+      "webrtcOtherVersion": "WebRTC shows only IPv{{webrtcVersion}} addresses, the server saw IPv{{httpVersion}}, so they cannot be compared.",
+      "webrtcDifferent": "WebRTC reveals {{webrtc}}, but the server sees {{address}}: a VPN or proxy that leaks another address.",
+      "timezoneSame": "Your clock ({{browser}}) matches the time zone of your address ({{ip}}).",
+      "timezoneDifferent": "Your clock says {{browser}} (UTC{{browserOffset}}), your address points to {{ip}} (UTC{{ipOffset}}): typical of a VPN or proxy.",
+      "hostingYes": "Your address belongs to {{organisation}}, a hosting or cloud provider: typical of VPNs, proxies and bots.",
+      "hostingNo": "Your address belongs to {{organisation}}, a home or mobile network.",
+      "languageSame": "Your browser sends “{{header}}” to servers and reports {{language}} to scripts: they agree.",
+      "languageDifferent": "Your browser sends “{{header}}” to servers but reports {{language}} to scripts: a sign of a spoofing extension.",
+      "uaSame": "Servers and scripts see the same browser description.",
+      "uaDifferent": "Servers see a different browser description than scripts: a user agent switcher is at work.",
+      "hintsSame": "Client hints and the user agent agree on version {{version}}.",
+      "hintsDifferent": "Client hints say version {{hints}}, the user agent says {{ua}}.",
+      "hintsUnexpected": "The user agent claims a browser without client hints, yet client hints were sent.",
+      "hintsMissing": "The user agent claims Chrome, but no client hints arrived: some privacy tools remove them.",
+      "hintsNone": "No client hints and none expected: Firefox and Safari do not send them.",
+      "automationYes": "The browser says it is remote-controlled, as automated tests and bots are.",
+      "automationNo": "The browser does not say it is remote-controlled.",
+      "countrySame": "Your languages include a region of {{country}}, where your address is.",
+      "countryDifferent": "Your address is in {{country}}, your languages name {{regions}}: common when travelling, so only a hint.",
+      "countryNoRegion": "Your languages name no region, so they cannot be compared with {{country}}.",
+      "privateLikely": "Only {{quota}} GB of storage offered: typical of a private window.",
+      "privateUnlikely": "{{quota}} GB of storage offered: a normal window."
+    }
+  },
+  "report": {
+    "copy": "Copy my report",
+    "again": "Read again",
+    "toastCopied": "Report copied: a JSON summary of every reading is on your clipboard.",
+    "toastCopyFailed": "Could not copy: your browser did not allow access to the clipboard.",
+    "toastSame": "Read again: your ID did not change.",
+    "toastChanged": "Read again: your ID changed, so something randomises your signals.",
+    "toastNoId": "Read again, but no ID could be computed."
   }
 }

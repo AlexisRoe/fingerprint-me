@@ -26,6 +26,7 @@ export async function fetchServerInfo(
   options: FetchServerInfoOptions = {},
 ): Promise<InfoResponse | null> {
   const fetchFunction = options.fetchFunction ?? ((input, init) => fetch(input, init));
+
   try {
     const response = await fetchFunction(INFO_ENDPOINT, {
       method: "GET",
@@ -34,10 +35,13 @@ export async function fetchServerInfo(
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(options.timeoutMs ?? SERVER_INFO_TIMEOUT_MS),
     });
+
     if (!response.ok) return null;
     if (!response.headers.get("content-type")?.startsWith("application/json")) return null;
+
     const body = await response.text();
     if (body.length > MAX_INFO_BODY_LENGTH) return null;
+
     return parseInfoResponse(JSON.parse(body));
   } catch {
     return null;
@@ -55,8 +59,10 @@ export function createServerInfoLoader(
   options: FetchServerInfoOptions = {},
 ): () => Promise<InfoResponse | null> {
   let pending: Promise<InfoResponse | null> | null = null;
+
   return () => {
     pending ??= fetchServerInfo(options);
+
     return pending;
   };
 }

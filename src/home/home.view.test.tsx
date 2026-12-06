@@ -13,6 +13,7 @@ describe("HomeView", () => {
     ).toEqual([
       "How this page works",
       "0 signals, and where each one comes from",
+      "Does your browser tell a consistent story?",
       "What fingerprinting means for you",
       "Ways to avoid it, from extreme to light",
     ]);
@@ -21,7 +22,7 @@ describe("HomeView", () => {
   it("has a target for every navigation and in-page link", () => {
     const { container } = renderWithProviders(<HomeView />);
 
-    for (const id of ["fingerprint", "how", "signals", "meaning", "protect"]) {
+    for (const id of ["fingerprint", "how", "signals", "checks", "meaning", "protect"]) {
       expect(container.querySelector(`#${id}`), id).not.toBeNull();
     }
   });

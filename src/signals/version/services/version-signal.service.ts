@@ -26,6 +26,8 @@ export interface VersionSource {
     platform?: string;
     /** Legacy vendor string, e.g. `"Google Inc."`. */
     vendor?: string;
+    /** Whether the browser is remote-controlled (WebDriver, automation). */
+    webdriver?: boolean;
     /** User-Agent Client Hints (Chromium only). */
     userAgentData?: {
       /** Brands with major versions. */
@@ -87,6 +89,7 @@ export async function collectVersion(
           formFactors: highEntropy.formFactors,
         }
       : null,
+    webdriver: typeof navigator.webdriver === "boolean" ? navigator.webdriver : null,
   };
   const described = describeBrowser(value);
 

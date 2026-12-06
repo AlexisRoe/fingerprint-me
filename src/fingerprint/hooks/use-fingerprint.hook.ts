@@ -16,8 +16,14 @@ import {
   useFingerprintStore,
   useFingerprintStoreApi,
 } from "@/fingerprint/store/fingerprint-store.context";
-import type { DrawingStroke, Protection, ReadStatus } from "@/fingerprint/types/fingerprint.types";
+import type {
+  DrawingStroke,
+  Protection,
+  ReadAgainOutcome,
+  ReadStatus,
+} from "@/fingerprint/types/fingerprint.types";
 import { createServerInfoLoader } from "@/server-info/clients/info.client";
+import type { InfoResponse } from "@/shared/types/api.types";
 import { collectSignals } from "@/signals/services/collect-signals.service";
 import type { SignalDefinition, SignalResult } from "@/signals/types/signal.types";
 import type { BrowserDescription } from "@/signals/version/types/version.types";
@@ -46,8 +52,13 @@ export interface UseFingerprintReturn {
   definitions: readonly SignalDefinition[];
   /** Results of the last reading, in definition order. */
   results: readonly SignalResult[];
-  /** Reads every signal again; does nothing while a reading runs. */
-  readAgain: () => Promise<void>;
+  /** What the edge worker saw during the last reading; `null` before or when unreachable. */
+  serverInfo: InfoResponse | null;
+  /**
+   * Reads every signal again and tells whether the ID stayed the same; resolves `busy` without
+   * reading while a reading runs.
+   */
+  readAgain: () => Promise<ReadAgainOutcome>;
 }
 
 /**
@@ -65,24 +76,38 @@ export function useFingerprint(): UseFingerprintReturn {
   const definitions = useFingerprintStore((state) => state.definitions);
   const results = useFingerprintStore((state) => state.results);
   const fingerprintId = useFingerprintStore((state) => state.fingerprintId);
+  const serverInfo = useFingerprintStore((state) => state.serverInfo);
 
-  const readAgain = useCallback(async () => {
+  const readAgain = useCallback(async (): Promise<ReadAgainOutcome> => {
     const state = store.getState();
-    if (!state.startReading()) return;
+    const previous = state.status === "done" ? state.fingerprintId : undefined;
+    if (!state.startReading()) return "busy";
+    const loadServerInfo = createServerInfoLoader();
+    let serverAsked = false;
+    const context = {
+      serverInfo: () => {
+        serverAsked = true;
+        return loadServerInfo();
+      },
+      cssProbe: createCssProbeLoader(),
+    };
     let readings: SignalResult[] = [];
     let id: string | null = null;
+    let info: InfoResponse | null = null;
     try {
-      readings = await collectSignals(state.definitions, SIGNAL_TIMEOUT_MS, {
-        serverInfo: createServerInfoLoader(),
-        cssProbe: createCssProbeLoader(),
-      });
+      readings = await collectSignals(state.definitions, SIGNAL_TIMEOUT_MS, context);
+      // Keep the server's answer for the checks, but never ask it only for that.
+      info = serverAsked ? await loadServerInfo() : null;
       id = await computeFingerprintId(state.definitions, readings);
     } catch {
       // Without Web Crypto (an insecure context) there is no ID; the readings still show.
       id = null;
     } finally {
-      store.getState().finishReading(readings, id);
+      store.getState().finishReading({ results: readings, fingerprintId: id, serverInfo: info });
     }
+    if (id === null) return "noId";
+    if (previous === undefined) return "first";
+    return previous === id ? "same" : "changed";
   }, [store]);
 
   useEffect(() => {
@@ -111,6 +136,7 @@ export function useFingerprint(): UseFingerprintReturn {
     total: definitions.length,
     definitions,
     results,
+    serverInfo,
     readAgain,
     ...summary,
   };
