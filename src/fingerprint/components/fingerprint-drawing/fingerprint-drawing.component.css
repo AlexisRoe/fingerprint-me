@@ -1,0 +1,25 @@
+.fpm-fingerprint-drawing {
+  inline-size: var(--fpm-size-drawing-width);
+  block-size: var(--fpm-size-drawing-height);
+  transition: opacity 0.3s ease;
+}
+
+.fpm-fingerprint-drawing--pending {
+  opacity: 0.35;
+}
+
+.fpm-fingerprint-drawing__ridge {
+  stroke: var(--fpm-color-ink);
+  stroke-width: 2.4;
+}
+
+.fpm-fingerprint-drawing__ridge--accent {
+  stroke: var(--fpm-color-accent);
+  stroke-width: 3.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fpm-fingerprint-drawing {
+    transition: none;
+  }
+}

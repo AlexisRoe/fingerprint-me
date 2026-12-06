@@ -6,6 +6,10 @@ tracked; only the visitor's own display preferences (the interface language) are
 
 The interface is available in English (default), German and Spanish and works on phones, tablets and desktops.
 
+Each signal lives in its own folder under `src/signals/` with a collector that takes the browser globals as a
+parameter (so it can be tested with fakes) and returns `ok`, `unsupported`, `blocked` or `failed`. The browser ID is
+a SHA-256 over the stable signals, computed in the page and never sent anywhere.
+
 Production: https://fingerprint-me.mnrv.cc
 
 ## Stack
@@ -52,11 +56,13 @@ Code is organized by domain, then by kind (see [AGENTS.md](AGENTS.md) and
 ```
 src/
   app/        entry, composition root, config, Trusted Types policy, design tokens
+  fingerprint/ the reading of the browser: ID, identifying bits, protections, drawing, ID card
   home/       the page sections (hero, how it works, what it means, protection ladder)
   i18n/       translations (locales/*.json), language detection, language switcher
   layout/     header (navigation, language switcher) and footer
   settings/   persisted visitor preferences (store, schema, hook)
   shared/     cross-domain hooks, constants and utilities
+  signals/    signal contract, registry, runner, explorer; one folder per signal (signals/<id>/)
   test/       test setup and the code-conventions guard
 edge/         the Cloudflare Worker: GET /api/info (what the server sees) with reverse DNS
 e2e/          Playwright tests

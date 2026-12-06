@@ -1,6 +1,8 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { createFingerprintStore } from "@/fingerprint/store/fingerprint.store";
 import { Hero } from "@/home/components/hero/hero.component";
+import { SIGNAL_DEFINITIONS } from "@/signals/constants/signal-registry.constants";
 import { renderWithProviders } from "@/test/render.utils";
 
 describe("Hero", () => {
@@ -23,6 +25,23 @@ describe("Hero", () => {
       "href",
       "#protect",
     );
+  });
+
+  it("links to the signal explorer, naming how many signals it reads", () => {
+    renderWithProviders(<Hero />, {
+      fingerprintStore: createFingerprintStore(SIGNAL_DEFINITIONS.slice(0, 7)),
+    });
+
+    expect(screen.getByRole("link", { name: "Inspect all 7 signals" })).toHaveAttribute(
+      "href",
+      "#signals",
+    );
+  });
+
+  it("shows the visitor's ID card", () => {
+    renderWithProviders(<Hero />);
+
+    expect(screen.getByText("Your browser ID")).toBeInTheDocument();
   });
 
   it("is the target of the 'Your fingerprint' navigation link", () => {

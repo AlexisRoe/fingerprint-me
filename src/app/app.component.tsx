@@ -1,5 +1,7 @@
 import type { i18n } from "i18next";
 import { I18nextProvider } from "react-i18next";
+import type { FingerprintStore } from "@/fingerprint/store/fingerprint.store";
+import { FingerprintStoreContext } from "@/fingerprint/store/fingerprint-store.context";
 import { HomeView } from "@/home/home.view";
 import { SiteFooter } from "@/layout/components/site-footer/site-footer.component";
 import { SiteHeader } from "@/layout/components/site-header/site-header.component";
@@ -16,6 +18,8 @@ import "@/app/app.component.css";
 export interface AppProps {
   /** The visitor's settings, already loaded from storage. */
   settingsStore: SettingsStore;
+  /** The page's reading of the browser, in memory only (see `createFingerprintStore`). */
+  fingerprintStore: FingerprintStore;
   /** The translations, already set to the visitor's language (see `createI18n`). */
   i18n: i18n;
 }
@@ -26,19 +30,24 @@ export interface AppProps {
  * @example
  * const settingsStore = createSettingsStore();
  * const i18n = createI18n(resolveLanguage(settingsStore.getState().settings.language, navigator.languages));
- * createRoot(element).render(<App settingsStore={settingsStore} i18n={i18n} />);
+ * const fingerprintStore = createFingerprintStore(SIGNAL_DEFINITIONS);
+ * createRoot(element).render(
+ *   <App settingsStore={settingsStore} fingerprintStore={fingerprintStore} i18n={i18n} />,
+ * );
  */
-export function App({ settingsStore, i18n }: AppProps) {
+export function App({ settingsStore, fingerprintStore, i18n }: AppProps) {
   return (
     <I18nextProvider i18n={i18n}>
       <SettingsStoreContext value={settingsStore}>
-        <div className="fpm-app">
-          <SiteHeader />
-          <main id={MAIN_CONTENT_ID} className="fpm-app__main" tabIndex={-1}>
-            <HomeView />
-          </main>
-          <SiteFooter />
-        </div>
+        <FingerprintStoreContext value={fingerprintStore}>
+          <div className="fpm-app">
+            <SiteHeader />
+            <main id={MAIN_CONTENT_ID} className="fpm-app__main" tabIndex={-1}>
+              <HomeView />
+            </main>
+            <SiteFooter />
+          </div>
+        </FingerprintStoreContext>
       </SettingsStoreContext>
     </I18nextProvider>
   );

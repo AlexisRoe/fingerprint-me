@@ -6,6 +6,25 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-05
+
+### Added
+
+- Signal engine: a contract for every signal (category, source, identifying and stability ratings, entropy,
+  part of the ID or not), a registry, and a runner that reads all signals in parallel with a 3 s timeout per
+  signal. A signal that throws or hangs is reported as failed without affecting the others.
+- 18 script signals, each in its own folder: screen, processor and memory, touch, cameras and microphones,
+  battery, browser version (with User-Agent Client Hints), speech voices, ad blocker, audio and video formats,
+  maths engine, browser features, time zone, languages, keyboard layout, Do Not Track / GPC, storage,
+  permissions and connection quality.
+- Browser ID: SHA-256 over the stable, non-randomised signals, shown as `xxxx xxxx xxxx` with a drawing seeded
+  from the ID, the number of signals read, the identifying power in bits with a bar, the recognised browser and
+  any protection found (Brave, randomised values, Firefox resistFingerprinting). Kept in memory only.
+- Signal explorer: search (also by keyword and category name, in any language), source filter, category chips
+  with match counts, sort, one-open-at-a-time cards with where it comes from, reliability and how to block it,
+  live result count, reset and empty state.
+- "Inspect all N signals" link in the hero; EN/DE/ES texts for every new signal and value.
+
 ## [0.3.1] - 2026-12-05
 
 ### Changed
@@ -103,7 +122,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.1...v0.2.0

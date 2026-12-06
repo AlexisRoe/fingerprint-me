@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "@/app/app.component";
+import { createFingerprintStore } from "@/fingerprint/store/fingerprint.store";
 import { resolveLanguage } from "@/i18n/services/language-detection.service";
 import { createI18n } from "@/i18n/utils/create-i18n.utils";
 import { createSettingsStore } from "@/settings/store/settings.store";
@@ -14,7 +15,13 @@ import { installMatchMedia } from "@/test/match-media.utils";
 function loadPage(browserLanguages: readonly string[] = ["en-US"]) {
   const settingsStore = createSettingsStore();
   const language = resolveLanguage(settingsStore.getState().settings.language, browserLanguages);
-  return render(<App settingsStore={settingsStore} i18n={createI18n(language)} />);
+  return render(
+    <App
+      settingsStore={settingsStore}
+      fingerprintStore={createFingerprintStore([])}
+      i18n={createI18n(language)}
+    />,
+  );
 }
 
 afterEach(() => {

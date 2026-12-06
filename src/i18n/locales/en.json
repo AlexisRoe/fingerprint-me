@@ -19,7 +19,8 @@
   "hero": {
     "title": "This is what your browser tells every website you visit",
     "lead": "Without a cookie, without asking, a site can read dozens of small facts about your device. Together they form a fingerprint that can recognise you again. Here is yours, read just now, and what you can do about it.",
-    "ctaAvoid": "How to avoid it"
+    "ctaAvoid": "How to avoid it",
+    "inspect": "Inspect all {{count}} signals"
   },
   "how": {
     "title": "How this page works",
@@ -99,5 +100,380 @@
   },
   "footer": {
     "note": "Nothing about you is stored: no database, no logs, no cookies. Based on public research by Mozilla, Apple, Brave, CISPA and UC San Diego."
+  },
+  "card": {
+    "idLabel": "Your browser ID",
+    "drawn": "drawn from your ID",
+    "signalsRead": "Signals read",
+    "power": "Identifying power",
+    "powerValue": "≈ {{bits}} bits",
+    "browser": "Browser",
+    "protectionFound": "Protection found",
+    "protectionNone": "None detected",
+    "reading": "Reading your browser…",
+    "unknownBrowser": "Unknown browser",
+    "browserValue": "{{browser}} on {{os}}",
+    "bitsNote": "33 bits are enough to single out one person among 8 billion. Your browser gives away {{bits}} bits.",
+    "powerMeter": "Identifying power: {{bits}} of {{max}} bits"
+  },
+  "protections": {
+    "brave": "Brave",
+    "randomised": "Randomised values",
+    "resistFingerprinting": "Firefox resistFingerprinting"
+  },
+  "signals": {
+    "title": "{{count}} signals, and where each one comes from",
+    "lead": "Search, filter or sort the signals. Open one to see where it comes from, how reliable it is for tracking, and how to block it.",
+    "searchPlaceholder": "Try “fonts”, “GPU” or “location”",
+    "searchLabel": "Search signals",
+    "clear": "Clear search",
+    "sourceLabel": "Seen by",
+    "categoryLabel": "Categories",
+    "sortLabel": "Sort by",
+    "identifies": "Identifies",
+    "stable": "Stable",
+    "where": "Where it comes from",
+    "reliability": "How reliable it is for tracking",
+    "block": "How to block or avoid it",
+    "strength": "{{label}}: {{value}} of 5",
+    "sources": {
+      "all": "All",
+      "script": "Script",
+      "css": "CSS only",
+      "server": "Server"
+    },
+    "categories": {
+      "all": "All",
+      "device": "Device",
+      "graphics": "Graphics and sound",
+      "browser": "Browser",
+      "place": "Language and place",
+      "settings": "Settings",
+      "network": "Network"
+    },
+    "sorts": {
+      "identifying": "Most identifying",
+      "stable": "Most stable",
+      "name": "Name A to Z"
+    },
+    "showing": "Showing {{shown}} of {{count}} signals",
+    "reset": "Reset filters",
+    "empty": "No signal matches “{{query}}”.",
+    "emptyHint": "Try a shorter word, another category, or reset the filters.",
+    "status": {
+      "reading": "reading…",
+      "unsupported": "not available in this browser",
+      "blocked": "blocked",
+      "failed": "could not be read"
+    },
+    "items": {
+      "canvas": {
+        "name": "Canvas drawing",
+        "where": "The page draws hidden text, emoji and shapes, then reads the pixels back. Tiny differences from your graphics chip, driver and fonts give each device its own result.",
+        "reliability": "One of the strongest signals. Stays the same for months, until a driver or system update.",
+        "block": [
+          "Brave and Safari add invisible noise to the pixels.",
+          "Firefox Strict and private windows smooth the result.",
+          "Tor Browser asks before allowing it."
+        ]
+      },
+      "webgl": {
+        "name": "Graphics card (WebGL)",
+        "where": "The 3D graphics interface lets a page ask which graphics chip and driver draw it. Chrome answers with the exact model and a list of 41 supported features.",
+        "reliability": "Changes only with a new device or driver. Shared by everyone with the same chip, so it narrows you down rather than naming you.",
+        "block": [
+          "Brave reports one generic value for all users.",
+          "Safari and all iPhone browsers say only “Apple GPU”.",
+          "Chrome and Edge have no setting to hide it."
+        ]
+      },
+      "webgpu": {
+        "name": "WebGPU adapter",
+        "where": "The newest graphics interface describes the chip family and its limits. Timing tests on it can even tell apart two chips of the same model.",
+        "reliability": "The description is very stable. Timing tests are newer and noisier between visits.",
+        "block": [
+          "Brave empties the description.",
+          "Tor and Mullvad Browser switch WebGPU off.",
+          "In Chrome you can turn it off under chrome://flags."
+        ]
+      },
+      "audio": {
+        "name": "Audio processing",
+        "where": "A silent sound is generated and processed in memory. The exact numbers depend on your processor and system audio code.",
+        "reliability": "Very stable, medium strength. Similar devices often share a value.",
+        "block": [
+          "Brave and Safari add tiny noise.",
+          "Firefox Strict normalises it.",
+          "Tor Browser gives everyone the same value."
+        ]
+      },
+      "screen": {
+        "name": "Screen",
+        "where": "Screen size, pixel density, colour depth and the space taken by the dock or taskbar.",
+        "reliability": "Changes when you connect another monitor or zoom. Laptops of one model share it.",
+        "block": [
+          "Safari reports standard sizes.",
+          "Tor and Mullvad round the window size.",
+          "Firefox hides the taskbar size."
+        ]
+      },
+      "cpu": {
+        "name": "Processor and memory",
+        "where": "The browser reports how many processor cores you have and, in Chrome, a rounded amount of memory.",
+        "reliability": "Never changes on one device, but many devices share the same values.",
+        "block": [
+          "Firefox Strict reports 4 or 8 cores.",
+          "Brave adds small random changes.",
+          "Safari does not report memory."
+        ]
+      },
+      "touch": {
+        "name": "Touch support",
+        "where": "How many fingers the screen can track, and whether you use a mouse or a finger.",
+        "reliability": "Separates phones, tablets and computers; little more.",
+        "block": [
+          "Hard to hide and not worth hiding alone.",
+          "Tor and Mullvad report the same for everyone."
+        ]
+      },
+      "version": {
+        "name": "Browser version",
+        "where": "The user-agent string and Chrome's more detailed “client hints” name the browser, its exact version and your system version.",
+        "reliability": "Changes with every update, about every four weeks, so trackers treat it as a hint, not an anchor.",
+        "block": [
+          "Keep your browser updated, like most people.",
+          "Do not fake it: a fake version contradicts other signals and stands out.",
+          "Safari and Firefox share less detail."
+        ]
+      },
+      "fonts": {
+        "name": "Installed fonts",
+        "where": "The page measures text in many fonts. A font you have installed, for example with Office or design software, changes the size.",
+        "reliability": "Very identifying on computers, weak on phones. Changes when you install software.",
+        "block": [
+          "Brave and Safari limit or vary the answer.",
+          "Tor and Mullvad allow only a fixed set of fonts.",
+          "Avoid installing unusual fonts."
+        ]
+      },
+      "voices": {
+        "name": "Speech voices",
+        "where": "The list of text-to-speech voices on your system, which depends on its languages and downloads.",
+        "reliability": "Surprisingly identifying on computers; stable until you add a language.",
+        "block": [
+          "Brave returns a limited list.",
+          "Tor Browser offers no voices.",
+          "Remove voices you do not use."
+        ]
+      },
+      "cssFeatures": {
+        "name": "CSS feature support",
+        "where": "The page style asks which new layout features your browser knows. The answer reveals the browser and its exact release, with no script at all.",
+        "reliability": "Changes with each update; strong together with other CSS checks.",
+        "block": [
+          "Only Tor's “Safest” level reduces it.",
+          "Blocking scripts does not stop it.",
+          "Researchers propose loading all style images always, so the answer cannot leak."
+        ]
+      },
+      "blocker": {
+        "name": "Extensions and blockers",
+        "where": "Hidden bait elements reveal whether an ad blocker hides them; some extensions also change the page in visible ways.",
+        "reliability": "Adds a few bits; changes when you install or remove extensions.",
+        "block": [
+          "Use few, popular extensions.",
+          "Browsers with built-in blocking, such as Brave, look like many others."
+        ]
+      },
+      "timezone": {
+        "name": "Time zone",
+        "where": "Your system clock's time zone, read by a script.",
+        "reliability": "Stable while you stay at home. A mismatch with your network location suggests a VPN.",
+        "block": [
+          "Tor and Firefox resistFingerprinting report UTC.",
+          "With a VPN, this can give your real region away."
+        ]
+      },
+      "languages": {
+        "name": "Languages",
+        "where": "Your preferred languages, in order, sent with every request and readable by scripts.",
+        "reliability": "Stable; rare combinations are very identifying.",
+        "block": ["Keep one common language setting.", "Tor and Mullvad ask to use English pages."]
+      },
+      "location": {
+        "name": "Location from address",
+        "where": "Our server looks up the rough city that belongs to your internet address. Your browser is not asked and GPS is not used.",
+        "reliability": "City-level only; changes when you travel or use a VPN.",
+        "block": [
+          "A VPN or Tor shows another location.",
+          "iCloud Private Relay hides it for Safari."
+        ]
+      },
+      "display": {
+        "name": "Dark mode and display",
+        "where": "Style rules check dark mode, reduced motion, contrast and colour range. No script is needed.",
+        "reliability": "Settings change rarely; each adds a little.",
+        "block": ["Cannot be hidden without breaking pages.", "Tor's “Safest” level limits it."]
+      },
+      "privacy": {
+        "name": "Privacy requests",
+        "where": "Whether your browser sends “Do Not Track” or the newer Global Privacy Control signal.",
+        "reliability": "Adds little, but turning it on makes you slightly rarer.",
+        "block": [
+          "Turn on Global Privacy Control: in California sites must respect it.",
+          "Brave and DuckDuckGo send it by default."
+        ]
+      },
+      "storage": {
+        "name": "Cookies and storage",
+        "where": "Whether cookies and site storage are allowed, and how much space the browser offers.",
+        "reliability": "Low on its own; a stored ID, if a site sets one, is exact until you clear it.",
+        "block": ["Clear site data regularly.", "Private windows start empty every time."]
+      },
+      "ip": {
+        "name": "Internet address and provider",
+        "where": "Every request carries your internet address. Our server sees it and the provider that owns it.",
+        "reliability": "Strong for hours or weeks; changes when your router reconnects or you switch networks.",
+        "block": [
+          "A VPN or Tor replaces it.",
+          "iCloud Private Relay hides it in Safari.",
+          "Mobile data gives a different, shared address."
+        ]
+      },
+      "tls": {
+        "name": "Secure connection style",
+        "where": "How your browser opens the encrypted connection: which methods it offers, in which order. Our server sees this before any page loads.",
+        "reliability": "Reveals the browser family, not you. Useful to spot a faked browser name.",
+        "block": [
+          "Cannot be changed in normal browsers.",
+          "Faking your browser name is exposed by this."
+        ]
+      },
+      "rtt": {
+        "name": "Distance to server",
+        "where": "How long a message takes from you to the nearest Cloudflare data centre and back.",
+        "reliability": "Very weak; changes all the time. Helps spot a VPN far away.",
+        "block": ["Nothing to do; it reveals little."]
+      },
+      "emoji": {
+        "name": "Emoji shapes",
+        "where": "The page draws a few emoji and measures their exact width and height. Each system ships its own emoji font, so the sizes reveal the operating system and its version.",
+        "reliability": "Stable until a system update changes the emoji font. Shared by everyone on the same system version.",
+        "block": [
+          "Tor Browser and Firefox resistFingerprinting use one fixed font set.",
+          "There is no setting for it in Chrome, Edge or Safari."
+        ]
+      },
+      "mediaDevices": {
+        "name": "Cameras and microphones",
+        "where": "Without asking, a page can count how many cameras, microphones and speakers are connected. Names stay hidden until you allow access.",
+        "reliability": "Fairly stable on desktops, changes when you plug in a headset or webcam. Low on its own.",
+        "block": [
+          "Safari and Firefox report fewer devices before you allow access.",
+          "Brave randomises the list.",
+          "This page's own security policy hides cameras and microphones."
+        ]
+      },
+      "battery": {
+        "name": "Battery",
+        "where": "Chrome and Edge tell a page your battery level and whether it is charging. Firefox and Safari removed this after it was used for tracking.",
+        "reliability": "Changes all the time, so it is useless for recognising you later, but it can link two tabs open at the same moment.",
+        "block": [
+          "Use Firefox or Safari, which do not offer it.",
+          "Brave reports a fixed full battery."
+        ]
+      },
+      "codecs": {
+        "name": "Audio and video formats",
+        "where": "The page asks which audio and video formats your browser can play or record. The answers differ by browser, version and operating system.",
+        "reliability": "Changes only with browser or system updates. Shared by many people with the same setup.",
+        "block": [
+          "Tor Browser reports a reduced, uniform list.",
+          "There is no setting for it in mainstream browsers."
+        ]
+      },
+      "math": {
+        "name": "Maths engine",
+        "where": "The page calculates a few tricky values such as tan(-1e300). The last digits depend on the browser's JavaScript engine and the operating system's maths library.",
+        "reliability": "Very stable, but shared by everyone with the same browser and system, so it mainly tells engines apart.",
+        "block": [
+          "Firefox private windows and Strict mode on Android smooth the results.",
+          "Otherwise there is nothing to switch off."
+        ]
+      },
+      "apis": {
+        "name": "Browser features",
+        "where": "The page checks which of about 30 newer interfaces exist, such as Bluetooth, USB, payments or virtual reality. The set reveals the browser, its version and sometimes its settings.",
+        "reliability": "Changes with every browser update, so it identifies the browser build more than you.",
+        "block": [
+          "Nothing to switch off; it is how websites test what works.",
+          "Spoofing extensions often get this wrong, which makes you stand out."
+        ]
+      },
+      "keyboard": {
+        "name": "Keyboard layout",
+        "where": "Chrome and Edge let a page read which character each key produces. That shows whether you type on a QWERTY, QWERTZ or AZERTY keyboard, which hints at your country.",
+        "reliability": "Stable for years. Shared by everyone in a country, so it narrows you down rather than naming you.",
+        "block": [
+          "Firefox and Safari do not offer it.",
+          "Brave and Chrome in some contexts block it."
+        ]
+      },
+      "permissions": {
+        "name": "Permissions",
+        "where": "Without showing a prompt, a page can ask whether you already allowed or blocked location, notifications, camera and more for this site.",
+        "reliability": "Stays the same until you change a setting. Most people never do, so it adds a little to the fingerprint.",
+        "block": [
+          "Clearing site data resets the answers.",
+          "Firefox and Safari answer for fewer permissions."
+        ]
+      },
+      "webrtc": {
+        "name": "WebRTC address",
+        "where": "Video-call technology asks a public server which address your connection has. Behind a badly set up VPN this can reveal your real internet address.",
+        "reliability": "Changes with your network. Its real value is exposing a VPN leak, not recognising you later.",
+        "block": [
+          "Use a VPN that blocks WebRTC leaks.",
+          "uBlock Origin can stop WebRTC from revealing local addresses.",
+          "Firefox lets you switch WebRTC off (media.peerconnection.enabled)."
+        ]
+      },
+      "network": {
+        "name": "Connection quality",
+        "where": "Chrome and Edge tell a page roughly how fast your connection is: its type, delay and bandwidth.",
+        "reliability": "Changes from minute to minute, so it does not recognise you, but it hints at mobile data or Wi-Fi.",
+        "block": ["Firefox and Safari do not offer it.", "Brave reports fixed values."]
+      }
+    }
+  },
+  "values": {
+    "screen": "{{width}} × {{height}} at {{ratio}}×, {{depth}}-bit colour",
+    "cpuCoresMemory": "{{cores}} cores · {{memory}} GB memory class",
+    "cpuCores": "{{cores}} cores",
+    "touchNone": "no touch · {{pointer}} pointer",
+    "touchPoints": "{{points}} touch points · {{pointer}} pointer",
+    "pointerFine": "fine",
+    "pointerCoarse": "coarse",
+    "pointerNone": "no",
+    "version": "{{browser}} {{version}} · {{os}}",
+    "voices": "{{count}} voices installed",
+    "blockerFound": "ad blocker detected",
+    "blockerNone": "no blocker detected",
+    "timezone": "{{zone}} (UTC{{offset}})",
+    "languages": "{{list}}",
+    "privacy": "Do Not Track {{dnt}} · GPC {{gpc}}",
+    "on": "on",
+    "off": "off",
+    "storageQuota": "cookies {{cookies}} · {{quota}} GB quota",
+    "storageNoQuota": "cookies {{cookies}}",
+    "codecs": "{{supported}} of {{tested}} media formats",
+    "math": "tan(-1e300) = {{sample}}",
+    "apis": "{{present}} of {{tested}} features present",
+    "keyboard": "{{layout}} layout",
+    "permissions": "{{granted}} allowed · {{denied}} blocked · {{prompt}} ask",
+    "mediaDevices": "{{cameras}} cameras · {{microphones}} microphones · {{speakers}} speakers",
+    "batteryCharging": "{{level}} % · charging",
+    "batteryDischarging": "{{level}} % · on battery",
+    "network": "{{type}} · {{rtt}} ms · {{downlink}} Mbit/s"
   }
 }

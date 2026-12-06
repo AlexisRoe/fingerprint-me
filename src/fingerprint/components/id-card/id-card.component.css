@@ -1,0 +1,124 @@
+.fpm-id-card {
+  display: flex;
+  gap: var(--fpm-size-7);
+  align-items: stretch;
+  padding: var(--fpm-size-7);
+  border: var(--fpm-border-default);
+  border-radius: var(--fpm-radius-panel);
+  background: var(--fpm-color-surface);
+}
+
+.fpm-id-card__drawing {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: var(--fpm-size-2-5);
+  align-items: center;
+  padding: var(--fpm-size-4-5) var(--fpm-size-5-5);
+  border-radius: var(--fpm-radius-card);
+  background: var(--fpm-color-sky);
+}
+
+.fpm-id-card__drawing-label {
+  color: var(--fpm-color-teal);
+  font-family: var(--fpm-font-family-mono);
+  font-size: var(--fpm-font-size-sm);
+}
+
+.fpm-id-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--fpm-size-4);
+  min-inline-size: 0;
+}
+
+.fpm-id-card__label {
+  margin: 0;
+  color: var(--fpm-color-muted);
+  font-size: var(--fpm-font-size-sm);
+}
+
+.fpm-id-card__id {
+  margin: 0;
+  font-family: var(--fpm-font-family-mono);
+  font-size: var(--fpm-font-size-id);
+  font-weight: var(--fpm-font-weight-semibold);
+  letter-spacing: var(--fpm-letter-spacing-id);
+  overflow-wrap: anywhere;
+}
+
+.fpm-id-card__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--fpm-size-3-5) var(--fpm-size-5);
+  margin: 0;
+}
+
+.fpm-id-card__stats dd {
+  margin: 0;
+}
+
+.fpm-id-card__stat {
+  font-size: var(--fpm-font-size-stat);
+  font-weight: var(--fpm-font-weight-heavy);
+  white-space: nowrap;
+}
+
+.fpm-id-card__value {
+  font-weight: var(--fpm-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.fpm-id-card__value--accent {
+  color: var(--fpm-color-accent-strong);
+}
+
+.fpm-id-card__bar {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--fpm-size-bar);
+  appearance: none;
+  border: 0;
+  border-radius: var(--fpm-radius-bar);
+  background: var(--fpm-color-track);
+}
+
+.fpm-id-card__bar::-webkit-meter-bar {
+  block-size: var(--fpm-size-bar);
+  border: 0;
+  border-radius: var(--fpm-radius-bar);
+  background: var(--fpm-color-track);
+}
+
+.fpm-id-card__bar::-webkit-meter-optimum-value,
+.fpm-id-card__bar::-webkit-meter-suboptimum-value,
+.fpm-id-card__bar::-webkit-meter-even-less-good-value {
+  border-radius: var(--fpm-radius-bar);
+  background: var(--fpm-color-accent);
+}
+
+.fpm-id-card__bar::-moz-meter-bar {
+  border-radius: var(--fpm-radius-bar);
+  background: var(--fpm-color-accent);
+}
+
+.fpm-id-card__note {
+  margin: var(--fpm-size-2) 0 0;
+  color: var(--fpm-color-ink-soft);
+  font-size: var(--fpm-font-size-md);
+}
+
+/* Tablet and phone: the drawing sits above the details. */
+@media (max-width: 1024px) {
+  .fpm-id-card {
+    flex-direction: column;
+  }
+}
+
+/* Phone: tighter padding so the ID fits narrow screens. */
+@media (max-width: 600px) {
+  .fpm-id-card {
+    padding: var(--fpm-size-5);
+  }
+}

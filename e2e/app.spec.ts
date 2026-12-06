@@ -95,7 +95,7 @@ test.describe("on a desktop", () => {
     await page.goto("/");
 
     await expect(page.getByRole("navigation", { name: "Sections" })).toBeVisible();
-    await page.getByRole("button", { name: "ES" }).click();
+    await page.getByRole("button", { name: "ES", exact: true }).click();
 
     await expect(page.getByRole("heading", { level: 1, name: TITLES.es })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
@@ -117,7 +117,7 @@ test("remembers the picked language after a reload", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
 
-  await page.getByRole("button", { name: "DE" }).click();
+  await page.getByRole("button", { name: "DE", exact: true }).click();
   await page.reload();
 
   await expect(page.getByRole("heading", { level: 1, name: TITLES.de })).toBeVisible();
