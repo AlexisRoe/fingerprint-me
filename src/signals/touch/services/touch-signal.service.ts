@@ -47,7 +47,7 @@ export async function collectTouch(
     : matches("(pointer: coarse)")
       ? "coarse"
       : "none";
-  const params = { points, pointer: { token: POINTER_TOKENS[pointer] } };
+  const params = { count: points, pointer: { token: POINTER_TOKENS[pointer] } };
 
   return {
     status: "ok",

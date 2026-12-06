@@ -8,7 +8,7 @@ describe("collectCpu", () => {
     ).resolves.toEqual({
       status: "ok",
       value: { cores: 12, memory: 8 },
-      summary: { key: "cpuCoresMemory", params: { cores: 12, memory: 8 } },
+      summary: { key: "cpuCoresMemory", params: { count: 12, memory: 8 } },
     });
   });
 
@@ -16,14 +16,17 @@ describe("collectCpu", () => {
     await expect(collectCpu({ navigator: { hardwareConcurrency: 8 } })).resolves.toEqual({
       status: "ok",
       value: { cores: 8, memory: null },
-      summary: { key: "cpuCores", params: { cores: 8 } },
+      summary: { key: "cpuCores", params: { count: 8 } },
     });
   });
 
-  it("shows unknown cores as a question mark when only memory is known", async () => {
+  it("shows only the memory class when the core count is unknown", async () => {
     const reading = await collectCpu({ navigator: { deviceMemory: 4 } });
 
-    expect(reading.status === "ok" && reading.summary.params).toEqual({ cores: "?", memory: 4 });
+    expect(reading.status === "ok" && reading.summary).toEqual({
+      key: "cpuMemoryOnly",
+      params: { memory: 4 },
+    });
   });
 
   it.each([

@@ -6,6 +6,18 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-06
+
+### Fixed
+
+- Count texts now use the right singular or plural form in English, German and Spanish, e.g. "1 core" instead of
+  "1 cores", "1 Stimme" instead of "1 Stimmen", "1 núcleo" instead of "1 núcleos". This covers the signal
+  values (cores, touch points, voices, WebGPU features, emoji sizes, cameras, microphones and speakers), the
+  bits, the signal counts and the GPU test's description and timeout message. Spanish also has its form for
+  very large numbers.
+- When a browser reports its memory class but not its core count, the processor card showed the raw text key
+  instead of a value. It now shows the memory class alone.
+
 ## [0.9.0] - 2026-12-06
 
 ### Added
@@ -226,7 +238,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.2...v0.8.0
 [0.7.2]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.1...v0.7.2

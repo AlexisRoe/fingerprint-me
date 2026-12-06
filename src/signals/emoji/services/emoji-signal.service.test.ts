@@ -29,7 +29,7 @@ describe("collectEmoji", () => {
     expect((reading.value as number[][])[0]).toEqual([57.05, 64]);
     expect(reading.summary).toEqual({
       key: "emoji",
-      params: { distinct: 2, count: EMOJI_SAMPLES.length, width: 57.05, height: 64 },
+      params: { count: 2, emojis: EMOJI_SAMPLES.length, width: 57.05, height: 64 },
     });
   });
 

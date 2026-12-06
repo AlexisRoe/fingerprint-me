@@ -19,6 +19,53 @@ describe("formatSummary", () => {
     ).toBe("Do Not Track aus · GPC an");
   });
 
+  it.each([
+    ["en", { key: "cpuCores", params: { count: 1 } }, "1 core"],
+    ["en", { key: "cpuCores", params: { count: 8 } }, "8 cores"],
+    ["de", { key: "cpuCores", params: { count: 1 } }, "1 Kern"],
+    ["es", { key: "cpuCores", params: { count: 1 } }, "1 núcleo"],
+    ["en", { key: "voices", params: { count: 1 } }, "1 voice installed"],
+    ["de", { key: "voices", params: { count: 1 } }, "1 Stimme installiert"],
+    ["es", { key: "voices", params: { count: 0 } }, "0 voces instaladas"],
+    ["es", { key: "voices", params: { count: 1_000_000 } }, "1000000 voces instaladas"],
+    [
+      "en",
+      { key: "touchPoints", params: { count: 1, pointer: { token: "pointerCoarse" } } },
+      "1 touch point · coarse pointer",
+    ],
+    [
+      "en",
+      { key: "emoji", params: { count: 1, emojis: 8, width: 20, height: 20 } },
+      "1 size for 8 emoji · 😀 20 × 20 px",
+    ],
+    [
+      "en",
+      { key: "webgpu", params: { vendor: "apple", architecture: "metal-3", count: 1 } },
+      "apple · metal-3 · 1 feature",
+    ],
+    ["de", { key: "cpuMemoryOnly", params: { memory: 4 } }, "Speicherklasse 4 GB"],
+  ] as const)("picks the plural form of the count (%s: %j)", (language, summary, text) => {
+    expect(formatSummary(summary, createI18n(language).t)).toBe(text);
+  });
+
+  it("picks each parameter's own plural form when a text holds several counts", () => {
+    const summary = {
+      key: "mediaDevices",
+      params: {
+        cameras: { token: "cameraCount", count: 1 },
+        microphones: { token: "microphoneCount", count: 2 },
+        speakers: { token: "speakerCount", count: 0 },
+      },
+    } as const;
+
+    expect(formatSummary(summary, createI18n("en").t)).toBe(
+      "1 camera · 2 microphones · 0 speakers",
+    );
+    expect(formatSummary(summary, createI18n("es").t)).toBe(
+      "1 cámara · 2 micrófonos · 0 altavoces",
+    );
+  });
+
   it("works without parameters", () => {
     const { t } = createI18n("es");
 

@@ -29,7 +29,7 @@ describe("collectWebGpu", () => {
         features: ["shader-f16", "texture-compression-astc"],
         limits: { maxTextureDimension2D: 16384, maxBindGroups: 4, subgroupMaxSize: null },
       },
-      summary: { key: "webgpu", params: { vendor: "apple", architecture: "metal-3", features: 2 } },
+      summary: { key: "webgpu", params: { vendor: "apple", architecture: "metal-3", count: 2 } },
     });
   });
 

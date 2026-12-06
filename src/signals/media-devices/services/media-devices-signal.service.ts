@@ -54,5 +54,16 @@ export async function collectMediaDevices(
     speakers: count("audiooutput"),
   };
 
-  return { status: "ok", value, summary: { key: "mediaDevices", params: value } };
+  return {
+    status: "ok",
+    value,
+    summary: {
+      key: "mediaDevices",
+      params: {
+        cameras: { token: "cameraCount", count: value.cameras },
+        microphones: { token: "microphoneCount", count: value.microphones },
+        speakers: { token: "speakerCount", count: value.speakers },
+      },
+    },
+  };
 }

@@ -26,7 +26,13 @@ export function GpuTimingCard() {
           <p className="fpm-gpu-timing__badge">{t("gpuTiming.badge")}</p>
         </div>
         <p className="fpm-gpu-timing__text">{t("gpuTiming.lead")}</p>
-        <p className="fpm-gpu-timing__text">{t("gpuTiming.how", { ...size })}</p>
+        <p className="fpm-gpu-timing__text">
+          {t("gpuTiming.how", {
+            levels: t("gpuTiming.levels", { count: size.levels }),
+            runs: t("gpuTiming.runs", { count: size.runs }),
+            seconds: t("gpuTiming.seconds", { count: size.seconds }),
+          })}
+        </p>
 
         <div className="fpm-gpu-timing__actions">
           <button
@@ -80,7 +86,7 @@ export function GpuTimingCard() {
             result &&
             result.status !== "ok" && (
               <p className="fpm-gpu-timing__text">
-                {t(`gpuTiming.status.${result.status}`, { seconds: size.seconds })}
+                {t(`gpuTiming.status.${result.status}`, { count: size.seconds })}
               </p>
             )
           )}
