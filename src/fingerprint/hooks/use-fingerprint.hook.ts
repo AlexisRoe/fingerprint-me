@@ -16,6 +16,7 @@ import {
   useFingerprintStoreApi,
 } from "@/fingerprint/store/fingerprint-store.context";
 import type { DrawingStroke, Protection, ReadStatus } from "@/fingerprint/types/fingerprint.types";
+import { createServerInfoLoader } from "@/server-info/clients/info.client";
 import { collectSignals } from "@/signals/services/collect-signals.service";
 import type { SignalDefinition, SignalResult } from "@/signals/types/signal.types";
 import type { BrowserDescription } from "@/signals/version/types/version.types";
@@ -70,7 +71,9 @@ export function useFingerprint(): UseFingerprintReturn {
     let readings: SignalResult[] = [];
     let id: string | null = null;
     try {
-      readings = await collectSignals(state.definitions, SIGNAL_TIMEOUT_MS);
+      readings = await collectSignals(state.definitions, SIGNAL_TIMEOUT_MS, {
+        serverInfo: createServerInfoLoader(),
+      });
       id = await computeFingerprintId(state.definitions, readings);
     } catch {
       // Without Web Crypto (an insecure context) there is no ID; the readings still show.

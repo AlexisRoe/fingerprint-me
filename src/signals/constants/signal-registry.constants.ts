@@ -1,30 +1,160 @@
 import { collectApis } from "@/signals/apis/services/apis-signal.service";
+import { collectAudio } from "@/signals/audio/services/audio-signal.service";
 import { collectBattery } from "@/signals/battery/services/battery-signal.service";
 import { collectBlocker } from "@/signals/blocker/services/blocker-signal.service";
+import { collectCanvas } from "@/signals/canvas/services/canvas-signal.service";
 import { collectCodecs } from "@/signals/codecs/services/codecs-signal.service";
 import { collectCpu } from "@/signals/cpu/services/cpu-signal.service";
+import { collectEmoji } from "@/signals/emoji/services/emoji-signal.service";
+import { collectFonts } from "@/signals/fonts/services/fonts-signal.service";
+import { collectIp } from "@/signals/ip/services/ip-signal.service";
 import { collectKeyboard } from "@/signals/keyboard/services/keyboard-signal.service";
 import { collectLanguages } from "@/signals/languages/services/languages-signal.service";
+import { collectLocation } from "@/signals/location/services/location-signal.service";
 import { collectMath } from "@/signals/math/services/math-signal.service";
 import { collectMediaDevices } from "@/signals/media-devices/services/media-devices-signal.service";
 import { collectNetwork } from "@/signals/network/services/network-signal.service";
 import { collectPermissions } from "@/signals/permissions/services/permissions-signal.service";
 import { collectPrivacy } from "@/signals/privacy/services/privacy-signal.service";
+import { collectRtt } from "@/signals/rtt/services/rtt-signal.service";
 import { collectScreen } from "@/signals/screen/services/screen-signal.service";
 import { collectStorage } from "@/signals/storage/services/storage-signal.service";
 import { collectTimezone } from "@/signals/timezone/services/timezone-signal.service";
+import { collectTls } from "@/signals/tls/services/tls-signal.service";
 import { collectTouch } from "@/signals/touch/services/touch-signal.service";
 import type { SignalDefinition } from "@/signals/types/signal.types";
 import { collectVersion } from "@/signals/version/services/version-signal.service";
 import { collectVoices } from "@/signals/voices/services/voices-signal.service";
+import { collectWebGl } from "@/signals/webgl/services/webgl-signal.service";
+import { collectWebGpu } from "@/signals/webgpu/services/webgpu-signal.service";
+import { collectWebRtc } from "@/signals/webrtc/services/webrtc-signal.service";
 
 /**
  * Every signal the page reads, with its ratings. `identifies` and `stability` follow the prototype's
  * ratings (new signals rated the same way); `entropyBits` are rough figures from the studies cited in
  * `concept/Browser Fingerprinting 2026 – Research & Concept.md`; `partOfId` follows the ✅/⚠️/❌
- * column of `concept/CONCEPT.md`. The order is the default reading order.
+ * column of `concept/CONCEPT.md`; server signals stay out of the ID, which describes the browser,
+ * not the network. The order is the default reading order.
  */
 export const SIGNAL_DEFINITIONS: readonly SignalDefinition[] = [
+  {
+    id: "canvas",
+    category: "graphics",
+    source: "script",
+    identifies: 5,
+    stability: 4,
+    entropyBits: 9,
+    partOfId: true,
+    collect: () => collectCanvas(),
+  },
+  {
+    id: "webgl",
+    category: "graphics",
+    source: "script",
+    identifies: 4,
+    stability: 5,
+    entropyBits: 6,
+    partOfId: true,
+    keywords: "gpu graphics grafik gráfica",
+    runLast: true,
+    collect: () => collectWebGl(),
+  },
+  {
+    id: "webgpu",
+    category: "graphics",
+    source: "script",
+    identifies: 3,
+    stability: 5,
+    entropyBits: 5,
+    partOfId: true,
+    keywords: "gpu",
+    runLast: true,
+    collect: () => collectWebGpu(),
+  },
+  {
+    id: "audio",
+    category: "graphics",
+    source: "script",
+    identifies: 3,
+    stability: 5,
+    entropyBits: 6,
+    partOfId: true,
+    collect: () => collectAudio(),
+  },
+  {
+    id: "emoji",
+    category: "graphics",
+    source: "script",
+    identifies: 2,
+    stability: 4,
+    entropyBits: 2,
+    partOfId: true,
+    collect: () => collectEmoji(),
+  },
+  {
+    id: "fonts",
+    category: "browser",
+    source: "script",
+    identifies: 5,
+    stability: 4,
+    entropyBits: 7,
+    partOfId: true,
+    keywords: "font schrift fuente",
+    collect: () => collectFonts(),
+  },
+  {
+    id: "ip",
+    category: "network",
+    source: "server",
+    identifies: 4,
+    stability: 2,
+    entropyBits: 8,
+    partOfId: false,
+    keywords: "ip vpn",
+    collect: (context) => collectIp(context),
+  },
+  {
+    id: "location",
+    category: "place",
+    source: "server",
+    identifies: 2,
+    stability: 3,
+    entropyBits: 3,
+    partOfId: false,
+    keywords: "location ort ubicación city stadt ciudad",
+    collect: (context) => collectLocation(context),
+  },
+  {
+    id: "tls",
+    category: "network",
+    source: "server",
+    identifies: 2,
+    stability: 4,
+    entropyBits: 2,
+    partOfId: false,
+    collect: (context) => collectTls(context),
+  },
+  {
+    id: "rtt",
+    category: "network",
+    source: "server",
+    identifies: 1,
+    stability: 1,
+    entropyBits: 0,
+    partOfId: false,
+    collect: (context) => collectRtt(context),
+  },
+  {
+    id: "webrtc",
+    category: "network",
+    source: "script",
+    identifies: 2,
+    stability: 2,
+    entropyBits: 1,
+    partOfId: false,
+    keywords: "vpn stun ip",
+    collect: () => collectWebRtc(),
+  },
   {
     id: "screen",
     category: "device",

@@ -12,6 +12,13 @@ describe("SiteFooter", () => {
     );
   });
 
+  it("discloses the STUN request to Cloudflare and the request to its own server", () => {
+    renderWithProviders(<SiteFooter />);
+
+    expect(screen.getByText(/stun\.cloudflare\.com/)).toBeInTheDocument();
+    expect(screen.getByText(/asks its own server once/)).toBeInTheDocument();
+  });
+
   it("is translated", () => {
     renderWithProviders(<SiteFooter />, { language: "de" });
 

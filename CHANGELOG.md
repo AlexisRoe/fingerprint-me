@@ -6,6 +6,25 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-06
+
+### Added
+
+- Graphics signals: canvas drawing (text and shapes, drawn twice to detect noise), WebGL (unmasked GPU,
+  limits, extensions), WebGPU adapter (vendor, architecture, features, limits), audio processing (rendered
+  twice to detect noise), emoji shapes and installed fonts (about 120 candidates). WebGL and WebGPU run last,
+  one at a time.
+- Server signals from the edge worker, fetched once per reading and validated before use: internet address and
+  provider, location from the address, TLS and HTTP version, and round trip to the Cloudflare data centre.
+- WebRTC address via Cloudflare's public STUN server (`stun.cloudflare.com`), including local addresses that
+  the browser does not hide; disclosed in the footer together with the request to the page's own server.
+- Signals now get a per-reading context, so several signals share one server request.
+
+### Fixed
+
+- The emoji signal is measured in a generic font, so the browser ID no longer changes when the page's web font
+  finishes loading after the measurement.
+
 ## [0.4.0] - 2026-12-05
 
 ### Added
@@ -122,7 +141,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.2.0...v0.3.0

@@ -1,11 +1,18 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { collectSignals } from "@/signals/services/collect-signals.service";
-import type { SignalDefinition, SignalReading } from "@/signals/types/signal.types";
+import type { CollectContext, SignalDefinition, SignalReading } from "@/signals/types/signal.types";
+
+/** A run context whose server is unreachable. */
+const CONTEXT: CollectContext = { serverInfo: async () => null };
+
+/** Runs the signals with {@link CONTEXT}. */
+const run = (definitions: SignalDefinition[], timeoutMs: number) =>
+  collectSignals(definitions, timeoutMs, CONTEXT);
 
 /** A minimal definition whose collector is `collect`. */
 function definition(
   id: SignalDefinition["id"],
-  collect: () => Promise<SignalReading>,
+  collect: (context: CollectContext) => Promise<SignalReading>,
   runLast = false,
 ): SignalDefinition {
   return {
@@ -33,7 +40,7 @@ afterEach(() => {
 
 describe("collectSignals", () => {
   it("reads every signal and hashes the successful ones, in definition order", async () => {
-    const results = await collectSignals(
+    const results = await run(
       [
         definition("screen", async () => ok(1)),
         definition("cpu", async () => ({ status: "unsupported" })),
@@ -47,7 +54,7 @@ describe("collectSignals", () => {
   });
 
   it("reports a signal that throws or rejects as failed without stopping the others", async () => {
-    const results = await collectSignals(
+    const results = await run(
       [
         definition("screen", () => {
           throw new Error("boom");
@@ -63,10 +70,7 @@ describe("collectSignals", () => {
 
   it("reports a signal that takes too long as failed", async () => {
     vi.useFakeTimers();
-    const pending = collectSignals(
-      [definition("voices", () => new Promise<SignalReading>(() => {}))],
-      3000,
-    );
+    const pending = run([definition("voices", () => new Promise<SignalReading>(() => {}))], 3000);
 
     await vi.advanceTimersByTimeAsync(3000);
 
@@ -87,7 +91,7 @@ describe("collectSignals", () => {
         runLast,
       );
 
-    const results = await collectSignals(
+    const results = await run(
       [track("webgl", true), track("screen"), track("webgpu", true), track("cpu")],
       1000,
     );
@@ -99,13 +103,29 @@ describe("collectSignals", () => {
   it("keeps the reading but no hash when Web Crypto fails", async () => {
     const digest = vi.spyOn(crypto.subtle, "digest").mockRejectedValue(new Error("insecure"));
 
-    const results = await collectSignals([definition("screen", async () => ok(1))], 1000);
+    const results = await run([definition("screen", async () => ok(1))], 1000);
     digest.mockRestore();
 
     expect(results[0]).toMatchObject({ reading: { status: "ok" }, hash: null });
   });
 
+  it("hands every signal the run's shared context", async () => {
+    const seen: CollectContext[] = [];
+    const remember = (context: CollectContext) => {
+      seen.push(context);
+      return Promise.resolve(ok(1));
+    };
+
+    await collectSignals(
+      [definition("screen", remember), definition("cpu", remember)],
+      1000,
+      CONTEXT,
+    );
+
+    expect(seen).toEqual([CONTEXT, CONTEXT]);
+  });
+
   it("returns nothing for no signals", async () => {
-    await expect(collectSignals([], 1000)).resolves.toEqual([]);
+    await expect(run([], 1000)).resolves.toEqual([]);
   });
 });

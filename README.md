@@ -8,7 +8,9 @@ The interface is available in English (default), German and Spanish and works on
 
 Each signal lives in its own folder under `src/signals/` with a collector that takes the browser globals as a
 parameter (so it can be tested with fakes) and returns `ok`, `unsupported`, `blocked` or `failed`. The browser ID is
-a SHA-256 over the stable signals, computed in the page and never sent anywhere.
+a SHA-256 over the stable signals, computed in the page and never sent anywhere. The page makes two outside
+requests, both disclosed in its footer: one to its own edge worker (`/api/info`) and one WebRTC STUN request to
+Cloudflare's public server (`stun.cloudflare.com`).
 
 Production: https://fingerprint-me.mnrv.cc
 
@@ -60,6 +62,7 @@ src/
   home/       the page sections (hero, how it works, what it means, protection ladder)
   i18n/       translations (locales/*.json), language detection, language switcher
   layout/     header (navigation, language switcher) and footer
+  server-info/ client and validator for GET /api/info (what the edge worker sees), one request per reading
   settings/   persisted visitor preferences (store, schema, hook)
   shared/     cross-domain hooks, constants and utilities
   signals/    signal contract, registry, runner, explorer; one folder per signal (signals/<id>/)
