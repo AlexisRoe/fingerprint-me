@@ -1,0 +1,189 @@
+.fpm-behaviour {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-5);
+  max-inline-size: var(--fpm-size-content-padded);
+  margin: 0 auto;
+  padding: var(--fpm-space-section) var(--fpm-space-gutter);
+}
+
+.fpm-behaviour__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-1-5);
+  max-inline-size: var(--fpm-size-measure);
+}
+
+.fpm-behaviour__title {
+  margin: 0;
+  font-size: var(--fpm-font-size-h2);
+  font-weight: var(--fpm-font-weight-heavy);
+  line-height: var(--fpm-line-height-heading);
+}
+
+.fpm-behaviour__lead,
+.fpm-behaviour__privacy {
+  margin: 0;
+  color: var(--fpm-color-ink-soft);
+}
+
+.fpm-behaviour__panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fpm-size-card-min)), 1fr));
+  gap: var(--fpm-size-3);
+}
+
+.fpm-behaviour__panel,
+.fpm-behaviour__verdict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-2);
+  min-inline-size: 0;
+  padding: var(--fpm-size-4) var(--fpm-size-4-5);
+  border: var(--fpm-border-default);
+  border-radius: var(--fpm-radius-card);
+  background: var(--fpm-color-surface);
+}
+
+.fpm-behaviour__panel-title {
+  margin: 0;
+  font-size: var(--fpm-font-size-title-sm);
+  font-weight: var(--fpm-font-weight-heavy);
+}
+
+.fpm-behaviour__label {
+  margin: 0;
+  font-size: var(--fpm-font-size-sm);
+  font-weight: var(--fpm-font-weight-semibold);
+}
+
+.fpm-behaviour__sentence {
+  margin: 0;
+  font-family: var(--fpm-font-family-mono);
+}
+
+.fpm-behaviour__field {
+  min-block-size: var(--fpm-size-touch);
+  padding: 0 var(--fpm-size-3);
+  border: var(--fpm-border-control);
+  border-radius: var(--fpm-radius-input);
+  background: var(--fpm-color-background);
+  color: var(--fpm-color-ink);
+  font: inherit;
+}
+
+.fpm-behaviour__progress,
+.fpm-behaviour__note {
+  margin: 0;
+  color: var(--fpm-color-ink-soft);
+  font-size: var(--fpm-font-size-sm);
+}
+
+.fpm-behaviour__figures {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--fpm-size-1) var(--fpm-size-3);
+  margin: 0;
+}
+
+.fpm-behaviour__figures dt {
+  font-weight: var(--fpm-font-weight-semibold);
+}
+
+.fpm-behaviour__figures dd {
+  margin: 0;
+  font-family: var(--fpm-font-family-mono);
+}
+
+.fpm-behaviour__alike {
+  margin: 0;
+  font-weight: var(--fpm-font-weight-semibold);
+}
+
+.fpm-behaviour__area {
+  display: grid;
+  place-items: center;
+  block-size: var(--fpm-size-drawing-height);
+  padding: var(--fpm-size-4);
+  border: var(--fpm-border-dashed);
+  border-radius: var(--fpm-radius-panel);
+  background: var(--fpm-color-teal-soft);
+  touch-action: none;
+  user-select: none;
+}
+
+.fpm-behaviour__area-hint {
+  max-inline-size: var(--fpm-size-measure);
+  margin: 0;
+  color: var(--fpm-color-ink-soft);
+  text-align: center;
+}
+
+.fpm-behaviour__verdict-text {
+  margin: 0;
+  font-size: var(--fpm-font-size-title);
+  font-weight: var(--fpm-font-weight-heavy);
+}
+
+.fpm-behaviour__verdict--human .fpm-behaviour__verdict-text {
+  color: var(--fpm-color-check-consistent-fg);
+}
+
+.fpm-behaviour__verdict--automated .fpm-behaviour__verdict-text {
+  color: var(--fpm-color-check-mismatch-fg);
+}
+
+.fpm-behaviour__reasons {
+  margin: 0;
+  padding-inline-start: var(--fpm-size-5);
+}
+
+.fpm-behaviour__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fpm-size-3) var(--fpm-size-5);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fpm-behaviour__include {
+  display: flex;
+  gap: var(--fpm-size-2);
+  align-items: center;
+  min-block-size: var(--fpm-size-touch);
+}
+
+.fpm-behaviour__checkbox {
+  inline-size: var(--fpm-size-5);
+  block-size: var(--fpm-size-5);
+  accent-color: var(--fpm-color-accent);
+}
+
+.fpm-behaviour__button {
+  align-self: flex-start;
+  min-block-size: var(--fpm-size-touch);
+  padding: 0 var(--fpm-size-4);
+  border: var(--fpm-border-width-strong) solid var(--fpm-color-teal);
+  border-radius: var(--fpm-radius-button);
+  background: transparent;
+  color: var(--fpm-color-teal);
+  font: inherit;
+  font-weight: var(--fpm-font-weight-semibold);
+  cursor: pointer;
+}
+
+.fpm-behaviour__button:disabled {
+  cursor: not-allowed;
+  opacity: var(--fpm-opacity-disabled);
+}
+
+.fpm-behaviour__field:focus-visible,
+.fpm-behaviour__button:focus-visible,
+.fpm-behaviour__checkbox:focus-visible {
+  outline: var(--fpm-focus-ring);
+  outline-offset: var(--fpm-focus-offset);
+}
+
+.fpm-behaviour__button:hover:not(:disabled) {
+  background: var(--fpm-color-teal-soft);
+}

@@ -40,10 +40,27 @@ const INPUT: ReportInput = {
     { id: "automation", outcome: "unknown", message: "notEnoughData" },
   ],
   server: INFO_GERMAN_HOME_LINE,
+  behaviour: null,
   now: new Date("2026-12-06T12:00:00Z"),
 };
 
 describe("buildReport", () => {
+  it("leaves the behaviour demo out unless the visitor opted in", () => {
+    expect(buildReport(INPUT)).not.toHaveProperty("behaviour");
+  });
+
+  it("includes the behaviour demo's numbers when the visitor opted in", () => {
+    const behaviour = {
+      typing: { keys: 12, dwell: { median: 98, spread: 12 }, flight: { median: 130, spread: 30 } },
+      previousTyping: null,
+      attemptsAlike: null,
+      pointer: null,
+      likelihood: { verdict: "human" as const, reasons: ["variedTyping" as const] },
+    };
+
+    expect(buildReport({ ...INPUT, behaviour }).behaviour).toEqual(behaviour);
+  });
+
   it("contains the ID, every signal, every check and what the server saw", () => {
     expect(buildReport(INPUT)).toEqual({
       generator: "fingerprint-me",

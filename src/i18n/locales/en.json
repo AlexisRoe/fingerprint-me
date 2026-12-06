@@ -480,6 +480,50 @@
       "Tor and Mullvad Browser switch WebGPU off."
     ]
   },
+  "behaviour": {
+    "title": "How you type and move",
+    "lead": "Fingerprinting can also measure the person, not just the device. How long you hold keys, the gaps between them and how you move a mouse or finger form a rhythm. Bot detection uses it to tell people from scripts, and research uses it to recognise people.",
+    "privacy": "Try it: only the timing of your keys is measured, never which keys you press. Nothing is sent or stored, and nothing is measured until you type or move in the boxes below.",
+    "typingTitle": "Your typing rhythm",
+    "sentenceLabel": "Type this sentence",
+    "sentence": "The quick brown fox jumps over the lazy dog.",
+    "fieldLabel": "Your typing",
+    "keys": "{{keys}} of {{needed}} keystrokes measured",
+    "dwell": "Keys held",
+    "flight": "Gap between keys",
+    "duration": "{{median}} ms (varies by {{spread}} ms)",
+    "again": "Type it again",
+    "alike": "Your two attempts are {{percent}} % alike: similar, but never identical.",
+    "pointerTitle": "Your pointer",
+    "area": "Move your mouse, pen or finger across this area, in a few loops and lines.",
+    "samples": "{{samples}} of {{needed}} positions measured",
+    "speed": "Speed",
+    "speedValue": "{{speed}} px per second (varies by {{variation}} %)",
+    "speedNone": "no movement over time",
+    "straight": "Straightness of your strokes",
+    "straightValue": "{{percent}} %",
+    "straightNone": "no stroke long enough",
+    "instant": "Jumps without time passing",
+    "instantValue": "{{percent}} % of steps",
+    "verdictTitle": "Person or script?",
+    "verdicts": {
+      "human": "Looks like a person",
+      "automated": "Looks automated",
+      "unsure": "Keep typing and moving to get a verdict"
+    },
+    "reasons": {
+      "instantKeys": "Keys are pressed and released in the same instant, as scripts do.",
+      "regularTyping": "The gaps between keys are almost exactly the same: a fixed delay.",
+      "instantMoves": "The pointer jumps without any time passing.",
+      "straightStrokes": "The strokes are ruler-straight.",
+      "constantSpeed": "The pointer moves at a machine-constant speed.",
+      "variedTyping": "Your key holds and gaps vary, as people's do.",
+      "curvedStrokes": "Your strokes curve, as hands do."
+    },
+    "heuristic": "A simple heuristic for this demo, not proof. Real bot detection combines many more signals.",
+    "include": "Include in my copied report",
+    "clear": "Forget my input"
+  },
   "values": {
     "screen": "{{width}} × {{height}} at {{ratio}}×, {{depth}}-bit colour",
     "cpuCoresMemory": "{{cores}} cores · {{memory}} GB memory class",

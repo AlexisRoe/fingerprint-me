@@ -6,6 +6,26 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-06
+
+### Added
+
+- Behaviour demo "How you type and move", below the signals.
+  - **Typing:** the visitor types a sentence and sees their rhythm: how long keys are held and the gaps between
+    them. A second attempt is compared with the first: similar, but never identical.
+  - **Pointer:** moving a mouse, pen or finger across an area shows its speed, how straight the strokes are and
+    jumps without time passing.
+  - **Person or script:** an explained guess from instant keys, a fixed delay between keys, ruler-straight
+    strokes, timeless jumps or machine-constant speed. Playwright's own typing and mouse moves are spotted as
+    automated.
+- **Privacy of the demo:**
+  - It listens only on its own field and area; nothing is measured before the visitor types or moves there.
+  - It keeps key timings but never which keys, so the typed text is never read.
+  - Nothing is sent or stored. "Forget my input" clears everything.
+  - The result enters the copied report only when the visitor ticks "Include in my copied report" (off by
+    default), and only as derived numbers.
+- Texts in English, German and Spanish, each with a sentence to type in its language.
+
 ## [0.8.0] - 2026-12-06
 
 ### Added
@@ -206,7 +226,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.2...v0.8.0
 [0.7.2]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.0...v0.7.1

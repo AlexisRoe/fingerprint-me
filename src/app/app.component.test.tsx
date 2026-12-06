@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "@/app/app.component";
+import { createBehaviourStore } from "@/behaviour/store/behaviour.store";
 import { createFingerprintStore } from "@/fingerprint/store/fingerprint.store";
 import { resolveLanguage } from "@/i18n/services/language-detection.service";
 import { createI18n } from "@/i18n/utils/create-i18n.utils";
@@ -19,6 +20,7 @@ function loadPage(browserLanguages: readonly string[] = ["en-US"]) {
     <App
       settingsStore={settingsStore}
       fingerprintStore={createFingerprintStore([])}
+      behaviourStore={createBehaviourStore()}
       i18n={createI18n(language)}
     />,
   );

@@ -7,6 +7,7 @@ export const SECTION_IDS = {
   how: "how",
   signals: "signals",
   gpuTiming: "gpu-timing",
+  behaviour: "behaviour",
   checks: "checks",
   meaning: "meaning",
   protect: "protect",

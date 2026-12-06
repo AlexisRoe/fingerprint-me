@@ -486,6 +486,50 @@
       "Tor y Mullvad Browser desactivan WebGPU."
     ]
   },
+  "behaviour": {
+    "title": "Cómo escribes y te mueves",
+    "lead": "El fingerprinting también puede medir a la persona, no solo el dispositivo. Cuánto tiempo mantienes las teclas, las pausas entre ellas y cómo mueves el ratón o el dedo forman un ritmo. La detección de bots lo usa para distinguir personas de scripts, y la investigación, para reconocer a personas.",
+    "privacy": "Pruébalo: solo se mide el ritmo de tus teclas, nunca qué teclas pulsas. No se envía ni se guarda nada, y no se mide nada hasta que escribes o te mueves en los recuadros de abajo.",
+    "typingTitle": "Tu ritmo al escribir",
+    "sentenceLabel": "Escribe esta frase",
+    "sentence": "El veloz murciélago hindú comía feliz cardillo y kiwi.",
+    "fieldLabel": "Lo que escribes",
+    "keys": "{{keys}} de {{needed}} pulsaciones medidas",
+    "dwell": "Teclas mantenidas",
+    "flight": "Pausa entre teclas",
+    "duration": "{{median}} ms (varía {{spread}} ms)",
+    "again": "Escribirla otra vez",
+    "alike": "Tus dos intentos se parecen en un {{percent}} %: parecidos, pero nunca idénticos.",
+    "pointerTitle": "Tu puntero",
+    "area": "Mueve el ratón, el lápiz o el dedo por esta zona, con algunas curvas y líneas.",
+    "samples": "{{samples}} de {{needed}} posiciones medidas",
+    "speed": "Velocidad",
+    "speedValue": "{{speed}} px por segundo (varía un {{variation}} %)",
+    "speedNone": "sin movimiento en el tiempo",
+    "straight": "Rectitud de tus trazos",
+    "straightValue": "{{percent}} %",
+    "straightNone": "ningún trazo suficientemente largo",
+    "instant": "Saltos sin que pase el tiempo",
+    "instantValue": "{{percent}} % de los pasos",
+    "verdictTitle": "¿Persona o script?",
+    "verdicts": {
+      "human": "Parece una persona",
+      "automated": "Parece automatizado",
+      "unsure": "Sigue escribiendo y moviéndote para obtener un veredicto"
+    },
+    "reasons": {
+      "instantKeys": "Las teclas se pulsan y se sueltan en el mismo instante, como hacen los scripts.",
+      "regularTyping": "Las pausas entre teclas son casi exactamente iguales: un retardo fijo.",
+      "instantMoves": "El puntero salta sin que pase el tiempo.",
+      "straightStrokes": "Los trazos son rectos como una regla.",
+      "constantSpeed": "El puntero se mueve a una velocidad constante de máquina.",
+      "variedTyping": "Tus pulsaciones y pausas varían, como las de una persona.",
+      "curvedStrokes": "Tus trazos se curvan, como los de una mano."
+    },
+    "heuristic": "Una regla sencilla para esta demo, no una prueba. La detección real de bots combina muchas más señales.",
+    "include": "Incluir en mi informe copiado",
+    "clear": "Olvidar lo que he introducido"
+  },
   "values": {
     "screen": "{{width}} × {{height}} a {{ratio}}×, color de {{depth}} bits",
     "cpuCoresMemory": "{{cores}} núcleos · clase de memoria {{memory}} GB",
