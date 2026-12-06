@@ -4,6 +4,14 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [react()],
+  // Fixed build details, so tests of the footer's build line are deterministic.
+  define: {
+    __BUILD_INFO__: JSON.stringify({
+      version: "0.0.0-test",
+      commit: "0000000",
+      builtAt: "2026-01-01T00:00:00.000Z",
+    }),
+  },
   resolve: {
     alias: {
       "@edge": fileURLToPath(new URL("./edge", import.meta.url)),

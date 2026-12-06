@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { readGitCommit, resolveBuildInfo } from "./scripts/build/build-info.ts";
 import { createEdgeProxyErrorHandler } from "./scripts/dev/edge-proxy.ts";
 import { CONTENT_SECURITY_POLICY_DIRECTIVES } from "./src/app/config/deployment.config.ts";
 
@@ -28,7 +30,16 @@ function contentSecurityPolicy(): Plugin {
  */
 const EDGE_DEV_ORIGIN = "http://localhost:8787";
 
+/** Which build this is (version, commit, time), shown in the footer; see `scripts/build/build-info.ts`. */
+const BUILD_INFO = resolveBuildInfo({
+  environment: process.env,
+  packageJson: readFileSync(new URL("./package.json", import.meta.url), "utf8"),
+  now: new Date(),
+  readGitCommit,
+});
+
 export default defineConfig({
+  define: { __BUILD_INFO__: JSON.stringify(BUILD_INFO) },
   server: {
     proxy: {
       "/api": {

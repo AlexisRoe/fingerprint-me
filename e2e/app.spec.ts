@@ -1,4 +1,12 @@
+import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
+
+/** The version in `package.json`, which the served build must show. */
+const PACKAGE_VERSION = (
+  JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
+    version: string;
+  }
+).version;
 
 /** The main heading in each language. */
 const TITLES = {
@@ -40,6 +48,20 @@ test("loads under the production Content Security Policy without errors", async 
   expect(csp).toContain("require-trusted-types-for 'script'");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(errors).toEqual([]);
+});
+
+test("shows which build is served: build date, commit and version, centred in the footer", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const build = page.getByRole("contentinfo").getByText(/^Built /);
+  await expect(build).toHaveText(
+    new RegExp(
+      `^Built \\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} UTC \\([0-9a-f]{7}\\) · v${PACKAGE_VERSION.replaceAll(".", "\\.")}$`,
+    ),
+  );
+  await expect(build).toHaveCSS("text-align", "center");
 });
 
 test("serves both fonts from its own origin under the CSP", async ({ page }) => {

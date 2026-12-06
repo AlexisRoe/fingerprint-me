@@ -111,7 +111,8 @@ src/
 edge/         the Cloudflare Worker: GET /api/info (what the server sees) with reverse DNS, and the CSS probe
               (stylesheet, hits, result) with its memory-only Durable Object
 e2e/          Playwright tests
-scripts/      development tooling: `npm run dev` (both servers) and the dev proxy's error answer
+scripts/      development tooling: `npm run dev` (both servers), the dev proxy's error answer and the build
+              details shown in the footer (version, commit, build time)
 ```
 
 ## Translations

@@ -28,6 +28,15 @@
   font-weight: var(--fpm-font-weight-semibold);
 }
 
+/* Which build is served: small, centred under everything else. */
+.fpm-site-footer__build {
+  max-inline-size: var(--fpm-size-content);
+  margin: var(--fpm-size-6) auto 0;
+  font-family: var(--fpm-font-family-mono);
+  font-size: var(--fpm-font-size-xs);
+  text-align: center;
+}
+
 /* Tablet and phone: actions above the notes. */
 @media (max-width: 1024px) {
   .fpm-site-footer__inner {

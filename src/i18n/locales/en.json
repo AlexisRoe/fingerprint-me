@@ -102,7 +102,8 @@
   "footer": {
     "note": "Nothing about you is stored: no database, no logs, no cookies. Based on public research by Mozilla, Apple, Brave, CISPA and UC San Diego.",
     "requests": "To test the WebRTC address, your browser asks Cloudflare's public STUN server (stun.cloudflare.com) which address it sees, and this page asks its own server once. Neither answer is stored.",
-    "cssProbe": "The two “CSS only” signals load a style sheet from this page's own server; your browser's styling alone decides which tiny images it then requests. The server keeps the answers in memory for at most two minutes and forgets them once read."
+    "cssProbe": "The two “CSS only” signals load a style sheet from this page's own server; your browser's styling alone decides which tiny images it then requests. The server keeps the answers in memory for at most two minutes and forgets them once read.",
+    "build": "Built {{date}} ({{commit}}) · v{{version}}"
   },
   "loading": {
     "reading": "Reading your browser…"

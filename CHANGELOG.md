@@ -6,7 +6,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
-## [0.16.1] - 2026-12-06
+## [0.17.0] - 2026-12-06
+
+### Added
+
+- **Build line in the footer:** centred at the bottom of the page, "Built 2026-12-06 20:31 UTC (510f390) ·
+  v0.17.0" shows when the served build was made (UTC), from which commit, and its version, so you can check
+  what is actually deployed. The commit comes from Cloudflare Workers Builds, GitHub Actions or the local git
+  checkout; anything invalid shows as `unknown`.
 
 ### Security
 
@@ -375,8 +382,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.16.1...HEAD
-[0.16.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.16.0...v0.16.1
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.17.0...HEAD
+[0.17.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.13.0...v0.14.0
