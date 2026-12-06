@@ -6,11 +6,14 @@ import { Meaning } from "@/home/components/meaning/meaning.component";
 import { ProtectLadder } from "@/home/components/protect-ladder/protect-ladder.component";
 import { SignalExplorer } from "@/signals/components/signal-explorer/signal-explorer.component";
 import { GpuTimingCard } from "@/signals/webgpu-timing/components/gpu-timing-card/gpu-timing-card.component";
+import { FurtherReading } from "@/technical/components/further-reading/further-reading.component";
+import { UnderTheHood } from "@/technical/components/under-the-hood/under-the-hood.component";
 
 /**
  * The start screen and only page: what a browser reveals, how this page works, every signal in
  * detail, the opt-in GPU timing test and behaviour demo, whether the browser's story is consistent, what fingerprinting
- * means for the visitor, and how to avoid it, as one scrolling page of sections.
+ * means for the visitor, how to avoid it, how the page works under the hood, and further reading, as one
+ * scrolling page of sections.
  */
 export function HomeView() {
   return (
@@ -23,6 +26,8 @@ export function HomeView() {
       <CheckList />
       <Meaning />
       <ProtectLadder />
+      <UnderTheHood />
+      <FurtherReading />
     </>
   );
 }

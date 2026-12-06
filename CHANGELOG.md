@@ -6,6 +6,40 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-06
+
+### Added
+
+- **Technical details on every signal card (#20):** an opened card explains how the signal is read (the exact
+  browser APIs or protocols), what its raw value contains, and links at least one official specification (W3C,
+  WHATWG, IETF RFCs, Ecma, Khronos, Unicode, IANA). A test fails if a signal has no reference or one points
+  anywhere but a standards body over `https:`.
+- **"All data received" on every signal card (#20):** a button reveals the complete raw value of a reading, for
+  example every detected font, as a numbered list, key/value rows or a single text, with its item count, its
+  SHA-256 and whether it counts towards the browser ID or is randomised by the browser. Readings that failed
+  say that no data was received. Values are shown as plain text only.
+- **"Under the hood" section (#20):** how the page works technically: reading pipeline, hashing and the browser
+  ID, entropy, the edge worker, reverse DNS, the CSS-only probe, the consistency checks and the security model.
+  Reachable from the header navigation.
+- **"Further reading" section (#20):** the last section of the page lists 14 studies, standards and guides (EFF,
+  UC San Diego, Inria, IEEE S&P, NDSS, W3C, Google Chrome, Mozilla, WebKit, Tor Project), each with publisher,
+  description and the day the link was added, in the visitor's language.
+- The footer's build hash now links to its commit on GitHub.
+
+### Changed
+
+- **Simpler footer:** the report buttons are centred, and the build line is always the last line of the page,
+  inside the orange band, 1rem above the bottom edge and well apart from the buttons.
+- The ID card no longer shows the "drawn from your ID" caption under the drawing (screen readers still get it
+  as the drawing's name).
+
+### Removed
+
+- The three notes in the footer (nothing stored, the STUN and server requests, the CSS probe's memory). The
+  same facts are explained in "Under the hood" and in the WebRTC signal's technical details.
+
+All new texts are available in English, German and Spanish.
+
 ## [0.17.0] - 2026-12-06
 
 ### Added
@@ -382,7 +416,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.14.0...v0.15.0

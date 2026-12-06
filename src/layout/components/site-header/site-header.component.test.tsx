@@ -40,6 +40,7 @@ describe("SiteHeader", () => {
       ["What it means", "#meaning"],
       ["Protect yourself", "#protect"],
       ["How this works", "#how"],
+      ["Under the hood", "#technical"],
     ]);
   });
 

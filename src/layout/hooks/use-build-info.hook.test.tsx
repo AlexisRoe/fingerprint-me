@@ -10,6 +10,7 @@ describe("useBuildInfo", () => {
     expect(result.current).toEqual({
       version: "0.0.0-test",
       commit: "0000000",
+      commitUrl: "https://github.com/AlexisRoe/fingerprint-me/commit/0000000",
       builtAt: "2026-01-01 00:00 UTC",
     });
   });

@@ -24,12 +24,6 @@
   color: var(--fpm-color-on-dark);
 }
 
-.fpm-id-card__drawing-label {
-  color: var(--fpm-color-on-dark-muted);
-  font-family: var(--fpm-font-family-mono);
-  font-size: var(--fpm-font-size-2xs);
-}
-
 .fpm-id-card__body {
   display: grid;
   grid-column: 1 / -1;

@@ -1,9 +1,11 @@
+import type { RawValueView } from "@/signals/types/raw-value.types";
 import type {
   SignalCategory,
   SignalId,
   SignalSource,
   Strength,
 } from "@/signals/types/signal.types";
+import type { SpecReference } from "@/signals/types/signal-reference.types";
 
 /** Category filter: one category or all. */
 export type CategoryFilter = SignalCategory | "all";
@@ -87,4 +89,20 @@ export interface SignalCardModel {
   block: string[];
   /** Whether the card's details are open. */
   open: boolean;
+  /** How the signal is read, in technical terms (APIs, protocols). */
+  technicalHow: string;
+  /** What the raw value consists of. */
+  technicalValue: string;
+  /** Official specifications behind the signal; at least one. */
+  references: readonly SpecReference[];
+  /** The complete raw value of an `ok` reading, ready to show; `null` while reading or when not read. */
+  rawValue: RawValueView | null;
+  /** SHA-256 (hex) of the raw value, as hashed for the ID; `null` without an `ok` reading. */
+  hash: string | null;
+  /** Whether the signal counts towards the browser ID (stable and not randomised). */
+  partOfId: boolean;
+  /** Whether the browser visibly randomises this reading, which keeps it out of the ID. */
+  randomised: boolean;
+  /** Whether the "All data received" panel is open. */
+  showAllData: boolean;
 }
