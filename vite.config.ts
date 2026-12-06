@@ -1,6 +1,7 @@
 import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { createEdgeProxyErrorHandler } from "./scripts/dev/edge-proxy.ts";
 import { CONTENT_SECURITY_POLICY_DIRECTIVES } from "./src/app/config/deployment.config.ts";
 
 /** Content Security Policy of the production build; see `src/app/config/deployment.config.ts`. */
@@ -21,12 +22,22 @@ function contentSecurityPolicy(): Plugin {
   };
 }
 
-/** Where `npm run dev:edge` serves the worker locally; the dev server forwards `/api` to it. */
+/**
+ * Where `npm run dev:edge` serves the worker locally; the dev server forwards `/api` to it. Without
+ * the worker, `/api` answers a clean 503 and the terminal says how to start it.
+ */
 const EDGE_DEV_ORIGIN = "http://localhost:8787";
 
 export default defineConfig({
   server: {
-    proxy: { "/api": EDGE_DEV_ORIGIN },
+    proxy: {
+      "/api": {
+        target: EDGE_DEV_ORIGIN,
+        configure: (proxy) => {
+          proxy.on("error", createEdgeProxyErrorHandler());
+        },
+      },
+    },
   },
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
