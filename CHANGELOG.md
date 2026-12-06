@@ -6,6 +6,20 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-06
+
+### Added
+
+- Consistency checks section: nine comparisons of what the browser says with what the connection shows
+  (WebRTC vs. server address, clock vs. address time zone, data-centre network, `Accept-Language` vs.
+  `navigator.languages`, `User-Agent` header vs. script, client hints vs. user agent, remote control
+  (`navigator.webdriver`), address country vs. languages, storage space of private windows), each consistent,
+  mismatch, hint or not checked, with what it found and why it matters.
+- "Copy my report": the whole reading (ID, every signal with value and hash, every check, what the server saw)
+  as JSON, written to the visitor's own clipboard on click only, never sent anywhere.
+- "Read again" in the footer, with a toast saying whether the ID stayed the same.
+- The browser version signal records `navigator.webdriver`.
+
 ## [0.6.0] - 2026-12-06
 
 ### Added
@@ -157,7 +171,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.1...v0.4.0

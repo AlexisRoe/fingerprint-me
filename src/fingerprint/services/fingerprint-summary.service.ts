@@ -1,14 +1,9 @@
 import { idComponents } from "@/fingerprint/services/fingerprint-id.service";
 import type { Protection } from "@/fingerprint/types/fingerprint.types";
 import type { SignalDefinition, SignalResult } from "@/signals/types/signal.types";
+import { readingValue } from "@/signals/utils/reading-value.utils";
 import { describeBrowser } from "@/signals/version/services/describe-browser.service";
 import type { BrowserDescription, VersionValue } from "@/signals/version/types/version.types";
-
-/** The `ok` value of one signal, or `undefined`. */
-function readingValue(results: readonly SignalResult[], id: SignalResult["id"]): unknown {
-  const reading = results.find((result) => result.id === id)?.reading;
-  return reading?.status === "ok" ? reading.value : undefined;
-}
 
 /**
  * Rough identifying information of the browser in bits: the sum of the entropy of every signal that

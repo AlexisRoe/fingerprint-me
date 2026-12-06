@@ -1,0 +1,96 @@
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createFingerprintStore } from "@/fingerprint/store/fingerprint.store";
+import { type ReportClipboard, useReport } from "@/report/hooks/use-report.hook";
+import type { SignalDefinition } from "@/signals/types/signal.types";
+import { createTestProviders } from "@/test/render.utils";
+
+const CPU: SignalDefinition = {
+  id: "cpu",
+  category: "device",
+  source: "script",
+  identifies: 1,
+  stability: 1,
+  entropyBits: 2,
+  partOfId: true,
+  collect: async () => ({ status: "ok", value: 8, summary: { key: "cpuCores" } }),
+};
+
+/** Renders the hook over a store reading the CPU signal. */
+function renderReport(clipboard?: ReportClipboard) {
+  const fingerprintStore = createFingerprintStore([CPU]);
+  const { wrapper } = createTestProviders({ fingerprintStore });
+  return { ...renderHook(() => useReport(clipboard), { wrapper }), fingerprintStore };
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("useReport", () => {
+  it("copies the reading as JSON to the clipboard, with the ID and every check", async () => {
+    const writeText = vi.fn(async (_text: string) => {});
+    const { result, fingerprintStore } = renderReport({ writeText });
+    await waitFor(() => expect(result.current.busy).toBe(false));
+
+    let copied: boolean | undefined;
+    await act(async () => {
+      copied = await result.current.copyReport();
+    });
+
+    expect(copied).toBe(true);
+    const report = JSON.parse(writeText.mock.calls[0]?.[0] ?? "{}");
+    expect(report).toMatchObject({
+      generator: "fingerprint-me",
+      browserId: fingerprintStore.getState().fingerprintId,
+      identifyingBits: 2,
+      signals: [{ id: "cpu", status: "ok", value: 8, partOfId: true }],
+      server: null,
+    });
+    expect(report.checks).toHaveLength(9);
+  });
+
+  it("reports failure when the browser refuses the clipboard", async () => {
+    const writeText = vi.fn(async () =>
+      Promise.reject(new DOMException("denied", "NotAllowedError")),
+    );
+    const { result } = renderReport({ writeText });
+    await waitFor(() => expect(result.current.busy).toBe(false));
+
+    await expect(result.current.copyReport()).resolves.toBe(false);
+  });
+
+  it("reports failure when the browser has no clipboard", async () => {
+    vi.stubGlobal("navigator", { ...navigator, clipboard: undefined });
+    const { result } = renderReport();
+    await waitFor(() => expect(result.current.busy).toBe(false));
+
+    await expect(result.current.copyReport()).resolves.toBe(false);
+  });
+
+  it("is busy while reading and reads again on request", async () => {
+    const { result } = renderReport({ writeText: async () => {} });
+    expect(result.current.busy).toBe(true);
+    await waitFor(() => expect(result.current.busy).toBe(false));
+
+    let outcome: string | undefined;
+    await act(async () => {
+      outcome = await result.current.readAgain();
+    });
+
+    expect(outcome).toBe("same");
+  });
+
+  it("never sends the report anywhere", async () => {
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+    const { result } = renderReport({ writeText: async () => {} });
+    await waitFor(() => expect(result.current.busy).toBe(false));
+
+    await act(async () => {
+      await result.current.copyReport();
+    });
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+});

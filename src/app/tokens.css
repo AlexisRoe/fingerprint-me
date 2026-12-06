@@ -121,6 +121,16 @@
   --fpm-color-source-server-bg: #fbe3ef;
   --fpm-color-source-server-fg: #8c0c50;
 
+  /* Consistency check outcomes: badge background, badge text */
+  --fpm-color-check-consistent-bg: var(--fpm-color-teal-soft);
+  --fpm-color-check-consistent-fg: var(--fpm-color-teal);
+  --fpm-color-check-mismatch-bg: var(--fpm-color-source-server-bg);
+  --fpm-color-check-mismatch-fg: var(--fpm-color-accent-strong);
+  --fpm-color-check-info-bg: var(--fpm-color-source-css-bg);
+  --fpm-color-check-info-fg: var(--fpm-color-source-css-fg);
+  --fpm-color-check-unknown-bg: var(--fpm-color-track);
+  --fpm-color-check-unknown-fg: var(--fpm-color-muted);
+
   /* Borders and radii */
   --fpm-border-width: 1px;
   --fpm-border-width-strong: 1.5px;
@@ -145,6 +155,8 @@
   --fpm-focus-ring: var(--fpm-border-width-focus) solid var(--fpm-color-accent);
   --fpm-focus-offset: 2px;
   --fpm-z-menu: 10;
+  --fpm-z-toast: 20;
+  --fpm-opacity-disabled: 0.6;
 }
 
 *,

@@ -38,6 +38,11 @@ export interface VersionValue {
   uaPlatform: string | null;
   /** High-entropy hints, or `null` when unavailable or refused. */
   highEntropy: HighEntropyHints | null;
+  /**
+   * `navigator.webdriver`: `true` when the browser says it is remote-controlled (automation, bots),
+   * `null` when the browser does not report it.
+   */
+  webdriver: boolean | null;
 }
 
 /** A browser described for people, e.g. Chrome 143.0.7499.40 on macOS 15.2. */

@@ -12,6 +12,7 @@ describe("collectVersion", () => {
         userAgent: CHROME_UA,
         platform: "MacIntel",
         vendor: "Google Inc.",
+        webdriver: false,
         userAgentData: {
           brands: [{ brand: "Google Chrome", version: "143" }],
           mobile: false,
@@ -43,7 +44,14 @@ describe("collectVersion", () => {
       mobile: false,
       uaPlatform: "macOS",
       highEntropy: { architecture: "arm", bitness: "64" },
+      webdriver: false,
     });
+  });
+
+  it("reports a remote-controlled browser (navigator.webdriver)", async () => {
+    const reading = await collectVersion({ navigator: { userAgent: CHROME_UA, webdriver: true } });
+
+    expect(reading).toMatchObject({ value: { webdriver: true } });
   });
 
   it("works from the user agent alone in Firefox and Safari", async () => {

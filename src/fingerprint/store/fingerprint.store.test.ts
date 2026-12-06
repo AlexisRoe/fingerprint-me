@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createFingerprintStore } from "@/fingerprint/store/fingerprint.store";
+import { INFO_GERMAN_HOME_LINE } from "@/server-info/fixtures/info.fixtures";
 
 describe("createFingerprintStore", () => {
   it("starts idle and empty", () => {
@@ -21,12 +22,15 @@ describe("createFingerprintStore", () => {
     store.getState().startReading();
     const results = [{ id: "cpu" as const, reading: { status: "blocked" as const }, hash: null }];
 
-    store.getState().finishReading(results, "a3f91c07e2b4");
+    store
+      .getState()
+      .finishReading({ results, fingerprintId: "a3f91c07e2b4", serverInfo: INFO_GERMAN_HOME_LINE });
 
     expect(store.getState()).toMatchObject({
       status: "done",
       results,
       fingerprintId: "a3f91c07e2b4",
+      serverInfo: INFO_GERMAN_HOME_LINE,
     });
     expect(store.getState().startReading()).toBe(true);
   });
@@ -34,7 +38,9 @@ describe("createFingerprintStore", () => {
   it("never writes to storage", () => {
     const store = createFingerprintStore([]);
     store.getState().startReading();
-    store.getState().finishReading([], "a3f91c07e2b4");
+    store
+      .getState()
+      .finishReading({ results: [], fingerprintId: "a3f91c07e2b4", serverInfo: null });
 
     expect(localStorage.length).toBe(0);
     expect(sessionStorage.length).toBe(0);
