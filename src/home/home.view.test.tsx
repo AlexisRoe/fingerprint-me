@@ -18,13 +18,24 @@ describe("HomeView", () => {
       "Does your browser tell a consistent story?",
       "What fingerprinting means for you",
       "Ways to avoid it, from extreme to light",
+      "Under the hood",
+      "Further reading",
     ]);
   });
 
   it("has a target for every navigation and in-page link", () => {
     const { container } = renderWithProviders(<HomeView />);
 
-    for (const id of ["fingerprint", "how", "signals", "checks", "meaning", "protect"]) {
+    for (const id of [
+      "fingerprint",
+      "how",
+      "signals",
+      "checks",
+      "meaning",
+      "protect",
+      "technical",
+      "further-reading",
+    ]) {
       expect(container.querySelector(`#${id}`), id).not.toBeNull();
     }
   });

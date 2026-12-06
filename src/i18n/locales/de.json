@@ -14,7 +14,8 @@
     "signals": "Signale",
     "meaning": "Was es bedeutet",
     "protect": "Schutz",
-    "how": "So funktioniert es"
+    "how": "So funktioniert es",
+    "technical": "Unter der Haube"
   },
   "hero": {
     "title": "Das verrät dein Browser jeder Website, die du besuchst",
@@ -103,7 +104,8 @@
     "note": "Nichts über dich wird gespeichert: keine Datenbank, keine Logs, keine Cookies. Grundlage ist öffentliche Forschung von Mozilla, Apple, Brave, CISPA und UC San Diego.",
     "requests": "Für die WebRTC-Adresse fragt dein Browser den öffentlichen STUN-Server von Cloudflare (stun.cloudflare.com), welche Adresse er sieht, und diese Seite fragt einmal ihren eigenen Server. Keine Antwort wird gespeichert.",
     "cssProbe": "Die zwei „Nur CSS“-Signale laden ein Stylesheet vom eigenen Server dieser Seite; allein die Darstellung deines Browsers entscheidet, welche winzigen Bilder er dann anfordert. Der Server hält die Antworten höchstens zwei Minuten im Speicher und vergisst sie, sobald sie gelesen wurden.",
-    "build": "Gebaut am {{date}} ({{commit}}) · v{{version}}"
+    "builtAt": "Gebaut am {{date}}",
+    "version": "v{{version}}"
   },
   "loading": {
     "reading": "Dein Browser wird gelesen…"
@@ -173,6 +175,20 @@
       "blocked": "blockiert",
       "failed": "konnte nicht gelesen werden"
     },
+    "technical": "Technische Details",
+    "technicalHow": "Wie es gelesen wird",
+    "technicalValue": "Was der Wert enthält",
+    "specs": "Spezifikationen",
+    "allData": "Alle empfangenen Daten",
+    "noData": "Für dieses Signal wurden keine Daten empfangen.",
+    "itemCount_one": "{{count}} Eintrag",
+    "itemCount_other": "{{count}} Einträge",
+    "fieldCount_one": "{{count}} Feld",
+    "fieldCount_other": "{{count}} Felder",
+    "hash": "SHA-256 des Werts",
+    "partOfId": "Zählt zu deiner Browser-ID",
+    "notPartOfId": "Nicht Teil deiner Browser-ID",
+    "randomised": "Dein Browser verfälscht diesen Wert zufällig, daher bleibt er aus der ID heraus.",
     "items": {
       "canvas": {
         "name": "Canvas-Zeichnung",
@@ -182,7 +198,11 @@
           "Brave und Safari fügen unsichtbares Rauschen hinzu.",
           "Firefox „Streng“ und private Fenster glätten das Ergebnis.",
           "Tor Browser fragt vorher nach."
-        ]
+        ],
+        "technical": {
+          "how": "Ein verstecktes 2D-Canvas zeichnet Text in mehreren Schriften, ein Emoji und überlappende Formen, dann liest die Seite die Pixel zurück. Schriftdarstellung, Kantenglättung und Grafiktreiber hinterlassen winzige Unterschiede. Jedes Bild wird zweimal gezeichnet: Unterscheiden sich beide, fügt der Browser Rauschen hinzu.",
+          "value": "Zwei SHA-256-Hashes: einer vom Textbild, einer vom Formenbild. Die Bilder selbst werden nicht aufbewahrt."
+        }
       },
       "webgl": {
         "name": "Grafikkarte (WebGL)",
@@ -192,7 +212,11 @@
           "Brave meldet für alle denselben allgemeinen Wert.",
           "Safari und alle iPhone-Browser sagen nur „Apple GPU“.",
           "Chrome und Edge bieten keine Einstellung dafür."
-        ]
+        ],
+        "technical": {
+          "how": "Ein WebGL-Kontext auf einem unsichtbaren Canvas wird nach Hersteller und Renderer gefragt; die Erweiterung WEBGL_debug_renderer_info verrät, wo der Browser es erlaubt, die unmaskierten Namen von GPU und Treiber. getParameter liefert außerdem Grenzwerte wie die größte Textur, die unterstützten Erweiterungen und die Rechengenauigkeit der Shader.",
+          "value": "Unmaskierter Hersteller und Renderer, die Grenzwerte (parameters), die Liste der Erweiterungen und die Genauigkeit der Shader."
+        }
       },
       "webglRender": {
         "name": "WebGL-3D-Zeichnung",
@@ -201,7 +225,11 @@
         "block": [
           "Brave und Firefox mit resistFingerprinting fügen den Pixeln Rauschen hinzu.",
           "Tor Browser und Safari schränken ein, was WebGL verrät."
-        ]
+        ],
+        "technical": {
+          "how": "Der Grafikchip zeichnet mit WebGL auf einem unsichtbaren Canvas eine kleine 3D-Szene aus schattierten, überlappenden Dreiecken; readPixels liefert das Ergebnis. Rundung, Kantenglättung und Shader-Mathematik unterscheiden sich zwischen GPU-Modellen und Treibern. Zweimal gezeichnet, um Rauschen zu erkennen.",
+          "value": "Ein SHA-256-Hash der gezeichneten Pixel."
+        }
       },
       "webgpu": {
         "name": "WebGPU-Adapter",
@@ -211,7 +239,11 @@
           "Brave leert die Beschreibung.",
           "Tor und Mullvad Browser schalten WebGPU ab.",
           "In Chrome unter chrome://flags abschaltbar."
-        ]
+        ],
+        "technical": {
+          "how": "navigator.gpu.requestAdapter() liefert den GPU-Adapter, ohne etwas zu zeichnen. Seine Info nennt Hersteller, Architektur und in manchen Browsern Gerät und Beschreibung; dazu listet der Adapter seine optionalen Funktionen und Grenzwerte.",
+          "value": "Hersteller, Architektur, Gerät, Beschreibung, ob es ein Software-Ersatz ist, die Funktionen und die Grenzwerte."
+        }
       },
       "audio": {
         "name": "Audioverarbeitung",
@@ -221,7 +253,11 @@
           "Brave und Safari fügen winziges Rauschen hinzu.",
           "Firefox „Streng“ vereinheitlicht ihn.",
           "Tor Browser liefert allen denselben Wert."
-        ]
+        ],
+        "technical": {
+          "how": "Ein OfflineAudioContext berechnet einen Oszillator durch einen Kompressor in den Speicher, nie auf die Lautsprecher, und ein Teil der Samples wird aufsummiert. Die Gleitkomma-Mathematik des Prozessors und der Audiocode des Browsers verändern die letzten Stellen. Zweimal berechnet: Eine andere Summe heißt, der Browser fügt Rauschen hinzu.",
+          "value": "Eine Zahl: die Summe der berechneten Samples."
+        }
       },
       "wasm": {
         "name": "WebAssembly-Funktionen",
@@ -230,7 +266,11 @@
         "block": [
           "Nur zu verbergen, indem man WebAssembly abschaltet.",
           "Der Blockierungsmodus von Safari schaltet WebAssembly ab."
-        ]
+        ],
+        "technical": {
+          "how": "WebAssembly.validate() prüft zwölf winzige, handgeschriebene Module, die je eine neuere Funktion nutzen (SIMD, Threads, Exceptions, Garbage Collection, Tail Calls, 64-Bit-Speicher und mehr). Nur Prüfung: Es wird nichts kompiliert oder ausgeführt.",
+          "value": "Ein true oder false pro getesteter Funktion."
+        }
       },
       "mediaCapabilities": {
         "name": "Video-Hardware und DRM",
@@ -239,7 +279,11 @@
         "block": [
           "Firefox kann DRM in den Einstellungen abschalten.",
           "Tor Browser bietet kein DRM."
-        ]
+        ],
+        "technical": {
+          "how": "navigator.mediaCapabilities.decodingInfo() und encodingInfo() sagen für gängige Video- und Audiokonfigurationen, ob sie unterstützt, flüssig und stromsparend (in Hardware) sind; navigator.requestMediaKeySystemAccess() prüft, welche DRM-Systeme angeboten werden. Jede Frage hat ein kurzes Zeitlimit; es wird nichts abgespielt.",
+          "value": "Antworten pro Dekodier- und Kodierkonfiguration sowie die gefundenen DRM-Systeme."
+        }
       },
       "timer": {
         "name": "Timer-Genauigkeit",
@@ -248,7 +292,11 @@
         "block": [
           "Tor Browser und Firefox mit resistFingerprinting vergröbern auf 100 ms.",
           "In Chrome und Safari nicht änderbar."
-        ]
+        ],
+        "technical": {
+          "how": "performance.now() wird in einer engen Schleife gelesen und der kleinste Schritt zwischen zwei verschiedenen Werten behalten. Browser vergröbern diese Uhr gegen Timing-Angriffe wie Spectre; Cross-Origin-isolierte Seiten bekommen unter Umständen eine feinere.",
+          "value": "Der kleinste Schritt in Mikrosekunden und ob die Seite Cross-Origin-isoliert ist."
+        }
       },
       "systemColors": {
         "name": "Systemfarben",
@@ -257,7 +305,11 @@
         "block": [
           "Firefox mit resistFingerprinting meldet feste Farben.",
           "Die Standardfarben des Systems machen dich gewöhnlich."
-        ]
+        ],
+        "technical": {
+          "how": "Ein verstecktes Element erhält CSS-Systemfarben (AccentColor, Highlight, ButtonFace, Field und mehr), und getComputedStyle verrät die aufgelösten rgb()-Werte. Seine Höhe auf 100svh, 100lvh und 100dvh gesetzt liefert die kleine, große und dynamische Viewport-Höhe.",
+          "value": "Die aufgelöste Farbe pro Schlüsselwort (null, wenn unbekannt) und die drei Viewport-Höhen in Pixeln."
+        }
       },
       "tampering": {
         "name": "Veränderte Browserfunktionen",
@@ -266,7 +318,11 @@
         "block": [
           "Nutze einen Browser mit eingebautem Schutz (Brave, Tor, Firefox resistFingerprinting) statt einer Erweiterung.",
           "Entferne Erweiterungen, die deinen User-Agent ändern."
-        ]
+        ],
+        "technical": {
+          "how": "Für etwa zwanzig Funktionen und Getter, die Fingerprinting-Skripte lesen, prüft die Seite, ohne sie aufzurufen, ob sie noch nativ sind: ihr Name, ihr Text aus Function.prototype.toString() (\"[native code]\"), ein prototype, den eingebaute Funktionen nicht haben, oder eine eigene Kopie auf navigator oder screen. Außerdem notiert sie das Format des Stacktrace und die Zahl der globalen Objekte.",
+          "value": "Die Liste der veränderten Funktionen, die Zahl der geprüften, der Stacktrace-Stil und die Zahl der globalen Objekte."
+        }
       },
       "audioDevice": {
         "name": "Audioausgabe",
@@ -275,7 +331,11 @@
         "block": [
           "Tor Browser und Firefox mit resistFingerprinting melden feste Werte.",
           "In Chrome und Safari nicht zu verbergen."
-        ]
+        ],
+        "technical": {
+          "how": "Ein AudioContext wird erzeugt und sofort wieder geschlossen; es wird kein Ton abgespielt. Abtastrate, Basis- und Ausgabelatenz und die Kanalzahl des Ziels beschreiben das aktuelle Ausgabegerät.",
+          "value": "Abtastrate, Latenzen und höchste Kanalzahl der Ausgabe."
+        }
       },
       "window": {
         "name": "Browserfenster",
@@ -284,7 +344,11 @@
         "block": [
           "Tor und Mullvad Browser runden die Fenstergröße (Letterboxing).",
           "Maximierte Fenster sind schwerer zu unterscheiden."
-        ]
+        ],
+        "technical": {
+          "how": "innerWidth und innerHeight liefern die Seitengröße, outerWidth und outerHeight das ganze Fenster; die Differenz sind die Leisten des Browsers. screenX und screenY sagen, wo das Fenster liegt, die Screen Orientation API seine Ausrichtung.",
+          "value": "Seiten- und Fenstergröße, Position des Fensters auf dem Bildschirm und Ausrichtung; null, wo der Browser nichts meldet."
+        }
       },
       "screen": {
         "name": "Bildschirm",
@@ -294,7 +358,11 @@
           "Safari meldet Standardgrößen.",
           "Tor und Mullvad runden die Fenstergröße.",
           "Firefox verbirgt die Taskleistengröße."
-        ]
+        ],
+        "technical": {
+          "how": "Das Objekt window.screen meldet die Bildschirmgröße in CSS-Pixeln, die verfügbare Fläche ohne Taskleiste oder Dock und wo sie beginnt, Farb- und Pixeltiefe; window.devicePixelRatio liefert die Skalierung und screen.isExtended, ob weitere Bildschirme angeschlossen sind.",
+          "value": "Breite, Höhe, verfügbare Breite und Höhe, verfügbarer linker und oberer Rand, Farbtiefe, Pixeltiefe, Pixelverhältnis und ob der Bildschirm erweitert ist; null, wo der Browser nichts meldet."
+        }
       },
       "cpu": {
         "name": "Prozessor und Speicher",
@@ -304,7 +372,11 @@
           "Firefox „Streng“ meldet 4 oder 8 Kerne.",
           "Brave verändert die Werte leicht.",
           "Safari meldet keinen Speicher."
-        ]
+        ],
+        "technical": {
+          "how": "navigator.hardwareConcurrency meldet die Zahl der logischen Prozessorkerne; in Chromium meldet navigator.deviceMemory eine gerundete Speicherklasse in GB (0,25 bis 8).",
+          "value": "Kernzahl und Speicherklasse in GB; null, wo der Browser nichts meldet."
+        }
       },
       "touch": {
         "name": "Touch-Unterstützung",
@@ -313,7 +385,11 @@
         "block": [
           "Schwer zu verbergen, allein nicht lohnend.",
           "Tor und Mullvad melden für alle dasselbe."
-        ]
+        ],
+        "technical": {
+          "how": "navigator.maxTouchPoints zählt die unterstützten Berührungspunkte. Die Media Queries pointer und hover beschreiben die Haupteingabe, any-pointer und any-hover die fähigste aller angeschlossenen Eingaben.",
+          "value": "Berührungspunkte, Hauptzeiger und Hover sowie die Antworten auf any-pointer und any-hover."
+        }
       },
       "version": {
         "name": "Browser-Version",
@@ -323,7 +399,11 @@
           "Halte deinen Browser aktuell, wie die meisten.",
           "Nicht fälschen: Eine falsche Version widerspricht anderen Signalen und fällt auf.",
           "Safari und Firefox geben weniger preis."
-        ]
+        ],
+        "technical": {
+          "how": "Die Seite liest navigator.userAgent und Altfelder (appVersion, productSub, vendorSub, buildID bei Firefox), pdfViewerEnabled und in Chromium die User-Agent Client Hints: navigator.userAgentData und getHighEntropyValues() für genaue Version, Betriebssystemversion, Architektur und Modell.",
+          "value": "User-Agent-String, Plattform, Herstellerfelder, PDF-Betrachter, Client-Hints-Marken, Mobil-Kennzeichen und Plattform sowie die Hochentropie-Werte, wo verfügbar."
+        }
       },
       "fonts": {
         "name": "Installierte Schriften",
@@ -333,7 +413,11 @@
           "Brave und Safari begrenzen oder variieren die Antwort.",
           "Tor und Mullvad erlauben nur feste Schriften.",
           "Installiere keine ungewöhnlichen Schriften."
-        ]
+        ],
+        "technical": {
+          "how": "Auf einem unsichtbaren Canvas misst measureText einen Testtext in jeder von etwa 120 Schriften, jeweils mit einer generischen Ersatzschrift (monospace, sans-serif, serif). Weicht die Breite von der Ersatzschrift allein ab, ist die Schrift installiert. Es wird nichts gezeichnet.",
+          "value": "Die sortierte Liste der gefundenen Schriften."
+        }
       },
       "voices": {
         "name": "Sprachausgabe-Stimmen",
@@ -343,7 +427,11 @@
           "Brave liefert eine begrenzte Liste.",
           "Tor Browser bietet keine Stimmen.",
           "Entferne ungenutzte Stimmen."
-        ]
+        ],
+        "technical": {
+          "how": "speechSynthesis.getVoices() listet die Sprachausgabe-Stimmen; manche Browser laden sie verzögert, daher wartet die Seite kurz auf das Ereignis voiceschanged. Es wird nichts gesprochen.",
+          "value": "Ein Eintrag pro Stimme: Name, Sprache, ob lokal oder online, ob Standard, und ihre Voice-URI."
+        }
       },
       "cssFeatures": {
         "name": "CSS-Funktionen",
@@ -353,7 +441,11 @@
           "Nur Tors Stufe „Am sichersten“ verringert es.",
           "Skripte blockieren hilft nicht.",
           "Forscher schlagen vor, alle Stilbilder immer zu laden."
-        ]
+        ],
+        "technical": {
+          "how": "Ein Stylesheet vom eigenen Server der Seite enthält für jede getestete Funktion eine @supports-Regel und ihr not-Gegenstück. Jede Regel gibt einem versteckten Element eine Hintergrundbild-URL; der Browser lädt nur die, deren Bedingung zutrifft, und der Server merkt sie sich. Kein Skript prüft eine Bedingung.",
+          "value": "Listen der unterstützten und nicht unterstützten Funktionen."
+        }
       },
       "blocker": {
         "name": "Erweiterungen und Blocker",
@@ -362,7 +454,11 @@
         "block": [
           "Nutze wenige, verbreitete Erweiterungen.",
           "Browser mit eingebautem Blocker wie Brave sehen aus wie viele andere."
-        ]
+        ],
+        "technical": {
+          "how": "Ein unsichtbares Köder-Element mit Klassennamen, auf die Werbefilterlisten zielen, wird in die Seite eingefügt. Nach kurzer Wartezeit zeigen getComputedStyle und das DOM, ob ein Inhaltsblocker es versteckt oder entfernt hat. Der Köder wird wieder entfernt.",
+          "value": "Ein Kennzeichen: ob der Köder blockiert wurde."
+        }
       },
       "timezone": {
         "name": "Zeitzone",
@@ -371,7 +467,11 @@
         "block": [
           "Tor und Firefox resistFingerprinting melden UTC.",
           "Mit VPN kann sie deine echte Region verraten."
-        ]
+        ],
+        "technical": {
+          "how": "Intl.DateTimeFormat().resolvedOptions() liefert die IANA-Zeitzone, das Gebietsschema, den Kalender und das Zahlensystem; Date.getTimezoneOffset() den aktuellen Versatz und die Versätze am 1. Januar und 1. Juli, die zeigen, ob die Zone eine Sommerzeit hat.",
+          "value": "Zeitzone, aktueller Versatz in Minuten, Gebietsschema, Kalender, Zahlensystem, Zahlen-Gebietsschema, Versatz im Januar und Juli und ob Sommerzeit gilt."
+        }
       },
       "languages": {
         "name": "Sprachen",
@@ -380,7 +480,11 @@
         "block": [
           "Nutze eine verbreitete Spracheinstellung.",
           "Tor und Mullvad schlagen englische Seiten vor."
-        ]
+        ],
+        "technical": {
+          "how": "navigator.languages liefert die bevorzugten Sprachen als BCP-47-Tags in der im Browser eingestellten Reihenfolge; dieselbe Liste geht im Header Accept-Language an jeden Server.",
+          "value": "Die Liste der Sprach-Tags, in Reihenfolge."
+        }
       },
       "location": {
         "name": "Ort aus der Adresse",
@@ -389,7 +493,11 @@
         "block": [
           "Ein VPN oder Tor zeigt einen anderen Ort.",
           "iCloud Privat-Relay verbirgt ihn in Safari."
-        ]
+        ],
+        "technical": {
+          "how": "Cloudflare schlägt die IP-Adresse der Verbindung in seinen Geodaten nach und gibt das Ergebnis mit der Anfrage an den Worker weiter. Die Geolocation-API des Browsers wird nie gefragt, also gibt es keine Abfrage und kein GPS.",
+          "value": "Stadt, Region, Land, die Zeitzone des Orts und ungefähre Koordinaten."
+        }
       },
       "display": {
         "name": "Dunkelmodus und Anzeige",
@@ -398,7 +506,11 @@
         "block": [
           "Ohne kaputte Seiten nicht zu verbergen.",
           "Tors Stufe „Am sichersten“ begrenzt es."
-        ]
+        ],
+        "technical": {
+          "how": "Das Stylesheet der CSS-Probe enthält @media-Regeln für Farbschema, reduzierte Bewegung, Kontrast, reduzierte Transparenz, erzwungene Farben, Farbraum, Dynamikumfang, Zeiger, Hover und Anzeigemodus. Der Browser lädt nur für jeden zutreffenden Wert ein Bild, ohne dass ein Skript entscheidet.",
+          "value": "Für jedes Media-Merkmal die zutreffenden Werte."
+        }
       },
       "privacy": {
         "name": "Datenschutz-Wünsche",
@@ -407,13 +519,21 @@
         "block": [
           "Schalte Global Privacy Control ein: In Kalifornien müssen Seiten es beachten.",
           "Brave und DuckDuckGo senden es standardmäßig."
-        ]
+        ],
+        "technical": {
+          "how": "navigator.doNotTrack und navigator.globalPrivacyControl werden gelesen; Browser senden sie auch als Header DNT und Sec-GPC.",
+          "value": "Der Do-Not-Track-Wert und das Global-Privacy-Control-Kennzeichen."
+        }
       },
       "storage": {
         "name": "Cookies und Speicher",
         "where": "Ob Cookies und Websitespeicher erlaubt sind und wie viel Platz der Browser bietet.",
         "reliability": "Allein schwach; eine gespeicherte ID ist exakt, bis du sie löschst.",
-        "block": ["Lösche regelmäßig Websitedaten.", "Private Fenster starten jedes Mal leer."]
+        "block": ["Lösche regelmäßig Websitedaten.", "Private Fenster starten jedes Mal leer."],
+        "technical": {
+          "how": "navigator.cookieEnabled und Testzugriffe auf localStorage, sessionStorage und indexedDB zeigen, welcher Speicher erlaubt ist; navigator.storage.estimate() liefert das Kontingent, das der Festplattengröße folgt und in privaten Fenstern schrumpft, und die Bytes, die diese Seite schon belegt.",
+          "value": "Verfügbarkeit von Cookies, Local, Session und IndexedDB, Kontingent in GB und Belegung in Bytes."
+        }
       },
       "ip": {
         "name": "Internetadresse und Anbieter",
@@ -423,7 +543,11 @@
           "Ein VPN oder Tor ersetzt sie.",
           "iCloud Privat-Relay verbirgt sie in Safari.",
           "Mobile Daten ergeben eine andere, geteilte Adresse."
-        ]
+        ],
+        "technical": {
+          "how": "Der Edge-Worker liest die Adresse der Verbindung und die Netzdaten, die Cloudflare der Anfrage beifügt (AS-Nummer und Organisation). Bei IPv6 leitet er das /64-Netz ab. Über einen öffentlichen DNS-over-HTTPS-Resolver fragt er den PTR-Eintrag der Adresse ab (Reverse DNS).",
+          "value": "Adresse, IP-Version, /64-Netz, Reverse-DNS-Name, AS-Nummer, AS-Organisation und ob das Netz einem Hoster gehört."
+        }
       },
       "tls": {
         "name": "Art der sicheren Verbindung",
@@ -432,13 +556,21 @@
         "block": [
           "In normalen Browsern nicht änderbar.",
           "Ein gefälschter Browsername fliegt dadurch auf."
-        ]
+        ],
+        "technical": {
+          "how": "Cloudflare beendet die verschlüsselte Verbindung und teilt dem Worker mit, wie sie ausgehandelt wurde: TLS-Version, Cipher, HTTP-Version und Hashes der Cipher-Suites und Erweiterungen, die der Browser im ClientHello angeboten hat. Sie hängen von der TLS-Bibliothek des Browsers ab, nicht von der Seite.",
+          "value": "TLS-Version und Cipher, HTTP-Protokoll, Hashes der angebotenen Cipher-Suites und Erweiterungen sowie JA3/JA4, wenn Cloudflare sie liefert (sonst null)."
+        }
       },
       "rtt": {
         "name": "Entfernung zum Server",
         "where": "Wie lange eine Nachricht zum nächsten Cloudflare-Rechenzentrum und zurück braucht.",
         "reliability": "Sehr schwach; ändert sich ständig. Hilft, ein fernes VPN zu erkennen.",
-        "block": ["Nichts zu tun; es verrät wenig."]
+        "block": ["Nichts zu tun; es verrät wenig."],
+        "technical": {
+          "how": "Cloudflare misst die Umlaufzeit der TCP- oder QUIC-Verbindung zu seinem Rechenzentrum. Die Seite misst mit Resource Timing ihre eigene Wartezeit auf das erste Byte derselben Anfrage (responseStart minus requestStart) und zieht die Rechenzeit des Workers ab.",
+          "value": "Cloudflares Umlaufzeit in ms, der Flughafen-Code des Rechenzentrums, der Transport (tcp oder quic) und die von der Seite gemessene Umlaufzeit in ms."
+        }
       },
       "emoji": {
         "name": "Emoji-Formen",
@@ -447,7 +579,11 @@
         "block": [
           "Tor Browser und Firefox resistFingerprinting nutzen einen festen Schriftsatz.",
           "Chrome, Edge und Safari bieten keine Einstellung dafür."
-        ]
+        ],
+        "technical": {
+          "how": "Eine Reihe Emoji wird in ein unsichtbares Element gesetzt und die Box jedes einzelnen mit getBoundingClientRect gemessen. Die Emoji-Schrift des Systems bestimmt die Größen; Emoji, die die Schrift noch nicht kennt, zerfallen in mehrere Zeichen und werden breiter.",
+          "value": "Breite und Höhe jedes getesteten Emoji in CSS-Pixeln, auf zwei Nachkommastellen gerundet."
+        }
       },
       "mediaDevices": {
         "name": "Kameras und Mikrofone",
@@ -457,7 +593,11 @@
           "Safari und Firefox melden vor der Freigabe weniger Geräte.",
           "Brave würfelt die Liste durcheinander.",
           "Die Sicherheitsrichtlinie dieser Seite verbirgt Kameras und Mikrofone."
-        ]
+        ],
+        "technical": {
+          "how": "navigator.mediaDevices.enumerateDevices() listet Kameras, Mikrofone und Lautsprecher. Ohne Erlaubnis bleiben die Namen leer, daher werden nur die Anzahlen gelesen. Die Permissions Policy dieser Seite verbietet Kamera und Mikrofon; Browser, die Geräte dann verstecken, ergeben blockiert.",
+          "value": "Anzahl der Kameras, Mikrofone und Lautsprecher."
+        }
       },
       "battery": {
         "name": "Akku",
@@ -466,7 +606,11 @@
         "block": [
           "Firefox oder Safari nutzen, die es nicht anbieten.",
           "Brave meldet einen festen vollen Akku."
-        ]
+        ],
+        "technical": {
+          "how": "navigator.getBattery() liefert einen BatteryManager mit Ladestand und ob das Gerät gerade lädt. Nur Chromium bietet das noch an.",
+          "value": "Ladestand als Bruch von 0 bis 1 und ob geladen wird."
+        }
       },
       "codecs": {
         "name": "Audio- und Videoformate",
@@ -475,7 +619,11 @@
         "block": [
           "Tor Browser meldet eine reduzierte, einheitliche Liste.",
           "Gängige Browser bieten keine Einstellung dafür."
-        ]
+        ],
+        "technical": {
+          "how": "HTMLMediaElement.canPlayType() antwortet \"\", \"maybe\" oder \"probably\" für eine Liste von Audio- und Videotypen, MediaRecorder.isTypeSupported() für Aufnahmeformate, und RTCRtpSender.getCapabilities() listet die Codecs, die ein WebRTC-Anruf senden kann, in der Vorzugsreihenfolge des Browsers.",
+          "value": "Antworten pro Wiedergabetyp, pro Aufnahmetyp und die WebRTC-Codec-Listen für Audio und Video."
+        }
       },
       "math": {
         "name": "Rechenwerk",
@@ -484,7 +632,11 @@
         "block": [
           "Private Fenster und der Modus „Streng“ in Firefox für Android glätten die Ergebnisse.",
           "Sonst lässt sich nichts abschalten."
-        ]
+        ],
+        "technical": {
+          "how": "Eine feste Reihe von Math-Funktionen (tan, sinh, expm1, cosh und andere) wird mit festen, teils extremen Argumenten wie tan(-1e300) berechnet. ECMA-262 erlaubt Engines, diese Ergebnisse anzunähern, also verraten die letzten Stellen die JavaScript-Engine und die Mathe-Bibliothek darunter.",
+          "value": "Eine Zahl pro Ausdruck."
+        }
       },
       "apis": {
         "name": "Browser-Funktionen",
@@ -493,7 +645,11 @@
         "block": [
           "Nicht abschaltbar; so prüfen Websites, was funktioniert.",
           "Fälschungs-Erweiterungen liegen hier oft daneben und machen dich auffällig."
-        ]
+        ],
+        "technical": {
+          "how": "Die Seite prüft mit dem in-Operator, ob jede Schnittstelle einer festen Liste neuerer Web-APIs auf window oder navigator existiert; ihre Werte werden nicht gelesen, weil manche Getter Nebenwirkungen haben. Welche Schnittstellen ein Browser bereitstellt, regelt Web IDL.",
+          "value": "Die sortierte Liste der vorhandenen Schnittstellen."
+        }
       },
       "keyboard": {
         "name": "Tastaturlayout",
@@ -502,7 +658,11 @@
         "block": [
           "Firefox und Safari bieten es nicht an.",
           "Brave und Chrome blockieren es in manchen Fällen."
-        ]
+        ],
+        "technical": {
+          "how": "navigator.keyboard.getLayoutMap() ordnet physischen Tastencodes (KeyQ, KeyY, Semicolon…) das Zeichen zu, das sie mit der aktuellen Belegung tippen. Kein Tastendruck nötig.",
+          "value": "Das Zeichen pro physischem Tastencode."
+        }
       },
       "permissions": {
         "name": "Berechtigungen",
@@ -511,7 +671,11 @@
         "block": [
           "Websitedaten löschen setzt die Antworten zurück.",
           "Firefox und Safari antworten für weniger Berechtigungen."
-        ]
+        ],
+        "technical": {
+          "how": "navigator.permissions.query() wird nach dem Zustand einer festen Liste von Berechtigungen gefragt (Benachrichtigungen, Standort, Kamera und mehr). Es zeigt nie eine Abfrage, sondern meldet nur granted, denied oder prompt.",
+          "value": "Der Zustand pro Berechtigung."
+        }
       },
       "webrtc": {
         "name": "WebRTC-Adresse",
@@ -521,13 +685,21 @@
           "Ein VPN nutzen, das WebRTC-Lecks blockiert.",
           "uBlock Origin kann verhindern, dass WebRTC lokale Adressen verrät.",
           "In Firefox lässt sich WebRTC abschalten (media.peerconnection.enabled)."
-        ]
+        ],
+        "technical": {
+          "how": "Eine RTCPeerConnection mit dem öffentlichen STUN-Server von Cloudflare sammelt ICE-Kandidaten wie bei einem Videoanruf. Der STUN-Server antwortet mit der öffentlichen Adresse, die er sieht (server-reflexive Kandidat); Host-Kandidaten zeigen lokale Adressen, außer der Browser versteckt sie hinter zufälligen .local-Namen (mDNS). Es wird kein Anruf aufgebaut.",
+          "value": "Öffentliche Adressen laut STUN, lokale Adressen, die der Browser anbietet, und ob lokale Adressen hinter .local-Namen versteckt wurden."
+        }
       },
       "network": {
         "name": "Verbindungsqualität",
         "where": "Chrome und Edge nennen einer Seite ungefähr, wie schnell deine Verbindung ist: Art, Verzögerung und Bandbreite.",
         "reliability": "Ändert sich von Minute zu Minute, erkennt dich also nicht wieder, deutet aber auf Mobilfunk oder WLAN hin.",
-        "block": ["Firefox und Safari bieten es nicht an.", "Brave meldet feste Werte."]
+        "block": ["Firefox und Safari bieten es nicht an.", "Brave meldet feste Werte."],
+        "technical": {
+          "how": "navigator.connection (Network Information API, Chromium) liefert einen effektiven Verbindungstyp, eine vom Browser gerundete Schätzung von Umlaufzeit und Bandbreite und das Datensparkennzeichen.",
+          "value": "Effektiver Typ, Umlaufzeit in ms, Downlink in Mbit/s und das Datensparkennzeichen."
+        }
       }
     }
   },
@@ -803,5 +975,95 @@
     "toastSame": "Neu ausgelesen: deine ID hat sich nicht geändert.",
     "toastChanged": "Neu ausgelesen: deine ID hat sich geändert, etwas verfälscht also deine Signale.",
     "toastNoId": "Neu ausgelesen, aber es ließ sich keine ID berechnen."
+  },
+  "technical": {
+    "underTheHood": {
+      "title": "Unter der Haube",
+      "lead": "Wie diese Seite technisch funktioniert, für Entwicklerinnen, Entwickler und Neugierige. Jeder Teil verlinkt seinen Quellcode genau in dem Build, den du gerade ansiehst. Es gibt keine Geheimnisse zu verbergen: Die App nutzt keine API-Schlüssel oder Tokens, und alles hier Beschriebene ist im Repository öffentlich.",
+      "sources": "Quellcode",
+      "items": {
+        "pipeline": {
+          "title": "Die Signale lesen",
+          "text": "Jedes Signal ist ein kleiner Collector, eingetragen in einer Liste zusammen mit seinen Bewertungen. Ein Runner startet sie parallel; Collectors, die die GPU beschäftigen, laufen zuletzt und einzeln, damit sie keine Zeitmessungen stören. Jeder Collector hat 3 Sekunden; wer einen Fehler wirft oder länger braucht, gilt als fehlgeschlagen, ohne die anderen zu beeinflussen. Die Ergebnisse erscheinen auf der Seite, sobald sie da sind."
+        },
+        "hashing": {
+          "title": "Von Messwerten zur ID",
+          "text": "Jeder erfolgreiche Rohwert wird als JSON mit sortierten Schlüsseln serialisiert und mit SHA-256 (Web Crypto) gehasht. Die Browser-ID sind die ersten 12 Hex-Zeichen eines SHA-256 über die Hashes der stabilen Signale, nach Signal geordnet, sodass die Reihenfolge, in der sie fertig werden, keine Rolle spielt. Zufällig veränderte, flüchtige und serverseitige Signale bleiben außen vor. Die ID wird in deinem Browser berechnet und nirgendwohin gesendet."
+        },
+        "entropy": {
+          "title": "Wie einzigartig du bist, geschätzt",
+          "text": "Jedes Signal trägt einen groben Entropiewert in Bit aus veröffentlichten Studien, und oben auf der Seite werden die Bits der Signale addiert, die zu deiner ID zählen. Das schätzt, wie gut diese Signale Browser allgemein unterscheiden; es ist kein Vergleich mit anderen Besuchern, denn die Seite hat keine Datenbank zum Vergleichen."
+        },
+        "edge": {
+          "title": "Der Edge-Worker",
+          "text": "Ein Cloudflare Worker beantwortet /api/* auf derselben Domain; alles andere sind statische Dateien. GET /api/info liefert, was der Server von deiner Anfrage sieht: IP-Adresse, Netz- und Standortdaten von Cloudflare, TLS- und HTTP-Details, Client Hints und die Request-Header ohne Cookies und Autorisierung. Die API lehnt Anfragen ab, die andere Websites senden (Sec-Fetch-Site), und erlaubt jeder IP-Adresse 300 Anfragen pro Minute. Nichts wird protokolliert oder gespeichert."
+        },
+        "reverseDns": {
+          "title": "Reverse DNS",
+          "text": "Für das IP-Signal bildet der Worker den PTR-Namen deiner Adresse (in-addr.arpa oder ip6.arpa) und fragt den DNS-over-HTTPS-Resolver von Cloudflare nach dem Hostnamen. Die Antwort wird als gültiger Hostname geprüft, bevor sie weitergegeben wird; schlägt die Abfrage fehl, bleibt der Name einfach leer."
+        },
+        "cssProbe": {
+          "title": "Die reine CSS-Probe",
+          "text": "Für die beiden „nur CSS“-Signale lädt die Seite ein Stylesheet vom Worker unter einem zufälligen Token. Seine @supports- und @media-Regeln geben versteckten Elementen Hintergrundbilder, und allein das Styling des Browsers entscheidet, welche dieser Bild-URLs er anfragt. Ein Durable Object sammelt die Treffer zu diesem Token nur im Arbeitsspeicher, höchstens zwei Minuten lang, und gibt sie einmal heraus."
+        },
+        "checks": {
+          "title": "Stimmigkeitsprüfungen",
+          "text": "Sobald die Messwerte da sind, vergleichen reine Funktionen sie: den IP-Standort mit Zeitzone und Sprache des Geräts, die WebRTC-Adresse mit der IP-Adresse, den User-Agent mit den Client Hints und dem, was der Server sah, Cloudflares Umlaufzeit mit der eigenen Zeitmessung der Seite und mehr. Jede Prüfung meldet stimmig, Widerspruch, Hinweis oder unbekannt."
+        },
+        "security": {
+          "title": "Sicherheitsmodell",
+          "text": "Alles kommt von einem Ursprung. Eine strenge Content Security Policy erlaubt nur die eigenen Skripte, Styles, Bilder und Verbindungen der Seite, und eine Trusted-Types-Policy prüft jede Skript-URL. Die Permissions Policy schaltet Kamera, Mikrofon und Standort ab, es wird nie ein Referrer gesendet, und die Seite lässt sich nicht in einen Frame einbetten. Keine Cookies, keine Analyse, keine Datenbank."
+        }
+      }
+    },
+    "furtherReading": {
+      "title": "Weiterlesen",
+      "lead": "Studien, Standards und Anleitungen zum Vertiefen, von Universitäten, Sicherheitsforschung, Standardisierungsgremien und Browserherstellern. Jeder Link zeigt, wann er hier hinzugefügt wurde.",
+      "addedOn": "Hinzugefügt am {{date}}",
+      "items": {
+        "eckersley2010": {
+          "description": "Die Studie, mit der alles begann: Von rund 470.000 Browsern hatten 83,6 % einen einzigartigen Fingerabdruck."
+        },
+        "mowery2012": {
+          "description": "Führte Canvas-Fingerprinting ein: Dieselbe Zeichnung fällt auf jedem System etwas anders aus."
+        },
+        "laperdrix2016": {
+          "description": "Die AmIUnique-Studie: zeigte, dass sich auch Smartphones erkennen lassen und Canvas zu den stärksten Signalen gehört."
+        },
+        "gomezboix2018": {
+          "description": "Über zwei Millionen Fingerabdrücke einer großen französischen Website: Nur etwa ein Drittel war einzigartig, weit weniger als frühere Studien nahelegten."
+        },
+        "laperdrix2020": {
+          "description": "Ein breiter Überblick über Fingerprinting-Techniken, ihre Verwendung und die Abwehr dagegen."
+        },
+        "iqbal2021": {
+          "description": "Fand Fingerprinting-Skripte auf mehr als 10 % der 100.000 meistbesuchten Websites und baute einen Detektor dafür."
+        },
+        "laor2022": {
+          "description": "Das Timing winziger GPU-Zeichenaufgaben unterscheidet Geräte mit identischem Grafikchip, wie der GPU-Timing-Test auf dieser Seite."
+        },
+        "w3cGuidance": {
+          "description": "Wie die Autoren von Webstandards verhindern sollen, dass neue Browserfunktionen den Fingerabdruck vergrößern."
+        },
+        "tagTracking": {
+          "description": "Die W3C Technical Architecture Group darüber, warum Tracking, das Menschen weder sehen noch steuern können, wie Fingerprinting, schädlich ist."
+        },
+        "uaReduction": {
+          "description": "Wie Google Chrome den größten Teil des User-Agent-Strings eingefroren und die Details in Client Hints verlagert hat."
+        },
+        "mozilla": {
+          "description": "Was Firefox standardmäßig blockiert und was sein strengerer Fingerprinting-Schutz ändert."
+        },
+        "webkit": {
+          "description": "Der Tracking-Schutz von Safari, einschließlich der Grenzen, die er Fingerprinting setzt."
+        },
+        "tor": {
+          "description": "Wie der Tor Browser alle seine Nutzer gleich aussehen lässt."
+        },
+        "coverYourTracks": {
+          "description": "Teste, wie gut dein Browser dich vor Tracking und Fingerprinting schützt."
+        }
+      }
+    }
   }
 }

@@ -11,6 +11,8 @@ export const SECTION_IDS = {
   checks: "checks",
   meaning: "meaning",
   protect: "protect",
+  technical: "technical",
+  furtherReading: "further-reading",
 } as const;
 
 /** `id` of the main content, the target of the "skip to content" link. */

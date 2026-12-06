@@ -172,7 +172,12 @@ export function SignalExplorer() {
       ) : (
         <div className="fpm-signal-explorer__grid">
           {explorer.cards.map((card) => (
-            <SignalCard key={card.id} card={card} onToggle={() => explorer.toggle(card.id)} />
+            <SignalCard
+              key={card.id}
+              card={card}
+              onToggle={() => explorer.toggle(card.id)}
+              onToggleAllData={() => explorer.toggleAllData(card.id)}
+            />
           ))}
         </div>
       )}

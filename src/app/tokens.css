@@ -98,6 +98,10 @@
   --fpm-size-drawing-height: 9.75rem;
   --fpm-size-gesture-area: 13.75rem;
   --fpm-size-card-min: 21.5rem;
+  /* Tallest the "All data received" panel grows before it scrolls. */
+  --fpm-size-raw-data-max: 24rem;
+  /* Width of the key column in the raw data rows. */
+  --fpm-size-raw-key: 12rem;
   --fpm-size-icon: 1.25rem;
   --fpm-size-chevron: 2rem;
   --fpm-size-source-dot: 0.625rem;

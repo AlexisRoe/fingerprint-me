@@ -32,6 +32,17 @@ moves there. It keeps key timings, never which keys, and shows:
 It stays in memory (its own store, never persisted) and enters the copied report only when the visitor ticks the
 box.
 
+For developers and the curious there is a technical layer on the same page:
+
+- every opened signal card has **Technical details** (how the signal is read, what its raw value contains, and
+  links to the official specifications in `src/signals/constants/signal-references.constants.ts`) and an **All
+  data received** panel with the complete raw value, its SHA-256 and whether it counts towards the ID;
+- **Under the hood** (`src/technical/`) explains the reading pipeline, hashing, entropy, the edge worker, reverse
+  DNS, the CSS-only probe, the consistency checks and the security model, each linking its source files on
+  GitHub at the running build's commit;
+- **Further reading**, the last section, lists studies, standards and guides with the day each link was added;
+- the footer's build line links its commit hash to the commit on GitHub.
+
 ### Signals this app cannot read
 
 Fingerprinting vendors also read the network layers below HTTP. On Cloudflare Workers, Cloudflare ends the
@@ -106,7 +117,8 @@ src/
   server-info/ client and validator for GET /api/info (what the edge worker sees), one request per reading
   settings/   persisted visitor preferences (store, schema, hook)
   shared/     cross-domain hooks, constants and utilities
-  signals/    signal contract, registry, runner, explorer; one folder per signal (signals/<id>/)
+  signals/    signal contract, registry, runner, explorer, spec references; one folder per signal (signals/<id>/)
+  technical/  the technical view: "Under the hood" and "Further reading"
   test/       test setup and the code-conventions guard
 edge/         the Cloudflare Worker: GET /api/info (what the server sees) with reverse DNS, and the CSS probe
               (stylesheet, hits, result) with its memory-only Durable Object

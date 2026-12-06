@@ -48,3 +48,8 @@
     margin-block-end: var(--fpm-size-5);
   }
 }
+
+.fpm-site-footer__commit {
+  color: inherit;
+  text-decoration: underline;
+}
