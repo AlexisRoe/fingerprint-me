@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-06
+
+### Changed
+
+- **Language menu on every screen (#18):** the EN / DE / ES buttons in the header are gone. A white flag
+  button opens a menu listing English, Deutsch and Español with their country flags, on wide screens as on
+  phones. The picked language is still saved on the device (localStorage) and kept after a reload.
+
 ## [0.12.0] - 2026-12-06
 
 ### Added
@@ -307,7 +315,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.1...v0.10.0

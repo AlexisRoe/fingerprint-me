@@ -49,10 +49,10 @@ describe("SiteHeader", () => {
 
     expect(screen.getByRole("navigation", { name: "Secciones" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Protégete" })).toBeInTheDocument();
-    expect(screen.getByRole("group", { name: "Idioma" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Idioma: Español" })).toBeInTheDocument();
   });
 
-  it("uses the compact flag switcher on phones", () => {
+  it("keeps the flag language menu on phones", () => {
     installMatchMedia(true);
     renderWithProviders(<SiteHeader />);
 

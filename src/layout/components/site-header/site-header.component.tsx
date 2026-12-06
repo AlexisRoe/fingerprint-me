@@ -6,8 +6,8 @@ import "@/layout/components/site-header/site-header.component.css";
 
 /**
  * The page header: a "skip to content" link for keyboard users, the app logo and name (a link to the
- * top), the section navigation and the language switcher. On phones the section links are hidden
- * and the language switcher shrinks to a flag; the header stays one line.
+ * top), the section navigation and the language switcher (a white flag opening a language menu). On
+ * phones the section links are hidden; the header stays one line.
  */
 export function SiteHeader() {
   const { t } = useTranslation();

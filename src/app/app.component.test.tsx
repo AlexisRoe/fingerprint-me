@@ -63,7 +63,8 @@ describe("App", () => {
     const user = userEvent.setup();
     const firstVisit = loadPage(["en-US"]);
 
-    await user.click(screen.getByRole("button", { name: "ES" }));
+    await user.click(screen.getByRole("button", { name: "Language: English" }));
+    await user.click(screen.getByRole("menuitemradio", { name: "Español" }));
     expect(
       screen.getByRole("heading", {
         level: 1,
