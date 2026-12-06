@@ -89,13 +89,13 @@ test.describe("on a phone", () => {
 test.describe("on a desktop", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("shows the section links and switches language with the EN / DE / ES buttons", async ({
-    page,
-  }) => {
+  test("shows the section links and switches language through the flag menu", async ({ page }) => {
     await page.goto("/");
 
     await expect(page.getByRole("navigation", { name: "Sections" })).toBeVisible();
-    await page.getByRole("button", { name: "ES", exact: true }).click();
+    await expect(page.getByRole("button", { name: "ES", exact: true })).toHaveCount(0);
+    await page.getByRole("button", { name: "Language: English" }).click();
+    await page.getByRole("menuitemradio", { name: "Español" }).click();
 
     await expect(page.getByRole("heading", { level: 1, name: TITLES.es })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
@@ -117,7 +117,8 @@ test("remembers the picked language after a reload", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
 
-  await page.getByRole("button", { name: "DE", exact: true }).click();
+  await page.getByRole("button", { name: "Language: English" }).click();
+  await page.getByRole("menuitemradio", { name: "Deutsch" }).click();
   await page.reload();
 
   await expect(page.getByRole("heading", { level: 1, name: TITLES.de })).toBeVisible();

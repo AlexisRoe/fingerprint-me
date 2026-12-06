@@ -1,4 +1,4 @@
-import { act, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LanguageSwitcher } from "@/i18n/components/language-switcher/language-switcher.component";
@@ -9,44 +9,48 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("LanguageSwitcher on wide screens", () => {
-  it("offers EN, DE and ES as toggle buttons with the shown language pressed", () => {
-    installMatchMedia(false);
-    renderWithProviders(<LanguageSwitcher />, { language: "de" });
-
-    const group = screen.getByRole("group", { name: "Sprache" });
-    expect(group).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "DE" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("button", { name: "ES" })).toHaveAttribute("aria-pressed", "false");
-  });
-
-  it("switches the language and remembers it", async () => {
-    installMatchMedia(false);
-    const user = userEvent.setup();
-    const { i18n, settingsStore } = renderWithProviders(<LanguageSwitcher />);
-
-    await user.click(screen.getByRole("button", { name: "ES" }));
-
-    expect(i18n.language).toBe("es");
-    expect(settingsStore.getState().settings.language).toBe("es");
-    expect(screen.getByRole("group", { name: "Idioma" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "ES" })).toHaveAttribute("aria-pressed", "true");
-  });
-});
-
-describe("LanguageSwitcher on phones", () => {
-  it("collapses into a flag button naming the current language", () => {
-    installMatchMedia(true);
+describe("LanguageSwitcher trigger", () => {
+  it.each([
+    ["a wide screen", false],
+    ["a phone", true],
+  ])("shows one white flag button naming the current language on %s", (_label, isPhone) => {
+    installMatchMedia(isPhone);
     renderWithProviders(<LanguageSwitcher />);
 
     const trigger = screen.getByRole("button", { name: "Language: English" });
     expect(trigger).toHaveAttribute("aria-haspopup", "menu");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(trigger.querySelector(".fpm-language-icon")).toBeInTheDocument();
+    expect(trigger.querySelector(".fpm-flag-icon")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(screen.queryByRole("button", { name: "ES" })).not.toBeInTheDocument();
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "DE" })).not.toBeInTheDocument();
   });
 
+  it("keeps the same flag icon whichever language is shown", () => {
+    installMatchMedia(false);
+    renderWithProviders(<LanguageSwitcher />, { language: "de" });
+
+    const trigger = screen.getByRole("button", { name: "Sprache: Deutsch" });
+    expect(trigger.querySelector(".fpm-language-icon")).toBeInTheDocument();
+    expect(trigger.querySelector(".fpm-flag-icon")).not.toBeInTheDocument();
+  });
+
+  it("saves the picked language in localStorage", async () => {
+    installMatchMedia(false);
+    localStorage.clear();
+    const user = userEvent.setup();
+    renderWithProviders(<LanguageSwitcher />);
+
+    await user.click(screen.getByRole("button", { name: "Language: English" }));
+    await user.click(screen.getByRole("menuitemradio", { name: "Deutsch" }));
+
+    const saved = JSON.parse(localStorage.getItem("fpm-settings") ?? "null");
+    expect(saved?.state?.settings?.language).toBe("de");
+  });
+});
+
+describe("LanguageSwitcher menu", () => {
   it("opens a menu with every language, the current one checked and focused", async () => {
     installMatchMedia(true);
     const user = userEvent.setup();
@@ -64,7 +68,7 @@ describe("LanguageSwitcher on phones", () => {
     expect(screen.getByRole("menuitemradio", { name: "Deutsch" })).toHaveFocus();
   });
 
-  it("switches the language, closes the menu and returns focus to the flag", async () => {
+  it("switches the language, closes the menu and returns focus to the flag button", async () => {
     installMatchMedia(true);
     const user = userEvent.setup();
     const { i18n, settingsStore } = renderWithProviders(<LanguageSwitcher />);
@@ -145,16 +149,5 @@ describe("LanguageSwitcher on phones", () => {
     await user.tab();
 
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
-  });
-
-  it("switches layout when the window crosses the phone breakpoint", () => {
-    const media = installMatchMedia(false);
-    const { rerender } = renderWithProviders(<LanguageSwitcher />);
-    expect(screen.getByRole("button", { name: "EN" })).toBeInTheDocument();
-
-    act(() => media.setMatches(true));
-    rerender(<LanguageSwitcher />);
-
-    expect(screen.getByRole("button", { name: "Language: English" })).toBeInTheDocument();
   });
 });

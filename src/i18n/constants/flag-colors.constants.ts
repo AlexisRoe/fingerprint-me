@@ -1,5 +1,5 @@
 /**
- * Official colours of the flags shown in the phone language menu. They are artwork, not theme
+ * Official colours of the flags shown in the language menu. They are artwork, not theme
  * colours, so they live here rather than in the design tokens.
  */
 export const FLAG_COLORS = {

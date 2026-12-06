@@ -1,0 +1,6 @@
+.fpm-language-icon {
+  display: block;
+  flex: none;
+  inline-size: var(--fpm-size-icon);
+  block-size: var(--fpm-size-icon);
+}
