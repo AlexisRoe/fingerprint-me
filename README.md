@@ -98,7 +98,7 @@ src/
   app/        entry, composition root, config, Trusted Types policy, design tokens
   checks/     consistency checks: what the browser says vs. what the connection shows (VPN, spoofing, bots)
   css-probe/  client and validator of the CSS-only probe (/api/css/<token>/…)
-  fingerprint/ the reading of the browser: ID, identifying bits, protections, drawing, ID card
+  fingerprint/ the reading of the browser: ID, identifying bits, location, drawing, ID card
   home/       the page sections (hero, how it works, what it means, protection ladder)
   i18n/       translations (locales/*.json), language detection, language switcher
   layout/     header (navigation, language switcher), footer and toast

@@ -117,8 +117,9 @@
     "powerValue_many": "≈ {{count}} bits",
     "powerValue_other": "≈ {{count}} bits",
     "browser": "Navegador",
-    "protectionFound": "Protección detectada",
-    "protectionNone": "Ninguna",
+    "location": "Ubicación",
+    "timezone": "Zona horaria",
+    "locationUnknown": "Desconocida",
     "reading": "Leyendo tu navegador…",
     "unknownBrowser": "Navegador desconocido",
     "browserValue": "{{browser}} en {{os}}",
@@ -126,11 +127,6 @@
     "bitsNote_many": "33 bits bastan para distinguir a una persona entre 8.000 millones. Tu navegador revela {{count}} bits.",
     "bitsNote_other": "33 bits bastan para distinguir a una persona entre 8.000 millones. Tu navegador revela {{count}} bits.",
     "powerMeter": "Poder de identificación: {{bits}} de {{max}} bits"
-  },
-  "protections": {
-    "brave": "Brave",
-    "randomised": "Valores aleatorios",
-    "resistFingerprinting": "Firefox resistFingerprinting"
   },
   "signals": {
     "title_one": "{{count}} señal y de dónde viene",

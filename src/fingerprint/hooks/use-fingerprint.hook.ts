@@ -9,8 +9,8 @@ import {
 } from "@/fingerprint/services/fingerprint-id.service";
 import {
   browserOf,
-  detectProtections,
   identifyingBits,
+  whereaboutsOf,
 } from "@/fingerprint/services/fingerprint-summary.service";
 import {
   useFingerprintStore,
@@ -18,9 +18,9 @@ import {
 } from "@/fingerprint/store/fingerprint-store.context";
 import type {
   DrawingStroke,
-  Protection,
   ReadAgainOutcome,
   ReadStatus,
+  Whereabouts,
 } from "@/fingerprint/types/fingerprint.types";
 import { createServerInfoLoader } from "@/server-info/clients/info.client";
 import type { InfoResponse } from "@/shared/types/api.types";
@@ -46,8 +46,8 @@ export interface UseFingerprintReturn {
   total: number;
   /** The browser, or `null` when it could not be recognised. */
   browser: BrowserDescription | null;
-  /** Protections found; empty when none. */
-  protections: Protection[];
+  /** The IP location, or the time zone when no location is known; `null` when neither was read. */
+  whereabouts: Whereabouts | null;
   /** The signals the page reads. */
   definitions: readonly SignalDefinition[];
   /** Results of the last reading, in definition order. */
@@ -63,7 +63,7 @@ export interface UseFingerprintReturn {
 
 /**
  * The page's reading of the visitor's browser: starts reading every signal when first used, and
- * gives the ID, its drawing, the identifying bits, the recognised browser and protections. The
+ * gives the ID, its drawing, the identifying bits, the recognised browser and where the visitor seems to be. The
  * reading stays in memory; nothing is sent or stored. Used by the hero card and the signal explorer;
  * any number of components may use it, the browser is read once.
  *
@@ -125,7 +125,7 @@ export function useFingerprint(): UseFingerprintReturn {
       bits: identifyingBits(definitions, results),
       signalsRead: results.filter((result) => result.reading.status === "ok").length,
       browser: browserOf(results),
-      protections: detectProtections(results),
+      whereabouts: whereaboutsOf(results),
     }),
     [definitions, results],
   );
