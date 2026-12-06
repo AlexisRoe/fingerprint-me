@@ -30,6 +30,11 @@ export interface IpInfo {
   address: string | null;
   /** Whether the request came over IPv4 or IPv6. */
   version: 4 | 6 | null;
+  /**
+   * The /64 network of an IPv6 address, e.g. `"2003:e1:5f2a:9b00::/64"`: one ISP line, stable while
+   * the browser rotates the rest of the address. `null` for IPv4.
+   */
+  prefix64: string | null;
   /** The host name the address's reverse DNS entry names, e.g. `"p5b0.dip0.t-ipconnect.de"`. */
   reverseDns: string | null;
 }

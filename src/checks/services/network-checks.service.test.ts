@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { RTT_GAP_THRESHOLD_MS } from "@/checks/constants/checks.constants";
 import { checkInput } from "@/checks/fixtures/check-input.fixtures";
 import {
   checkCountryLanguage,
   checkHostingNetwork,
+  checkRttGap,
   checkTimezone,
   checkWebRtcLeak,
 } from "@/checks/services/network-checks.service";
@@ -197,5 +199,52 @@ describe("checkCountryLanguage", () => {
     ["with malformed languages", checkInput({ results: { languages: "de-DE" } })],
   ])("cannot compare %s", (_, input) => {
     expect(checkCountryLanguage(input)).toEqual(UNKNOWN);
+  });
+});
+
+describe("checkRttGap", () => {
+  it("is consistent when the page waits about as long as Cloudflare's round trip", () => {
+    expect(checkRttGap(checkInput())).toEqual({
+      outcome: "consistent",
+      message: "rttClose",
+      params: { edge: 24, browser: 31 },
+    });
+  });
+
+  it.each([
+    ["at the threshold", 24 + RTT_GAP_THRESHOLD_MS, "consistent"],
+    ["one millisecond above it", 24 + RTT_GAP_THRESHOLD_MS + 1, "info"],
+    ["far above it (a proxy far away)", 400, "info"],
+    ["below Cloudflare's own round trip", 10, "consistent"],
+  ])("rates a page wait %s", (_, browserRtt, outcome) => {
+    const input = checkInput({
+      results: { rtt: { rtt: 24, colo: "FRA", transport: "tcp", browserRtt } },
+    });
+
+    expect(checkRttGap(input)).toMatchObject({ outcome });
+  });
+
+  it("names both round trips when there is a gap", () => {
+    const input = checkInput({
+      results: { rtt: { rtt: 24, colo: "FRA", transport: "tcp", browserRtt: 180 } },
+    });
+
+    expect(checkRttGap(input)).toEqual({
+      outcome: "info",
+      message: "rttGap",
+      params: { edge: 24, browser: 180 },
+    });
+  });
+
+  it.each([
+    ["the page could not time the request", { rtt: 24, browserRtt: null }],
+    ["Cloudflare measured no round trip", { rtt: null, browserRtt: 31 }],
+    ["the values are not numbers", { rtt: "24", browserRtt: "31" }],
+    ["a value is negative", { rtt: 24, browserRtt: -5 }],
+  ])("cannot tell when %s", (_, rtt) => {
+    expect(checkRttGap(checkInput({ results: { rtt } as never }))).toEqual({
+      outcome: "unknown",
+      message: "notEnoughData",
+    });
   });
 });

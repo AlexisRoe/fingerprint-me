@@ -12,6 +12,7 @@ describe("runChecks", () => {
       "webrtcLeak",
       "timezone",
       "hostingNetwork",
+      "rttGap",
       "acceptLanguage",
       "userAgent",
       "clientHints",

@@ -26,9 +26,9 @@ describe("CheckList", () => {
     const section = screen.getByRole("region", {
       name: "Does your browser tell a consistent story?",
     });
-    expect(within(section).getByText("10 of 11 checks consistent")).toBeInTheDocument();
+    expect(within(section).getByText("11 of 12 checks consistent")).toBeInTheDocument();
     const items = within(section).getAllByRole("listitem");
-    expect(items).toHaveLength(11);
+    expect(items).toHaveLength(12);
     const timezone = items.find((item) =>
       within(item).queryByRole("heading", { name: "Clock time zone vs. address location" }),
     );
@@ -44,7 +44,7 @@ describe("CheckList", () => {
       fingerprintStore: readStore((info) => (info.location.timezone = "America/New_York")),
     });
 
-    expect(screen.getByText("9 of 11 checks consistent")).toBeInTheDocument();
+    expect(screen.getByText("10 of 12 checks consistent")).toBeInTheDocument();
     expect(screen.getByText("Mismatch")).toBeInTheDocument();
     expect(
       screen.getByText(/your address points to America\/New_York \(UTC-05:00\)/),
@@ -74,13 +74,13 @@ describe("CheckList", () => {
     expect(screen.getByRole("region", { busy: true })).toBeInTheDocument();
     // Every check already takes its place, so the page does not grow under a visitor who scrolls on.
     const items = screen.getAllByRole("listitem");
-    expect(items).toHaveLength(11);
+    expect(items).toHaveLength(12);
     expect(
       within(items[0] as HTMLElement).getByRole("heading", {
         name: "WebRTC address vs. server address",
       }),
     ).toBeInTheDocument();
-    expect(screen.getAllByText("Waiting")).toHaveLength(11);
+    expect(screen.getAllByText("Waiting")).toHaveLength(12);
     for (const outcome of ["Consistent", "Mismatch", "Hint", "Not checked"]) {
       expect(screen.queryByText(outcome)).toBeNull();
     }
@@ -92,6 +92,6 @@ describe("CheckList", () => {
     expect(
       screen.getByRole("heading", { name: "Erzählt dein Browser eine stimmige Geschichte?" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("10 von 11 Prüfungen stimmig")).toBeInTheDocument();
+    expect(screen.getByText("11 von 12 Prüfungen stimmig")).toBeInTheDocument();
   });
 });

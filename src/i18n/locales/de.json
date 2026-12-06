@@ -654,6 +654,7 @@
     "locationCountry": "{{country}}",
     "tls": "{{tls}} · {{http}}",
     "rtt": "{{rtt}} ms bis {{colo}}",
+    "rttCompared": "{{rtt}} ms bis {{colo}} · {{browser}} ms aus Sicht der Seite",
     "canvas": "Hash {{hash}}",
     "canvasRandomised": "Hash {{hash}} · ändert sich bei jedem Lesen",
     "webgl": "{{renderer}}",
@@ -720,6 +721,10 @@
         "title": "Heimnetz oder Rechenzentrum",
         "why": "VPNs, Proxys und Bots laufen meist in Rechenzentren."
       },
+      "rttGap": {
+        "title": "Netzverzögerung: Server vs. Seite",
+        "why": "Ein Proxy verkürzt die Verzögerung, die der Server misst, aber nicht die, auf die die Seite wartet."
+      },
       "acceptLanguage": {
         "title": "Gesendete und gemeldete Sprache",
         "why": "Tarn-Erweiterungen ändern oft nur eines von beiden."
@@ -776,6 +781,8 @@
       "automationNo": "Der Browser gibt nicht an, ferngesteuert zu sein.",
       "tamperingYes": "Browserfunktionen wirken ersetzt ({{apis}}; insgesamt {{count}}): typisch für einen User-Agent-Umschalter, eine Anti-Fingerprinting-Erweiterung oder einen Bot.",
       "tamperingNo": "Alle {{checked}} geprüften Browserfunktionen sind die eigenen des Browsers.",
+      "rttClose": "Die Seite wartete {{browser}} ms, etwa die {{edge}} ms, die Cloudflare maß: kein Hinweis auf einen Proxy dazwischen.",
+      "rttGap": "Die Seite wartete {{browser}} ms, Cloudflare maß aber nur {{edge}} ms bis zum Ende der Verbindung: ein Hinweis auf einen Proxy oder eine ausgelastete Seite.",
       "countrySame": "Deine Sprachen nennen eine Region von {{country}}, wo deine Adresse liegt.",
       "countryDifferent": "Deine Adresse liegt in {{country}}, deine Sprachen nennen {{regions}}: auf Reisen üblich, daher nur ein Hinweis.",
       "countryNoRegion": "Deine Sprachen nennen keine Region, daher kein Vergleich mit {{country}} möglich.",

@@ -664,6 +664,7 @@
     "locationCountry": "{{country}}",
     "tls": "{{tls}} · {{http}}",
     "rtt": "{{rtt}} ms hasta {{colo}}",
+    "rttCompared": "{{rtt}} ms a {{colo}} · {{browser}} ms vistos por la página",
     "canvas": "hash {{hash}}",
     "canvasRandomised": "hash {{hash}} · cambia en cada lectura",
     "webgl": "{{renderer}}",
@@ -737,6 +738,10 @@
         "title": "Red doméstica o centro de datos",
         "why": "Las VPN, los proxies y los bots suelen funcionar en centros de datos."
       },
+      "rttGap": {
+        "title": "Retardo de red: servidor vs. página",
+        "why": "Un proxy acorta el retardo que mide el servidor, pero no el que espera la página."
+      },
       "acceptLanguage": {
         "title": "Idioma enviado frente a idioma informado",
         "why": "Las extensiones de camuflaje a menudo cambian solo uno de los dos."
@@ -793,6 +798,8 @@
       "automationNo": "El navegador no indica que esté controlado de forma remota.",
       "tamperingYes": "Algunas funciones del navegador parecen sustituidas ({{apis}}; {{count}} en total): típico de un cambiador de user agent, una extensión anti-fingerprinting o un bot.",
       "tamperingNo": "Las {{checked}} funciones comprobadas son propias del navegador.",
+      "rttClose": "La página esperó {{browser}} ms, más o menos los {{edge}} ms que midió Cloudflare: ningún indicio de un proxy en medio.",
+      "rttGap": "La página esperó {{browser}} ms, pero Cloudflare midió solo {{edge}} ms hasta el final de la conexión: indicio de un proxy o de una página ocupada.",
       "countrySame": "Tus idiomas incluyen una región de {{country}}, donde está tu dirección.",
       "countryDifferent": "Tu dirección está en {{country}} y tus idiomas indican {{regions}}: habitual al viajar, así que solo es un indicio.",
       "countryNoRegion": "Tus idiomas no indican ninguna región, así que no se pueden comparar con {{country}}.",

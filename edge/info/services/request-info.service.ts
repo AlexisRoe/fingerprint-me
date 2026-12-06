@@ -5,7 +5,7 @@ import {
   MAX_ECHOED_HEADERS,
   MAX_HEADER_VALUE_LENGTH,
 } from "@edge/info/constants/info.constants";
-import { ipVersion } from "@edge/reverse-dns/services/ptr-name.service";
+import { ipVersion, ipv6Prefix64 } from "@edge/reverse-dns/services/ptr-name.service";
 import type { BotManagementInfo, InfoResponse } from "@/shared/types/api.types";
 
 /** Cloudflare's `request.cf` object as far as this service relies on it: any field may be missing. */
@@ -89,11 +89,13 @@ export function buildRequestInfo(
   const headers = request.headers;
   const address = headers.get("cf-connecting-ip");
   const asn = number(cf, "asn");
+  const version = address ? ipVersion(address) : null;
 
   return {
     ip: {
-      address: address && ipVersion(address) ? address : null,
-      version: address ? ipVersion(address) : null,
+      address: address && version ? address : null,
+      version,
+      prefix64: address && version === 6 ? ipv6Prefix64(address) : null,
       reverseDns,
     },
     location: {

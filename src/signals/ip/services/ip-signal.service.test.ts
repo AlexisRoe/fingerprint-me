@@ -13,6 +13,7 @@ describe("collectIp", () => {
       value: {
         address: "2003:e1:5f2a:1200::1",
         version: 6,
+        prefix64: "2003:e1:5f2a:1200::/64",
         reverseDns: "p200300e15f2a1200.dip0.t-ipconnect.de",
         asn: 3320,
         asOrganization: "Deutsche Telekom AG",
@@ -42,7 +43,7 @@ describe("collectIp", () => {
   it("is unsupported when the server saw no address", async () => {
     const info = {
       ...INFO_GERMAN_HOME_LINE,
-      ip: { address: null, version: null, reverseDns: null },
+      ip: { address: null, version: null, prefix64: null, reverseDns: null },
     };
 
     await expect(collectIp(context(info))).resolves.toEqual({ status: "unsupported" });

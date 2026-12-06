@@ -6,6 +6,21 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-06
+
+### Added
+
+- Server-side additions from the review of the usual fingerprinting signals (#23):
+  - **IPv6 network:** `/api/info` now returns the address's /64 network (`ip.prefix64`). It is the ISP line,
+    which stays the same while the browser rotates the rest of the address. Shown in the IP address signal.
+  - **Round trip seen by the page:** `/api/info` answers with `Server-Timing: edge;dur=<ms>`, the worker's own
+    time. The round trip signal subtracts it from the page's wait for the first byte and shows the result
+    next to the round trip Cloudflare measured.
+  - **New check "Network delay: server vs. page":** when the page waits more than 50 ms longer than
+    Cloudflare's round trip, it gives a hint of a proxy. There are now 12 checks.
+- README: a section on the signals this app cannot read on Cloudflare Workers (TCP/IP, raw TLS, HTTP/2 framing,
+  header order) and why the old history leaks are left out.
+
 ## [0.11.0] - 2026-12-06
 
 ### Added
@@ -292,7 +307,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.0...v0.9.1

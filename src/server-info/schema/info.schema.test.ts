@@ -23,7 +23,7 @@ describe("parseInfoResponse", () => {
         for (const key of Object.keys(section))
           (section as unknown as Record<string, unknown>)[key] = null;
       }
-      info.ip = { address: null, version: null, reverseDns: null } as never;
+      info.ip = { address: null, version: null, prefix64: null, reverseDns: null } as never;
       info.headers = [] as never;
     });
 
@@ -76,6 +76,19 @@ describe("parseInfoResponse", () => {
         info.location.latitude = Number.POSITIVE_INFINITY as never;
       }),
     ],
+    [
+      "a /64 prefix that is not an IPv6 network",
+      variant((info) => {
+        info.ip.prefix64 = "<img src=x onerror=alert(1)>" as never;
+      }),
+    ],
+    [
+      "a /64 prefix of another length",
+      variant((info) => {
+        info.ip.prefix64 = "2003:e1:5f2a::/48" as never;
+      }),
+    ],
+    ["a missing /64 prefix field", variant((info) => Reflect.deleteProperty(info.ip, "prefix64"))],
     [
       "an unknown IP version",
       variant((info) => {

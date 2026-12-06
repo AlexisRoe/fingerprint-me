@@ -10,6 +10,7 @@ import { checkGpuTiming } from "@/checks/services/gpu-checks.service";
 import {
   checkCountryLanguage,
   checkHostingNetwork,
+  checkRttGap,
   checkTimezone,
   checkWebRtcLeak,
 } from "@/checks/services/network-checks.service";
@@ -24,6 +25,7 @@ export const CHECK_DEFINITIONS: readonly CheckDefinition[] = [
   { id: "webrtcLeak", run: checkWebRtcLeak },
   { id: "timezone", run: checkTimezone },
   { id: "hostingNetwork", run: checkHostingNetwork },
+  { id: "rttGap", run: checkRttGap },
   { id: "acceptLanguage", run: checkAcceptLanguage },
   { id: "userAgent", run: checkUserAgent },
   { id: "clientHints", run: checkClientHints },

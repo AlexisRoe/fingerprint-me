@@ -19,6 +19,9 @@ const API_PREFIX = "/api/";
 /** Path of the request-info echo. */
 const INFO_PATH = "/api/info";
 
+/** Name of the worker's entry in the `Server-Timing` header of `/api/info`; the page reads it. */
+const SERVER_TIMING_NAME = "edge";
+
 /** Methods the API answers; everything else gets 405. */
 const ALLOWED_METHODS = "GET";
 
@@ -33,13 +36,22 @@ function errorResponse(error: ApiErrorResponse["error"], status: number, extra =
   return jsonResponse({ error } satisfies ApiErrorResponse, status, extra);
 }
 
-/** `GET /api/info`: what the edge sees about this request, with the IP's reverse DNS name. */
+/**
+ * `GET /api/info`: what the edge sees about this request, with the IP's reverse DNS name. A
+ * `Server-Timing: edge;dur=<ms>` header says how long the worker took (mostly the reverse lookup), so
+ * the page can subtract it from its own timing of the request and compare the rest with the round trip
+ * Cloudflare measured. Workers advance `Date.now()` only across I/O, which is exactly what is timed.
+ */
 async function info(request: Request, dependencies: RouteDependencies): Promise<Response> {
+  const started = Date.now();
   const cf = request.cf as CfProperties | undefined;
   const ptrName = toPtrName(request.headers.get("cf-connecting-ip") ?? "");
   const reverseDns = ptrName ? await lookupPtr(ptrName, dependencies.fetchFunction) : null;
+  const duration = Math.max(0, Date.now() - started);
 
-  return jsonResponse(buildRequestInfo(request, cf, reverseDns));
+  return jsonResponse(buildRequestInfo(request, cf, reverseDns), 200, {
+    "server-timing": `${SERVER_TIMING_NAME};dur=${duration}`,
+  });
 }
 
 /**

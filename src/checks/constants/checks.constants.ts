@@ -24,3 +24,10 @@ export const PENDING_SYMBOL = "…";
 
 /** Patched API names a check explanation lists before it shortens the list with "…". */
 export const SHOWN_PATCHED_APIS = 3;
+
+/**
+ * How much longer than Cloudflare's own round trip the page may wait for `/api/info` before the gap
+ * counts as a hint of a proxy, in milliseconds. Generous, because a busy page and the browser's own
+ * request handling add time too.
+ */
+export const RTT_GAP_THRESHOLD_MS = 50;
