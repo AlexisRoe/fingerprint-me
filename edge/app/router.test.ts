@@ -23,10 +23,11 @@ function edgeRequest(path: string, init: RequestInit = {}, cf: unknown = CF_GERM
 }
 
 /**
- * Bindings whose static assets answer every request with "asset" and whose CSS probe namespace keeps
- * one in-memory session per token, like the real Durable Objects.
+ * Bindings whose static assets answer every request with "asset", whose CSS probe namespace keeps
+ * one in-memory session per token, like the real Durable Objects, and whose rate limiter allows
+ * every request unless `limited` is set.
  */
-function fakeEnv(): Env {
+function fakeEnv(limited = false): Env {
   const sessions = new Map<string, ProbeSession>();
   const sessionFor = (name: string) => {
     const session = sessions.get(name) ?? createProbeSession(Date.now());
@@ -35,15 +36,16 @@ function fakeEnv(): Env {
   };
   const namespace = {
     idFromName: (name: string) => name,
-    get: (name: string) => ({
+    get: vi.fn((name: string) => ({
       recordHit: async (test: string, value: string) =>
         recordHit(sessionFor(name), test, value, Date.now()),
       takeHits: async () => takeHits(sessionFor(name), Date.now()),
-    }),
+    })),
   };
   return {
     ASSETS: { fetch: vi.fn(async () => new Response("asset")) } as unknown as Fetcher,
     CSS_PROBE: namespace as unknown as Env["CSS_PROBE"],
+    API_LIMITER: { limit: vi.fn(async () => ({ success: !limited })) },
   };
 }
 
@@ -185,6 +187,177 @@ describe("routeRequest", () => {
   });
 });
 
+describe("routeRequest: fetch-metadata gate", () => {
+  it.each([
+    ["the page's own requests", { "sec-fetch-site": "same-origin" }],
+    ["requests the user started", { "sec-fetch-site": "none" }],
+    ["clients without fetch metadata", {}],
+  ])("lets %s through", async (_, headers) => {
+    const response = await routeRequest(edgeRequest("/api/info", { headers }), fakeEnv(), {
+      fetchFunction: resolver("h.example"),
+    });
+
+    expect(response.status).toBe(200);
+  });
+
+  it.each([
+    ["another site", "cross-site"],
+    ["a sibling subdomain", "same-site"],
+    ["an empty value", ""],
+    ["an unknown value", "garbage"],
+    ["an injection payload", "<script>alert(1)</script>"],
+  ])("refuses requests from %s with 403, before any lookup or rate count", async (_, value) => {
+    const env = fakeEnv();
+    const fetchFunction = resolver("h.example");
+
+    const response = await routeRequest(
+      edgeRequest("/api/info", { headers: { "sec-fetch-site": value } }),
+      env,
+      { fetchFunction },
+    );
+
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "forbidden" });
+    expect(fetchFunction).not.toHaveBeenCalled();
+    expect(env.API_LIMITER.limit).not.toHaveBeenCalled();
+  });
+
+  it("refuses cross-site CSS probe hits without touching a Durable Object", async () => {
+    const env = fakeEnv();
+
+    const response = await routeRequest(
+      edgeRequest("/api/css/3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b/hit/grid/yes", {
+        headers: { "sec-fetch-site": "cross-site" },
+      }),
+      env,
+    );
+
+    expect(response.status).toBe(403);
+    expect(env.CSS_PROBE.get).not.toHaveBeenCalled();
+  });
+
+  it("checks the method first, so a cross-site POST still gets 405", async () => {
+    const response = await routeRequest(
+      edgeRequest("/api/info", { method: "POST", headers: { "sec-fetch-site": "cross-site" } }),
+      fakeEnv(),
+    );
+
+    expect(response.status).toBe(405);
+  });
+});
+
+describe("routeRequest: rate limit", () => {
+  const PROBE_HIT = "/api/css/3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b/hit/grid/yes";
+
+  it("counts every API request against the visitor's IP", async () => {
+    const env = fakeEnv();
+
+    await routeRequest(edgeRequest("/api/info"), env, { fetchFunction: resolver("h.example") });
+
+    expect(env.API_LIMITER.limit).toHaveBeenCalledExactlyOnceWith({ key: "192.0.2.10" });
+  });
+
+  it("counts requests without a connecting IP in one shared bucket instead of skipping them", async () => {
+    const env = fakeEnv();
+    const request = edgeRequest("/api/info");
+    request.headers.delete("cf-connecting-ip");
+
+    await routeRequest(request, env, { fetchFunction: resolver("h.example") });
+
+    expect(env.API_LIMITER.limit).toHaveBeenCalledExactlyOnceWith({ key: "unknown" });
+  });
+
+  it("answers 429 with Retry-After over the limit, before any reverse lookup", async () => {
+    const fetchFunction = resolver("h.example");
+
+    const response = await routeRequest(edgeRequest("/api/info"), fakeEnv(true), { fetchFunction });
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("retry-after")).toBe("60");
+    expect(await response.json()).toEqual({ error: "too_many_requests" });
+    expect(fetchFunction).not.toHaveBeenCalled();
+  });
+
+  it("answers 429 over the limit without creating a Durable Object for the token", async () => {
+    const env = fakeEnv(true);
+
+    const response = await routeRequest(edgeRequest(PROBE_HIT), env);
+
+    expect(response.status).toBe(429);
+    expect(env.CSS_PROBE.get).not.toHaveBeenCalled();
+  });
+
+  it("does not count requests outside the API (the static app)", async () => {
+    const env = fakeEnv();
+
+    await routeRequest(edgeRequest("/"), env);
+
+    expect(env.API_LIMITER.limit).not.toHaveBeenCalled();
+  });
+
+  it("does not count refused methods", async () => {
+    const env = fakeEnv();
+
+    await routeRequest(edgeRequest("/api/info", { method: "POST" }), env);
+
+    expect(env.API_LIMITER.limit).not.toHaveBeenCalled();
+  });
+
+  it("fails closed with a 500 when the limiter itself breaks", async () => {
+    const env = fakeEnv();
+    vi.mocked(env.API_LIMITER.limit).mockRejectedValueOnce(new Error("limiter down at /srv/x"));
+    const fetchFunction = resolver("h.example");
+
+    const response = await routeRequest(edgeRequest("/api/info"), env, { fetchFunction });
+
+    expect(response.status).toBe(500);
+    expect(await response.text()).toBe('{"error":"internal_error"}');
+    expect(fetchFunction).not.toHaveBeenCalled();
+  });
+});
+
+describe("routeRequest: security headers on every answer", () => {
+  /** Requests that end in each error status, with the bindings that cause it. */
+  const ERROR_CASES: ReadonlyArray<[number, () => [Request, Env]]> = [
+    [
+      403,
+      () => [edgeRequest("/api/info", { headers: { "sec-fetch-site": "cross-site" } }), fakeEnv()],
+    ],
+    [404, () => [edgeRequest("/api/unknown"), fakeEnv()]],
+    [405, () => [edgeRequest("/api/info", { method: "POST" }), fakeEnv()]],
+    [429, () => [edgeRequest("/api/info"), fakeEnv(true)]],
+    [
+      500,
+      () => {
+        const env = fakeEnv();
+        vi.mocked(env.API_LIMITER.limit).mockRejectedValueOnce(new Error("down"));
+        return [edgeRequest("/api/info"), env];
+      },
+    ],
+  ];
+
+  it.each(ERROR_CASES)(
+    "sends HSTS, no-store, nosniff, CSP and DENY framing with %i",
+    async (status, setup) => {
+      const [request, env] = setup();
+
+      const response = await routeRequest(request, env);
+
+      expect(response.status).toBe(status);
+      expect(response.headers.get("strict-transport-security")).toBe(
+        "max-age=63072000; includeSubDomains; preload",
+      );
+      expect(response.headers.get("x-frame-options")).toBe("DENY");
+      expect(response.headers.get("cache-control")).toBe("no-store");
+      expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+      expect(response.headers.get("content-security-policy")).toBe(
+        "default-src 'none'; frame-ancestors 'none'",
+      );
+      expect(response.headers.get("access-control-allow-origin")).toBeNull();
+    },
+  );
+});
+
 describe("routeRequest: CSS probe", () => {
   const PROBE_SESSION = "3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b";
 
@@ -198,6 +371,7 @@ describe("routeRequest: CSS probe", () => {
     expect(response.headers.get("content-type")).toBe("text/css; charset=utf-8");
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(response.headers.get("strict-transport-security")).toContain("max-age=63072000");
     expect(await response.text()).toContain(`/api/css/${PROBE_SESSION}/hit/grid/yes`);
   });
 
@@ -214,6 +388,7 @@ describe("routeRequest: CSS probe", () => {
 
     expect(hit.status).toBe(204);
     expect(hit.headers.get("cache-control")).toBe("no-store");
+    expect(hit.headers.get("strict-transport-security")).toContain("max-age=63072000");
     expect(first.headers.get("cache-control")).toBe("no-store");
     expect(await first.json()).toEqual({ hits: { "color-scheme": ["dark"], grid: ["yes"] } });
     expect(await second.json()).toEqual({ hits: {} });

@@ -13,7 +13,7 @@ task, whether it is a feature, a fix or a refactor.
 npm ci             # install from the lockfile
 npm run dev        # run the app locally: worker (dev:edge) first, then the interface (dev:interface)
 npm run dev:interface  # vite dev server only; /api answers 503 edge_unavailable unless dev:edge runs
-npm run dev:edge   # build, then run the Cloudflare Worker locally (wrangler dev, port 8787)
+npm run dev:edge   # build, then run the Cloudflare Worker locally (wrangler dev --env local, port 8787)
 npm run build      # tsc -b && vite build
 npm run typecheck  # tsc -b (incremental, both projects)
 npm run lint       # biome check

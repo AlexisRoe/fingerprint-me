@@ -1,3 +1,8 @@
+import {
+  RATE_LIMIT_FALLBACK_KEY,
+  RATE_LIMIT_RETRY_AFTER_SECONDS,
+} from "@edge/app/constants/router.constants";
+import { isAllowedFetchSite } from "@edge/app/services/fetch-metadata.service";
 import type { Env } from "@edge/app/types/env.types";
 import {
   CSS_PROBE_ROUTE,
@@ -76,13 +81,30 @@ async function cssProbe(pathname: string, env: Env): Promise<Response | null> {
 }
 
 /**
- * Answers one request to the worker. API routes:
+ * Whether this request's IP is still under the API rate limit; counts the request as a side effect.
+ * Requests without a connecting IP share one bucket, so a missing header cannot bypass the limit.
+ */
+async function withinRateLimit(request: Request, env: Env): Promise<boolean> {
+  const key = request.headers.get("cf-connecting-ip") || RATE_LIMIT_FALLBACK_KEY;
+  const { success } = await env.API_LIMITER.limit({ key });
+  return success;
+}
+
+/**
+ * Answers one request to the worker. Every `/api/*` request passes these gates first, in order:
+ * - any method but GET → 405 with `Allow: GET`;
+ * - `Sec-Fetch-Site` present and not `same-origin`/`none` (another site made the browser send it)
+ *   → 403 `forbidden`;
+ * - over the per-IP rate limit → 429 `too_many_requests` with `Retry-After: 60`, before any reverse
+ *   lookup or Durable Object access.
+ *
+ * Then the API routes:
  * - `GET /api/info` → 200 with an `InfoResponse`;
  * - `GET /api/css/<token>/…` → the CSS probe (see `cssProbe`);
- * - any other method on `/api/*` → 405 with `Allow: GET`;
  * - unknown `/api/*` paths → 404.
  * Requests outside `/api/` are handed to the static assets. Nothing is logged or stored. Unexpected
- * errors become a 500 whose body says only `internal_error` (fail closed, no internals).
+ * errors, a failing rate limiter included, become a 500 whose body says only `internal_error` (fail
+ * closed, no internals).
  *
  * @example
  * export default { fetch: (request, env) => routeRequest(request, env) };
@@ -98,6 +120,14 @@ export async function routeRequest(
   try {
     if (request.method !== "GET") {
       return errorResponse("method_not_allowed", 405, { allow: ALLOWED_METHODS });
+    }
+    if (!isAllowedFetchSite(request.headers.get("sec-fetch-site"))) {
+      return errorResponse("forbidden", 403);
+    }
+    if (!(await withinRateLimit(request, env))) {
+      return errorResponse("too_many_requests", 429, {
+        "retry-after": String(RATE_LIMIT_RETRY_AFTER_SECONDS),
+      });
     }
     if (pathname === INFO_PATH) return await info(request, dependencies);
     const probe = await cssProbe(pathname, env);

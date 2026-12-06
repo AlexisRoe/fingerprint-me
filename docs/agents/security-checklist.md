@@ -23,6 +23,10 @@ containers. Record the threat model and anything relevant from this list in the 
   store and redact them wherever they could be printed.
 - **Secure defaults**: strict CSP and security headers, HTTPS only, secure and `HttpOnly` cookies, no CORS
   wildcard.
+- **Abuse of public endpoints**: refuse cross-site browser calls with fetch metadata (`Sec-Fetch-Site`, not
+  `Origin`, which same-origin GETs don't send), rate-limit per client before any expensive work (lookups,
+  storage, Durable Objects), and fail closed when the limiter fails. In this repo: `edge/app/router.ts`,
+  ADR 0009.
 - **Data minimization**: collect, store and log only what the feature needs; define retention.
 
 ## Tooling and supply chain

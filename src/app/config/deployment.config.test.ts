@@ -6,6 +6,26 @@ import {
 import headersFile from "../../../public/_headers?raw";
 import wranglerFile from "../../../wrangler.jsonc?raw";
 
+/** A `ratelimits` binding in `wrangler.jsonc`. */
+interface RateLimitBinding {
+  /** Binding name the worker reads from its `Env`. */
+  name: string;
+  /** Account-wide unique identifier of the counter namespace. */
+  namespace_id: string;
+  /** Allowed requests per key within the period (seconds, 10 or 60). */
+  simple: { limit: number; period: number };
+}
+
+/** The `env.local` section: the configuration `wrangler dev --env local` runs with. */
+interface LocalEnvironment {
+  /** Routes of the local environment; must stay empty. */
+  routes: unknown[];
+  /** Durable Object bindings; not inherited from the top level. */
+  durable_objects: unknown;
+  /** Rate-limit bindings; not inherited from the top level. */
+  ratelimits: RateLimitBinding[];
+}
+
 /** Parses Cloudflare's `_headers` format into path -> header name -> value. */
 function parseHeaders(text: string): Map<string, Map<string, string>> {
   const rules = new Map<string, Map<string, string>>();
@@ -40,6 +60,8 @@ const wrangler = JSON.parse(wranglerFile) as {
   send_metrics: boolean;
   durable_objects: unknown;
   migrations: unknown;
+  ratelimits: RateLimitBinding[];
+  env: { local: LocalEnvironment };
 };
 
 describe("Cloudflare deployment", () => {
@@ -61,6 +83,24 @@ describe("Cloudflare deployment", () => {
       bindings: [{ name: "CSS_PROBE", class_name: "CssProbeSession" }],
     });
     expect(wrangler.migrations).toEqual([{ tag: "v1", new_sqlite_classes: ["CssProbeSession"] }]);
+  });
+
+  it("limits each IP to 300 API requests per minute in production (ADR 0009)", () => {
+    expect(wrangler.ratelimits).toEqual([
+      { name: "API_LIMITER", namespace_id: "1001", simple: { limit: 300, period: 60 } },
+    ]);
+  });
+
+  it("raises the limit only for local runs, which can never take the custom domain", () => {
+    const local = wrangler.env.local;
+
+    expect(local.routes).toEqual([]);
+    expect(local.durable_objects).toEqual(wrangler.durable_objects);
+    expect(local.ratelimits).toHaveLength(1);
+    expect(local.ratelimits[0]).toMatchObject({ name: "API_LIMITER", simple: { period: 60 } });
+    expect(local.ratelimits[0]?.simple.limit).toBeGreaterThan(
+      wrangler.ratelimits[0]?.simple.limit ?? 0,
+    );
   });
 
   it("keeps no logs of visitors' requests and sends no tooling telemetry", () => {

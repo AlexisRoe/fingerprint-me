@@ -31,7 +31,8 @@ In scope: the code in this repository and the app as built from it, in particula
 - **Script execution**: anything that bypasses the Content Security Policy or the Trusted Types policy;
 - **Data leaving the browser**: collected values sent anywhere, or stored beyond the visitor's preferences;
 - **Edge API**: echoing credentials (cookies, authorization), logging or storing request data, requests to
-  hosts other than Cloudflare's DNS-over-HTTPS resolver, or error responses that leak internals;
+  hosts other than Cloudflare's DNS-over-HTTPS resolver, error responses that leak internals, or a way
+  around the fetch-metadata gate or the rate limit from a browser;
 - **Supply chain**: a vulnerable or malicious dependency, or weaknesses in the CI workflows.
 
 Out of scope: attacks that need full control of the device or browser profile; vulnerabilities in browsers or
@@ -48,7 +49,12 @@ techniques themselves, which the app demonstrates on purpose.
   `Referrer-Policy: no-referrer`, COOP/CORP and a restrictive `Permissions-Policy`.
 - **Stateless edge API** ([ADR 0006](docs/decisions/0006-stateless-edge-api.md)): GET only, no logs
   (Workers observability off), `no-store`, no CORS, credentials and access tokens never echoed, its own
-  security headers, and a reverse DNS lookup only for the validated connecting IP, to a fixed host.
+  security headers (HSTS and `X-Frame-Options: DENY` included), and a reverse DNS lookup only for the
+  validated connecting IP, to a fixed host.
+- **API abuse limits** ([ADR 0009](docs/decisions/0009-api-fetch-metadata-gate-and-rate-limit.md)): requests
+  another website makes the browser send (`Sec-Fetch-Site` other than `same-origin`/`none`) get 403, and each
+  IP gets 300 API requests per minute (429 with `Retry-After` above), checked before any lookup or Durable
+  Object access. The counter lives in Cloudflare's memory for the period only and is never stored.
 - **No HTML or code injection sinks**: React renders all text escaped; `dangerouslySetInnerHTML` and `eval`
   are lint errors.
 - **Persisted data is untrusted**: it is validated against an allowlist on load; anything invalid falls back

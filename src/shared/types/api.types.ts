@@ -149,8 +149,16 @@ export interface CssProbeResultResponse {
 /** Body of every error response of the edge API; deliberately carries no internals. */
 export interface ApiErrorResponse {
   /**
-   * Machine-readable reason. `edge_unavailable` only comes from the local dev server when the worker
-   * is not running (`npm run dev:interface` alone).
+   * Machine-readable reason. `forbidden` (403) answers a request another website made the browser
+   * send (`Sec-Fetch-Site`); `too_many_requests` (429, with `Retry-After`) answers an IP over the rate
+   * limit. `edge_unavailable` only comes from the local dev server when the worker is not running
+   * (`npm run dev:interface` alone).
    */
-  error: "not_found" | "method_not_allowed" | "internal_error" | "edge_unavailable";
+  error:
+    | "not_found"
+    | "method_not_allowed"
+    | "forbidden"
+    | "too_many_requests"
+    | "internal_error"
+    | "edge_unavailable";
 }

@@ -25,6 +25,21 @@ describe("SiteFooter", () => {
     expect(screen.getByText(/at most two minutes and forgets them once read/)).toBeInTheDocument();
   });
 
+  it("shows which build is served: build date, commit in parentheses and version, centred", () => {
+    renderWithProviders(<SiteFooter />);
+
+    const build = screen.getByText("Built 2026-01-01 00:00 UTC (0000000) · v0.0.0-test");
+    expect(build).toHaveClass("fpm-site-footer__build");
+  });
+
+  it("shows the build line in the visitor's language", () => {
+    renderWithProviders(<SiteFooter />, { language: "de" });
+
+    expect(
+      screen.getByText("Gebaut am 2026-01-01 00:00 UTC (0000000) · v0.0.0-test"),
+    ).toBeInTheDocument();
+  });
+
   it("is translated", () => {
     renderWithProviders(<SiteFooter />, { language: "de" });
 
