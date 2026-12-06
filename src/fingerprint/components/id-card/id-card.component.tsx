@@ -42,7 +42,7 @@ export function IdCard() {
           <div>
             <dt className="fpm-id-card__label">{t("card.power")}</dt>
             <dd className="fpm-id-card__stat">
-              {reading ? "…" : t("card.powerValue", { bits: fingerprint.bits })}
+              {reading ? "…" : t("card.powerValue", { count: fingerprint.bits })}
             </dd>
           </div>
           <div>
@@ -74,7 +74,7 @@ export function IdCard() {
             value={reading ? 0 : Math.min(fingerprint.bits, fingerprint.maxBits)}
             aria-label={t("card.powerMeter", { bits: fingerprint.bits, max: fingerprint.maxBits })}
           />
-          <p className="fpm-id-card__note">{t("card.bitsNote", { bits: fingerprint.bits })}</p>
+          <p className="fpm-id-card__note">{t("card.bitsNote", { count: fingerprint.bits })}</p>
         </div>
       </div>
     </div>

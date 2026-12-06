@@ -16,7 +16,7 @@ describe("collectTouch", () => {
     ).resolves.toEqual({
       status: "ok",
       value: { maxTouchPoints: 0, pointer: "fine", hover: true },
-      summary: { key: "touchNone", params: { points: 0, pointer: { token: "pointerFine" } } },
+      summary: { key: "touchNone", params: { count: 0, pointer: { token: "pointerFine" } } },
     });
   });
 
@@ -29,7 +29,7 @@ describe("collectTouch", () => {
     expect(reading).toEqual({
       status: "ok",
       value: { maxTouchPoints: 5, pointer: "coarse", hover: false },
-      summary: { key: "touchPoints", params: { points: 5, pointer: { token: "pointerCoarse" } } },
+      summary: { key: "touchPoints", params: { count: 5, pointer: { token: "pointerCoarse" } } },
     });
   });
 

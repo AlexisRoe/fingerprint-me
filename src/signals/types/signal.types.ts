@@ -14,13 +14,22 @@ export type SignalSource = "script" | "css" | "server";
 /** A rating on the explorer's five-dot scale, 0 (none) to 5 (very high). */
 export type Strength = 0 | 1 | 2 | 3 | 4 | 5;
 
-/** Key of a translatable value text under `values` in the locales, e.g. `"screen"`. */
-export type ValueKey = keyof TranslationResource["values"];
+/** A locale key without its plural suffix (`voices_one` → `voices`): the key the code asks for. */
+type WithoutPluralSuffix<Key extends string> =
+  Key extends `${infer Base}_${"zero" | "one" | "two" | "few" | "many" | "other"}` ? Base : Key;
+
+/**
+ * Key of a translatable value text under `values` in the locales, e.g. `"screen"`. Texts with plural
+ * forms (`voices_one`, `voices_other`) are asked for by their base key with a `count`.
+ */
+export type ValueKey = WithoutPluralSuffix<keyof TranslationResource["values"] & string>;
 
 /** A parameter that is itself a value text, translated before it is filled in (e.g. "on"). */
 export interface ValueToken {
   /** Which value text. */
   token: ValueKey;
+  /** The number that picks the token's plural form (e.g. `{ token: "cameraCount", count: 1 }`). */
+  count?: number;
 }
 
 /** A parameter of a value text: a number or text shown as is, or another value text to translate. */
@@ -28,7 +37,8 @@ export type SummaryParam = string | number | ValueToken;
 
 /**
  * The human-readable form of a reading, as a translation key plus parameters, so collectors stay free
- * of language: `{ key: "voices", params: { count: 176 } }` shows "176 voices installed".
+ * of language: `{ key: "voices", params: { count: 176 } }` shows "176 voices installed". A `count`
+ * parameter picks the plural form ("1 voice installed").
  */
 export interface SignalSummary {
   /** Which value text to show. */

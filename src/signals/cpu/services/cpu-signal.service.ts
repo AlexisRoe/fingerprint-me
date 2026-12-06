@@ -38,8 +38,10 @@ export async function collectCpu(
     status: "ok",
     value: { cores, memory },
     summary:
-      memory === null
-        ? { key: "cpuCores", params: { cores: cores ?? "?" } }
-        : { key: "cpuCoresMemory", params: { cores: cores ?? "?", memory } },
+      cores === null
+        ? { key: "cpuMemoryOnly", params: { memory: memory ?? "?" } }
+        : memory === null
+          ? { key: "cpuCores", params: { count: cores } }
+          : { key: "cpuCoresMemory", params: { count: cores, memory } },
   };
 }

@@ -84,7 +84,7 @@ export async function collectWebGpu(
       params: {
         vendor: info.vendor || "?",
         architecture: info.architecture || "?",
-        features: features.length,
+        count: features.length,
       },
     },
   };

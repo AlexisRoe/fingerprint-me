@@ -15,7 +15,14 @@ describe("collectMediaDevices", () => {
     expect(reading).toEqual({
       status: "ok",
       value: { cameras: 1, microphones: 2, speakers: 1 },
-      summary: { key: "mediaDevices", params: { cameras: 1, microphones: 2, speakers: 1 } },
+      summary: {
+        key: "mediaDevices",
+        params: {
+          cameras: { token: "cameraCount", count: 1 },
+          microphones: { token: "microphoneCount", count: 2 },
+          speakers: { token: "speakerCount", count: 1 },
+        },
+      },
     });
   });
 

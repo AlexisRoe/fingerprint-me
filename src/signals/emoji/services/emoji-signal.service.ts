@@ -61,7 +61,7 @@ export async function collectEmoji(
       value: sizes.map((size) => [...size]),
       summary: {
         key: "emoji",
-        params: { distinct, count: sizes.length, width: first[0], height: first[1] },
+        params: { count: distinct, emojis: sizes.length, width: first[0], height: first[1] },
       },
     };
   } finally {
