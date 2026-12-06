@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-06
+
+### Fixed
+
+- On a slow device the "Dark mode and display" signal could read as blocked: the CSS probe asked for its result
+  shortly after the feature answers, before the media answers queued behind them had arrived. It now also waits
+  for the media settings every engine reports (colour scheme, motion, colour range, pointer, hover).
+
 ## [0.7.1] - 2026-12-06
 
 ### Changed
@@ -184,7 +192,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.5.0...v0.6.0

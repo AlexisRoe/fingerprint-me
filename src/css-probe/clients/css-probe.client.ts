@@ -3,7 +3,10 @@ import {
   CSS_PROBE_SETTLE_MS,
   CSS_PROBE_TIMEOUT_MS,
 } from "@/app/config/fingerprint.config";
-import { CSS_PROBE_POLL_MS } from "@/css-probe/constants/css-probe.constants";
+import {
+  CSS_PROBE_AWAITED_MEDIA_TESTS,
+  CSS_PROBE_POLL_MS,
+} from "@/css-probe/constants/css-probe.constants";
 import { parseCssProbeResult } from "@/css-probe/schema/css-probe-result.schema";
 import type { CssProbeHits } from "@/css-probe/types/css-probe.types";
 import {
@@ -69,22 +72,29 @@ function stylesheetLoaded(link: HTMLLinkElement, deadline: number): Promise<bool
   });
 }
 
-/** How many feature tests already have a finished hit request. */
-function answeredFeatures(environment: CssProbeEnvironment, token: string): number {
+/** Tests whose hits the probe waits for: every feature test and the media tests all engines answer. */
+const AWAITED_TESTS: readonly string[] = [
+  ...CSS_FEATURE_TESTS.map((test) => test.id),
+  ...CSS_PROBE_AWAITED_MEDIA_TESTS,
+];
+
+/** Whether every awaited test already has a finished hit request. */
+function allAwaitedAnswered(environment: CssProbeEnvironment, token: string): boolean {
   const prefix = `${CSS_PROBE_PATH_PREFIX}${token}/hit/`;
   const tests = new Set<string>();
   for (const entry of environment.performance.getEntriesByType("resource")) {
     const path = new URL(entry.name, "http://probe.invalid").pathname;
     if (path.startsWith(prefix)) tests.add(path.slice(prefix.length).split("/")[0] ?? "");
   }
-  return CSS_FEATURE_TESTS.filter((test) => tests.has(test.id)).length;
+  return AWAITED_TESTS.every((test) => tests.has(test));
 }
 
 /**
  * Runs the CSS-only probe once: adds invisible probe elements and this session's probe stylesheet
  * (`/api/css/<token>/probe.css`), lets the browser's styling alone fetch the hit URLs whose
- * `@supports` and `@media` conditions hold, then asks the server which hits arrived. Script only
- * starts the probe and reads the answer; it never evaluates a condition itself. The elements and
+ * `@supports` and `@media` conditions hold, waits until every feature and the media settings all
+ * engines report have answered, then asks the server which hits arrived. Script only starts the
+ * probe and reads the answer; it never evaluates a condition itself. The elements and
  * the stylesheet are removed afterwards in every case.
  *
  * Resolves to the validated hits, or `null` when the stylesheet did not load (no worker, offline),
@@ -123,10 +133,7 @@ export async function runCssProbe(
     // it now. Only geometry is read, never a probe answer.
     container.getBoundingClientRect();
 
-    while (
-      answeredFeatures(environment, token) < CSS_FEATURE_TESTS.length &&
-      Date.now() < deadline
-    ) {
+    while (!allAwaitedAnswered(environment, token) && Date.now() < deadline) {
       await wait(CSS_PROBE_POLL_MS);
     }
     await wait(options.settleMs ?? CSS_PROBE_SETTLE_MS);

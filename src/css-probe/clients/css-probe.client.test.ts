@@ -4,6 +4,7 @@ import {
   createCssProbeLoader,
   runCssProbe,
 } from "@/css-probe/clients/css-probe.client";
+import { CSS_PROBE_AWAITED_MEDIA_TESTS } from "@/css-probe/constants/css-probe.constants";
 import { CSS_FEATURE_TESTS } from "@/shared/constants/css-probe-catalogue.constants";
 
 const PROBE_SESSION = "3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b";
@@ -21,6 +22,8 @@ interface FakeOptions {
   token?: string;
   /** Whether every feature test has a finished hit request. */
   allHitsLoaded?: boolean;
+  /** Milliseconds after which the media hits have finished too; at once by default. */
+  mediaHitsAfterMs?: number;
 }
 
 /** A probe environment on the jsdom document, with faked stylesheet loading, timing and fetch. */
@@ -33,12 +36,18 @@ function environment(options: FakeOptions = {}) {
   });
   observer.observe(document.head, { childList: true });
   observers.push(observer);
-  const entries =
+  const hit = (test: string, value: string) => ({
+    name: `http://localhost/api/css/${token}/hit/${test}/${value}`,
+  });
+  const features =
+    (options.allHitsLoaded ?? true) ? CSS_FEATURE_TESTS.map((test) => hit(test.id, "yes")) : [];
+  const media =
     (options.allHitsLoaded ?? true)
-      ? CSS_FEATURE_TESTS.map((test) => ({
-          name: `http://localhost/api/css/${token}/hit/${test.id}/yes`,
-        }))
+      ? CSS_PROBE_AWAITED_MEDIA_TESTS.map((test) => hit(test, "x"))
       : [];
+  const start = Date.now();
+  const entries = () =>
+    Date.now() - start >= (options.mediaHitsAfterMs ?? 0) ? [...features, ...media] : features;
   const fetchFunction = vi.fn(
     options.result ??
       (async () => Response.json({ hits: { grid: ["yes"], "color-scheme": ["dark"] } })),
@@ -46,7 +55,7 @@ function environment(options: FakeOptions = {}) {
   const fake: CssProbeEnvironment = {
     document,
     crypto: { randomUUID: () => token as `${string}-${string}-${string}-${string}-${string}` },
-    performance: { getEntriesByType: () => entries as unknown as PerformanceEntryList },
+    performance: { getEntriesByType: () => entries() as unknown as PerformanceEntryList },
     fetchFunction,
   };
   return { fake, fetchFunction };
@@ -135,6 +144,21 @@ describe("runCssProbe", () => {
     await expect(runCssProbe(fake, FAST)).resolves.toBeNull();
     expect(document.querySelector(".fpm-css-probe")).toBeNull();
     expect(document.querySelector("link")).toBeNull();
+  });
+
+  it("waits for the media answers too, which a slow page fetches after the feature answers", async () => {
+    const { fake, fetchFunction } = environment({ mediaHitsAfterMs: 200 });
+    const start = Date.now();
+    let askedAfter = -1;
+    fetchFunction.mockImplementation(async () => {
+      askedAfter = Date.now() - start;
+      return Response.json({ hits: { "color-scheme": ["dark"] } });
+    });
+
+    await expect(runCssProbe(fake, { timeoutMs: 1000, settleMs: 0 })).resolves.toEqual({
+      "color-scheme": ["dark"],
+    });
+    expect(askedAfter).toBeGreaterThanOrEqual(200);
   });
 
   it("still asks for the result when not every hit was seen before the deadline", async () => {
