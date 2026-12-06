@@ -139,6 +139,20 @@ test("draws with canvas, WebGL and audio in a real browser", async ({ page }) =>
   ).toContainText(/\d+ of \d+ tested found/);
 });
 
+test("reads the WebGL 3D drawing and the browser window in a real browser", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 700 });
+  await page.goto("/");
+  await readId(page);
+  const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
+
+  await expect(
+    explorer.locator(".fpm-signal-card").filter({ hasText: "WebGL 3D drawing" }),
+  ).toContainText(/hash [0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}/);
+  await expect(
+    explorer.locator(".fpm-signal-card").filter({ hasText: "Browser window" }),
+  ).toContainText("1024 × 700 page");
+});
+
 test("reads display settings with CSS alone, matching what the browser reports", async ({
   browser,
 }) => {

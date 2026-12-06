@@ -1,4 +1,5 @@
 import type { SignalReading } from "@/signals/types/signal.types";
+import { finiteOrNull } from "@/signals/utils/value-guards.utils";
 
 /** Bytes per GB, as storage quotas are reported in decimal units. */
 const BYTES_PER_GB = 1e9;
@@ -33,9 +34,10 @@ function available(read: () => unknown): boolean {
 }
 
 /**
- * Reads which storage the browser allows (cookies, local, session, IndexedDB) and the storage quota,
- * which depends on disk size and is far smaller in private windows. The card shows e.g. "cookies on ·
- * 299.4 GB quota". Usage is never read. `unsupported` without a navigator.
+ * Reads which storage the browser allows (cookies, local, session, IndexedDB), the storage quota,
+ * which depends on disk size and is far smaller in private windows, and how many bytes this site
+ * already stores (a fresh profile or private window starts near zero). The card shows e.g. "cookies
+ * on · 299.4 GB quota". `unsupported` without a navigator.
  *
  * @example
  * await collectStorage();
@@ -47,9 +49,11 @@ export async function collectStorage(
   if (!navigator) return { status: "unsupported" };
 
   let quota: number | null = null;
+  let usage: number | null = null;
   try {
     const estimate = await navigator.storage?.estimate?.();
     quota = typeof estimate?.quota === "number" ? estimate.quota : null;
+    usage = finiteOrNull(estimate?.usage);
   } catch {
     quota = null;
   }
@@ -65,6 +69,7 @@ export async function collectStorage(
       sessionStorage: available(() => source.sessionStorage),
       indexedDB: available(() => source.indexedDB),
       quotaGb,
+      usageBytes: usage !== null && usage >= 0 ? usage : null,
     },
     summary:
       quotaGb === null

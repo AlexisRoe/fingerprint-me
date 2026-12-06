@@ -1,17 +1,32 @@
 import type { SignalReading } from "@/signals/types/signal.types";
+import { booleanOrNull, finiteOrNull } from "@/signals/utils/value-guards.utils";
+
+/** The parts of `window.screen` the screen signal reads. */
+export interface ScreenLike
+  extends Pick<Screen, "width" | "height" | "availWidth" | "availHeight" | "colorDepth"> {
+  /** Left edge of the usable area, in CSS pixels; a dock on the left moves it (Chromium, Firefox). */
+  availLeft?: number;
+  /** Top edge of the usable area, in CSS pixels; a menu bar or top taskbar moves it. */
+  availTop?: number;
+  /** Bits per pixel; equals `colorDepth` in every current browser, so a mismatch points to spoofing. */
+  pixelDepth?: number;
+  /** Whether the device has more than one screen (Chromium only). */
+  isExtended?: boolean;
+}
 
 /** The browser globals the screen signal reads. */
 export interface ScreenSource {
   /** `window.screen`; missing outside a browser window. */
-  screen?: Pick<Screen, "width" | "height" | "availWidth" | "availHeight" | "colorDepth">;
+  screen?: ScreenLike;
   /** CSS pixel to device pixel ratio, e.g. 2 on a Retina display. */
   devicePixelRatio?: number;
 }
 
 /**
- * Reads the screen: size in CSS pixels, the area not taken by task bar or dock, colour depth and pixel
- * ratio. The card shows the size in device pixels ("3024 × 1964 at 2×, 30-bit colour"), which is what
- * identifies the monitor. `unsupported` when there is no `screen` object.
+ * Reads the screen: size in CSS pixels, the area not taken by task bar or dock and where it starts,
+ * colour and pixel depth, pixel ratio and whether more screens are attached. The card shows the size
+ * in device pixels ("3024 × 1964 at 2×, 30-bit colour"), which is what identifies the monitor. Values a
+ * browser does not report are `null`. `unsupported` when there is no `screen` object.
  *
  * @param source Defaults to the browser window; tests pass a fake.
  * @example
@@ -31,8 +46,12 @@ export async function collectScreen(
       height: screen.height,
       availWidth: screen.availWidth,
       availHeight: screen.availHeight,
+      availLeft: finiteOrNull(screen.availLeft),
+      availTop: finiteOrNull(screen.availTop),
       colorDepth: screen.colorDepth,
+      pixelDepth: finiteOrNull(screen.pixelDepth),
       pixelRatio: ratio,
+      isExtended: booleanOrNull(screen.isExtended),
     },
     summary: {
       key: "screen",

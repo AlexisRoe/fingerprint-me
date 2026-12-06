@@ -6,6 +6,32 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-06
+
+### Added
+
+- Three new signals from the review of the usual fingerprinting signals (#23):
+  - **WebGL 3D drawing:** the graphics chip draws a small shaded 3D scene off screen and the pixels are hashed.
+    It is drawn twice, and noise added by the browser is detected as for the canvas. Part of the ID.
+  - **Audio output:** sample rate, latency and channel count of the speakers or headphones. No sound is
+    played. Not part of the ID, because headphones change it.
+  - **Browser window:** page and window size, the height of the browser bars, the window position and the
+    screen orientation. Not part of the ID, because moving the window changes it.
+- More detail in existing signals:
+  - **Screen:** dock or taskbar offset (`availLeft`, `availTop`), pixel depth, and whether more screens are
+    attached.
+  - **Browser:** `appVersion`, `productSub`, `buildID`, `vendorSub`, and whether the built-in PDF viewer is on.
+  - **Time zone:** the summer time signature (offsets on 1 January and 1 July).
+  - **Touch:** `any-pointer` and `any-hover`, which reveal a mouse or pen attached to a tablet.
+  - **Graphics card (WebGL):** the shader number precision of both shader stages.
+  - **Media formats:** the codecs a WebRTC call can send, in the browser's order.
+  - **Voices:** each voice's address (`voiceURI`).
+  - **Cookies and storage:** how many bytes the site already stores.
+
+### Changed
+
+- The browser ID changes once after this update, because its signals now hold more detail.
+
 ## [0.9.1] - 2026-12-06
 
 ### Fixed
@@ -238,7 +264,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.2...v0.8.0

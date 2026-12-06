@@ -1,5 +1,6 @@
 import { collectApis } from "@/signals/apis/services/apis-signal.service";
 import { collectAudio } from "@/signals/audio/services/audio-signal.service";
+import { collectAudioDevice } from "@/signals/audio-device/services/audio-device-signal.service";
 import { collectBattery } from "@/signals/battery/services/battery-signal.service";
 import { collectBlocker } from "@/signals/blocker/services/blocker-signal.service";
 import { collectCanvas } from "@/signals/canvas/services/canvas-signal.service";
@@ -28,8 +29,10 @@ import type { SignalDefinition } from "@/signals/types/signal.types";
 import { collectVersion } from "@/signals/version/services/version-signal.service";
 import { collectVoices } from "@/signals/voices/services/voices-signal.service";
 import { collectWebGl } from "@/signals/webgl/services/webgl-signal.service";
+import { collectWebGlRender } from "@/signals/webgl-render/services/webgl-render-signal.service";
 import { collectWebGpu } from "@/signals/webgpu/services/webgpu-signal.service";
 import { collectWebRtc } from "@/signals/webrtc/services/webrtc-signal.service";
+import { collectWindow } from "@/signals/window/services/window-signal.service";
 
 /**
  * Every signal the page reads, with its ratings. `identifies` and `stability` follow the prototype's
@@ -62,6 +65,18 @@ export const SIGNAL_DEFINITIONS: readonly SignalDefinition[] = [
     collect: () => collectWebGl(),
   },
   {
+    id: "webglRender",
+    category: "graphics",
+    source: "script",
+    identifies: 4,
+    stability: 4,
+    entropyBits: 5,
+    partOfId: true,
+    keywords: "gpu 3d webgl render",
+    runLast: true,
+    collect: () => collectWebGlRender(),
+  },
+  {
     id: "webgpu",
     category: "graphics",
     source: "script",
@@ -82,6 +97,18 @@ export const SIGNAL_DEFINITIONS: readonly SignalDefinition[] = [
     entropyBits: 6,
     partOfId: true,
     collect: () => collectAudio(),
+  },
+  {
+    id: "audioDevice",
+    category: "device",
+    source: "script",
+    identifies: 1,
+    stability: 2,
+    entropyBits: 1,
+    // Out of the ID: plugging in headphones or a Bluetooth speaker changes it.
+    partOfId: false,
+    keywords: "audio speaker headphones bluetooth lautsprecher altavoz",
+    collect: () => collectAudioDevice(),
   },
   {
     id: "emoji",
@@ -166,6 +193,18 @@ export const SIGNAL_DEFINITIONS: readonly SignalDefinition[] = [
     entropyBits: 4.5,
     partOfId: true,
     collect: () => collectScreen(),
+  },
+  {
+    id: "window",
+    category: "device",
+    source: "script",
+    identifies: 1,
+    stability: 1,
+    entropyBits: 1,
+    // Out of the ID: moving or resizing the window changes it.
+    partOfId: false,
+    keywords: "window fenster ventana orientation",
+    collect: () => collectWindow(),
   },
   {
     id: "cpu",

@@ -1,5 +1,9 @@
 import type { JsonValue, SignalReading } from "@/signals/types/signal.types";
-import { WEBGL_PARAMETERS } from "@/signals/webgl/constants/webgl.constants";
+import {
+  WEBGL_PARAMETERS,
+  WEBGL_PRECISION_TYPES,
+  WEBGL_SHADER_STAGES,
+} from "@/signals/webgl/constants/webgl.constants";
 
 /** The parts of a WebGL context the signal uses. */
 export interface WebGlContext {
@@ -9,6 +13,48 @@ export interface WebGlContext {
   getExtension: (name: string) => unknown;
   /** Names of all supported extensions. */
   getSupportedExtensions: () => string[] | null;
+  /** Range and precision of a number type in a shader stage; `null` when unknown. */
+  getShaderPrecisionFormat?: (shaderType: number, precisionType: number) => PrecisionFormat | null;
+}
+
+/** What `getShaderPrecisionFormat` answers. */
+interface PrecisionFormat {
+  /** Log2 of the smallest representable magnitude. */
+  rangeMin: number;
+  /** Log2 of the largest representable magnitude. */
+  rangeMax: number;
+  /** Bits of precision (0 for integers). */
+  precision: number;
+}
+
+/** `[rangeMin, rangeMax, precision]` per number type, per shader stage; `null` per unknown entry. */
+type PrecisionTable = Record<string, Record<string, [number, number, number] | null>>;
+
+/**
+ * The precision table of both shader stages, or `null` when the browser cannot report it or the call
+ * throws (lost context).
+ */
+function readPrecision(gl: WebGlContext & Record<string, unknown>): PrecisionTable | null {
+  const read = gl.getShaderPrecisionFormat;
+  if (typeof read !== "function") return null;
+  try {
+    return Object.fromEntries(
+      Object.entries(WEBGL_SHADER_STAGES).map(([stage, stageEnum]) => [
+        stage,
+        Object.fromEntries(
+          WEBGL_PRECISION_TYPES.map((type) => {
+            const format = read.call(gl, gl[stageEnum] as number, gl[type] as number);
+            return [
+              type,
+              format ? [format.rangeMin, format.rangeMax, format.precision] : null,
+            ] as const;
+          }),
+        ),
+      ]),
+    );
+  } catch {
+    return null;
+  }
 }
 
 /** The browser globals the WebGL signal uses. */
@@ -34,7 +80,8 @@ function toJson(value: unknown): JsonValue {
 
 /**
  * Asks the 3D graphics interface which GPU and driver draw the page (the "unmasked" vendor and
- * renderer, where the browser reveals them), plus its limits and supported extensions. The card
+ * renderer, where the browser reveals them), plus its limits, supported extensions and the number
+ * precision of its shaders. The card
  * shows the renderer, e.g. "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro)", or only the vendor
  * when the model is hidden (Safari says "Apple GPU"). `unsupported` without WebGL.
  *
@@ -59,13 +106,14 @@ export async function collectWebGl(
   const unmaskedRenderer = debug ? toJson(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : null;
   const parameters = Object.fromEntries(WEBGL_PARAMETERS.map((name) => [name, read(name)]));
   const extensions = [...(gl.getSupportedExtensions() ?? [])].sort();
+  const shaderPrecision = readPrecision(gl);
   // Free the GPU context right away; browsers allow only a few at a time.
   (gl.getExtension("WEBGL_lose_context") as { loseContext?: () => void } | null)?.loseContext?.();
 
   const vendor = String(unmaskedVendor ?? parameters.VENDOR ?? "?");
   return {
     status: "ok",
-    value: { unmaskedVendor, unmaskedRenderer, parameters, extensions },
+    value: { unmaskedVendor, unmaskedRenderer, parameters, extensions, shaderPrecision },
     summary:
       typeof unmaskedRenderer === "string" && unmaskedRenderer !== ""
         ? { key: "webgl", params: { renderer: unmaskedRenderer } }

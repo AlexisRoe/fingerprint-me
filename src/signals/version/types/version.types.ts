@@ -30,6 +30,16 @@ export interface VersionValue {
   platform: string | null;
   /** `navigator.vendor`, e.g. `"Google Inc."`. */
   vendor: string | null;
+  /** `navigator.vendorSub`; empty (`null`) in current browsers, so a value points to spoofing. */
+  vendorSub: string | null;
+  /** `navigator.appVersion`, the user agent without its `Mozilla/` prefix. */
+  appVersion: string | null;
+  /** `navigator.productSub`: `"20030107"` (Chromium, Safari) or `"20100101"` (Firefox). */
+  productSub: string | null;
+  /** `navigator.buildID`; Firefox only. */
+  buildID: string | null;
+  /** `navigator.pdfViewerEnabled`; `null` where the browser does not report it. */
+  pdfViewerEnabled: boolean | null;
   /** Low-entropy brand list (Chromium only). */
   brands: UaBrand[] | null;
   /** Whether the browser says it is mobile (Chromium only). */
