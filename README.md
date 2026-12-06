@@ -179,7 +179,7 @@ flowchart LR
     Router["Router<br/>fetch-metadata gate, rate limit"]
     Assets["Static assets<br/>Vite build"]
     Info["GET /api/info<br/>what the server sees"]
-    Probe["/api/css/&lt;token&gt;/…<br/>CSS-only probe"]
+    Probe["/api/css/{token}/…<br/>CSS-only probe"]
     DO[("Durable Object<br/>probe hits, memory only, max. 2 min")]
     Router --> Assets
     Router --> Info
