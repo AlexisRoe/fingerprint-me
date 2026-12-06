@@ -55,3 +55,9 @@ export const GPU_TIMING_BUDGET_MS = 2000;
  * M2's CPU, a fast CPU, so slower machines widen the gap. 1.5 ms sits well apart from both.
  */
 export const GPU_SOFTWARE_DISPATCH_MS = 1.5;
+
+/**
+ * Longest one media capability or DRM question may take, in milliseconds. Some browsers never answer a
+ * DRM request; below `SIGNAL_TIMEOUT_MS` so the signal still ends with the answers it got.
+ */
+export const MEDIA_CAPABILITIES_TIMEOUT_MS = 1500;

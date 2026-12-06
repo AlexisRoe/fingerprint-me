@@ -15,6 +15,7 @@ import { collectKeyboard } from "@/signals/keyboard/services/keyboard-signal.ser
 import { collectLanguages } from "@/signals/languages/services/languages-signal.service";
 import { collectLocation } from "@/signals/location/services/location-signal.service";
 import { collectMath } from "@/signals/math/services/math-signal.service";
+import { collectMediaCapabilities } from "@/signals/media-capabilities/services/media-capabilities-signal.service";
 import { collectMediaDevices } from "@/signals/media-devices/services/media-devices-signal.service";
 import { collectNetwork } from "@/signals/network/services/network-signal.service";
 import { collectPermissions } from "@/signals/permissions/services/permissions-signal.service";
@@ -22,12 +23,16 @@ import { collectPrivacy } from "@/signals/privacy/services/privacy-signal.servic
 import { collectRtt } from "@/signals/rtt/services/rtt-signal.service";
 import { collectScreen } from "@/signals/screen/services/screen-signal.service";
 import { collectStorage } from "@/signals/storage/services/storage-signal.service";
+import { collectSystemColors } from "@/signals/system-colors/services/system-colors-signal.service";
+import { collectTampering } from "@/signals/tampering/services/tampering-signal.service";
+import { collectTimer } from "@/signals/timer/services/timer-signal.service";
 import { collectTimezone } from "@/signals/timezone/services/timezone-signal.service";
 import { collectTls } from "@/signals/tls/services/tls-signal.service";
 import { collectTouch } from "@/signals/touch/services/touch-signal.service";
 import type { SignalDefinition } from "@/signals/types/signal.types";
 import { collectVersion } from "@/signals/version/services/version-signal.service";
 import { collectVoices } from "@/signals/voices/services/voices-signal.service";
+import { collectWasm } from "@/signals/wasm/services/wasm-signal.service";
 import { collectWebGl } from "@/signals/webgl/services/webgl-signal.service";
 import { collectWebGlRender } from "@/signals/webgl-render/services/webgl-render-signal.service";
 import { collectWebGpu } from "@/signals/webgpu/services/webgpu-signal.service";
@@ -296,6 +301,65 @@ export const SIGNAL_DEFINITIONS: readonly SignalDefinition[] = [
     entropyBits: 2,
     partOfId: true,
     collect: () => collectCodecs(),
+  },
+  {
+    id: "wasm",
+    category: "browser",
+    source: "script",
+    identifies: 2,
+    stability: 4,
+    entropyBits: 1.5,
+    partOfId: true,
+    keywords: "webassembly wasm simd engine",
+    collect: () => collectWasm(),
+  },
+  {
+    id: "mediaCapabilities",
+    category: "browser",
+    source: "script",
+    identifies: 2,
+    stability: 3,
+    entropyBits: 2,
+    // Out of the ID: each answer has a time limit, so a busy page can change the result.
+    partOfId: false,
+    keywords: "drm widevine fairplay playready video hardware",
+    collect: () => collectMediaCapabilities(),
+  },
+  {
+    id: "timer",
+    category: "browser",
+    source: "script",
+    identifies: 1,
+    stability: 3,
+    entropyBits: 1,
+    // Out of the ID: the measured step varies with the timer's jitter.
+    partOfId: false,
+    keywords: "performance clock spectre timer uhr reloj",
+    collect: () => collectTimer(),
+  },
+  {
+    id: "systemColors",
+    category: "settings",
+    source: "script",
+    identifies: 2,
+    stability: 3,
+    entropyBits: 1.5,
+    // Out of the ID: switching to dark mode changes the colours.
+    partOfId: false,
+    keywords: "accent colour color farbe theme css",
+    collect: () => collectSystemColors(),
+  },
+  {
+    id: "tampering",
+    category: "browser",
+    source: "script",
+    identifies: 2,
+    stability: 4,
+    entropyBits: 1,
+    // Out of the ID: it describes extensions and spoofing, not the browser itself.
+    partOfId: false,
+    keywords: "spoofing extension lie proxy bot tamper",
+    collect: () => collectTampering(),
   },
   {
     id: "math",

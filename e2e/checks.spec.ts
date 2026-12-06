@@ -9,13 +9,13 @@ async function readId(page: Page): Promise<string> {
   return (await id.textContent()) ?? "";
 }
 
-test("compares the browser with what the server saw, in nine checks", async ({ page }) => {
+test("compares the browser with what the server saw, in eleven checks", async ({ page }) => {
   await page.goto("/");
   await readId(page);
   const section = page.getByRole("region", { name: "Does your browser tell a consistent story?" });
 
-  await expect(section.getByRole("listitem")).toHaveCount(10);
-  await expect(section.getByText(/^\d+ of 10 checks consistent$/)).toBeVisible();
+  await expect(section.getByRole("listitem")).toHaveCount(11);
+  await expect(section.getByText(/^\d+ of 11 checks consistent$/)).toBeVisible();
   const userAgent = section
     .getByRole("listitem")
     .filter({ has: page.getByRole("heading", { name: "Browser description: server vs. script" }) });
@@ -46,6 +46,42 @@ test("finds a user agent switcher that changes only what servers see", async ({ 
   await context.close();
 });
 
+test("finds no patched functions in an untouched browser", async ({ page }) => {
+  await page.goto("/");
+  await readId(page);
+  const section = page.getByRole("region", { name: "Does your browser tell a consistent story?" });
+
+  const tampering = section.getByRole("listitem").filter({
+    has: page.getByRole("heading", { name: "Patched browser functions" }),
+  });
+  await expect(tampering).toContainText("Consistent");
+  await expect(tampering).toContainText(/All \d+ checked browser functions are the browser's own/);
+});
+
+test("spots a spoofing script that patches navigator.hardwareConcurrency", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "hardwareConcurrency", {
+      get: function hardwareConcurrency() {
+        return 4;
+      },
+      configurable: true,
+    });
+  });
+  await page.goto("/");
+  await readId(page);
+  const section = page.getByRole("region", { name: "Does your browser tell a consistent story?" });
+
+  const tampering = section.getByRole("listitem").filter({
+    has: page.getByRole("heading", { name: "Patched browser functions" }),
+  });
+  await expect(tampering).toContainText("Mismatch");
+  await expect(tampering).toContainText("Navigator.hardwareConcurrency");
+  const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
+  await expect(
+    explorer.locator(".fpm-signal-card").filter({ hasText: "Patched browser functions" }),
+  ).toContainText(/1 of \d+ checked functions looks patched/);
+});
+
 test("copies the report to the clipboard as JSON, only on click", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
@@ -57,7 +93,7 @@ test("copies the report to the clipboard as JSON, only on click", async ({ page,
   const report = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
   expect(report.browserId).toBe(id.replaceAll(" ", ""));
   expect(report.signals.length).toBeGreaterThanOrEqual(31);
-  expect(report.checks).toHaveLength(10);
+  expect(report.checks).toHaveLength(11);
   expect(report.server).not.toBeNull();
 });
 

@@ -223,6 +223,48 @@
           "Tor Browser gives everyone the same value."
         ]
       },
+      "wasm": {
+        "name": "WebAssembly features",
+        "where": "The page asks the WebAssembly engine which of twelve newer features it supports, by checking tiny test modules. Nothing is run.",
+        "reliability": "Changes with browser updates. Dates your browser engine and tells engines of the same age apart.",
+        "block": [
+          "Cannot be hidden without switching WebAssembly off.",
+          "Safari Lockdown Mode switches WebAssembly off."
+        ]
+      },
+      "mediaCapabilities": {
+        "name": "Video hardware and DRM",
+        "where": "The page asks how well your browser plays and records common video and audio formats, in hardware or in software, and which copy-protection systems (DRM) it offers. Nothing is played or downloaded.",
+        "reliability": "Hardware decoding depends on your graphics chip. DRM tells browsers and builds apart. Answers can come late on a busy page, so it is not part of the ID.",
+        "block": ["Firefox can switch DRM off in its settings.", "Tor Browser offers no DRM."]
+      },
+      "timer": {
+        "name": "Timer precision",
+        "where": "The page reads the high-precision clock in a tight loop and measures its smallest step. Browsers coarsen the clock against timing attacks, each in its own way.",
+        "reliability": "Tells browser families apart: Chrome 100 µs, Firefox and Safari 1 ms, Tor Browser 100 ms. Jitter makes it vary, so it is not part of the ID.",
+        "block": [
+          "Tor Browser and Firefox with resistFingerprinting coarsen it to 100 ms.",
+          "Cannot be changed in Chrome or Safari."
+        ]
+      },
+      "systemColors": {
+        "name": "System colours",
+        "where": "Style rules ask how your system draws accent colour, text selection, buttons and fields, and how tall the screen area is with and without browser bars.",
+        "reliability": "Few people change their accent or highlight colour, so a changed one is rare. Dark mode changes it, so it is not part of the ID.",
+        "block": [
+          "Firefox with resistFingerprinting reports fixed colours.",
+          "Keeping the system's default colours makes you common."
+        ]
+      },
+      "tampering": {
+        "name": "Patched browser functions",
+        "where": "The page checks whether the functions fingerprinting scripts read (browser name, screen size, canvas, WebGL, time zone) are still the browser's own code, as anti-fraud scripts do.",
+        "reliability": "A patched function points to a user agent switcher, an anti-fingerprinting extension or a bot. Hiding a value this way is itself rare and easy to spot.",
+        "block": [
+          "Use a browser with built-in protection (Brave, Tor, Firefox resistFingerprinting) instead of an extension.",
+          "Remove extensions that change your user agent."
+        ]
+      },
       "audioDevice": {
         "name": "Audio output",
         "where": "The page asks the audio system about your speakers or headphones: sample rate, delay and number of channels. Nothing is played and no permission is needed.",
@@ -613,6 +655,15 @@
     "audioRandomised": "{{sum}} · changes on every read",
     "webglRender": "hash {{hash}}",
     "webglRenderRandomised": "hash {{hash}} · changes on every read",
+    "wasm": "{{supported}} of {{tested}} WebAssembly features",
+    "mediaCapabilities": "{{efficient}} of {{tested}} formats decoded in hardware · DRM: {{drm}}",
+    "drmNone": "none",
+    "timer": "steps of {{micros}} µs",
+    "systemColors": "accent {{accent}} · highlight {{highlight}}",
+    "notSupported": "not supported",
+    "tamperingNone": "none of {{checked}} checked functions patched",
+    "tampering_one": "{{count}} of {{checked}} checked functions looks patched",
+    "tampering_other": "{{count}} of {{checked}} checked functions look patched",
     "audioDevice_one": "{{rate}} Hz · {{count}} channel",
     "audioDevice_other": "{{rate}} Hz · {{count}} channels",
     "window": "{{width}} × {{height}} page · {{chromeHeight}} px of browser bars · at {{x}}, {{y}}",
@@ -640,6 +691,7 @@
     "lead": "Anti-fraud systems compare what your browser says with what your connection shows. A mismatch proves nothing on its own, but it is how VPNs, spoofing extensions and bots get noticed.",
     "summary": "{{consistent}} of {{total}} checks consistent",
     "reading": "Comparing as soon as your browser has been read…",
+    "pending": "Waiting",
     "outcomes": {
       "consistent": "Consistent",
       "mismatch": "Mismatch",
@@ -675,6 +727,10 @@
         "title": "Remote control",
         "why": "Automated browsers have to say so (navigator.webdriver)."
       },
+      "tampering": {
+        "title": "Patched browser functions",
+        "why": "Anti-fraud scripts check that the browser's own functions were not replaced to lie about it."
+      },
       "countryLanguage": {
         "title": "Address country vs. languages",
         "why": "Only a soft hint: travellers and expats differ all the time."
@@ -709,6 +765,8 @@
       "hintsNone": "No client hints and none expected: Firefox and Safari do not send them.",
       "automationYes": "The browser says it is remote-controlled, as automated tests and bots are.",
       "automationNo": "The browser does not say it is remote-controlled.",
+      "tamperingYes": "Browser functions look replaced ({{apis}}; {{count}} in total): typical of a user agent switcher, an anti-fingerprinting extension or a bot.",
+      "tamperingNo": "All {{checked}} checked browser functions are the browser's own.",
       "countrySame": "Your languages include a region of {{country}}, where your address is.",
       "countryDifferent": "Your address is in {{country}}, your languages name {{regions}}: common when travelling, so only a hint.",
       "countryNoRegion": "Your languages name no region, so they cannot be compared with {{country}}.",

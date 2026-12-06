@@ -223,6 +223,51 @@
           "Tor Browser liefert allen denselben Wert."
         ]
       },
+      "wasm": {
+        "name": "WebAssembly-Funktionen",
+        "where": "Die Seite fragt die WebAssembly-Engine, welche von zwölf neueren Funktionen sie kann, indem sie winzige Testmodule prüft. Nichts wird ausgeführt.",
+        "reliability": "Ändert sich mit Browser-Updates. Datiert deine Browser-Engine und unterscheidet gleich alte Engines.",
+        "block": [
+          "Nur zu verbergen, indem man WebAssembly abschaltet.",
+          "Der Blockierungsmodus von Safari schaltet WebAssembly ab."
+        ]
+      },
+      "mediaCapabilities": {
+        "name": "Video-Hardware und DRM",
+        "where": "Die Seite fragt, wie gut dein Browser gängige Video- und Audioformate abspielt und aufnimmt, in Hardware oder Software, und welche Kopierschutzsysteme (DRM) er bietet. Nichts wird abgespielt oder geladen.",
+        "reliability": "Hardware-Dekodierung hängt vom Grafikchip ab. DRM unterscheidet Browser und Builds. Antworten können auf einer ausgelasteten Seite spät kommen, darum nicht Teil der ID.",
+        "block": [
+          "Firefox kann DRM in den Einstellungen abschalten.",
+          "Tor Browser bietet kein DRM."
+        ]
+      },
+      "timer": {
+        "name": "Timer-Genauigkeit",
+        "where": "Die Seite liest die hochgenaue Uhr in einer engen Schleife und misst ihren kleinsten Schritt. Browser vergröbern die Uhr gegen Timing-Angriffe, jeder auf seine Art.",
+        "reliability": "Unterscheidet Browserfamilien: Chrome 100 µs, Firefox und Safari 1 ms, Tor Browser 100 ms. Schwankt etwas, darum nicht Teil der ID.",
+        "block": [
+          "Tor Browser und Firefox mit resistFingerprinting vergröbern auf 100 ms.",
+          "In Chrome und Safari nicht änderbar."
+        ]
+      },
+      "systemColors": {
+        "name": "Systemfarben",
+        "where": "Stilregeln fragen, wie dein System Akzentfarbe, Textauswahl, Schaltflächen und Felder zeichnet und wie hoch der Bildschirmbereich mit und ohne Browserleisten ist.",
+        "reliability": "Wenige ändern Akzent- oder Markierungsfarbe, eine geänderte ist selten. Der Dunkelmodus ändert sie, darum nicht Teil der ID.",
+        "block": [
+          "Firefox mit resistFingerprinting meldet feste Farben.",
+          "Die Standardfarben des Systems machen dich gewöhnlich."
+        ]
+      },
+      "tampering": {
+        "name": "Veränderte Browserfunktionen",
+        "where": "Die Seite prüft, ob die Funktionen, die Fingerprinting-Skripte lesen (Browsername, Bildschirmgröße, Canvas, WebGL, Zeitzone), noch der eigene Code des Browsers sind, wie Anti-Betrugs-Skripte es tun.",
+        "reliability": "Eine veränderte Funktion deutet auf einen User-Agent-Umschalter, eine Anti-Fingerprinting-Erweiterung oder einen Bot hin. Werte so zu verstecken ist selbst selten und leicht zu erkennen.",
+        "block": [
+          "Nutze einen Browser mit eingebautem Schutz (Brave, Tor, Firefox resistFingerprinting) statt einer Erweiterung.",
+          "Entferne Erweiterungen, die deinen User-Agent ändern."
+        ]
+      },
       "audioDevice": {
         "name": "Audioausgabe",
         "where": "Die Seite fragt das Audiosystem nach deinen Lautsprechern oder Kopfhörern: Abtastrate, Verzögerung und Zahl der Kanäle. Nichts wird abgespielt, keine Erlaubnis nötig.",
@@ -619,6 +664,15 @@
     "audioRandomised": "{{sum}} · ändert sich bei jedem Lesen",
     "webglRender": "Hash {{hash}}",
     "webglRenderRandomised": "Hash {{hash}} · ändert sich bei jedem Lesen",
+    "wasm": "{{supported}} von {{tested}} WebAssembly-Funktionen",
+    "mediaCapabilities": "{{efficient}} von {{tested}} Formaten in Hardware dekodiert · DRM: {{drm}}",
+    "drmNone": "keins",
+    "timer": "Schritte von {{micros}} µs",
+    "systemColors": "Akzent {{accent}} · Markierung {{highlight}}",
+    "notSupported": "nicht unterstützt",
+    "tamperingNone": "keine von {{checked}} geprüften Funktionen verändert",
+    "tampering_one": "{{count}} von {{checked}} geprüften Funktionen wirkt verändert",
+    "tampering_other": "{{count}} von {{checked}} geprüften Funktionen wirken verändert",
     "audioDevice_one": "{{rate}} Hz · {{count}} Kanal",
     "audioDevice_other": "{{rate}} Hz · {{count}} Kanäle",
     "window": "Seite {{width}} × {{height}} · {{chromeHeight}} px Browserleisten · bei {{x}}, {{y}}",
@@ -646,6 +700,7 @@
     "lead": "Anti-Betrugs-Systeme vergleichen, was dein Browser sagt, mit dem, was deine Verbindung zeigt. Ein Widerspruch beweist allein nichts, aber so fallen VPNs, Tarn-Erweiterungen und Bots auf.",
     "summary": "{{consistent}} von {{total}} Prüfungen stimmig",
     "reading": "Wird verglichen, sobald dein Browser gelesen ist …",
+    "pending": "Wartet",
     "outcomes": {
       "consistent": "Stimmig",
       "mismatch": "Widerspruch",
@@ -681,6 +736,10 @@
         "title": "Fernsteuerung",
         "why": "Automatisierte Browser müssen das angeben (navigator.webdriver)."
       },
+      "tampering": {
+        "title": "Veränderte Browserfunktionen",
+        "why": "Anti-Betrugs-Skripte prüfen, ob die eigenen Funktionen des Browsers ersetzt wurden, um über ihn zu lügen."
+      },
       "countryLanguage": {
         "title": "Land der Adresse und Sprachen",
         "why": "Nur ein schwacher Hinweis: Reisende und Zugezogene weichen ständig ab."
@@ -715,6 +774,8 @@
       "hintsNone": "Keine Client Hints und auch keine erwartet: Firefox und Safari senden sie nicht.",
       "automationYes": "Der Browser gibt an, ferngesteuert zu sein, wie automatisierte Tests und Bots.",
       "automationNo": "Der Browser gibt nicht an, ferngesteuert zu sein.",
+      "tamperingYes": "Browserfunktionen wirken ersetzt ({{apis}}; insgesamt {{count}}): typisch für einen User-Agent-Umschalter, eine Anti-Fingerprinting-Erweiterung oder einen Bot.",
+      "tamperingNo": "Alle {{checked}} geprüften Browserfunktionen sind die eigenen des Browsers.",
       "countrySame": "Deine Sprachen nennen eine Region von {{country}}, wo deine Adresse liegt.",
       "countryDifferent": "Deine Adresse liegt in {{country}}, deine Sprachen nennen {{regions}}: auf Reisen üblich, daher nur ein Hinweis.",
       "countryNoRegion": "Deine Sprachen nennen keine Region, daher kein Vergleich mit {{country}} möglich.",
