@@ -10,11 +10,17 @@
   min-inline-size: var(--fpm-size-touch);
   min-block-size: var(--fpm-size-touch);
   padding: 0;
-  border: var(--fpm-border-width-strong) solid var(--fpm-color-border-on-dark);
-  border-radius: var(--fpm-radius-pill);
-  background: transparent;
-  color: var(--fpm-color-on-dark);
+  border: var(--fpm-border-default);
+  border-radius: var(--fpm-radius);
+  background: var(--fpm-color-surface);
+  color: var(--fpm-color-ink);
   cursor: pointer;
+}
+
+.fpm-language-menu__trigger:hover,
+.fpm-language-menu__trigger[aria-expanded="true"] {
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
 }
 
 .fpm-language-menu__list {
@@ -28,8 +34,8 @@
   padding: var(--fpm-size-1);
   background: var(--fpm-color-surface);
   border: var(--fpm-border-default);
-  border-radius: var(--fpm-radius-input);
-  box-shadow: var(--fpm-shadow-raised);
+  border-radius: var(--fpm-radius);
+  box-shadow: var(--fpm-shadow-accent);
 }
 
 .fpm-language-menu__item {
@@ -40,19 +46,23 @@
   min-block-size: var(--fpm-size-touch);
   padding: 0 var(--fpm-size-3);
   border: 0;
-  border-radius: var(--fpm-radius-button);
+  border-radius: var(--fpm-radius);
   background: transparent;
   color: var(--fpm-color-ink);
-  font-weight: var(--fpm-font-weight-semibold);
+  font-weight: var(--fpm-font-weight-heavy);
   text-align: start;
   cursor: pointer;
 }
 
 .fpm-language-menu__item:hover {
-  background: var(--fpm-color-teal-soft);
+  background: var(--fpm-color-background);
 }
 
 .fpm-language-menu__item--active {
-  background: var(--fpm-color-teal-soft);
-  color: var(--fpm-color-teal);
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
+}
+
+.fpm-language-menu__item--active:hover {
+  background: var(--fpm-color-ink-soft);
 }

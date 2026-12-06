@@ -1,5 +1,6 @@
 .fpm-how-it-works {
-  padding: var(--fpm-space-section-compact) var(--fpm-space-gutter);
+  padding: var(--fpm-space-section) var(--fpm-space-gutter);
+  border-block-start: var(--fpm-border-width-heavy) solid var(--fpm-color-accent);
   background: var(--fpm-color-ink);
   color: var(--fpm-color-on-dark);
 }
@@ -7,7 +8,7 @@
 .fpm-how-it-works__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--fpm-size-7);
+  gap: var(--fpm-size-12);
   max-inline-size: var(--fpm-size-content);
   margin: 0 auto;
 }
@@ -15,27 +16,55 @@
 .fpm-how-it-works__title {
   margin: 0;
   font-size: var(--fpm-font-size-h2-compact);
-  font-weight: var(--fpm-font-weight-heavy);
+  font-weight: var(--fpm-font-weight-black);
+  font-stretch: var(--fpm-font-stretch-display);
   line-height: var(--fpm-line-height-heading);
+  letter-spacing: var(--fpm-letter-spacing-display);
+  text-transform: var(--fpm-text-transform-display);
 }
 
+/* Three equal columns under one rule, divided by hairlines; their rows share one height. */
 .fpm-how-it-works__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--fpm-size-8);
+  counter-reset: fpm-how;
+  border-block-start: var(--fpm-border-width-strong) solid var(--fpm-color-on-dark);
 }
 
 .fpm-how-it-works__item {
   display: flex;
   flex-direction: column;
-  gap: var(--fpm-size-2);
+  gap: var(--fpm-size-3);
+  padding: var(--fpm-size-6) var(--fpm-size-8);
+  border-inline-start: var(--fpm-border-on-dark);
+  counter-increment: fpm-how;
+}
+
+.fpm-how-it-works__item:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.fpm-how-it-works__item:last-child {
+  padding-inline-end: 0;
+}
+
+/* The number is decoration only ("/ ''" keeps it out of the accessible name). */
+.fpm-how-it-works__item::before {
+  content: counter(fpm-how, decimal-leading-zero) / "";
+  color: var(--fpm-color-accent);
+  font-size: var(--fpm-font-size-number);
+  font-weight: var(--fpm-font-weight-black);
+  font-stretch: var(--fpm-font-stretch-display);
+  line-height: var(--fpm-line-height-display);
 }
 
 .fpm-how-it-works__item-title {
   margin: 0;
-  color: var(--fpm-color-sky);
   font-size: var(--fpm-font-size-title);
   font-weight: var(--fpm-font-weight-heavy);
+  font-stretch: var(--fpm-font-stretch-title);
+  line-height: var(--fpm-line-height-tight);
 }
 
 .fpm-how-it-works__item-text {
@@ -43,9 +72,21 @@
   color: var(--fpm-color-on-dark-muted);
 }
 
+/* Tablet and phone: the columns stack, each under its own rule. */
 @media (max-width: 1024px) {
   .fpm-how-it-works__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--fpm-size-6);
+  }
+
+  .fpm-how-it-works__item,
+  .fpm-how-it-works__item:first-child,
+  .fpm-how-it-works__item:last-child {
+    padding: var(--fpm-size-6) 0;
+    border-inline-start: 0;
+    border-block-start: var(--fpm-border-on-dark);
+  }
+
+  .fpm-how-it-works__item:first-child {
+    border-block-start: 0;
   }
 }

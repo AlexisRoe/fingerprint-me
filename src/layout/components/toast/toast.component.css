@@ -12,9 +12,9 @@
   max-inline-size: var(--fpm-size-measure-lead);
   margin: 0;
   padding: var(--fpm-size-3-5) var(--fpm-size-5-5);
-  border-radius: var(--fpm-radius-input);
+  border-radius: var(--fpm-radius);
   background: var(--fpm-color-ink);
-  box-shadow: var(--fpm-shadow-raised);
+  box-shadow: var(--fpm-shadow-accent);
   color: var(--fpm-color-on-dark);
   font-weight: var(--fpm-font-weight-semibold);
   pointer-events: auto;

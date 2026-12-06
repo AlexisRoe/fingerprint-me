@@ -13,9 +13,9 @@ describe("StrengthDots", () => {
     expect(container.querySelectorAll(".fpm-strength-dots__dot--accent")).toHaveLength(value);
   });
 
-  it("uses the teal tone for stability", () => {
-    const { container } = render(<StrengthDots value={2} tone="teal" label="Stable: 2 of 5" />);
+  it("uses the ink tone for stability", () => {
+    const { container } = render(<StrengthDots value={2} tone="ink" label="Stable: 2 of 5" />);
 
-    expect(container.querySelectorAll(".fpm-strength-dots__dot--teal")).toHaveLength(2);
+    expect(container.querySelectorAll(".fpm-strength-dots__dot--ink")).toHaveLength(2);
   });
 });

@@ -1,6 +1,6 @@
 {
   "name": "fingerprint-me",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "type": "module",
   "description": "A small application to demonstrate fingerprinting technologies",
@@ -43,7 +43,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@fontsource-variable/overpass": "5.3.0",
+    "@fontsource-variable/archivo": "5.3.0",
     "@fontsource/overpass-mono": "5.3.0",
     "i18next": "27.2.10",
     "react": "19.3.1",

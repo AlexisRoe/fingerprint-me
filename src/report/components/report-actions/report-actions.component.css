@@ -1,25 +1,26 @@
 .fpm-report-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--fpm-size-3);
+  gap: var(--fpm-size-4);
 }
 
 .fpm-report-actions__button {
   min-block-size: var(--fpm-size-touch-lg);
-  padding: 0 var(--fpm-size-5);
-  border: var(--fpm-border-width-strong) solid var(--fpm-color-on-dark-muted);
-  border-radius: var(--fpm-radius-button);
+  padding: 0 var(--fpm-size-7);
+  border: var(--fpm-border-default);
+  border-radius: var(--fpm-radius);
   background: transparent;
-  color: var(--fpm-color-on-dark);
+  color: var(--fpm-color-ink);
   font: inherit;
-  font-weight: var(--fpm-font-weight-semibold);
+  font-weight: var(--fpm-font-weight-heavy);
+  font-stretch: var(--fpm-font-stretch-title);
   cursor: pointer;
 }
 
 .fpm-report-actions__button--primary {
-  border-color: var(--fpm-color-accent);
-  background: var(--fpm-color-accent);
-  color: var(--fpm-color-on-accent);
+  background: var(--fpm-color-ink);
+  box-shadow: var(--fpm-shadow-light);
+  color: var(--fpm-color-on-dark);
 }
 
 .fpm-report-actions__button:focus-visible {
@@ -33,9 +34,10 @@
 }
 
 .fpm-report-actions__button:hover:not(:disabled) {
-  border-color: var(--fpm-color-on-dark);
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
 }
 
 .fpm-report-actions__button--primary:hover:not(:disabled) {
-  background: var(--fpm-color-accent-strong);
+  background: var(--fpm-color-ink-soft);
 }

@@ -11,7 +11,7 @@ import { SiteHeader } from "@/layout/components/site-header/site-header.componen
 import type { SettingsStore } from "@/settings/store/settings.store";
 import { SettingsStoreContext } from "@/settings/store/settings-store.context";
 import { MAIN_CONTENT_ID } from "@/shared/constants/sections.constants";
-import "@fontsource-variable/overpass/wght.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource/overpass-mono/400.css";
 import "@fontsource/overpass-mono/600.css";
 import "@/app/tokens.css";

@@ -46,7 +46,7 @@ test("serves both fonts from its own origin under the CSP", async ({ page }) => 
 
   // The mono font is only used for values that later sections show, so load it explicitly.
   const loadedFaces = await page.evaluate(async () => {
-    const families = ["Overpass Variable", "Overpass Mono"];
+    const families = ["Archivo Variable", "Overpass Mono"];
     const faces = await Promise.all(
       families.map((family) => document.fonts.load(`16px "${family}"`)),
     );

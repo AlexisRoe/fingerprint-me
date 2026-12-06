@@ -1,50 +1,74 @@
+/*
+ * A closed card takes three rows of the explorer grid (name, value, ratings) and passes them down as
+ * a subgrid, so the cards of a row share their row heights: names, values and bars line up and every
+ * card has the same size. Names reserve two lines and values are clamped to two lines while closed,
+ * so cards in different rows match too; the open card shows the full value.
+ */
 .fpm-signal-card {
-  overflow: hidden;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   border: var(--fpm-border-default);
-  border-radius: var(--fpm-radius-card);
+  border-radius: var(--fpm-radius);
   background: var(--fpm-color-surface);
 }
 
 .fpm-signal-card--open {
   grid-column: 1 / -1;
-  border: var(--fpm-border-open);
+  grid-row: span 4;
+  box-shadow: var(--fpm-shadow-accent);
 }
 
 .fpm-signal-card__heading {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   margin: 0;
   font-size: inherit;
   font-weight: inherit;
 }
 
 .fpm-signal-card__toggle {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fpm-size-2-5);
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--fpm-size-3);
   inline-size: 100%;
   min-block-size: var(--fpm-size-touch);
-  padding: var(--fpm-size-4) var(--fpm-size-4-5);
+  padding: var(--fpm-size-5) var(--fpm-size-6);
   border: 0;
-  background: var(--fpm-color-surface);
+  background: transparent;
   color: var(--fpm-color-ink);
   text-align: start;
   cursor: pointer;
 }
 
-.fpm-signal-card--open .fpm-signal-card__toggle {
-  background: var(--fpm-color-teal-soft);
+.fpm-signal-card__toggle:focus-visible {
+  outline-offset: calc(-1 * var(--fpm-border-width-focus) - var(--fpm-focus-offset));
 }
 
 .fpm-signal-card__top {
   display: flex;
   gap: var(--fpm-size-3);
   justify-content: space-between;
-  align-items: baseline;
+  align-items: start;
   inline-size: 100%;
 }
 
 .fpm-signal-card__name {
-  font-size: var(--fpm-font-size-body);
+  min-block-size: calc(2 * var(--fpm-line-height-tight) * 1em);
+  font-size: var(--fpm-font-size-card-name);
   font-weight: var(--fpm-font-weight-heavy);
+  font-stretch: var(--fpm-font-stretch-title);
+  line-height: var(--fpm-line-height-tight);
+  hyphens: auto;
+}
+
+.fpm-signal-card--open .fpm-signal-card__name {
+  min-block-size: 0;
 }
 
 .fpm-signal-card__meta {
@@ -55,39 +79,64 @@
 }
 
 .fpm-signal-card__badge {
-  padding: 1px var(--fpm-size-badge-inline);
-  border-radius: var(--fpm-radius-badge);
-  font-size: var(--fpm-font-size-xs);
+  padding: var(--fpm-size-0-5) var(--fpm-size-badge-inline);
+  border: var(--fpm-border-width-strong) solid currentcolor;
+  font-family: var(--fpm-font-family-mono);
+  font-size: var(--fpm-font-size-2xs);
   font-weight: var(--fpm-font-weight-semibold);
+  letter-spacing: var(--fpm-letter-spacing-label);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .fpm-signal-card__badge--script {
-  background: var(--fpm-color-source-script-bg);
-  color: var(--fpm-color-source-script-fg);
+  color: var(--fpm-color-source-script);
 }
 
 .fpm-signal-card__badge--css {
-  background: var(--fpm-color-source-css-bg);
-  color: var(--fpm-color-source-css-fg);
+  color: var(--fpm-color-source-css);
 }
 
 .fpm-signal-card__badge--server {
-  background: var(--fpm-color-source-server-bg);
-  color: var(--fpm-color-source-server-fg);
+  color: var(--fpm-color-source-server);
 }
 
 .fpm-signal-card__chevron {
+  display: grid;
+  place-items: center;
   inline-size: var(--fpm-size-chevron);
-  color: var(--fpm-color-muted);
+  block-size: var(--fpm-size-chevron);
+  border: var(--fpm-border-default);
+  color: var(--fpm-color-ink);
   font-size: var(--fpm-font-size-chevron);
-  text-align: center;
+  font-weight: var(--fpm-font-weight-black);
+  line-height: 1;
+}
+
+.fpm-signal-card--open .fpm-signal-card__chevron {
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
 }
 
 .fpm-signal-card__value {
-  color: var(--fpm-color-ink-soft);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-block-size: calc(2 * var(--fpm-line-height) * 1em);
+  color: var(--fpm-color-ink);
   font-family: var(--fpm-font-family-mono);
-  font-size: var(--fpm-font-size-md);
+  font-size: var(--fpm-font-size-card);
+  line-height: var(--fpm-line-height);
   overflow-wrap: anywhere;
+}
+
+.fpm-signal-card--open .fpm-signal-card__value {
+  display: block;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+  min-block-size: 0;
 }
 
 .fpm-signal-card__value--missing {
@@ -96,25 +145,31 @@
 }
 
 .fpm-signal-card__ratings {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--fpm-size-4-5);
-  color: var(--fpm-color-muted);
-  font-size: var(--fpm-font-size-sm);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--fpm-size-6);
+  align-self: end;
 }
 
 .fpm-signal-card__rating {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   gap: var(--fpm-size-1-5);
-  align-items: center;
+  min-inline-size: 0;
+  font-size: var(--fpm-font-size-2xs);
+  font-weight: var(--fpm-font-weight-heavy);
+  font-stretch: var(--fpm-font-stretch-wide);
+  letter-spacing: var(--fpm-letter-spacing-label);
+  text-transform: uppercase;
 }
 
 .fpm-signal-card__details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--fpm-size-7);
-  padding: var(--fpm-size-5-5) var(--fpm-size-6);
-  border-block-start: var(--fpm-border-teal-soft);
+  gap: var(--fpm-size-8);
+  margin: 0 var(--fpm-size-6);
+  padding: var(--fpm-size-6) 0 var(--fpm-size-7);
+  border-block-start: var(--fpm-border-rule);
 }
 
 .fpm-signal-card__details[hidden] {
@@ -129,9 +184,11 @@
 
 .fpm-signal-card__detail-title {
   margin: 0;
-  color: var(--fpm-color-teal);
-  font-size: var(--fpm-font-size-card);
-  font-weight: var(--fpm-font-weight-heavy);
+  font-size: var(--fpm-font-size-detail-title);
+  font-weight: var(--fpm-font-weight-black);
+  font-stretch: var(--fpm-font-stretch-display);
+  line-height: var(--fpm-line-height-heading);
+  text-transform: var(--fpm-text-transform-display);
 }
 
 .fpm-signal-card__detail-text {
@@ -148,10 +205,16 @@
   font-size: var(--fpm-font-size-card);
 }
 
-/* Tablet and phone: the three detail columns stack. */
+/* Tablet and phone: the detail columns stack and the padding tightens, so names and values keep
+   their room in narrower cards. */
 @media (max-width: 1024px) {
+  .fpm-signal-card__toggle {
+    padding: var(--fpm-size-4) var(--fpm-size-4-5);
+  }
+
   .fpm-signal-card__details {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--fpm-size-5);
+    margin: 0 var(--fpm-size-4-5);
   }
 }

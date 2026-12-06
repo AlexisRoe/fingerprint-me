@@ -55,7 +55,7 @@ Production: https://fingerprint-me.mnrv.cc
 ## Stack
 
 React 19, zustand 5 (persisted to localStorage), i18next + react-i18next, TypeScript 7, Vite 8, Vitest 5 +
-Testing Library, Playwright, Biome, self-hosted Overpass fonts, deployed on Cloudflare Workers (static assets
+Testing Library, Playwright, Biome, self-hosted Archivo and Overpass Mono fonts, deployed on Cloudflare Workers (static assets
 plus a small API in `edge/`, run locally with wrangler).
 
 ## Setup

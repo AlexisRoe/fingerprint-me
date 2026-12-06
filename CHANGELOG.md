@@ -6,6 +6,21 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-06
+
+### Changed
+
+- **New "Bold" design (#10):** cream, ink and orange with square 2px borders, hard offset shadows and large
+  condensed uppercase headings, set in the self-hosted Archivo variable font. Data, logic and texts are
+  unchanged.
+- **Aligned, equal-size grids on every screen:** signal cards show 3 per row on wide screens, 2 on tablets and
+  1 on phones. Every closed card has the same size, and their names, values and Identifies and Stable bars
+  line up across a row. An opened card spans the full width without leaving a hole in the grid. "What it
+  means" cards and consistency checks are all the same size. The protection ladder's columns line up on every
+  rung, and "How this page works" shows three numbered columns side by side.
+- **Ratings as bars:** "Identifies" and "Stable" are shown as bars under their labels instead of rows of dots.
+- Long values in a closed signal card are cut after two lines; open the card to see the full value.
+
 ## [0.15.0] - 2026-12-06
 
 ### Changed
@@ -341,7 +356,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.12.0...v0.13.0

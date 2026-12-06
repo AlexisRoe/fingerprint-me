@@ -1,42 +1,64 @@
+/*
+ * A dark panel: the ID with its drawing in the top corner, the four facts in a 2 x 2 grid of cells
+ * divided by hairlines, then the identifying-power bar. The body is a subgrid of the card's two
+ * columns, so the drawing takes the corner next to the ID without changing the reading order.
+ */
 .fpm-id-card {
-  display: flex;
-  gap: var(--fpm-size-7);
-  align-items: stretch;
-  padding: var(--fpm-size-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   border: var(--fpm-border-default);
-  border-radius: var(--fpm-radius-panel);
-  background: var(--fpm-color-surface);
+  background: var(--fpm-color-ink);
+  box-shadow: var(--fpm-shadow-accent);
+  color: var(--fpm-color-on-dark);
 }
 
 .fpm-id-card__drawing {
   display: flex;
-  flex: 0 0 auto;
   flex-direction: column;
-  gap: var(--fpm-size-2-5);
+  grid-column: 2;
+  grid-row: 1;
+  gap: var(--fpm-size-1-5);
   align-items: center;
-  padding: var(--fpm-size-4-5) var(--fpm-size-5-5);
-  border-radius: var(--fpm-radius-card);
-  background: var(--fpm-color-sky);
+  align-self: start;
+  padding: var(--fpm-size-7) var(--fpm-size-7) 0 0;
+  color: var(--fpm-color-on-dark);
 }
 
 .fpm-id-card__drawing-label {
-  color: var(--fpm-color-teal);
+  color: var(--fpm-color-on-dark-muted);
   font-family: var(--fpm-font-family-mono);
-  font-size: var(--fpm-font-size-sm);
+  font-size: var(--fpm-font-size-2xs);
 }
 
 .fpm-id-card__body {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: var(--fpm-size-4);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  grid-template-columns: subgrid;
   min-inline-size: 0;
+}
+
+.fpm-id-card__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-2);
+  grid-column: 1;
+  min-block-size: calc(var(--fpm-size-drawing-height) + var(--fpm-size-12));
+  padding: var(--fpm-size-7);
 }
 
 .fpm-id-card__label {
   margin: 0;
-  color: var(--fpm-color-muted);
+  color: var(--fpm-color-on-dark-muted);
   font-size: var(--fpm-font-size-sm);
+  font-weight: var(--fpm-font-weight-semibold);
+}
+
+.fpm-id-card__identity .fpm-id-card__label {
+  font-family: var(--fpm-font-family-mono);
+  font-size: var(--fpm-font-size-xs);
+  letter-spacing: var(--fpm-letter-spacing-label);
+  text-transform: uppercase;
 }
 
 .fpm-id-card__id {
@@ -44,15 +66,33 @@
   font-family: var(--fpm-font-family-mono);
   font-size: var(--fpm-font-size-id);
   font-weight: var(--fpm-font-weight-semibold);
+  line-height: var(--fpm-line-height-tight);
   letter-spacing: var(--fpm-letter-spacing-id);
   overflow-wrap: anywhere;
 }
 
 .fpm-id-card__stats {
   display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--fpm-size-3-5) var(--fpm-size-5);
   margin: 0;
+  border-block-start: var(--fpm-border-on-dark);
+}
+
+.fpm-id-card__stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-2);
+  min-inline-size: 0;
+  padding: var(--fpm-size-5) var(--fpm-size-7);
+}
+
+.fpm-id-card__stats > div:nth-child(even) {
+  border-inline-start: var(--fpm-border-on-dark);
+}
+
+.fpm-id-card__stats > div:nth-child(n + 3) {
+  border-block-start: var(--fpm-border-on-dark);
 }
 
 .fpm-id-card__stats dd {
@@ -61,64 +101,73 @@
 
 .fpm-id-card__stat {
   font-size: var(--fpm-font-size-stat);
-  font-weight: var(--fpm-font-weight-heavy);
-  white-space: nowrap;
+  font-weight: var(--fpm-font-weight-black);
+  font-stretch: var(--fpm-font-stretch-display);
+  line-height: var(--fpm-line-height-display);
+  text-transform: var(--fpm-text-transform-display);
 }
 
 .fpm-id-card__value {
-  font-weight: var(--fpm-font-weight-semibold);
+  font-weight: var(--fpm-font-weight-heavy);
+  font-stretch: var(--fpm-font-stretch-title);
+  line-height: var(--fpm-line-height-tight);
   overflow-wrap: anywhere;
 }
 
 .fpm-id-card__value--accent {
-  color: var(--fpm-color-accent-strong);
+  color: var(--fpm-color-accent);
+}
+
+.fpm-id-card__power {
+  grid-column: 1 / -1;
+  padding: var(--fpm-size-6) var(--fpm-size-7) var(--fpm-size-7);
+  border-block-start: var(--fpm-border-on-dark);
 }
 
 .fpm-id-card__bar {
   display: block;
   inline-size: 100%;
-  block-size: var(--fpm-size-bar);
+  block-size: var(--fpm-size-meter);
   appearance: none;
   border: 0;
-  border-radius: var(--fpm-radius-bar);
-  background: var(--fpm-color-track);
+  border-radius: var(--fpm-radius);
+  background: var(--fpm-color-border-on-dark);
 }
 
 .fpm-id-card__bar::-webkit-meter-bar {
-  block-size: var(--fpm-size-bar);
+  block-size: var(--fpm-size-meter);
   border: 0;
-  border-radius: var(--fpm-radius-bar);
-  background: var(--fpm-color-track);
+  border-radius: var(--fpm-radius);
+  background: var(--fpm-color-border-on-dark);
 }
 
 .fpm-id-card__bar::-webkit-meter-optimum-value,
 .fpm-id-card__bar::-webkit-meter-suboptimum-value,
 .fpm-id-card__bar::-webkit-meter-even-less-good-value {
-  border-radius: var(--fpm-radius-bar);
+  border-radius: var(--fpm-radius);
   background: var(--fpm-color-accent);
 }
 
 .fpm-id-card__bar::-moz-meter-bar {
-  border-radius: var(--fpm-radius-bar);
+  border-radius: var(--fpm-radius);
   background: var(--fpm-color-accent);
 }
 
 .fpm-id-card__note {
-  margin: var(--fpm-size-2) 0 0;
-  color: var(--fpm-color-ink-soft);
+  margin: var(--fpm-size-3) 0 0;
+  color: var(--fpm-color-on-dark-muted);
   font-size: var(--fpm-font-size-md);
 }
 
-/* Tablet and phone: the drawing sits above the details. */
-@media (max-width: 1024px) {
-  .fpm-id-card {
-    flex-direction: column;
-  }
-}
-
-/* Phone: tighter padding so the ID fits narrow screens. */
+/* Phone: tighter cells so the ID and the facts fit narrow screens. */
 @media (max-width: 600px) {
-  .fpm-id-card {
-    padding: var(--fpm-size-5);
+  .fpm-id-card__drawing {
+    padding: var(--fpm-size-5) var(--fpm-size-5) 0 0;
+  }
+
+  .fpm-id-card__identity,
+  .fpm-id-card__stats > div,
+  .fpm-id-card__power {
+    padding-inline: var(--fpm-size-5);
   }
 }

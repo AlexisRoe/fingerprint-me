@@ -1,0 +1,205 @@
+import { expect, type Locator, type Page, test } from "@playwright/test";
+
+/**
+ * Layout of the page on phone, tablet and desktop (issue #10): grids are aligned, cards of a grid are
+ * always the same size and text shown in several columns lines up.
+ */
+
+/** A screen size the layout is checked on, with the columns each grid is expected to show there. */
+interface LayoutViewport {
+  /** Name used in the test titles. */
+  name: string;
+  /** Viewport width in CSS pixels. */
+  width: number;
+  /** Viewport height in CSS pixels. */
+  height: number;
+  /** Signal cards per row. */
+  signalColumns: number;
+  /** "What it means" cards per row. */
+  meaningColumns: number;
+  /** "How this page works" items per row. */
+  howColumns: number;
+}
+
+const VIEWPORTS: readonly LayoutViewport[] = [
+  { name: "phone", width: 390, height: 844, signalColumns: 1, meaningColumns: 1, howColumns: 1 },
+  { name: "tablet", width: 768, height: 1024, signalColumns: 2, meaningColumns: 2, howColumns: 1 },
+  { name: "desktop", width: 1440, height: 900, signalColumns: 3, meaningColumns: 4, howColumns: 3 },
+];
+
+/** Allowed difference in CSS pixels between two positions or sizes that should match. */
+const TOLERANCE = 1;
+
+/** Position and size of an element in CSS pixels. */
+interface Box {
+  /** Left edge. */
+  x: number;
+  /** Top edge. */
+  y: number;
+  /** Width. */
+  width: number;
+  /** Height. */
+  height: number;
+}
+
+/** The boxes of every element the locator matches, in document order. */
+async function boxes(locator: Locator): Promise<Box[]> {
+  return locator.evaluateAll((elements) =>
+    elements.map((element) => {
+      const rect = element.getBoundingClientRect();
+      return { x: rect.x, y: rect.y + window.scrollY, width: rect.width, height: rect.height };
+    }),
+  );
+}
+
+/** How many different left edges the boxes have, i.e. the columns they are laid out in. */
+function columnCount(items: Box[]): number {
+  const lefts: number[] = [];
+  for (const item of items) {
+    if (!lefts.some((left) => Math.abs(left - item.x) <= TOLERANCE)) lefts.push(item.x);
+  }
+  return lefts.length;
+}
+
+/** Expects every number to be within {@link TOLERANCE} of the first one. */
+function expectAllEqual(values: number[], what: string): void {
+  const [first] = values;
+  if (first === undefined) throw new Error(`${what}: nothing to compare`);
+  for (const value of values) {
+    expect(Math.abs(value - first), `${what}: ${values.join(", ")}`).toBeLessThanOrEqual(TOLERANCE);
+  }
+}
+
+/** The box of the first element the locator matches; fails the test if there is none. */
+async function firstBox(locator: Locator): Promise<Box> {
+  const [box] = await boxes(locator);
+  if (!box) throw new Error("element not found");
+  return box;
+}
+
+/** Opens the page at the given size and waits until the browser has been read. */
+async function openPage(page: Page, viewport: LayoutViewport): Promise<void> {
+  await page.setViewportSize({ width: viewport.width, height: viewport.height });
+  await page.goto("/");
+  await expect(page.locator(".fpm-id-card")).toHaveAttribute("aria-busy", "false", {
+    timeout: 15_000,
+  });
+}
+
+/** The closed signal cards of the explorer. */
+function closedCards(page: Page): Locator {
+  return page.locator(".fpm-signal-explorer__grid > .fpm-signal-card:not(.fpm-signal-card--open)");
+}
+
+test.use({ locale: "en-US" });
+
+for (const viewport of VIEWPORTS) {
+  test.describe(`on a ${viewport.name} screen`, () => {
+    test(`lays the signal cards out in ${viewport.signalColumns} column(s)`, async ({ page }) => {
+      await openPage(page, viewport);
+
+      expect(columnCount(await boxes(closedCards(page)))).toBe(viewport.signalColumns);
+    });
+
+    test("gives every closed signal card the same size", async ({ page }) => {
+      await openPage(page, viewport);
+      const cards = await boxes(closedCards(page));
+
+      expectAllEqual(
+        cards.map((card) => card.width),
+        "card widths",
+      );
+      expectAllEqual(
+        cards.map((card) => card.height),
+        "card heights",
+      );
+    });
+
+    test("lines up the names, values and ratings of every signal card", async ({ page }) => {
+      await openPage(page, viewport);
+      const cards = await boxes(closedCards(page));
+
+      for (const part of ["name", "value", "ratings"]) {
+        const parts = await boxes(
+          page.locator(
+            `.fpm-signal-explorer__grid > .fpm-signal-card:not(.fpm-signal-card--open) .fpm-signal-card__${part}`,
+          ),
+        );
+        expectAllEqual(
+          parts.map((box, index) => box.y - (cards[index]?.y ?? Number.NaN)),
+          `${part} offsets`,
+        );
+      }
+    });
+
+    test("opens a card across the full width without leaving a hole", async ({ page }) => {
+      await openPage(page, viewport);
+      const grid = await firstBox(page.locator(".fpm-signal-explorer__grid"));
+
+      await page.locator(".fpm-signal-card__toggle").nth(1).click();
+      const open = await firstBox(page.locator(".fpm-signal-card--open"));
+      const above = (await boxes(closedCards(page))).filter((card) => card.y < open.y);
+
+      expect(Math.abs(open.width - grid.width)).toBeLessThanOrEqual(TOLERANCE);
+      expect(above.length % viewport.signalColumns).toBe(0);
+    });
+
+    test("gives every 'what it means' card the same size", async ({ page }) => {
+      await openPage(page, viewport);
+      const cards = await boxes(page.locator(".fpm-meaning__card"));
+
+      expect(columnCount(cards)).toBe(viewport.meaningColumns);
+      expectAllEqual(
+        cards.map((card) => card.width),
+        "meaning widths",
+      );
+      expectAllEqual(
+        cards.map((card) => card.height),
+        "meaning heights",
+      );
+    });
+
+    test("lines up the 'how this page works' columns", async ({ page }) => {
+      await openPage(page, viewport);
+      const titles = await boxes(page.locator(".fpm-how-it-works__item-title"));
+
+      expect(columnCount(titles)).toBe(viewport.howColumns);
+      const firstRow = titles.slice(0, viewport.howColumns);
+      expectAllEqual(
+        firstRow.map((title) => title.y),
+        "how titles",
+      );
+    });
+
+    test("lines up the columns of every protection rung", async ({ page }) => {
+      await openPage(page, viewport);
+
+      for (const part of ["rank", "name", "cost", "bar"]) {
+        const parts = await boxes(page.locator(`.fpm-protect-ladder__${part}`));
+        expect(parts).toHaveLength(6);
+        expectAllEqual(
+          parts.map((box) => box.x),
+          `${part} left edges`,
+        );
+      }
+      expectAllEqual(
+        (await boxes(page.locator(".fpm-protect-ladder__bar"))).map((bar) => bar.width),
+        "bar widths",
+      );
+    });
+
+    test("gives every consistency check the same size", async ({ page }) => {
+      await openPage(page, viewport);
+      const items = await boxes(page.locator(".fpm-check-list__item"));
+
+      expectAllEqual(
+        items.map((item) => item.width),
+        "check widths",
+      );
+      expectAllEqual(
+        items.map((item) => item.height),
+        "check heights",
+      );
+    });
+  });
+}

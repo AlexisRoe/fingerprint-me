@@ -29,7 +29,7 @@ export function IdCard() {
         </span>
       </div>
       <div className="fpm-id-card__body" aria-live="polite">
-        <div>
+        <div className="fpm-id-card__identity">
           <p className="fpm-id-card__label">{t("card.idLabel")}</p>
           <p className="fpm-id-card__id">
             {reading ? t("card.reading") : (fingerprint.displayId ?? "–")}
@@ -71,7 +71,7 @@ export function IdCard() {
             </dd>
           </div>
         </dl>
-        <div>
+        <div className="fpm-id-card__power">
           <meter
             className="fpm-id-card__bar"
             min={0}

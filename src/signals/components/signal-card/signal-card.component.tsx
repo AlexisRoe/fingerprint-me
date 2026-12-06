@@ -65,7 +65,7 @@ export function SignalCard({ card, onToggle }: SignalCardProps) {
               <span aria-hidden="true">{t("signals.stable")}</span>
               <StrengthDots
                 value={card.stability}
-                tone="teal"
+                tone="ink"
                 label={t("signals.strength", { label: t("signals.stable"), value: card.stability })}
               />
             </span>
