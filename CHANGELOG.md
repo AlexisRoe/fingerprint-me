@@ -6,6 +6,19 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-06
+
+### Changed
+
+- `npm run dev` now runs the whole app locally: it starts the worker (`dev:edge`), waits until it listens, then
+  starts the interface's dev server, with prefixed output and Ctrl+C stopping both. The Vite dev server alone is
+  `npm run dev:interface`.
+
+### Fixed
+
+- Without the local worker, the dev server answered `/api/*` with an empty `502 Bad Gateway`. It now answers a
+  clean `503 {"error":"edge_unavailable"}` (never cached) and prints once how to start the worker.
+
 ## [0.7.0] - 2026-12-06
 
 ### Added
@@ -171,7 +184,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.4.0...v0.5.0

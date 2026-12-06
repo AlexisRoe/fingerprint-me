@@ -32,6 +32,15 @@ export default defineConfig({
           include: ["edge/**/*.test.ts"],
         },
       },
+      {
+        // Development tooling (`scripts/`): Node, no DOM.
+        extends: true,
+        test: {
+          name: "tooling",
+          environment: "node",
+          include: ["scripts/**/*.test.ts"],
+        },
+      },
     ],
     coverage: {
       provider: "v8",

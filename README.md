@@ -30,14 +30,14 @@ Requirements: Node.js 26 (exact version in `.nvmrc`, e.g. `nvm use`) and
 ```bash
 npm ci               # install from the lockfile (also installs the git hooks)
 npm run e2e:install  # download the Playwright browser (once)
-npm run dev          # start the dev server
-npm run dev:edge     # in a second terminal: build and run the worker locally, so /api/* works in dev
+npm run dev          # run the app locally: the worker (/api) and the interface's dev server together
 ```
 
 ## Commands
 
 ```bash
-npm run dev          # vite dev server (forwards /api to the local worker)
+npm run dev          # worker and interface together: starts dev:edge, waits for it, then dev:interface
+npm run dev:interface  # vite dev server only (forwards /api to the worker; 503 with a hint without it)
 npm run dev:edge     # build, then run the Cloudflare Worker locally on port 8787 (wrangler dev)
 npm run build        # tsc -b && vite build
 npm run typecheck    # tsc -b
@@ -75,6 +75,7 @@ src/
 edge/         the Cloudflare Worker: GET /api/info (what the server sees) with reverse DNS, and the CSS probe
               (stylesheet, hits, result) with its memory-only Durable Object
 e2e/          Playwright tests
+scripts/      development tooling: `npm run dev` (both servers) and the dev proxy's error answer
 ```
 
 ## Translations

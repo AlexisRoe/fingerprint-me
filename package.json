@@ -1,6 +1,6 @@
 {
   "name": "fingerprint-me",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "type": "module",
   "description": "A small application to demonstrate fingerprinting technologies",
@@ -23,7 +23,8 @@
     "node": ">=26.0.0"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/dev.ts",
+    "dev:interface": "vite",
     "dev:edge": "vite build && wrangler dev --port 8787",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
