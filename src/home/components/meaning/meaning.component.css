@@ -1,12 +1,13 @@
 .fpm-meaning {
   padding: var(--fpm-space-section) var(--fpm-space-gutter);
-  background: var(--fpm-color-sky);
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
 }
 
 .fpm-meaning__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--fpm-size-7);
+  gap: var(--fpm-size-10);
   max-inline-size: var(--fpm-size-content);
   margin: 0 auto;
 }
@@ -14,40 +15,57 @@
 .fpm-meaning__intro {
   display: flex;
   flex-direction: column;
-  gap: var(--fpm-size-2);
-  max-inline-size: var(--fpm-size-measure);
+  gap: var(--fpm-size-8);
 }
 
 .fpm-meaning__title {
   margin: 0;
   font-size: var(--fpm-font-size-h2);
-  font-weight: var(--fpm-font-weight-heavy);
+  font-weight: var(--fpm-font-weight-black);
+  font-stretch: var(--fpm-font-stretch-display);
   line-height: var(--fpm-line-height-heading);
+  letter-spacing: var(--fpm-letter-spacing-display);
+  text-transform: var(--fpm-text-transform-display);
 }
 
 .fpm-meaning__lead {
+  max-inline-size: var(--fpm-size-measure-lead);
   margin: 0;
+  color: var(--fpm-color-on-dark-muted);
+  font-size: var(--fpm-font-size-lead);
 }
 
+/* Every row is as tall as the tallest, so all cards have the same size. */
 .fpm-meaning__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--fpm-size-4);
+  grid-auto-rows: 1fr;
+  gap: var(--fpm-size-grid-gap);
 }
 
 .fpm-meaning__card {
   display: flex;
   flex-direction: column;
-  gap: var(--fpm-size-2);
-  padding: var(--fpm-size-5-5);
-  border-radius: var(--fpm-radius-card);
-  background: var(--fpm-color-surface);
+  gap: var(--fpm-size-4);
+  padding: var(--fpm-size-7);
+  border-block-start: var(--fpm-border-width-accent) solid var(--fpm-color-accent);
+  background: var(--fpm-color-background);
+  color: var(--fpm-color-ink);
+}
+
+/* The last card is the upside ("it also protects you"), so it goes without the warning colour. */
+.fpm-meaning__card:last-child {
+  border-block-start-color: var(--fpm-color-background);
 }
 
 .fpm-meaning__card-title {
   margin: 0;
-  font-size: var(--fpm-font-size-title-sm);
-  font-weight: var(--fpm-font-weight-heavy);
+  font-size: var(--fpm-font-size-card-display);
+  font-weight: var(--fpm-font-weight-black);
+  font-stretch: var(--fpm-font-stretch-display);
+  line-height: var(--fpm-line-height-heading);
+  text-transform: var(--fpm-text-transform-display);
+  hyphens: auto;
 }
 
 .fpm-meaning__card-text {
@@ -64,5 +82,9 @@
 @media (max-width: 600px) {
   .fpm-meaning__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fpm-meaning__card {
+    padding: var(--fpm-size-5);
   }
 }

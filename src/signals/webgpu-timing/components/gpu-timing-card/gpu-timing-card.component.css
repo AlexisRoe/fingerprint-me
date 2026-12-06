@@ -8,9 +8,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--fpm-size-3);
-  padding: var(--fpm-size-5) var(--fpm-size-5-5);
+  padding: var(--fpm-size-6) var(--fpm-size-7);
   border: var(--fpm-border-dashed);
-  border-radius: var(--fpm-radius-panel);
+  border-radius: var(--fpm-radius);
   background: var(--fpm-color-surface);
 }
 
@@ -23,17 +23,23 @@
 
 .fpm-gpu-timing__title {
   margin: 0;
-  font-size: var(--fpm-font-size-h2-compact);
-  font-weight: var(--fpm-font-weight-heavy);
+  font-size: var(--fpm-font-size-card-display);
+  font-weight: var(--fpm-font-weight-black);
+  font-stretch: var(--fpm-font-stretch-display);
   line-height: var(--fpm-line-height-heading);
+  letter-spacing: var(--fpm-letter-spacing-display);
+  text-transform: var(--fpm-text-transform-display);
 }
 
 .fpm-gpu-timing__badge {
   margin: 0;
   padding: var(--fpm-size-0-5) var(--fpm-size-badge-inline);
-  border-radius: var(--fpm-radius-badge);
-  background: var(--fpm-color-check-info-bg);
-  color: var(--fpm-color-check-info-fg);
+  border: var(--fpm-border-width-strong) solid currentcolor;
+  border-radius: var(--fpm-radius);
+  color: var(--fpm-color-check-info);
+  font-family: var(--fpm-font-family-mono);
+  letter-spacing: var(--fpm-letter-spacing-label);
+  text-transform: uppercase;
   font-size: var(--fpm-font-size-xs);
   font-weight: var(--fpm-font-weight-semibold);
 }
@@ -58,13 +64,14 @@
 
 .fpm-gpu-timing__button {
   min-block-size: var(--fpm-size-touch-lg);
-  padding: 0 var(--fpm-size-5);
-  border: var(--fpm-border-width-strong) solid var(--fpm-color-accent);
-  border-radius: var(--fpm-radius-button);
+  padding: 0 var(--fpm-size-7);
+  border: var(--fpm-border-default);
+  border-radius: var(--fpm-radius);
   background: var(--fpm-color-accent);
+  box-shadow: var(--fpm-shadow-ink);
   color: var(--fpm-color-on-accent);
   font: inherit;
-  font-weight: var(--fpm-font-weight-semibold);
+  font-weight: var(--fpm-font-weight-heavy);
   cursor: pointer;
 }
 
@@ -83,7 +90,8 @@
 }
 
 .fpm-gpu-timing__button:hover:not(:disabled) {
-  background: var(--fpm-color-accent-strong);
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
 }
 
 .fpm-gpu-timing__result {

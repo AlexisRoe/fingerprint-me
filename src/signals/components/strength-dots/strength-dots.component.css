@@ -1,24 +1,24 @@
+/* The five steps of the rating join into one bar the width of its column. */
 .fpm-strength-dots {
-  display: inline-flex;
-  gap: var(--fpm-size-1);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  inline-size: 100%;
 }
 
 .fpm-strength-dots__dot {
-  inline-size: var(--fpm-size-strength-dot-width);
-  block-size: var(--fpm-size-strength-dot-height);
-  border-radius: var(--fpm-radius-xs);
-  background: var(--fpm-color-dot-empty);
+  block-size: var(--fpm-size-bar);
+  background: var(--fpm-color-track);
 }
 
 .fpm-strength-dots__dot--accent {
   background: var(--fpm-color-accent);
 }
 
-.fpm-strength-dots__dot--teal {
-  background: var(--fpm-color-teal);
+.fpm-strength-dots__dot--ink {
+  background: var(--fpm-color-ink);
 }
 
-/* Windows High Contrast: keep filled dots distinguishable without colour. */
+/* Windows High Contrast: keep filled steps distinguishable without colour. */
 @media (forced-colors: active) {
   .fpm-strength-dots__dot {
     border: var(--fpm-border-width) solid CanvasText;
@@ -26,7 +26,7 @@
   }
 
   .fpm-strength-dots__dot--accent,
-  .fpm-strength-dots__dot--teal {
+  .fpm-strength-dots__dot--ink {
     background: CanvasText;
   }
 }

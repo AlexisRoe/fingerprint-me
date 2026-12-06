@@ -8,8 +8,9 @@
   opacity: 0.35;
 }
 
+/* Ridges take the text colour of where the drawing sits (light on the ID card, ink elsewhere). */
 .fpm-fingerprint-drawing__ridge {
-  stroke: var(--fpm-color-ink);
+  stroke: currentcolor;
   stroke-width: 2.4;
 }
 

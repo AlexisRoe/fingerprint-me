@@ -1,66 +1,62 @@
 .fpm-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: var(--fpm-size-hero-gap);
-  align-items: center;
+  align-items: start;
   max-inline-size: var(--fpm-size-content-padded);
   margin: 0 auto;
-  padding: var(--fpm-space-section) var(--fpm-space-gutter) var(--fpm-size-10);
+  padding: var(--fpm-space-section) var(--fpm-space-gutter);
 }
 
 .fpm-hero__intro {
   display: flex;
   flex-direction: column;
-  gap: var(--fpm-size-5);
+  gap: var(--fpm-size-8);
 }
 
 .fpm-hero__title {
   margin: 0;
   font-size: var(--fpm-font-size-h1);
-  font-weight: var(--fpm-font-weight-heavy);
+  font-weight: var(--fpm-font-weight-black);
+  font-stretch: var(--fpm-font-stretch-display);
   line-height: var(--fpm-line-height-display);
   letter-spacing: var(--fpm-letter-spacing-display);
+  text-transform: var(--fpm-text-transform-display);
   text-wrap: balance;
 }
 
 .fpm-hero__lead {
   max-inline-size: var(--fpm-size-measure-lead);
   margin: 0;
-  color: var(--fpm-color-ink-soft);
   font-size: var(--fpm-font-size-lead);
 }
 
 .fpm-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--fpm-size-3);
+  gap: var(--fpm-size-4);
 }
 
 .fpm-hero__action {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--fpm-size-touch-lg);
-  padding: 0 var(--fpm-size-5-5);
-  border: var(--fpm-border-width-strong) solid var(--fpm-color-ink);
-  border-radius: var(--fpm-radius-button);
+  padding: 0 var(--fpm-size-7);
+  border: var(--fpm-border-default);
+  background: var(--fpm-color-surface);
   color: var(--fpm-color-ink);
-  font-weight: var(--fpm-font-weight-semibold);
+  font-weight: var(--fpm-font-weight-heavy);
+  font-stretch: var(--fpm-font-stretch-title);
   text-decoration: none;
 }
 
 .fpm-hero__action--primary {
-  border-color: var(--fpm-color-accent);
   background: var(--fpm-color-accent);
+  box-shadow: var(--fpm-shadow-ink);
   color: var(--fpm-color-on-accent);
 }
 
-.fpm-hero__action--primary:hover {
-  border-color: var(--fpm-color-accent-strong);
-  background: var(--fpm-color-accent-strong);
-  color: var(--fpm-color-on-accent);
-}
-
-.fpm-hero__action:not(.fpm-hero__action--primary):hover {
+.fpm-hero__action:hover {
   background: var(--fpm-color-ink);
   color: var(--fpm-color-on-dark);
 }

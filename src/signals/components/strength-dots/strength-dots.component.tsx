@@ -7,13 +7,13 @@ import "@/signals/components/strength-dots/strength-dots.component.css";
 export interface StrengthDotsProps {
   /** The rating. */
   value: Strength;
-  /** Colour of the filled dots: accent for identifying power, teal for stability. */
-  tone: "accent" | "teal";
+  /** Colour of the filled steps: accent for identifying power, ink for stability. */
+  tone: "accent" | "ink";
   /** What the dots say in words, e.g. "Identifies: 3 of 5"; read by screen readers. */
   label: string;
 }
 
-/** A 0–5 rating shown as a row of dots, read out as text. */
+/** A 0–5 rating shown as a bar of five steps, read out as text. */
 export function StrengthDots({ value, tone, label }: StrengthDotsProps) {
   return (
     <span className="fpm-strength-dots" role="img" aria-label={label}>

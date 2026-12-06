@@ -3,6 +3,6 @@
   flex: none;
   inline-size: var(--fpm-size-flag-width);
   block-size: var(--fpm-size-flag-height);
-  border-radius: var(--fpm-radius-xs);
-  outline: var(--fpm-border-width) solid var(--fpm-color-border-on-dark);
+  border-radius: var(--fpm-radius);
+  outline: var(--fpm-border-hairline);
 }

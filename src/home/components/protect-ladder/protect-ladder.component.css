@@ -1,7 +1,7 @@
 .fpm-protect-ladder {
   display: flex;
   flex-direction: column;
-  gap: var(--fpm-size-6);
+  gap: var(--fpm-size-10);
   max-inline-size: var(--fpm-size-content-padded);
   margin: 0 auto;
   padding: var(--fpm-space-section) var(--fpm-space-gutter);
@@ -10,105 +10,187 @@
 .fpm-protect-ladder__intro {
   display: flex;
   flex-direction: column;
-  gap: var(--fpm-size-2);
-  max-inline-size: var(--fpm-size-measure);
+  gap: var(--fpm-size-8);
 }
 
 .fpm-protect-ladder__title {
   margin: 0;
   font-size: var(--fpm-font-size-h2);
-  font-weight: var(--fpm-font-weight-heavy);
+  font-weight: var(--fpm-font-weight-black);
+  font-stretch: var(--fpm-font-stretch-display);
   line-height: var(--fpm-line-height-heading);
+  letter-spacing: var(--fpm-letter-spacing-display);
+  text-transform: var(--fpm-text-transform-display);
 }
 
 .fpm-protect-ladder__lead {
+  max-inline-size: var(--fpm-size-measure-lead);
   margin: 0;
-  color: var(--fpm-color-ink-soft);
+  font-size: var(--fpm-font-size-lead);
 }
 
+/*
+ * One grid for the whole ladder; every rung is a subgrid of its columns, so rank, name, trade-off and
+ * bar start at the same place on every rung.
+ */
 .fpm-protect-ladder__list {
+  display: grid;
+  grid-template-columns:
+    var(--fpm-size-rank-column) minmax(0, 1.4fr) minmax(0, 1fr)
+    var(--fpm-size-strength-column);
   margin: 0;
   padding: 0;
   list-style: none;
-  border-block-start: var(--fpm-border-width-heavy) solid var(--fpm-color-ink);
+  border-block-start: var(--fpm-border-rule);
 }
 
+/*
+ * Each rung has two rows, the name and then the description. The trade-off and the bar sit in the
+ * description row, so they start with the description rather than with the larger name.
+ */
 .fpm-protect-ladder__rung {
   display: grid;
-  grid-template-columns:
-    var(--fpm-size-rank-column) minmax(0, 1.3fr) minmax(0, 1fr)
-    var(--fpm-size-strength-column);
-  gap: var(--fpm-size-6);
-  align-items: center;
-  padding: var(--fpm-size-5) 0;
-  border-block-end: var(--fpm-border-default);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: auto auto;
+  gap: var(--fpm-size-2) var(--fpm-size-8);
+  align-items: start;
+  padding: var(--fpm-size-6) 0;
+  border-block-end: var(--fpm-border-rule);
 }
 
 .fpm-protect-ladder__rank {
-  color: var(--fpm-color-accent);
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: center;
+  color: var(--fpm-color-ink);
   font-size: var(--fpm-font-size-rank);
-  font-weight: var(--fpm-font-weight-heavy);
+  font-weight: var(--fpm-font-weight-black);
+  font-stretch: var(--fpm-font-stretch-display);
+  line-height: var(--fpm-line-height-display);
+}
+
+/* The three strongest steps carry the accent. */
+.fpm-protect-ladder__rung:nth-child(-n + 3) .fpm-protect-ladder__rank {
+  color: var(--fpm-color-accent);
+}
+
+/* The name and description take part in the rung's rows directly. */
+.fpm-protect-ladder__body {
+  display: contents;
 }
 
 .fpm-protect-ladder__name {
+  grid-column: 2;
+  grid-row: 1;
+  min-inline-size: 0;
   margin: 0;
-  font-size: var(--fpm-font-size-title);
+  font-size: var(--fpm-font-size-detail-title);
   font-weight: var(--fpm-font-weight-heavy);
+  font-stretch: var(--fpm-font-stretch-title);
+  line-height: var(--fpm-line-height-tight);
 }
 
 .fpm-protect-ladder__description {
-  margin: var(--fpm-size-1) 0 0;
+  grid-column: 2;
+  grid-row: 2;
+  min-inline-size: 0;
+  margin: 0;
   font-size: var(--fpm-font-size-card);
 }
 
 .fpm-protect-ladder__cost {
+  grid-column: 3;
+  grid-row: 2;
   margin: 0;
-  color: var(--fpm-color-muted);
-  font-size: var(--fpm-font-size-md);
+  color: var(--fpm-color-ink-soft);
+  font-size: var(--fpm-font-size-card);
 }
 
+/* The frame sits on the track (Chrome) or the element (Firefox), so the fill uses the full height. */
+/* Centred on the first line of the description next to it. */
 .fpm-protect-ladder__bar {
+  grid-column: 4;
+  grid-row: 2;
+  margin-block-start: calc(
+    (var(--fpm-font-size-card) * var(--fpm-line-height) - var(--fpm-size-meter)) /
+    2
+  );
   display: block;
   inline-size: 100%;
-  block-size: var(--fpm-size-bar);
+  block-size: var(--fpm-size-meter);
   border: 0;
-  border-radius: var(--fpm-radius-bar);
-  background: var(--fpm-color-track);
-  overflow: hidden;
+  border-radius: var(--fpm-radius);
+  background: transparent;
   appearance: none;
 }
 
 .fpm-protect-ladder__bar::-webkit-meter-bar {
-  block-size: var(--fpm-size-bar);
-  border: 0;
-  border-radius: var(--fpm-radius-bar);
-  background: var(--fpm-color-track);
+  box-sizing: border-box;
+  block-size: var(--fpm-size-meter);
+  border: var(--fpm-border-default);
+  border-radius: var(--fpm-radius);
+  background: var(--fpm-color-surface);
 }
 
-.fpm-protect-ladder__bar::-webkit-meter-optimum-value {
-  border-radius: var(--fpm-radius-bar);
+.fpm-protect-ladder__bar::-webkit-meter-optimum-value,
+.fpm-protect-ladder__bar::-webkit-meter-suboptimum-value,
+.fpm-protect-ladder__bar::-webkit-meter-even-less-good-value {
+  border-radius: var(--fpm-radius);
   background: var(--fpm-color-accent);
+}
+
+@supports not selector(::-webkit-meter-bar) {
+  .fpm-protect-ladder__bar {
+    border: var(--fpm-border-default);
+    background: var(--fpm-color-surface);
+  }
 }
 
 .fpm-protect-ladder__bar::-moz-meter-bar {
-  border-radius: var(--fpm-radius-bar);
+  border-radius: var(--fpm-radius);
   background: var(--fpm-color-accent);
 }
 
-/* Tablet and phone: cost and bar move below the description. */
+/* The three weaker steps fill their bar in ink, like their rank. */
+.fpm-protect-ladder__rung:nth-child(n + 4) .fpm-protect-ladder__bar::-webkit-meter-optimum-value,
+.fpm-protect-ladder__rung:nth-child(n + 4) .fpm-protect-ladder__bar::-webkit-meter-suboptimum-value,
+.fpm-protect-ladder__rung:nth-child(n + 4)
+  .fpm-protect-ladder__bar::-webkit-meter-even-less-good-value {
+  background: var(--fpm-color-ink);
+}
+
+.fpm-protect-ladder__rung:nth-child(n + 4) .fpm-protect-ladder__bar::-moz-meter-bar {
+  background: var(--fpm-color-ink);
+}
+
+/* Tablet and phone: the rank keeps its column; description, trade-off and bar stack beside it. */
 @media (max-width: 1024px) {
-  .fpm-protect-ladder__rung {
+  .fpm-protect-ladder__list {
     grid-template-columns: var(--fpm-size-rank-column-phone) minmax(0, 1fr);
-    gap: var(--fpm-size-2) var(--fpm-size-4);
+  }
+
+  .fpm-protect-ladder__rung {
+    grid-template-rows: repeat(4, auto);
+    gap: var(--fpm-size-3) var(--fpm-size-4);
   }
 
   .fpm-protect-ladder__rank {
-    grid-row: span 3;
     align-self: start;
   }
 
-  .fpm-protect-ladder__cost,
+  .fpm-protect-ladder__name {
+    font-size: var(--fpm-font-size-title);
+  }
+
+  .fpm-protect-ladder__cost {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
   .fpm-protect-ladder__bar {
     grid-column: 2;
+    grid-row: 4;
+    margin-block-start: 0;
   }
 }

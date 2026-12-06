@@ -11,7 +11,9 @@ const TITLES = {
 const VIEWPORTS = [
   { name: "phone", width: 390, height: 844 },
   { name: "tablet", width: 768, height: 1024 },
-  { name: "desktop", width: 1440, height: 900 },
+  { name: "desktop", width: 1280, height: 800 },
+  { name: "wide", width: 1440, height: 900 },
+  { name: "extra-wide", width: 1920, height: 1080 },
 ] as const;
 
 /** Collects console errors and uncaught exceptions, e.g. CSP or Trusted Types violations. */
@@ -46,7 +48,7 @@ test("serves both fonts from its own origin under the CSP", async ({ page }) => 
 
   // The mono font is only used for values that later sections show, so load it explicitly.
   const loadedFaces = await page.evaluate(async () => {
-    const families = ["Overpass Variable", "Overpass Mono"];
+    const families = ["Archivo Variable", "Overpass Mono"];
     const faces = await Promise.all(
       families.map((family) => document.fonts.load(`16px "${family}"`)),
     );
