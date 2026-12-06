@@ -1,5 +1,5 @@
 import type { InfoResponse } from "@/shared/types/api.types";
-import type { SignalResult } from "@/signals/types/signal.types";
+import type { SignalResult, SignalSummary } from "@/signals/types/signal.types";
 import type { GpuTimingResult } from "@/signals/webgpu-timing/types/gpu-timing.types";
 
 /** Where reading the signals stands: not started, running, or finished. */
@@ -11,8 +11,16 @@ export type ReadStatus = "idle" | "reading" | "done";
  */
 export type InitialLoadingPhase = "covering" | "leaving" | "gone";
 
-/** An anti-fingerprinting protection the page can recognise. */
-export type Protection = "brave" | "randomised" | "resistFingerprinting";
+/**
+ * Where the visitor seems to be, as the ID card shows it: the location the server derived from the
+ * IP address, or the time zone the device is set to when no location is known.
+ */
+export interface Whereabouts {
+  /** Which signal it comes from: the server's IP `location`, or the device's `timezone`. */
+  kind: "location" | "timezone";
+  /** That signal's card text, e.g. "Berlin, DE" or "Europe/Berlin (UTC+01:00)". */
+  summary: SignalSummary;
+}
 
 /** One line of the fingerprint drawing. */
 export interface DrawingStroke {

@@ -1,11 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { FingerprintDrawing } from "@/fingerprint/components/fingerprint-drawing/fingerprint-drawing.component";
 import { useFingerprint } from "@/fingerprint/hooks/use-fingerprint.hook";
+import { formatSummary } from "@/signals/utils/format-summary.utils";
 import "@/fingerprint/components/id-card/id-card.component.css";
 
 /**
  * The hero's ID card: the browser ID with its drawing, how many signals were read, the identifying
- * power in bits (with a bar), the recognised browser and any protection found. Shows a reading state
+ * power in bits (with a bar), the recognised browser and where the visitor
+ * seems to be (the IP location, or the device's time zone when no location is known). Shows a reading state
  * until the browser has been read; screen readers hear the result once it is there.
  */
 export function IdCard() {
@@ -13,6 +15,7 @@ export function IdCard() {
   const fingerprint = useFingerprint();
   const reading = fingerprint.status !== "done";
   const browser = fingerprint.browser;
+  const whereabouts = reading ? null : fingerprint.whereabouts;
   const browserName = browser?.browser
     ? [browser.browser, browser.version?.split(".")[0]].filter(Boolean).join(" ")
     : null;
@@ -56,13 +59,15 @@ export function IdCard() {
             </dd>
           </div>
           <div>
-            <dt className="fpm-id-card__label">{t("card.protectionFound")}</dt>
+            <dt className="fpm-id-card__label">
+              {t(whereabouts?.kind === "timezone" ? "card.timezone" : "card.location")}
+            </dt>
             <dd className="fpm-id-card__value fpm-id-card__value--accent">
               {reading
                 ? "…"
-                : fingerprint.protections.length > 0
-                  ? fingerprint.protections.map((id) => t(`protections.${id}`)).join(", ")
-                  : t("card.protectionNone")}
+                : whereabouts
+                  ? formatSummary(whereabouts.summary, t)
+                  : t("card.locationUnknown")}
             </dd>
           </div>
         </dl>

@@ -70,7 +70,7 @@ describe("useFingerprint", () => {
       signalsRead: 2,
       total: 3,
       browser: { browser: "Firefox", os: "Linux" },
-      protections: [],
+      whereabouts: null,
     });
   });
 

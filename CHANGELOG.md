@@ -6,6 +6,21 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-06
+
+### Changed
+
+- **ID card shows where you seem to be:** the "Protection found" cell is replaced. It now shows the location
+  the server derives from your IP address ("Berlin, DE", or only the country), labelled "Location". When no
+  location is known (the server cannot be reached or knows none), it shows the time zone your device is set
+  to ("Europe/Berlin (UTC+01:00)"), labelled "Time zone". With neither, it says "Unknown". English, German and
+  Spanish. Nothing new is read or sent: both values come from the existing location and time zone signals.
+
+### Removed
+
+- **Protection detection:** the card no longer names Brave, randomised values or Firefox resistFingerprinting.
+  Signals that change on every read are still marked in the signal list.
+
 ## [0.14.0] - 2026-12-06
 
 ### Added
@@ -326,7 +341,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.11.0...v0.12.0

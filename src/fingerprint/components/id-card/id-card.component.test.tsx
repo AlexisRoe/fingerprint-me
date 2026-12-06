@@ -43,6 +43,22 @@ const version = (userAgent: string, brands: { brand: string; version: string }[]
   );
 
 const CPU = definition("cpu", { status: "ok", value: 8, summary: { key: "cpuCores" } }, 34);
+/** A location reading for `city` in Germany. */
+const LOCATION = (city: string) =>
+  definition(
+    "location",
+    { status: "ok", value: null, summary: { key: "location", params: { city, country: "DE" } } },
+    0,
+  );
+const TIMEZONE = definition(
+  "timezone",
+  {
+    status: "ok",
+    value: null,
+    summary: { key: "timezone", params: { zone: "Europe/Berlin", offset: "+01:00" } },
+  },
+  0,
+);
 const FIREFOX_UA = "Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0";
 
 /** Renders the card over the given signals. */
@@ -61,14 +77,15 @@ describe("IdCard", () => {
     await screen.findByText(/^[0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}$/);
   });
 
-  it("shows the ID, the signals read, the bits, the browser and no protection", async () => {
+  it("shows the ID, the signals read, the bits, the browser and an unknown location", async () => {
     renderCard([CPU, version(FIREFOX_UA), definition("battery", { status: "unsupported" })]);
 
     await screen.findByText(/^[0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}$/);
     expect(screen.getByText("2 / 3")).toBeInTheDocument();
     expect(screen.getByText("≈ 38 bits")).toBeInTheDocument();
     expect(screen.getByText("Firefox 146 on Linux")).toBeInTheDocument();
-    expect(screen.getByText("None detected")).toBeInTheDocument();
+    expect(screen.getByText("Location")).toBeInTheDocument();
+    expect(screen.getByText("Unknown")).toBeInTheDocument();
     expect(screen.getByText(/Your browser gives away 38 bits/)).toBeInTheDocument();
   });
 
@@ -80,10 +97,33 @@ describe("IdCard", () => {
     expect(meter).toHaveAttribute("max", "44");
   });
 
-  it("names the protections it found", async () => {
-    renderCard([version("Mozilla/5.0 Chrome/143.0.0.0", [{ brand: "Brave", version: "143" }])]);
+  it("shows the location seen by the server", async () => {
+    renderCard([CPU, LOCATION("Berlin"), TIMEZONE]);
 
-    expect(await screen.findByText("Brave")).toBeInTheDocument();
+    expect(await screen.findByText("Berlin, DE")).toBeInTheDocument();
+    expect(screen.getByText("Location")).toBeInTheDocument();
+    expect(screen.queryByText("Time zone")).not.toBeInTheDocument();
+  });
+
+  it("falls back to the time zone when no location is known", async () => {
+    renderCard([CPU, definition("location", { status: "failed" }), TIMEZONE]);
+
+    expect(await screen.findByText("Europe/Berlin (UTC+01:00)")).toBeInTheDocument();
+    expect(screen.getByText("Time zone")).toBeInTheDocument();
+    expect(screen.queryByText("Location")).not.toBeInTheDocument();
+  });
+
+  it("shows a hostile city name as plain text", async () => {
+    const { container } = renderCard([CPU, LOCATION("<img src=x onerror=alert(1)>")]);
+
+    expect(await screen.findByText("<img src=x onerror=alert(1)>, DE")).toBeInTheDocument();
+    expect(container.querySelector("img[src='x']")).toBeNull();
+  });
+
+  it("names the location in the visitor's language", async () => {
+    renderCard([CPU, TIMEZONE], "de");
+
+    expect(await screen.findByText("Zeitzone")).toBeInTheDocument();
   });
 
   it("says when the browser is unknown and no ID could be made", async () => {

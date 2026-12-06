@@ -1,5 +1,6 @@
+import { WHEREABOUTS_ORDER } from "@/fingerprint/constants/whereabouts.constants";
 import { idComponents } from "@/fingerprint/services/fingerprint-id.service";
-import type { Protection } from "@/fingerprint/types/fingerprint.types";
+import type { Whereabouts } from "@/fingerprint/types/fingerprint.types";
 import type { SignalDefinition, SignalResult } from "@/signals/types/signal.types";
 import { readingValue } from "@/signals/utils/reading-value.utils";
 import { describeBrowser } from "@/signals/version/services/describe-browser.service";
@@ -38,24 +39,17 @@ export function browserOf(results: readonly SignalResult[]): BrowserDescription 
 }
 
 /**
- * Anti-fingerprinting protections visible in the readings:
- * - `brave`: the browser names itself Brave (it randomises several signals per site);
- * - `randomised`: at least one signal changed between two reads in a row;
- * - `resistFingerprinting`: Firefox reporting UTC as its time zone, which its resistFingerprinting
- *   mode (also used by Tor Browser) forces. A heuristic: a Firefox user really living in UTC matches too.
+ * Where the visitor seems to be: the IP location when the server could name one, otherwise the
+ * device's time zone; `null` when neither was read. The location comes first because it says more
+ * about the visitor and is what a tracker sees without asking the browser.
  *
  * @example
- * detectProtections(results); // ["brave", "randomised"]
+ * whereaboutsOf(results); // { kind: "location", summary: { key: "location", params: { city: "Berlin", country: "DE" } } }
  */
-export function detectProtections(results: readonly SignalResult[]): Protection[] {
-  const protections: Protection[] = [];
-  const browser = browserOf(results)?.browser;
-  if (browser === "Brave") protections.push("brave");
-  if (results.some((result) => result.reading.status === "ok" && result.reading.randomised)) {
-    protections.push("randomised");
+export function whereaboutsOf(results: readonly SignalResult[]): Whereabouts | null {
+  for (const kind of WHEREABOUTS_ORDER) {
+    const reading = results.find((result) => result.id === kind)?.reading;
+    if (reading?.status === "ok") return { kind, summary: reading.summary };
   }
-  const timezone = readingValue(results, "timezone") as { timeZone?: unknown } | undefined;
-  if (browser === "Firefox" && timezone?.timeZone === "UTC")
-    protections.push("resistFingerprinting");
-  return protections;
+  return null;
 }

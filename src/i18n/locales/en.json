@@ -115,19 +115,15 @@
     "powerValue_one": "≈ {{count}} bit",
     "powerValue_other": "≈ {{count}} bits",
     "browser": "Browser",
-    "protectionFound": "Protection found",
-    "protectionNone": "None detected",
+    "location": "Location",
+    "timezone": "Time zone",
+    "locationUnknown": "Unknown",
     "reading": "Reading your browser…",
     "unknownBrowser": "Unknown browser",
     "browserValue": "{{browser}} on {{os}}",
     "bitsNote_one": "33 bits are enough to single out one person among 8 billion. Your browser gives away {{count}} bit.",
     "bitsNote_other": "33 bits are enough to single out one person among 8 billion. Your browser gives away {{count}} bits.",
     "powerMeter": "Identifying power: {{bits}} of {{max}} bits"
-  },
-  "protections": {
-    "brave": "Brave",
-    "randomised": "Randomised values",
-    "resistFingerprinting": "Firefox resistFingerprinting"
   },
   "signals": {
     "title_one": "{{count}} signal, and where it comes from",
