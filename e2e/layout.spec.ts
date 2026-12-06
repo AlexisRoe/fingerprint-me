@@ -188,6 +188,24 @@ for (const viewport of VIEWPORTS) {
       );
     });
 
+    test("shows 'how you type and move' as a full-width dark band like 'what it means'", async ({
+      page,
+    }) => {
+      await openPage(page, viewport);
+      const band = await firstBox(page.locator(".fpm-behaviour"));
+      const colours = await page.evaluate(() =>
+        [".fpm-behaviour", ".fpm-meaning"].map((selector) => {
+          const element = document.querySelector(selector);
+          return element ? getComputedStyle(element).backgroundColor : null;
+        }),
+      );
+      const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
+
+      expect(colours[0]).toBe(colours[1]);
+      expect(colours[0]).not.toBe("rgba(0, 0, 0, 0)");
+      expect(Math.abs(band.width - viewportWidth)).toBeLessThanOrEqual(TOLERANCE);
+    });
+
     test("gives every consistency check the same size", async ({ page }) => {
       await openPage(page, viewport);
       const items = await boxes(page.locator(".fpm-check-list__item"));

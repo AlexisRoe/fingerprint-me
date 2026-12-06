@@ -1,21 +1,26 @@
+/* A full-width dark band like "What it means"; the panels stay light cards inside it. */
 .fpm-behaviour {
+  padding: var(--fpm-space-section) var(--fpm-space-gutter);
+  background: var(--fpm-color-ink);
+  color: var(--fpm-color-on-dark);
+}
+
+.fpm-behaviour__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--fpm-size-5);
-  max-inline-size: var(--fpm-size-content-padded);
+  gap: var(--fpm-size-6);
+  max-inline-size: var(--fpm-size-content);
   margin: 0 auto;
-  padding: var(--fpm-space-section) var(--fpm-space-gutter);
 }
 
 .fpm-behaviour__intro {
   display: flex;
   flex-direction: column;
-  gap: var(--fpm-size-1-5);
-  max-inline-size: var(--fpm-size-measure);
+  gap: var(--fpm-size-4);
 }
 
 .fpm-behaviour__title {
-  margin: 0;
+  margin: 0 0 var(--fpm-size-4);
   font-size: var(--fpm-font-size-h2);
   font-weight: var(--fpm-font-weight-black);
   font-stretch: var(--fpm-font-stretch-display);
@@ -26,8 +31,9 @@
 
 .fpm-behaviour__lead,
 .fpm-behaviour__privacy {
+  max-inline-size: var(--fpm-size-measure);
   margin: 0;
-  color: var(--fpm-color-ink-soft);
+  color: var(--fpm-color-on-dark-muted);
 }
 
 .fpm-behaviour__panels {
@@ -46,6 +52,7 @@
   border: var(--fpm-border-default);
   border-radius: var(--fpm-radius);
   background: var(--fpm-color-surface);
+  color: var(--fpm-color-ink);
 }
 
 .fpm-behaviour__panel-title {

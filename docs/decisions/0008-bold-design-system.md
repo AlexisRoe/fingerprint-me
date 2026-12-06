@@ -31,6 +31,8 @@ their content, so cards in one row had different heights and an opened card left
 - **Other grids.** "What it means" and the consistency checks use `grid-auto-rows: 1fr`, so all their cards
   are as tall as the tallest. The protection ladder is one grid with a subgrid per rung, so its columns line
   up on every rung.
+- **Dark bands.** "How this page works", "How you type and move" and "What it means" are full-width ink
+  sections with their content in an inner, width-limited wrapper; cards inside them stay light.
 - **Proof.** `e2e/layout.spec.ts` measures the rendered page at 390, 768 and 1440 pixels. It checks column
   counts, equal card sizes, aligned names, values and bars, the open card filling the width without a hole,
   and the aligned columns of the other sections.

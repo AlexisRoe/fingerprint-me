@@ -18,6 +18,8 @@ All notable changes to this project are documented in this file. The format foll
   line up across a row. An opened card spans the full width without leaving a hole in the grid. "What it
   means" cards and consistency checks are all the same size. The protection ladder's columns line up on every
   rung, and "How this page works" shows three numbered columns side by side.
+- **"How you type and move" as a dark band:** like "What it means", the behaviour demo now sits on a
+  full-width black band, with its panels as light cards.
 - **Ratings as bars:** "Identifies" and "Stable" are shown as bars under their labels instead of rows of dots.
 - Long values in a closed signal card are cut after two lines; open the card to see the full value.
 
