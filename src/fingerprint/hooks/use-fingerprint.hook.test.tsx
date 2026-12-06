@@ -97,6 +97,17 @@ describe("useFingerprint", () => {
     expect(result.current.displayId).toBe(first);
   });
 
+  it("stops a running GPU timing test when the browser is read again", async () => {
+    const { result, fingerprintStore } = renderFingerprint([]);
+    await waitFor(() => expect(result.current.status).toBe("done"));
+    const controller = new AbortController();
+    fingerprintStore.getState().startGpuTiming(controller);
+
+    await act(() => result.current.readAgain());
+
+    expect(controller.signal.aborted).toBe(true);
+  });
+
   it("reports whether reading again kept the ID", async () => {
     let cores = 8;
     const { result } = renderFingerprint([

@@ -1,7 +1,12 @@
 import { createStore } from "zustand";
-import type { FinishedReading, ReadStatus } from "@/fingerprint/types/fingerprint.types";
+import type {
+  FinishedReading,
+  GpuTimingState,
+  ReadStatus,
+} from "@/fingerprint/types/fingerprint.types";
 import type { InfoResponse } from "@/shared/types/api.types";
 import type { SignalDefinition, SignalResult } from "@/signals/types/signal.types";
+import type { GpuTimingResult } from "@/signals/webgpu-timing/types/gpu-timing.types";
 
 /** The page's reading of the browser and the actions that update it. Kept in memory only. */
 export interface FingerprintState {
@@ -22,6 +27,17 @@ export interface FingerprintState {
   startReading: () => boolean;
   /** Stores a finished reading. */
   finishReading: (reading: FinishedReading) => void;
+  /** The opt-in GPU timing test; kept apart from the reading, never part of the ID. */
+  gpuTiming: GpuTimingState;
+  /**
+   * Marks the GPU timing test as running, stoppable through `controller`. Returns `false`, changing
+   * nothing, when it already runs.
+   */
+  startGpuTiming: (controller: AbortController) => boolean;
+  /** Stores the test's result, unless the run of `controller` is no longer the current one. */
+  finishGpuTiming: (controller: AbortController, result: GpuTimingResult) => void;
+  /** Stops a running GPU timing test (it then finishes as `cancelled`); does nothing otherwise. */
+  cancelGpuTiming: () => void;
 }
 
 /** A fingerprint store. */
@@ -48,5 +64,21 @@ export function createFingerprintStore(definitions: readonly SignalDefinition[])
       return true;
     },
     finishReading: (reading) => set({ status: "done", ...reading }),
+    gpuTiming: { phase: "idle" },
+    startGpuTiming: (controller) => {
+      if (get().gpuTiming.phase === "running") return false;
+      set({ gpuTiming: { phase: "running", controller } });
+      return true;
+    },
+    finishGpuTiming: (controller, result) => {
+      const current = get().gpuTiming;
+      if (current.phase === "running" && current.controller === controller) {
+        set({ gpuTiming: { phase: "done", result } });
+      }
+    },
+    cancelGpuTiming: () => {
+      const current = get().gpuTiming;
+      if (current.phase === "running") current.controller.abort();
+    },
   }));
 }

@@ -1,6 +1,7 @@
 import type { TranslationResource } from "@/i18n/types/translation.types";
 import type { InfoResponse } from "@/shared/types/api.types";
 import type { SignalResult } from "@/signals/types/signal.types";
+import type { GpuTimingResult } from "@/signals/webgpu-timing/types/gpu-timing.types";
 
 /** Every consistency check; texts live under `checks.items.<id>` in the locales. */
 export type CheckId = keyof TranslationResource["checks"]["items"];
@@ -22,6 +23,8 @@ export interface CheckInput {
   serverInfo: InfoResponse | null;
   /** The moment to compare time zones at (offsets change with daylight saving time). */
   now: Date;
+  /** The opt-in GPU timing test's result; `null` until the visitor has run it. */
+  gpuTiming: GpuTimingResult | null;
 }
 
 /** What one check found, as a translatable explanation. */

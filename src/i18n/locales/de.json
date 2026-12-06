@@ -454,6 +454,38 @@
       }
     }
   },
+  "gpuTiming": {
+    "title": "Experimentell: wie dein Grafikchip die Zeit hält",
+    "badge": "Experimentell",
+    "lead": "Forschende messen, wie lange kleine Programme auf dem Grafikchip brauchen (DrawnApart, LockedApart, AtomicIncrement). Wie ein Chip damit umgeht, wenn Tausende winzige Programme um denselben Speicher streiten, unterscheidet sogar zwei Chips desselben Modells.",
+    "how": "Der Test lässt ein kleines WebGPU-Programm auf {{levels}} Gedränge-Stufen laufen, {{runs}}-mal, höchstens {{seconds}} Sekunden lang. Er startet erst, wenn du den Knopf drückst. Nichts wird gesendet, und das Ergebnis zählt weder zu deiner ID noch zu deinen Bits.",
+    "run": "GPU-Test starten",
+    "runAgain": "GPU-Test noch einmal",
+    "running": "Dein Grafikchip wird getestet…",
+    "noWebGpu": "Dein Browser bietet hier kein WebGPU, daher kann der Test nicht laufen.",
+    "waiting": "Der Test ist verfügbar, sobald dein Browser gelesen wurde.",
+    "signature": "Durchlauf {{run}}: Signatur {{signature}}",
+    "similarity": "Die Durchläufe sind sich zu {{percent}} % ähnlich.",
+    "median": "Ein Testdurchgang dauert {{ms}} ms (Median).",
+    "same": "Alle Durchläufe ergaben dieselbe Signatur.",
+    "different": "Die Durchläufe ergaben verschiedene Signaturen. Solche Zeiten schwanken zwischen Besuchen, deshalb taugen sie eher zum Lügentest als zur ID.",
+    "adapter": "Grafikadapter: {{adapter}}",
+    "adapterHidden": "Grafikadapter: von deinem Browser verborgen",
+    "software": "Dein Browser gibt an, in Software zu zeichnen, nicht auf einem Grafikchip.",
+    "status": {
+      "unsupported": "In diesem Browser ist kein WebGPU-Adapter verfügbar.",
+      "blocked": "Dein Browser hat den Zugriff auf den Grafikchip verweigert.",
+      "failed": "Der Grafikchip hat den Test abgebrochen. Versuch es noch einmal.",
+      "timeout": "Der Test dauerte länger als {{seconds}} Sekunden und wurde gestoppt.",
+      "cancelled": "Der Test wurde gestoppt."
+    },
+    "blockTitle": "Wie Browser es begrenzen",
+    "block": [
+      "Safari schränkt WebGPU ein und vergröbert seine Zeitmessung.",
+      "Brave leert die Adapter-Beschreibung; die Zeitmessung selbst funktioniert weiter.",
+      "Tor und Mullvad Browser schalten WebGPU ab."
+    ]
+  },
   "values": {
     "screen": "{{width}} × {{height}} bei {{ratio}}×, {{depth}}-Bit-Farbe",
     "cpuCoresMemory": "{{cores}} Kerne · Speicherklasse {{memory}} GB",
@@ -555,6 +587,10 @@
       "privateMode": {
         "title": "Speicherplatz",
         "why": "Private Fenster bieten viel weniger Speicher."
+      },
+      "gpuTiming": {
+        "title": "GPU-Timing vs. angegebener Grafikchip",
+        "why": "Virtuelle Maschinen und Bots geben oft einen echten Grafikchip an, zeichnen aber in Software, und das ist viel langsamer."
       }
     },
     "messages": {
@@ -582,7 +618,12 @@
       "countryDifferent": "Deine Adresse liegt in {{country}}, deine Sprachen nennen {{regions}}: auf Reisen üblich, daher nur ein Hinweis.",
       "countryNoRegion": "Deine Sprachen nennen keine Region, daher kein Vergleich mit {{country}} möglich.",
       "privateLikely": "Nur {{quota}} GB Speicher angeboten: typisch für ein privates Fenster.",
-      "privateUnlikely": "{{quota}} GB Speicher angeboten: ein normales Fenster."
+      "privateUnlikely": "{{quota}} GB Speicher angeboten: ein normales Fenster.",
+      "gpuNotRun": "Starte oben den experimentellen GPU-Test, um zu vergleichen.",
+      "gpuHardwareBoth": "Dein Grafikchip ({{adapter}}) schafft den Test in {{ms}} ms, wie echte Hardware.",
+      "gpuSoftwareBoth": "Dein Browser zeichnet in Software ({{adapter}}), und die {{ms}} ms des Tests passen dazu.",
+      "gpuSlowerThanClaimed": "Dein Browser gibt {{adapter}} an, aber der Test dauert {{ms}} ms, so langsam wie Zeichnen in Software: typisch für eine virtuelle Maschine, einen Bot oder einen vorgetäuschten Grafikchip.",
+      "gpuFasterThanClaimed": "Dein Browser gibt an, in Software zu zeichnen ({{adapter}}), aber der Test dauert nur {{ms}} ms, wie auf einem echten Grafikchip: die Beschreibung ist womöglich gefälscht."
     }
   },
   "report": {

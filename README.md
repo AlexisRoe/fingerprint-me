@@ -14,6 +14,12 @@ Cloudflare's public server (`stun.cloudflare.com`). Two signals are read by CSS 
 worker loads tiny images whose `@supports` and `@media` conditions hold, and a memory-only Durable Object keeps
 the hits for at most two minutes ([ADR 0007](docs/decisions/0007-css-probes-in-memory-durable-object.md)).
 
+An experimental, opt-in WebGPU timing test (`src/signals/webgpu-timing/`) shows the newest research vector
+(DrawnApart, LockedApart, AtomicIncrement). It runs only on a click, after the browser has been read, for at most
+two seconds. It times a small atomic-counter shader at eight contention levels, twice, and compares the runs.
+The result never enters the ID or the bits; it feeds one consistency check instead ("does the timing fit the
+claimed graphics chip?"), as the concept recommends for noisy timing signals. Nothing is sent.
+
 Production: https://fingerprint-me.mnrv.cc
 
 ## Stack

@@ -56,7 +56,7 @@ export interface UseFingerprintReturn {
   serverInfo: InfoResponse | null;
   /**
    * Reads every signal again and tells whether the ID stayed the same; resolves `busy` without
-   * reading while a reading runs.
+   * reading while a reading runs. Stops a running GPU timing test.
    */
   readAgain: () => Promise<ReadAgainOutcome>;
 }
@@ -82,6 +82,8 @@ export function useFingerprint(): UseFingerprintReturn {
     const state = store.getState();
     const previous = state.status === "done" ? state.fingerprintId : undefined;
     if (!state.startReading()) return "busy";
+    // A GPU test would disturb the graphics signals and belongs to the old reading.
+    state.cancelGpuTiming();
     const loadServerInfo = createServerInfoLoader();
     let serverAsked = false;
     const context = {

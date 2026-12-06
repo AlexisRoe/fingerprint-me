@@ -1,0 +1,119 @@
+.fpm-gpu-timing {
+  max-inline-size: var(--fpm-size-content-padded);
+  margin: 0 auto;
+  padding: 0 var(--fpm-space-gutter) var(--fpm-space-section-compact);
+}
+
+.fpm-gpu-timing__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-3);
+  padding: var(--fpm-size-5) var(--fpm-size-5-5);
+  border: var(--fpm-border-dashed);
+  border-radius: var(--fpm-radius-panel);
+  background: var(--fpm-color-surface);
+}
+
+.fpm-gpu-timing__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fpm-size-2) var(--fpm-size-3);
+  align-items: baseline;
+}
+
+.fpm-gpu-timing__title {
+  margin: 0;
+  font-size: var(--fpm-font-size-h2-compact);
+  font-weight: var(--fpm-font-weight-heavy);
+  line-height: var(--fpm-line-height-heading);
+}
+
+.fpm-gpu-timing__badge {
+  margin: 0;
+  padding: var(--fpm-size-0-5) var(--fpm-size-badge-inline);
+  border-radius: var(--fpm-radius-badge);
+  background: var(--fpm-color-check-info-bg);
+  color: var(--fpm-color-check-info-fg);
+  font-size: var(--fpm-font-size-xs);
+  font-weight: var(--fpm-font-weight-semibold);
+}
+
+.fpm-gpu-timing__text {
+  max-inline-size: var(--fpm-size-measure);
+  margin: 0;
+}
+
+.fpm-gpu-timing__note {
+  margin: 0;
+  color: var(--fpm-color-ink-soft);
+  font-size: var(--fpm-font-size-sm);
+}
+
+.fpm-gpu-timing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fpm-size-2) var(--fpm-size-4);
+  align-items: center;
+}
+
+.fpm-gpu-timing__button {
+  min-block-size: var(--fpm-size-touch-lg);
+  padding: 0 var(--fpm-size-5);
+  border: var(--fpm-border-width-strong) solid var(--fpm-color-accent);
+  border-radius: var(--fpm-radius-button);
+  background: var(--fpm-color-accent);
+  color: var(--fpm-color-on-accent);
+  font: inherit;
+  font-weight: var(--fpm-font-weight-semibold);
+  cursor: pointer;
+}
+
+.fpm-gpu-timing__button:focus-visible {
+  outline: var(--fpm-focus-ring);
+  outline-offset: var(--fpm-focus-offset);
+}
+
+.fpm-gpu-timing__button:disabled {
+  cursor: not-allowed;
+  opacity: var(--fpm-opacity-disabled);
+}
+
+.fpm-gpu-timing__button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.fpm-gpu-timing__button:hover:not(:disabled) {
+  background: var(--fpm-color-accent-strong);
+}
+
+.fpm-gpu-timing__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fpm-size-2);
+}
+
+.fpm-gpu-timing__result:empty {
+  display: none;
+}
+
+.fpm-gpu-timing__signatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fpm-size-1) var(--fpm-size-4);
+  margin: 0;
+  padding: 0;
+  font-family: var(--fpm-font-family-mono);
+  list-style: none;
+}
+
+.fpm-gpu-timing__subtitle {
+  margin: 0;
+  font-size: var(--fpm-font-size-md);
+  font-weight: var(--fpm-font-weight-heavy);
+}
+
+.fpm-gpu-timing__block {
+  margin: 0;
+  padding-inline-start: var(--fpm-size-5);
+  color: var(--fpm-color-ink-soft);
+}

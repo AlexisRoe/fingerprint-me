@@ -47,7 +47,7 @@ describe("useReport", () => {
       signals: [{ id: "cpu", status: "ok", value: 8, partOfId: true }],
       server: null,
     });
-    expect(report.checks).toHaveLength(9);
+    expect(report.checks).toHaveLength(10);
   });
 
   it("reports failure when the browser refuses the clipboard", async () => {

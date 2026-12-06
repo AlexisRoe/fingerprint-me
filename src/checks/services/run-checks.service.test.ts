@@ -5,7 +5,7 @@ import { checkHostingNetwork } from "@/checks/services/network-checks.service";
 import { runChecks } from "@/checks/services/run-checks.service";
 
 describe("runChecks", () => {
-  it("finds a consistent German home line consistent in every check", () => {
+  it("finds a consistent German home line consistent in every check it can compare", () => {
     const results = runChecks(CHECK_DEFINITIONS, checkInput());
 
     expect(results.map((result) => result.id)).toEqual([
@@ -16,10 +16,17 @@ describe("runChecks", () => {
       "userAgent",
       "clientHints",
       "automation",
+      "gpuTiming",
       "countryLanguage",
       "privateMode",
     ]);
-    expect(results.every((result) => result.outcome === "consistent")).toBe(true);
+    const compared = results.filter((result) => result.id !== "gpuTiming");
+    expect(compared.every((result) => result.outcome === "consistent")).toBe(true);
+    // The GPU check waits for the visitor to run the opt-in test.
+    expect(results.find((result) => result.id === "gpuTiming")).toMatchObject({
+      outcome: "unknown",
+      message: "gpuNotRun",
+    });
   });
 
   it("finds a VPN in the US with a leaking WebRTC address", () => {
@@ -47,6 +54,7 @@ describe("runChecks", () => {
       results: [],
       serverInfo: null,
       now: new Date(),
+      gpuTiming: null,
     });
 
     expect(results.every((result) => result.outcome === "unknown")).toBe(true);

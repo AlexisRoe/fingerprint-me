@@ -6,6 +6,20 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-06
+
+### Added
+
+- Experimental, opt-in GPU timing test: a "Run GPU test" button below the signals runs a small WebGPU compute
+  shader at eight contention levels, twice, for at most two seconds. It shows each run's timing signature, how
+  alike the runs are, the median time per pass and the graphics adapter, or why the test could not run. Nothing
+  runs before the click or while the browser is being read. The test stops when the page is hidden or left, or
+  on "Read again". The result is not part of the ID or the bits, and nothing is sent.
+- Consistency check "GPU timing vs. claimed graphics chip": a browser that claims a real graphics chip but runs
+  the test as slowly as a software renderer (a virtual machine, bot or faked GPU) is a mismatch, and so is the
+  reverse.
+- Texts in English, German and Spanish, including how Safari, Brave, Tor and Mullvad Browser limit the test.
+
 ## [0.7.2] - 2026-12-06
 
 ### Fixed
@@ -192,7 +206,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.2...v0.8.0
 [0.7.2]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.6.0...v0.7.0

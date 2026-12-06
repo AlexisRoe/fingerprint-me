@@ -52,5 +52,5 @@ export function checkInput(
   const results = Object.entries(values).map(([id, value]) =>
     readResult(id as SignalId, value as JsonValue),
   );
-  return { results, serverInfo, now: CHECK_MOMENT };
+  return { results, serverInfo, now: CHECK_MOMENT, gpuTiming: null };
 }
