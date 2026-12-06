@@ -104,6 +104,9 @@
     "requests": "To test the WebRTC address, your browser asks Cloudflare's public STUN server (stun.cloudflare.com) which address it sees, and this page asks its own server once. Neither answer is stored.",
     "cssProbe": "The two “CSS only” signals load a style sheet from this page's own server; your browser's styling alone decides which tiny images it then requests. The server keeps the answers in memory for at most two minutes and forgets them once read."
   },
+  "loading": {
+    "reading": "Reading your browser…"
+  },
   "card": {
     "idLabel": "Your browser ID",
     "drawn": "drawn from your ID",

@@ -5,6 +5,12 @@ import type { GpuTimingResult } from "@/signals/webgpu-timing/types/gpu-timing.t
 /** Where reading the signals stands: not started, running, or finished. */
 export type ReadStatus = "idle" | "reading" | "done";
 
+/**
+ * Where the first-load overlay is: `covering` the page while the first reading runs (at least
+ * `INITIAL_LOADING_MIN_MS`), `leaving` while it fades out, `gone` for the rest of the visit.
+ */
+export type InitialLoadingPhase = "covering" | "leaving" | "gone";
+
 /** An anti-fingerprinting protection the page can recognise. */
 export type Protection = "brave" | "randomised" | "resistFingerprinting";
 

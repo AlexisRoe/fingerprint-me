@@ -23,3 +23,23 @@
     transition: none;
   }
 }
+
+.fpm-fingerprint-drawing--animated .fpm-fingerprint-drawing__ridge {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fpm-fingerprint-drawing-ridge var(--fpm-duration-ridge-draw) ease-out forwards;
+  animation-delay: calc(var(--fpm-ridge-index) * var(--fpm-duration-ridge-step));
+}
+
+@keyframes fpm-fingerprint-drawing-ridge {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fpm-fingerprint-drawing--animated .fpm-fingerprint-drawing__ridge {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}

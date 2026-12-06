@@ -133,3 +133,34 @@ test.describe("for a Spanish-speaking browser", () => {
     await expect(page.getByRole("heading", { level: 1, name: TITLES.es })).toBeVisible();
   });
 });
+
+test("covers the first load with the fingerprint being drawn, then shows the finished ID", async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await page.goto("/");
+
+  const overlay = page.getByRole("status").filter({ hasText: "Reading your browser…" });
+  await expect(overlay).toBeVisible();
+  await expect(overlay.getByRole("img", { name: "drawn from your ID" })).toBeVisible();
+
+  await expect(overlay).toBeHidden({ timeout: 10_000 });
+  await expect(page.locator(".fpm-id-card__id")).toHaveText(
+    /^[0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}$/,
+  );
+  // The ridge animation sets its delay through inline style; the CSP must allow it.
+  expect(errors).toEqual([]);
+});
+
+test.describe("with reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("still covers the first load, then removes the overlay", async ({ page }) => {
+    await page.goto("/");
+
+    const overlay = page.getByRole("status").filter({ hasText: "Reading your browser…" });
+    await expect(overlay).toBeVisible();
+    await expect(overlay).toBeHidden({ timeout: 10_000 });
+    await expect(page.getByRole("heading", { level: 1, name: TITLES.en })).toBeVisible();
+  });
+});

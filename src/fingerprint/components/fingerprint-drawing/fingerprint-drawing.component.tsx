@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { type CSSProperties, useId } from "react";
 import { useTranslation } from "react-i18next";
 import {
   DRAWING_TIP,
@@ -14,16 +14,41 @@ export interface FingerprintDrawingProps {
   strokes: readonly DrawingStroke[];
   /** Shows the drawing faded, e.g. while the browser is being read. */
   pending?: boolean;
+  /**
+   * Draws the ridges one after another instead of all at once, e.g. while the page loads; still
+   * drawn at once when the visitor prefers reduced motion. Off by default.
+   */
+  animated?: boolean;
+}
+
+/** The custom property an animated ridge carries for its CSS delay. */
+interface RidgeStyle {
+  /** Zero-based position of the ridge in the drawing order. */
+  "--fpm-ridge-index": number;
+}
+
+/** Inline style of an animated ridge: its position in the drawing order, read by the CSS delay. */
+function ridgeStyle(index: number): CSSProperties {
+  const style: RidgeStyle = { "--fpm-ridge-index": index };
+  return style as CSSProperties;
 }
 
 /** A fingertip drawn from the visitor's ID, clipped to a fingertip outline. */
-export function FingerprintDrawing({ strokes, pending = false }: FingerprintDrawingProps) {
+export function FingerprintDrawing({
+  strokes,
+  pending = false,
+  animated = false,
+}: FingerprintDrawingProps) {
   const { t } = useTranslation();
   const clipId = useId();
 
   return (
     <svg
-      className={cx("fpm-fingerprint-drawing", ["fpm-fingerprint-drawing--pending", pending])}
+      className={cx(
+        "fpm-fingerprint-drawing",
+        ["fpm-fingerprint-drawing--pending", pending],
+        ["fpm-fingerprint-drawing--animated", animated],
+      )}
       viewBox={`0 0 ${DRAWING_VIEWBOX.width} ${DRAWING_VIEWBOX.height}`}
       fill="none"
       strokeLinecap="round"
@@ -47,6 +72,9 @@ export function FingerprintDrawing({ strokes, pending = false }: FingerprintDraw
             // biome-ignore lint/suspicious/noArrayIndexKey: see above
             key={index}
             d={stroke.path}
+            // A unit length lets the CSS draw every ridge with the same dash, whatever its size.
+            pathLength={animated ? 1 : undefined}
+            style={animated ? ridgeStyle(index) : undefined}
             className={cx("fpm-fingerprint-drawing__ridge", [
               "fpm-fingerprint-drawing__ridge--accent",
               stroke.accent,

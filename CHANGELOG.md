@@ -6,6 +6,17 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-06
+
+### Added
+
+- **Loading overlay on first load (#12):** the page no longer flickers while the browser is read. A fingerprint
+  is drawn ridge by ridge over the whole page with "Reading your browser…" (English, German, Spanish). It stays
+  until the reading is done and at least 1.5 s have passed, then fades out to the finished page. It shows only
+  once per visit: "Read again" keeps its inline reading state. While it is up, the page behind it cannot be
+  focused and is not announced to screen readers. With reduced motion, the ridges appear at once and the
+  overlay disappears without a fade.
+
 ## [0.13.0] - 2026-12-06
 
 ### Changed
@@ -315,7 +326,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.10.0...v0.11.0

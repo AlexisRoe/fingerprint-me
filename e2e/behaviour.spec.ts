@@ -7,10 +7,16 @@ function demo(page: Page) {
   return page.getByRole("region", { name: "How you type and move" });
 }
 
-/** Opens the page and waits until the browser has been read. */
+/**
+ * Opens the page and waits until the browser has been read and the first-load overlay has gone, so
+ * the page can be typed into (it is `inert` while covered, as for a visitor).
+ */
 async function open(page: Page) {
   await page.goto("/");
   await expect(page.locator(".fpm-id-card__id")).toHaveText(/^[0-9a-f]{4} /, {
+    timeout: 15_000,
+  });
+  await expect(page.getByRole("status").filter({ hasText: "Reading your browser…" })).toBeHidden({
     timeout: 15_000,
   });
 }
