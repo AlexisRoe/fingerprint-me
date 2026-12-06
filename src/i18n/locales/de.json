@@ -99,7 +99,8 @@
     }
   },
   "footer": {
-    "note": "Nichts über dich wird gespeichert: keine Datenbank, keine Logs, keine Cookies. Grundlage ist öffentliche Forschung von Mozilla, Apple, Brave, CISPA und UC San Diego."
+    "note": "Nichts über dich wird gespeichert: keine Datenbank, keine Logs, keine Cookies. Grundlage ist öffentliche Forschung von Mozilla, Apple, Brave, CISPA und UC San Diego.",
+    "requests": "Für die WebRTC-Adresse fragt dein Browser den öffentlichen STUN-Server von Cloudflare (stun.cloudflare.com), welche Adresse er sieht, und diese Seite fragt einmal ihren eigenen Server. Keine Antwort wird gespeichert."
   },
   "card": {
     "idLabel": "Deine Browser-ID",
@@ -480,6 +481,23 @@
     "mediaDevices": "{{cameras}} Kameras · {{microphones}} Mikrofone · {{speakers}} Lautsprecher",
     "batteryCharging": "{{level}} % · lädt",
     "batteryDischarging": "{{level}} % · im Akkubetrieb",
-    "network": "{{type}} · {{rtt}} ms · {{downlink}} Mbit/s"
+    "network": "{{type}} · {{rtt}} ms · {{downlink}} Mbit/s",
+    "ip": "{{address}} · {{organisation}}",
+    "ipAddressOnly": "{{address}}",
+    "location": "{{city}}, {{country}}",
+    "locationCountry": "{{country}}",
+    "tls": "{{tls}} · {{http}}",
+    "rtt": "{{rtt}} ms bis {{colo}}",
+    "canvas": "Hash {{hash}}",
+    "canvasRandomised": "Hash {{hash}} · ändert sich bei jedem Lesen",
+    "webgl": "{{renderer}}",
+    "webglHidden": "{{vendor}} (Modell verborgen)",
+    "webgpu": "{{vendor}} · {{architecture}} · {{features}} Funktionen",
+    "audio": "{{sum}}",
+    "audioRandomised": "{{sum}} · ändert sich bei jedem Lesen",
+    "emoji": "{{distinct}} Größen für {{count}} Emoji · 😀 {{width}} × {{height}} px",
+    "fonts": "{{found}} von {{tested}} geprüften gefunden",
+    "webrtcPublic": "{{address}} über STUN gesehen",
+    "webrtcNone": "keine Adresse verraten"
   }
 }

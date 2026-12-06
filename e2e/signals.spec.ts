@@ -51,7 +51,7 @@ test("finishes every signal: read, unsupported, blocked or failed, never stuck",
 
   await expect(explorer.getByText("reading…")).toHaveCount(0);
   const cards = explorer.locator(".fpm-signal-card");
-  expect(await cards.count()).toBeGreaterThanOrEqual(18);
+  expect(await cards.count()).toBeGreaterThanOrEqual(29);
   await expect(explorer.getByText(/^\d+ cores/)).toBeVisible();
 });
 
@@ -82,4 +82,59 @@ test("jumps from the hero to the signals", async ({ page }) => {
 
   await expect(page).toHaveURL(/#signals$/);
   await expect(page.getByRole("searchbox", { name: "Search signals" })).toBeInViewport();
+});
+
+test("asks its own server once and shows what it saw", async ({ page }) => {
+  const infoRequests: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/api/")) infoRequests.push(request.url());
+  });
+  await page.goto("/");
+  await readId(page);
+  const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
+
+  await expect(explorer.getByText("reading…")).toHaveCount(0);
+  expect(infoRequests).toHaveLength(1);
+  const ipCard = explorer
+    .locator(".fpm-signal-card")
+    .filter({ has: page.getByRole("heading", { name: /^Internet address and provider/ }) });
+  await expect(ipCard).toContainText("Server");
+});
+
+test("keeps working when its server fails, marking only the server signals", async ({ page }) => {
+  const errors = collectErrors(page).filter((error) => !error.includes("500"));
+  await page.route("**/api/info", (route) =>
+    route.fulfill({
+      status: 500,
+      contentType: "application/json",
+      body: '{"error":"internal_error"}',
+    }),
+  );
+  await page.goto("/");
+  await readId(page);
+  const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
+
+  await explorer
+    .getByRole("group", { name: "Seen by" })
+    .getByRole("button", { name: "Server" })
+    .click();
+  await expect(explorer.locator(".fpm-signal-card")).toHaveCount(4);
+  await expect(explorer.getByText("could not be read")).toHaveCount(4);
+  expect(errors).toEqual([]);
+});
+
+test("draws with canvas, WebGL and audio in a real browser", async ({ page }) => {
+  await page.goto("/");
+  await readId(page);
+  const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
+
+  await expect(
+    explorer.locator(".fpm-signal-card").filter({ hasText: "Canvas drawing" }),
+  ).toContainText(/hash [0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}/);
+  await expect(
+    explorer.locator(".fpm-signal-card").filter({ hasText: "Audio processing" }),
+  ).toContainText(/\d+\.\d+/);
+  await expect(
+    explorer.locator(".fpm-signal-card").filter({ hasText: "Installed fonts" }),
+  ).toContainText(/\d+ of \d+ tested found/);
 });

@@ -1,4 +1,9 @@
-import type { SignalDefinition, SignalReading, SignalResult } from "@/signals/types/signal.types";
+import type {
+  CollectContext,
+  SignalDefinition,
+  SignalReading,
+  SignalResult,
+} from "@/signals/types/signal.types";
 import { hashValue } from "@/signals/utils/hash.utils";
 
 /** Settles with `promise`, or rejects once `timeoutMs` has passed. */
@@ -11,10 +16,14 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
 }
 
 /** Reads one signal; any throw, rejection or timeout becomes a `failed` reading. */
-async function collectOne(definition: SignalDefinition, timeoutMs: number): Promise<SignalResult> {
+async function collectOne(
+  definition: SignalDefinition,
+  timeoutMs: number,
+  context: CollectContext,
+): Promise<SignalResult> {
   let reading: SignalReading;
   try {
-    reading = await withTimeout(definition.collect(), timeoutMs);
+    reading = await withTimeout(definition.collect(context), timeoutMs);
   } catch {
     reading = { status: "failed" };
   }
@@ -36,20 +45,22 @@ async function collectOne(definition: SignalDefinition, timeoutMs: number): Prom
  * the others are unaffected. Results come back in the order of `definitions`.
  *
  * @param timeoutMs Longest one signal may take, in milliseconds.
+ * @param context Shared by every signal of this run (see {@link CollectContext}).
  * @example
- * const results = await collectSignals(SIGNAL_DEFINITIONS, SIGNAL_TIMEOUT_MS);
+ * const results = await collectSignals(SIGNAL_DEFINITIONS, SIGNAL_TIMEOUT_MS, createCollectContext());
  */
 export async function collectSignals(
   definitions: readonly SignalDefinition[],
   timeoutMs: number,
+  context: CollectContext,
 ): Promise<SignalResult[]> {
   const parallel = definitions.filter((definition) => !definition.runLast);
   const last = definitions.filter((definition) => definition.runLast);
 
   const results = await Promise.all(
-    parallel.map((definition) => collectOne(definition, timeoutMs)),
+    parallel.map((definition) => collectOne(definition, timeoutMs, context)),
   );
-  for (const definition of last) results.push(await collectOne(definition, timeoutMs));
+  for (const definition of last) results.push(await collectOne(definition, timeoutMs, context));
 
   const byId = new Map(results.map((result) => [result.id, result]));
   return definitions.flatMap((definition) => byId.get(definition.id) ?? []);

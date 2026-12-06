@@ -1,4 +1,5 @@
 import type { TranslationResource } from "@/i18n/types/translation.types";
+import type { InfoResponse } from "@/shared/types/api.types";
 
 /** Every signal the app knows; texts live under `signals.items.<id>` in the locales. */
 export type SignalId = keyof TranslationResource["signals"]["items"];
@@ -92,7 +93,7 @@ export interface SignalDefinition {
   /** Read it last and alone; for GPU work that disturbs other measurements. */
   runLast?: boolean;
   /** Reads the signal. Must not throw; the runner still guards against it. */
-  collect: () => Promise<SignalReading>;
+  collect: (context: CollectContext) => Promise<SignalReading>;
 }
 
 /** A signal's outcome as the app stores it. */
@@ -103,4 +104,13 @@ export interface SignalResult {
   reading: SignalReading;
   /** SHA-256 (hex) of the raw value with sorted keys; `null` unless the reading is `ok`. */
   hash: string | null;
+}
+
+/** What one reading run shares between signals, so e.g. the server is asked only once per run. */
+export interface CollectContext {
+  /**
+   * What the edge worker saw of this page's request (`GET /api/info`), validated; `null` when the
+   * server could not be reached or answered something invalid. Fetched at most once per run.
+   */
+  serverInfo: () => Promise<InfoResponse | null>;
 }
