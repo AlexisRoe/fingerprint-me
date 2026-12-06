@@ -1,5 +1,7 @@
 import type { i18n } from "i18next";
 import { I18nextProvider } from "react-i18next";
+import type { BehaviourStore } from "@/behaviour/store/behaviour.store";
+import { BehaviourStoreContext } from "@/behaviour/store/behaviour-store.context";
 import type { FingerprintStore } from "@/fingerprint/store/fingerprint.store";
 import { FingerprintStoreContext } from "@/fingerprint/store/fingerprint-store.context";
 import { HomeView } from "@/home/home.view";
@@ -20,6 +22,8 @@ export interface AppProps {
   settingsStore: SettingsStore;
   /** The page's reading of the browser, in memory only (see `createFingerprintStore`). */
   fingerprintStore: FingerprintStore;
+  /** The opt-in behaviour demo's input, in memory only (see `createBehaviourStore`). */
+  behaviourStore: BehaviourStore;
   /** The translations, already set to the visitor's language (see `createI18n`). */
   i18n: i18n;
 }
@@ -31,22 +35,30 @@ export interface AppProps {
  * const settingsStore = createSettingsStore();
  * const i18n = createI18n(resolveLanguage(settingsStore.getState().settings.language, navigator.languages));
  * const fingerprintStore = createFingerprintStore(SIGNAL_DEFINITIONS);
+ * const behaviourStore = createBehaviourStore();
  * createRoot(element).render(
- *   <App settingsStore={settingsStore} fingerprintStore={fingerprintStore} i18n={i18n} />,
+ *   <App
+ *     settingsStore={settingsStore}
+ *     fingerprintStore={fingerprintStore}
+ *     behaviourStore={behaviourStore}
+ *     i18n={i18n}
+ *   />,
  * );
  */
-export function App({ settingsStore, fingerprintStore, i18n }: AppProps) {
+export function App({ settingsStore, fingerprintStore, behaviourStore, i18n }: AppProps) {
   return (
     <I18nextProvider i18n={i18n}>
       <SettingsStoreContext value={settingsStore}>
         <FingerprintStoreContext value={fingerprintStore}>
-          <div className="fpm-app">
-            <SiteHeader />
-            <main id={MAIN_CONTENT_ID} className="fpm-app__main" tabIndex={-1}>
-              <HomeView />
-            </main>
-            <SiteFooter />
-          </div>
+          <BehaviourStoreContext value={behaviourStore}>
+            <div className="fpm-app">
+              <SiteHeader />
+              <main id={MAIN_CONTENT_ID} className="fpm-app__main" tabIndex={-1}>
+                <HomeView />
+              </main>
+              <SiteFooter />
+            </div>
+          </BehaviourStoreContext>
         </FingerprintStoreContext>
       </SettingsStoreContext>
     </I18nextProvider>

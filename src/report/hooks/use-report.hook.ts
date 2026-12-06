@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import { useBehaviourReport } from "@/behaviour/hooks/use-behaviour-report.hook";
 import { useChecks } from "@/checks/hooks/use-checks.hook";
 import { useFingerprint } from "@/fingerprint/hooks/use-fingerprint.hook";
 import { useFingerprintStore } from "@/fingerprint/store/fingerprint-store.context";
@@ -26,7 +27,8 @@ export interface UseReportReturn {
 
 /**
  * "Copy my report" and "Read again" for the footer: the report holds the ID, every signal, every
- * check and what the server saw, and goes only to the visitor's own clipboard, never to a server.
+ * check, what the server saw and, only if the visitor opted in, the behaviour demo's result. It goes
+ * only to the visitor's own clipboard, never to a server.
  *
  * @param clipboard Defaults to `navigator.clipboard`.
  * @example
@@ -37,6 +39,7 @@ export function useReport(clipboard?: ReportClipboard): UseReportReturn {
   const { checks } = useChecks();
   const { status, definitions, results, bits, serverInfo, readAgain } = fingerprint;
   const fingerprintId = useFingerprintStore((state) => state.fingerprintId);
+  const behaviour = useBehaviourReport();
 
   const copyReport = useCallback(async () => {
     const target = clipboard ?? globalThis.navigator?.clipboard;
@@ -48,6 +51,7 @@ export function useReport(clipboard?: ReportClipboard): UseReportReturn {
       identifyingBits: bits,
       checks,
       server: serverInfo,
+      behaviour,
       now: new Date(),
     });
     try {
@@ -56,7 +60,7 @@ export function useReport(clipboard?: ReportClipboard): UseReportReturn {
     } catch {
       return false;
     }
-  }, [clipboard, definitions, results, fingerprintId, bits, checks, serverInfo]);
+  }, [clipboard, definitions, results, fingerprintId, bits, checks, serverInfo, behaviour]);
 
   return { busy: status !== "done", copyReport, readAgain };
 }

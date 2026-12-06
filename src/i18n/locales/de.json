@@ -486,6 +486,50 @@
       "Tor und Mullvad Browser schalten WebGPU ab."
     ]
   },
+  "behaviour": {
+    "title": "Wie du tippst und dich bewegst",
+    "lead": "Fingerprinting kann auch den Menschen messen, nicht nur das Gerät. Wie lange du Tasten hältst, die Pausen dazwischen und wie du Maus oder Finger bewegst, ergeben einen Rhythmus. Bot-Erkennung unterscheidet damit Menschen von Skripten, und die Forschung erkennt damit Menschen wieder.",
+    "privacy": "Probier es aus: Gemessen wird nur das Timing deiner Tasten, nie welche Tasten du drückst. Nichts wird gesendet oder gespeichert, und nichts wird gemessen, bevor du in den Feldern unten tippst oder dich bewegst.",
+    "typingTitle": "Dein Tipprhythmus",
+    "sentenceLabel": "Tippe diesen Satz",
+    "sentence": "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern.",
+    "fieldLabel": "Deine Eingabe",
+    "keys": "{{keys}} von {{needed}} Tastenanschlägen gemessen",
+    "dwell": "Tasten gehalten",
+    "flight": "Pause zwischen Tasten",
+    "duration": "{{median}} ms (schwankt um {{spread}} ms)",
+    "again": "Noch einmal tippen",
+    "alike": "Deine zwei Versuche sind sich zu {{percent}} % ähnlich: ähnlich, aber nie gleich.",
+    "pointerTitle": "Dein Zeiger",
+    "area": "Bewege Maus, Stift oder Finger über diese Fläche, in ein paar Schleifen und Linien.",
+    "samples": "{{samples}} von {{needed}} Positionen gemessen",
+    "speed": "Geschwindigkeit",
+    "speedValue": "{{speed}} px pro Sekunde (schwankt um {{variation}} %)",
+    "speedNone": "keine Bewegung über Zeit",
+    "straight": "Geradheit deiner Striche",
+    "straightValue": "{{percent}} %",
+    "straightNone": "kein Strich lang genug",
+    "instant": "Sprünge ohne vergangene Zeit",
+    "instantValue": "{{percent}} % der Schritte",
+    "verdictTitle": "Mensch oder Skript?",
+    "verdicts": {
+      "human": "Sieht nach einem Menschen aus",
+      "automated": "Sieht automatisiert aus",
+      "unsure": "Tippe und bewege dich weiter für eine Einschätzung"
+    },
+    "reasons": {
+      "instantKeys": "Tasten werden im selben Augenblick gedrückt und losgelassen, wie bei Skripten.",
+      "regularTyping": "Die Pausen zwischen den Tasten sind fast exakt gleich: eine feste Verzögerung.",
+      "instantMoves": "Der Zeiger springt, ohne dass Zeit vergeht.",
+      "straightStrokes": "Die Striche sind lineal-gerade.",
+      "constantSpeed": "Der Zeiger bewegt sich mit maschinell gleicher Geschwindigkeit.",
+      "variedTyping": "Deine Haltezeiten und Pausen schwanken, wie bei Menschen.",
+      "curvedStrokes": "Deine Striche sind gebogen, wie bei Händen."
+    },
+    "heuristic": "Eine einfache Faustregel für diese Demo, kein Beweis. Echte Bot-Erkennung kombiniert viel mehr Signale.",
+    "include": "In meinen kopierten Bericht aufnehmen",
+    "clear": "Meine Eingaben vergessen"
+  },
   "values": {
     "screen": "{{width}} × {{height}} bei {{ratio}}×, {{depth}}-Bit-Farbe",
     "cpuCoresMemory": "{{cores}} Kerne · Speicherklasse {{memory}} GB",

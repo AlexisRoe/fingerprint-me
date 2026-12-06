@@ -20,6 +20,18 @@ two seconds. It times a small atomic-counter shader at eight contention levels, 
 The result never enters the ID or the bits; it feeds one consistency check instead ("does the timing fit the
 claimed graphics chip?"), as the concept recommends for noisy timing signals. Nothing is sent.
 
+The behaviour demo (`src/behaviour/`) shows that fingerprinting can measure the person too. It listens only on its
+own typing field and pointer area: no page-wide listeners, and nothing is measured before the visitor types or
+moves there. It keeps key timings, never which keys, and shows:
+
+- how long keys are held and the gaps between them;
+- the pointer's speed and straightness;
+- an explained guess whether a person or a script made the input;
+- how two attempts compare: similar, never identical.
+
+It stays in memory (its own store, never persisted) and enters the copied report only when the visitor ticks the
+box.
+
 Production: https://fingerprint-me.mnrv.cc
 
 ## Stack

@@ -1,3 +1,4 @@
+import type { BehaviourReport } from "@/behaviour/types/behaviour.types";
 import type { CheckId, CheckMessage, CheckOutcome, CheckResult } from "@/checks/types/check.types";
 import type { InfoResponse } from "@/shared/types/api.types";
 import type {
@@ -55,6 +56,8 @@ export interface Report {
   checks: ReportCheck[];
   /** What the server saw (including the visitor's IP address and headers), or `null`. */
   server: InfoResponse | null;
+  /** The behaviour demo's result; present only when the visitor ticked "include in my copied report". */
+  behaviour?: BehaviourReport;
 }
 
 /** Everything {@link buildReport} puts together. */
@@ -71,6 +74,8 @@ export interface ReportInput {
   checks: readonly CheckResult[];
   /** What the server saw, or `null`. */
   server: InfoResponse | null;
+  /** The behaviour demo's result, or `null` when the visitor did not opt in (it is then left out). */
+  behaviour: BehaviourReport | null;
   /** When the report is made. */
   now: Date;
 }

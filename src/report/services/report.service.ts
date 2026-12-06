@@ -2,10 +2,11 @@ import type { Report, ReportInput } from "@/report/types/report.types";
 
 /**
  * Puts the page's reading together as one report: the ID, every signal with its raw value and hash,
- * every check, and what the server saw. Pure; the visitor copies it themselves.
+ * every check, what the server saw, and the behaviour demo's result only when the visitor opted in.
+ * Pure; the visitor copies it themselves.
  *
  * @example
- * const report = buildReport({ definitions, results, browserId, identifyingBits, checks, server, now });
+ * const report = buildReport({ definitions, results, browserId, identifyingBits, checks, server, behaviour, now });
  */
 export function buildReport(input: ReportInput): Report {
   const inId = new Set(input.definitions.filter((d) => d.partOfId).map((d) => d.id));
@@ -29,6 +30,7 @@ export function buildReport(input: ReportInput): Report {
       params: params ?? {},
     })),
     server: input.server,
+    ...(input.behaviour ? { behaviour: input.behaviour } : {}),
   };
 }
 

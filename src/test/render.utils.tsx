@@ -2,6 +2,8 @@ import { render } from "@testing-library/react";
 import type { i18n } from "i18next";
 import type { ReactElement, ReactNode } from "react";
 import { I18nextProvider } from "react-i18next";
+import { type BehaviourStore, createBehaviourStore } from "@/behaviour/store/behaviour.store";
+import { BehaviourStoreContext } from "@/behaviour/store/behaviour-store.context";
 import {
   createFingerprintStore,
   type FingerprintStore,
@@ -20,6 +22,8 @@ export interface RenderWithProvidersOptions {
   settingsStore?: SettingsStore;
   /** Fingerprint store to provide; by default one without signals, so nothing is read. */
   fingerprintStore?: FingerprintStore;
+  /** Behaviour demo store to provide; a fresh, empty one by default. */
+  behaviourStore?: BehaviourStore;
 }
 
 /** Props of {@link TestProviders}. */
@@ -30,16 +34,26 @@ interface TestProvidersProps {
   settingsStore: SettingsStore;
   /** Fingerprint store to provide. */
   fingerprintStore: FingerprintStore;
+  /** Behaviour demo store to provide. */
+  behaviourStore: BehaviourStore;
   /** The tree under test. */
   children: ReactNode;
 }
 
-/** The providers the app sets up around every screen (i18n, settings, fingerprint). */
-function TestProviders({ i18n, settingsStore, fingerprintStore, children }: TestProvidersProps) {
+/** The providers the app sets up around every screen (i18n, settings, fingerprint, behaviour). */
+function TestProviders({
+  i18n,
+  settingsStore,
+  fingerprintStore,
+  behaviourStore,
+  children,
+}: TestProvidersProps) {
   return (
     <I18nextProvider i18n={i18n}>
       <SettingsStoreContext value={settingsStore}>
-        <FingerprintStoreContext value={fingerprintStore}>{children}</FingerprintStoreContext>
+        <FingerprintStoreContext value={fingerprintStore}>
+          <BehaviourStoreContext value={behaviourStore}>{children}</BehaviourStoreContext>
+        </FingerprintStoreContext>
       </SettingsStoreContext>
     </I18nextProvider>
   );
@@ -57,16 +71,23 @@ export function createTestProviders(options: RenderWithProvidersOptions = {}) {
   const i18n = createI18n(options.language ?? "en");
   const settingsStore = options.settingsStore ?? createSettingsStore();
   const fingerprintStore = options.fingerprintStore ?? createFingerprintStore([]);
+  const behaviourStore = options.behaviourStore ?? createBehaviourStore();
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <TestProviders i18n={i18n} settingsStore={settingsStore} fingerprintStore={fingerprintStore}>
+    <TestProviders
+      i18n={i18n}
+      settingsStore={settingsStore}
+      fingerprintStore={fingerprintStore}
+      behaviourStore={behaviourStore}
+    >
       {children}
     </TestProviders>
   );
-  return { wrapper, i18n, settingsStore, fingerprintStore };
+  return { wrapper, i18n, settingsStore, fingerprintStore, behaviourStore };
 }
 
 /**
- * Renders a component inside the same providers the app sets up (i18n, settings, fingerprint), so
+ * Renders a component inside the same providers the app sets up (i18n, settings, fingerprint,
+ * behaviour), so
  * components and hooks can be tested on their own. Returns Testing Library's render result (its
  * `rerender` keeps the providers) plus the i18n instance and stores used.
  */

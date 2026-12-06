@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { createBehaviourStore } from "@/behaviour/store/behaviour.store";
 import { createFingerprintStore } from "@/fingerprint/store/fingerprint.store";
 import { type ReportClipboard, useReport } from "@/report/hooks/use-report.hook";
 import type { SignalDefinition } from "@/signals/types/signal.types";
@@ -17,10 +18,21 @@ const CPU: SignalDefinition = {
 };
 
 /** Renders the hook over a store reading the CPU signal. */
-function renderReport(clipboard?: ReportClipboard) {
+function renderReport(clipboard?: ReportClipboard, behaviourStore = createBehaviourStore()) {
   const fingerprintStore = createFingerprintStore([CPU]);
-  const { wrapper } = createTestProviders({ fingerprintStore });
+  const { wrapper } = createTestProviders({ fingerprintStore, behaviourStore });
   return { ...renderHook(() => useReport(clipboard), { wrapper }), fingerprintStore };
+}
+
+/** Copies the report once reading is done and returns it parsed. */
+async function copiedReport(behaviourStore = createBehaviourStore()) {
+  const writeText = vi.fn(async (_text: string) => {});
+  const { result } = renderReport({ writeText }, behaviourStore);
+  await waitFor(() => expect(result.current.busy).toBe(false));
+  await act(async () => {
+    await result.current.copyReport();
+  });
+  return JSON.parse(writeText.mock.calls[0]?.[0] ?? "{}");
 }
 
 afterEach(() => {
@@ -48,6 +60,16 @@ describe("useReport", () => {
       server: null,
     });
     expect(report.checks).toHaveLength(10);
+  });
+
+  it("copies the behaviour demo only when the visitor ticked the box", async () => {
+    const optedIn = createBehaviourStore();
+    optedIn.getState().setIncludeInReport(true);
+
+    expect(await copiedReport()).not.toHaveProperty("behaviour");
+    expect(await copiedReport(optedIn)).toMatchObject({
+      behaviour: { typing: null, likelihood: { verdict: "unsure" } },
+    });
   });
 
   it("reports failure when the browser refuses the clipboard", async () => {
