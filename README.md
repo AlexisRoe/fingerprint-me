@@ -74,7 +74,7 @@ npm run dev          # run the app locally: the worker (/api) and the interface'
 ```bash
 npm run dev          # worker and interface together: starts dev:edge, waits for it, then dev:interface
 npm run dev:interface  # vite dev server only (forwards /api to the worker; 503 with a hint without it)
-npm run dev:edge     # build, then run the Cloudflare Worker locally on port 8787 (wrangler dev)
+npm run dev:edge     # build, then run the Cloudflare Worker locally on port 8787 (wrangler dev --env local)
 npm run build        # tsc -b && vite build
 npm run typecheck    # tsc -b
 npm run lint         # biome check
@@ -128,6 +128,7 @@ files: a test fails when keys or `{{placeholders}}` differ.
 - [0005 Translations with react-i18next](docs/decisions/0005-i18n-with-react-i18next.md)
 - [0006 A stateless edge API](docs/decisions/0006-stateless-edge-api.md)
 - [0007 CSS-only probes with a memory-only Durable Object](docs/decisions/0007-css-probes-in-memory-durable-object.md)
+- [0009 A fetch-metadata gate and a per-IP rate limit for the edge API](docs/decisions/0009-api-fetch-metadata-gate-and-rate-limit.md)
 
 ## Security
 

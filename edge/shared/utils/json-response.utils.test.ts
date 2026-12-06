@@ -23,6 +23,15 @@ describe("jsonResponse", () => {
     expect(headers.get("access-control-allow-origin")).toBeNull();
   });
 
+  it("forces HTTPS and forbids framing, also in browsers that ignore CSP frame-ancestors", () => {
+    const headers = jsonResponse({}).headers;
+
+    expect(headers.get("strict-transport-security")).toBe(
+      "max-age=63072000; includeSubDomains; preload",
+    );
+    expect(headers.get("x-frame-options")).toBe("DENY");
+  });
+
   it("adds extra headers and a custom status", () => {
     const response = jsonResponse({ error: "method_not_allowed" }, 405, { allow: "GET" });
 

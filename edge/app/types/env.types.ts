@@ -6,4 +6,9 @@ export interface Env {
   ASSETS: Fetcher;
   /** CSS probe sessions, one memory-only Durable Object per probe token (see ADR 0007). */
   CSS_PROBE: DurableObjectNamespace<CssProbeSession>;
+  /**
+   * Per-IP request counter for `/api/*` (`ratelimits` in `wrangler.jsonc`, see ADR 0009). Cloudflare
+   * keeps the count for the period only; nothing is persisted.
+   */
+  API_LIMITER: RateLimit;
 }

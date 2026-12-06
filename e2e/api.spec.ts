@@ -26,6 +26,47 @@ test.describe("the edge API, served by the local Cloudflare Worker", () => {
     expect(JSON.stringify(body)).not.toContain("secret");
   });
 
+  test("forces HTTPS and forbids framing, with the same HSTS policy as the static app", async ({
+    request,
+  }) => {
+    const api = await request.get("/api/info");
+    const app = await request.get("/");
+
+    expect(api.headers()["strict-transport-security"]).toContain("max-age=");
+    expect(api.headers()["strict-transport-security"]).toBe(
+      app.headers()["strict-transport-security"],
+    );
+    expect(api.headers()["x-frame-options"]).toBe("DENY");
+  });
+
+  test("refuses calls another website made the browser send", async ({ request }) => {
+    const response = await request.get("/api/info", {
+      headers: { "sec-fetch-site": "cross-site" },
+    });
+
+    expect(response.status()).toBe(403);
+    expect(response.headers()["strict-transport-security"]).toContain("max-age=");
+    expect(await response.json()).toEqual({ error: "forbidden" });
+  });
+
+  test("lets a real page load through the gate and the rate limit", async ({ page }) => {
+    const apiStatuses: number[] = [];
+    page.on("response", (response) => {
+      if (new URL(response.url()).pathname.startsWith("/api/")) apiStatuses.push(response.status());
+    });
+    const info = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/info");
+    const probeResult = page.waitForResponse((r) =>
+      /^\/api\/css\/[^/]+\/result$/.test(new URL(r.url()).pathname),
+    );
+
+    await page.goto("/");
+
+    expect((await info).status()).toBe(200);
+    expect((await probeResult).status()).toBe(200);
+    expect(apiStatuses.length).toBeGreaterThan(2);
+    expect(apiStatuses.filter((status) => status >= 400)).toEqual([]);
+  });
+
   test("refuses anything but GET", async ({ request }) => {
     const response = await request.post("/api/info", { data: { evil: true } });
 
