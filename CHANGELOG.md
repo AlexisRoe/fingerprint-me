@@ -13,11 +13,12 @@ All notable changes to this project are documented in this file. The format foll
 - **New "Bold" design (#10):** cream, ink and orange with square 2px borders, hard offset shadows and large
   condensed uppercase headings, set in the self-hosted Archivo variable font. Data, logic and texts are
   unchanged.
-- **Aligned, equal-size grids on every screen:** signal cards show 4 per row on wide screens (from 1440px),
-  3 on desktops, 2 on tablets and 1 on phones; consistency checks follow the same columns. Every closed card has the same size, and their names, values and Identifies and Stable bars
-  line up across a row. An opened card spans the full width without leaving a hole in the grid. "What it
-  means" cards and consistency checks are all the same size. The protection ladder's columns line up on every
-  rung, and "How this page works" shows three numbered columns side by side.
+- **Aligned, equal-size grids on every screen:** signal cards show 4 per row on wide screens (from 1440px), 3 on
+  desktops, 2 on tablets and 1 on phones; consistency checks follow the same columns. Every closed card has the
+  same size, and their names, values and Identifies and Stable bars line up across a row. An opened card spans
+  the full width without leaving a hole in the grid. "What it means" cards and consistency checks are all the
+  same size. The protection ladder's columns line up on every rung, with each trade-off and bar level with the
+  description rather than the larger name. "How this page works" shows three numbered columns side by side.
 - **"How you type and move" as a dark band:** like "What it means", the behaviour demo now sits on a
   full-width black band, with its panels as light cards.
 - **Ratings as bars:** "Identifies" and "Stable" are shown as bars under their labels instead of rows of dots.

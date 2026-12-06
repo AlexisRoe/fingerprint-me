@@ -253,6 +253,26 @@ for (const viewport of VIEWPORTS) {
       expect(Math.abs(band.width - viewportWidth)).toBeLessThanOrEqual(TOLERANCE);
     });
 
+    test("starts each trade-off level with its rung's description", async ({ page }) => {
+      await openPage(page, viewport);
+      const descriptions = await boxes(page.locator(".fpm-protect-ladder__description"));
+      const costs = await boxes(page.locator(".fpm-protect-ladder__cost"));
+
+      expect(costs).toHaveLength(descriptions.length);
+      costs.forEach((cost, index) => {
+        const description = descriptions[index];
+        if (!description) throw new Error("description not found");
+        // Side by side (desktop and wider): same top. Stacked (tablet, phone): below the description.
+        if (cost.x > description.x + TOLERANCE) {
+          expect(Math.abs(cost.y - description.y), `rung ${index + 1}`).toBeLessThanOrEqual(
+            TOLERANCE,
+          );
+        } else {
+          expect(cost.y, `rung ${index + 1}`).toBeGreaterThan(description.y);
+        }
+      });
+    });
+
     test(`gives every consistency check the same size, ${viewport.checkColumns} per row`, async ({
       page,
     }) => {
