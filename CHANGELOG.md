@@ -6,6 +6,19 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-07
+
+No change to the app's behaviour.
+
+### Security
+
+- **Dependency install scripts are denied unless reviewed (#36):** the install scripts of esbuild, workerd and
+  fsevents were reviewed and denied (none is needed: their binaries come from lockfile-pinned optional
+  dependencies or ship prebuilt), and `strict-allow-scripts` makes an install fail on any install script that
+  was not reviewed yet, instead of only warning. A test checks the policy, and
+  [ADR 0010](docs/decisions/0010-dependency-install-scripts-policy.md) explains it, why npm's built-in
+  mechanism was chosen over LavaMoat, and how to review a new install script.
+
 ## [1.0.0] - 2026-12-06
 
 The first stable release: the app is feature-complete for its purpose, and the README now explains it to
@@ -447,7 +460,8 @@ All new texts are available in English, German and Spanish.
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.19.0...v1.0.0
 [0.19.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.17.0...v0.18.0

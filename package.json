@@ -1,6 +1,6 @@
 {
   "name": "fingerprint-me",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "A small application to demonstrate fingerprinting technologies",
@@ -73,5 +73,10 @@
     "vite": "8.4.1",
     "vitest": "5.1.2",
     "wrangler": "4.171.0"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "fsevents": false,
+    "workerd": false
   }
 }
