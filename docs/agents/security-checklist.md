@@ -33,6 +33,8 @@ containers. Record the threat model and anything relevant from this list in the 
 
 - Pin exact dependency versions, commit the lockfile, install from it (`npm ci`, `uv sync --locked`,
   `cargo build --locked`).
+- Dependency install scripts stay denied unless reviewed: an install that fails with `ESTRICTALLOWSCRIPTS`
+  means reading the script, then `npm install-scripts deny <pkg>` or a pinned `approve` (ADR 0010).
 - Prefer no new dependency. Justify each one (maintenance, adoption, license, known advisories) in the PR or an ADR.
 - Run the dependency audit (`npm audit`, `pip-audit`, `cargo deny`) as part of the checks.
 - GitHub Actions: pin actions to commit SHAs, least-privilege `permissions:`, `persist-credentials: false`, pass

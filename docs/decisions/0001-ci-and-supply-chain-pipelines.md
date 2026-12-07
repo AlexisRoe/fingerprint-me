@@ -31,7 +31,8 @@ Each concern gets its own workflow, so every check is a separate status that can
   `react` + `react-dom` + types are grouped so they always move together.
 - `.npmrc`: `save-exact`, `engine-strict`, `audit`, `package-lock` and `min-release-age=7` (npm only resolves
   versions published at least 7 days ago). `npm audit signatures` runs with `--min-release-age=0` because it
-  verifies already-locked versions.
+  verifies already-locked versions. `strict-allow-scripts` fails an install on any dependency install script
+  without a reviewed decision ([ADR 0010](0010-dependency-install-scripts-policy.md)).
 - Local hooks (husky): `pre-commit` runs gitleaks on the staged changes and `biome check --staged`;
   `commit-msg` runs commitlint (Conventional Commits 1.0.0).
 - Node.js 26 (exact version in `.nvmrc`), TypeScript 7, Vite 8, Vitest 5, React 19, zustand 5; all

@@ -223,7 +223,8 @@ src/
 edge/          the Cloudflare Worker: router, GET /api/info with reverse DNS, and the CSS probe with its
                memory-only Durable Object
 e2e/           Playwright end-to-end tests
-scripts/       development tooling: `npm run dev`, the dev proxy's error answer and the build details
+scripts/       development tooling: `npm run dev`, the dev proxy's error answer, the build details and
+               the install-script policy
 docs/          decisions (ADRs), release notes, agent guides and screenshots
 ```
 
@@ -288,7 +289,8 @@ Security by design is non-negotiable here. It covers the architecture, the code 
 - **All input is untrusted.** Server answers, the CSS probe's results and persisted settings are validated
   against schemas before use. React escapes all text, and `dangerouslySetInnerHTML` and `eval` are lint errors.
 - **Supply chain.** Exact-pinned dependencies installed from the lockfile, `npm audit` with registry signature
-  checks, a 7-day release-age cooldown, GitHub Actions pinned to commit SHAs, CodeQL, zizmor and a gitleaks
+  checks, a 7-day release-age cooldown, dependency install scripts denied unless reviewed
+  ([ADR 0010](docs/decisions/0010-dependency-install-scripts-policy.md)), GitHub Actions pinned to commit SHAs, CodeQL, zizmor and a gitleaks
   secret scan before every commit and on every pull request
   ([ADR 0001](docs/decisions/0001-ci-and-supply-chain-pipelines.md)).
 
@@ -317,6 +319,7 @@ add its JSON file, import it in `src/i18n/constants/locale-resources.constants.t
 - [0007 CSS-only probes with a memory-only Durable Object](docs/decisions/0007-css-probes-in-memory-durable-object.md)
 - [0008 "Bold" design system with aligned, equal-size grids](docs/decisions/0008-bold-design-system.md)
 - [0009 A fetch-metadata gate and a per-IP rate limit for the edge API](docs/decisions/0009-api-fetch-metadata-gate-and-rate-limit.md)
+- [0010 Dependency install scripts are denied unless reviewed](docs/decisions/0010-dependency-install-scripts-policy.md)
 
 Every release is listed in [CHANGELOG.md](CHANGELOG.md), with notes in [docs/releases/](docs/releases/).
 

@@ -60,7 +60,8 @@ techniques themselves, which the app demonstrates on purpose.
 - **Persisted data is untrusted**: it is validated against an allowlist on load; anything invalid falls back
   to the defaults ([ADR 0003](docs/decisions/0003-state-in-localstorage.md)).
 - **Supply chain**: exact-pinned dependencies installed from the lockfile, `npm audit` and registry signature
-  verification, a 7-day release-age cooldown for npm installs and Dependabot updates, GitHub Actions pinned to
+  verification, a 7-day release-age cooldown for npm installs and Dependabot updates, dependency install
+  scripts denied unless reviewed (an unreviewed one fails the install), GitHub Actions pinned to
   commit SHAs, and a secret scan (gitleaks) before every commit and on every pull request.
 
 ## Automated checks
