@@ -2,21 +2,21 @@ import {
   CSS_FEATURE_TESTS,
   CSS_MEDIA_TESTS,
   CSS_PROBE_BLOCK,
-  CSS_PROBE_PATH_PREFIX,
   CSS_PROBE_TOKEN_PATTERN,
 } from "@/shared/constants/css-probe-catalogue.constants";
+import { buildCssProbeHitUrl } from "@/shared/utils/css-probe-catalogue.utils";
 
 /** A rule giving the element of `test`/`value` the hit URL as its background image. */
 function hitRule(token: string, test: string, value: string): string {
-  const url = `${CSS_PROBE_PATH_PREFIX}${token}/hit/${test}/${value}`;
+  const url = buildCssProbeHitUrl(token, test, value);
   return `.${CSS_PROBE_BLOCK}__${test}--${value} { background-image: url("${url}"); }`;
 }
 
 /**
- * The probe stylesheet for one session: for every feature test an `@supports` rule and its `not`
- * twin, for every media value an `@media` rule, each loading a hit URL as a background image of its
- * probe element. The browser fetches exactly the URLs whose conditions are true, without any script
- * taking part in the decision. Built only from the catalogue and the token, which must be a lowercase
+ * The probe stylesheet for one reading: for every feature test an `@supports` rule and its `not`
+ * twin, for every media value an `@media` rule, each loading a hit URL (the static hit file, see
+ * `buildCssProbeHitUrl`) as a background image of its probe element. The browser fetches exactly the
+ * URLs whose conditions are true, without any script taking part in the decision. Built only from the catalogue and the token, which must be a lowercase
  * UUID v4 (anything else throws), so no request data ever reaches the CSS.
  *
  * @throws {Error} when the token is not a valid probe token.

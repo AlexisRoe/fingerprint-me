@@ -49,23 +49,63 @@ test.describe("the edge API, served by the local Cloudflare Worker", () => {
     expect(await response.json()).toEqual({ error: "forbidden" });
   });
 
-  test("lets a real page load through the gate and the rate limit", async ({ page }) => {
+  test("lets a real page load through the gate with only two API requests per reading (#37)", async ({
+    page,
+  }) => {
+    const apiPaths: string[] = [];
     const apiStatuses: number[] = [];
+    const hitStatuses: number[] = [];
     page.on("response", (response) => {
-      if (new URL(response.url()).pathname.startsWith("/api/")) apiStatuses.push(response.status());
+      const { pathname } = new URL(response.url());
+      if (pathname.startsWith("/api/")) {
+        apiPaths.push(pathname);
+        apiStatuses.push(response.status());
+      }
+      if (pathname === "/css-probe/hit.gif") hitStatuses.push(response.status());
     });
-    const info = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/info");
-    const probeResult = page.waitForResponse((r) =>
-      /^\/api\/css\/[^/]+\/result$/.test(new URL(r.url()).pathname),
-    );
 
     await page.goto("/");
+    await expect(page.locator(".fpm-id-card__id")).toHaveText(/^[0-9a-f]{4} /, {
+      timeout: 15_000,
+    });
+    await page.waitForLoadState("networkidle");
 
-    expect((await info).status()).toBe(200);
-    expect((await probeResult).status()).toBe(200);
-    expect(apiStatuses.length).toBeGreaterThan(2);
-    expect(apiStatuses.filter((status) => status >= 400)).toEqual([]);
+    expect(apiPaths.toSorted()).toEqual([
+      expect.stringMatching(/^\/api\/css\/[0-9a-f-]{36}\/probe\.css$/),
+      "/api/info",
+    ]);
+    expect(apiStatuses).toEqual([200, 200]);
+    expect(hitStatuses.length).toBeGreaterThan(40);
+    expect(hitStatuses.every((status) => status === 200)).toBe(true);
   });
+
+  test("serves the probe hit file statically, never cached, with the app's security headers", async ({
+    request,
+  }) => {
+    const response = await request.get(
+      "/css-probe/hit.gif?t=3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b&test=grid&value=yes",
+    );
+    const headers = response.headers();
+
+    expect(response.status()).toBe(200);
+    expect(headers["content-type"]).toBe("image/gif");
+    expect(headers["cache-control"]).toBe("no-store");
+    expect(headers["cross-origin-resource-policy"]).toBe("same-origin");
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["content-security-policy"]).toContain("default-src 'self'");
+    expect((await response.body()).subarray(0, 6).toString("latin1")).toBe("GIF89a");
+  });
+
+  for (const [name, path] of [
+    ["hit", "/api/css/3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b/hit/grid/yes"],
+    ["result", "/api/css/3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b/result"],
+  ] as const) {
+    test(`no longer answers the removed probe ${name} route`, async ({ request }) => {
+      const response = await request.get(path);
+
+      expect(response.status()).toBe(404);
+    });
+  }
 
   test("refuses anything but GET", async ({ request }) => {
     const response = await request.post("/api/info", { data: { evil: true } });

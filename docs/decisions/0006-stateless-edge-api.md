@@ -38,8 +38,8 @@ deploys as a Cloudflare Worker with static assets.
 ## Consequences
 
 - IP and location are personal data under the GDPR; the API only reflects them to the visitor who sent them and
-  keeps nothing, which must stay true for every future endpoint (see [0007](0007-css-probes-in-memory-durable-object.md) for the one
-  exception: short-lived in-memory state).
+  keeps nothing, which must stay true for every future endpoint. ([0007](0007-css-probes-in-memory-durable-object.md)
+  made one exception, short-lived in-memory state; [0011](0011-css-probe-hits-as-static-files.md) removed it again.)
 - Enterprise-only fields (Bot Management, JA3/JA4) are `null` on the current plan; the app must handle missing
   fields everywhere.
 - `wrangler dev` downloads a sample `cf` object from Cloudflare for local development; this is development

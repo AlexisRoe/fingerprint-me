@@ -1,11 +1,5 @@
 import { routeRequest } from "@edge/app/router";
 import type { Env } from "@edge/app/types/env.types";
-import {
-  createProbeSession,
-  type ProbeSession,
-  recordHit,
-  takeHits,
-} from "@edge/css-probe/services/probe-session.service";
 import { CF_GERMAN_HOME_LINE } from "@edge/info/fixtures/cf.fixtures";
 import { describe, expect, it, vi } from "vitest";
 import type { InfoResponse } from "@/shared/types/api.types";
@@ -23,28 +17,12 @@ function edgeRequest(path: string, init: RequestInit = {}, cf: unknown = CF_GERM
 }
 
 /**
- * Bindings whose static assets answer every request with "asset", whose CSS probe namespace keeps
- * one in-memory session per token, like the real Durable Objects, and whose rate limiter allows
- * every request unless `limited` is set.
+ * Bindings whose static assets answer every request with "asset" and whose rate limiter allows every
+ * request unless `limited` is set.
  */
 function fakeEnv(limited = false): Env {
-  const sessions = new Map<string, ProbeSession>();
-  const sessionFor = (name: string) => {
-    const session = sessions.get(name) ?? createProbeSession(Date.now());
-    sessions.set(name, session);
-    return session;
-  };
-  const namespace = {
-    idFromName: (name: string) => name,
-    get: vi.fn((name: string) => ({
-      recordHit: async (test: string, value: string) =>
-        recordHit(sessionFor(name), test, value, Date.now()),
-      takeHits: async () => takeHits(sessionFor(name), Date.now()),
-    })),
-  };
   return {
     ASSETS: { fetch: vi.fn(async () => new Response("asset")) } as unknown as Fetcher,
-    CSS_PROBE: namespace as unknown as Env["CSS_PROBE"],
     API_LIMITER: { limit: vi.fn(async () => ({ success: !limited })) },
   };
 }
@@ -222,18 +200,18 @@ describe("routeRequest: fetch-metadata gate", () => {
     expect(env.API_LIMITER.limit).not.toHaveBeenCalled();
   });
 
-  it("refuses cross-site CSS probe hits without touching a Durable Object", async () => {
+  it("refuses a cross-site probe stylesheet request before counting it", async () => {
     const env = fakeEnv();
 
     const response = await routeRequest(
-      edgeRequest("/api/css/3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b/hit/grid/yes", {
+      edgeRequest("/api/css/3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b/probe.css", {
         headers: { "sec-fetch-site": "cross-site" },
       }),
       env,
     );
 
     expect(response.status).toBe(403);
-    expect(env.CSS_PROBE.get).not.toHaveBeenCalled();
+    expect(env.API_LIMITER.limit).not.toHaveBeenCalled();
   });
 
   it("checks the method first, so a cross-site POST still gets 405", async () => {
@@ -247,7 +225,7 @@ describe("routeRequest: fetch-metadata gate", () => {
 });
 
 describe("routeRequest: rate limit", () => {
-  const PROBE_HIT = "/api/css/3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b/hit/grid/yes";
+  const PROBE_STYLESHEET = "/api/css/3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b/probe.css";
 
   it("counts every API request against the visitor's IP", async () => {
     const env = fakeEnv();
@@ -278,13 +256,11 @@ describe("routeRequest: rate limit", () => {
     expect(fetchFunction).not.toHaveBeenCalled();
   });
 
-  it("answers 429 over the limit without creating a Durable Object for the token", async () => {
-    const env = fakeEnv(true);
-
-    const response = await routeRequest(edgeRequest(PROBE_HIT), env);
+  it("answers 429 over the limit instead of the probe stylesheet", async () => {
+    const response = await routeRequest(edgeRequest(PROBE_STYLESHEET), fakeEnv(true));
 
     expect(response.status).toBe(429);
-    expect(env.CSS_PROBE.get).not.toHaveBeenCalled();
+    expect(await response.json()).toEqual({ error: "too_many_requests" });
   });
 
   it("does not count requests outside the API (the static app)", async () => {
@@ -372,46 +348,19 @@ describe("routeRequest: CSS probe", () => {
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(response.headers.get("x-content-type-options")).toBe("nosniff");
     expect(response.headers.get("strict-transport-security")).toContain("max-age=63072000");
-    expect(await response.text()).toContain(`/api/css/${PROBE_SESSION}/hit/grid/yes`);
-  });
-
-  it("records hits and returns them once", async () => {
-    const env = fakeEnv();
-
-    const hit = await routeRequest(
-      edgeRequest(`/api/css/${PROBE_SESSION}/hit/color-scheme/dark`),
-      env,
-    );
-    await routeRequest(edgeRequest(`/api/css/${PROBE_SESSION}/hit/grid/yes`), env);
-    const first = await routeRequest(edgeRequest(`/api/css/${PROBE_SESSION}/result`), env);
-    const second = await routeRequest(edgeRequest(`/api/css/${PROBE_SESSION}/result`), env);
-
-    expect(hit.status).toBe(204);
-    expect(hit.headers.get("cache-control")).toBe("no-store");
-    expect(hit.headers.get("strict-transport-security")).toContain("max-age=63072000");
-    expect(first.headers.get("cache-control")).toBe("no-store");
-    expect(await first.json()).toEqual({ hits: { "color-scheme": ["dark"], grid: ["yes"] } });
-    expect(await second.json()).toEqual({ hits: {} });
-  });
-
-  it("keeps sessions apart", async () => {
-    const env = fakeEnv();
-    const other = "0a1b2c3d-4e5f-4a6b-9c8d-7e6f5a4b3c2d";
-
-    await routeRequest(edgeRequest(`/api/css/${PROBE_SESSION}/hit/grid/yes`), env);
-    const result = await routeRequest(edgeRequest(`/api/css/${other}/result`), env);
-
-    expect(await result.json()).toEqual({ hits: {} });
+    const css = await response.text();
+    expect(css).toContain(`url("/css-probe/hit.gif?t=${PROBE_SESSION}&test=grid&value=yes")`);
+    expect(css).not.toContain("/api/");
   });
 
   it.each([
     ["an invalid token", "/api/css/not-a-token/probe.css"],
-    ["an uppercase token", `/api/css/${PROBE_SESSION.toUpperCase()}/result`],
-    ["an unknown test", `/api/css/${PROBE_SESSION}/hit/evil/yes`],
-    ["an unknown value", `/api/css/${PROBE_SESSION}/hit/grid/maybe`],
-    ["an encoded path traversal", `/api/css/${PROBE_SESSION}/hit/grid/%2e%2e%2fresult`],
+    ["an uppercase token", `/api/css/${PROBE_SESSION.toUpperCase()}/probe.css`],
+    ["the removed hit route", `/api/css/${PROBE_SESSION}/hit/grid/yes`],
+    ["the removed result route", `/api/css/${PROBE_SESSION}/result`],
+    ["an encoded path traversal", `/api/css/${PROBE_SESSION}/%2e%2e%2fprobe.css`],
     ["an unknown sub-path", `/api/css/${PROBE_SESSION}/other`],
-    ["a missing value", `/api/css/${PROBE_SESSION}/hit/grid`],
+    ["a stylesheet below a sub-path", `/api/css/${PROBE_SESSION}/x/probe.css`],
   ])("answers 404 without internals for %s", async (_, path) => {
     const response = await routeRequest(edgeRequest(path), fakeEnv());
 
@@ -421,7 +370,7 @@ describe("routeRequest: CSS probe", () => {
 
   it("accepts GET only", async () => {
     const response = await routeRequest(
-      edgeRequest(`/api/css/${PROBE_SESSION}/hit/grid/yes`, { method: "POST" }),
+      edgeRequest(`/api/css/${PROBE_SESSION}/probe.css`, { method: "POST" }),
       fakeEnv(),
     );
 

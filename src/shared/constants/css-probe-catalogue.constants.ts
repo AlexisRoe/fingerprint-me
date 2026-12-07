@@ -1,10 +1,10 @@
 /**
  * The CSS-only probe catalogue, shared by the edge worker (which turns it into a stylesheet and
- * accepts only these hits) and the app (which adds the probe elements and reads the result).
+ * links the hits to) and the app (which adds the probe elements and reads which hits loaded).
  * Identifiers are lowercase kebab-case; conditions are fixed CSS, never built from input.
  */
 
-/** One `@supports` test: the browser fetches `…/hit/<id>/yes` or `…/hit/<id>/no`. */
+/** One `@supports` test: the browser loads the hit of `<id>` with the value `yes` or `no`. */
 export interface CssFeatureTest {
   /** Test identifier, used in class names and hit URLs. */
   id: string;
@@ -12,7 +12,7 @@ export interface CssFeatureTest {
   condition: string;
 }
 
-/** One `@media` test: the browser fetches `…/hit/<id>/<value>` for every value that matches. */
+/** One `@media` test: the browser loads the hit of `<id>` for every value that matches. */
 export interface CssMediaTest {
   /** Test identifier, used in class names and hit URLs. */
   id: string;
@@ -102,8 +102,19 @@ export const CSS_MEDIA_TESTS: readonly CssMediaTest[] = [
 /** Answers of a feature test. */
 export const CSS_FEATURE_ANSWERS = ["yes", "no"] as const;
 
-/** Path prefix of the probe endpoints: `/api/css/<token>/…`. */
+/** Path prefix of the worker's probe stylesheet: `/api/css/<token>/probe.css`. */
 export const CSS_PROBE_PATH_PREFIX = "/api/css/";
+
+/**
+ * The static file every probe hit loads, with the reading's token, test and value in the query
+ * (`?t=<token>&test=<test>&value=<value>`). It lies outside `/api/`, so Cloudflare serves it without
+ * running the worker, and the page reads which hits loaded from Resource Timing (ADR 0011). The path
+ * avoids words such as "pixel", "beacon" or "track" that ad-block filter lists block.
+ */
+export const CSS_PROBE_HIT_PATH = "/css-probe/hit.gif";
+
+/** Query parameters of a hit URL: the reading's token, the test and its matched value. */
+export const CSS_PROBE_HIT_PARAMS = { token: "t", test: "test", value: "value" } as const;
 
 /** A probe token: a random (version 4) UUID in lowercase, made by the browser per reading. */
 export const CSS_PROBE_TOKEN_PATTERN =

@@ -79,8 +79,9 @@ stateless API that reflects back what the server sees about the request.
 - **Server-side signals.** The edge worker reports the IP address and its reverse DNS name, the network (ASN),
   Cloudflare's location data, TLS and HTTP details, Client Hints and the request headers.
 - **CSS-only signals.** Two signals are read without JavaScript: a probe stylesheet makes the browser load tiny
-  images whose `@supports` and `@media` conditions hold
-  ([ADR 0007](docs/decisions/0007-css-probes-in-memory-durable-object.md)).
+  images whose `@supports` and `@media` conditions hold. The images are a static file, and the page reads which
+  ones loaded, so a reading costs only two worker requests
+  ([ADR 0011](docs/decisions/0011-css-probe-hits-as-static-files.md)).
 - **12 consistency checks.** WebRTC vs. server address, clock vs. IP time zone, home network vs. data centre,
   network delay, languages, user agent, Client Hints, automation, tampering, GPU timing, country vs. language
   and private mode.
@@ -179,12 +180,11 @@ flowchart LR
     Router["Router<br/>fetch-metadata gate, rate limit"]
     Assets["Static assets<br/>Vite build"]
     Info["GET /api/info<br/>what the server sees"]
-    Probe["/api/css/{token}/…<br/>CSS-only probe"]
-    DO[("Durable Object<br/>probe hits, memory only, max. 2 min")]
+    Probe["GET /api/css/{token}/probe.css<br/>CSS-only probe stylesheet"]
+    Hit["/css-probe/hit.gif<br/>static probe hits"]
     Router --> Assets
     Router --> Info
     Router --> Probe
-    Probe --> DO
   end
 
   DoH["Cloudflare DNS over HTTPS<br/>reverse DNS lookup"]
@@ -192,7 +192,8 @@ flowchart LR
 
   Browser -- "page and assets" --> Router
   Signals -- "server-info signals" --> Info
-  Signals -- "probe stylesheet and images" --> Probe
+  Signals -- "probe stylesheet" --> Probe
+  Signals -- "probe images, read back from Resource Timing" --> Hit
   Signals -- "WebRTC signal" --> STUN
   Info --> DoH
 ```
@@ -208,7 +209,7 @@ src/
   app/         entry, composition root, config, Trusted Types policy, design tokens
   behaviour/   the opt-in behaviour demo (typing and pointer dynamics)
   checks/      consistency checks: what the browser says vs. what the connection shows (VPN, spoofing, bots)
-  css-probe/   client and validator of the CSS-only probe (/api/css/<token>/…)
+  css-probe/   client of the CSS-only probe: stylesheet, hidden elements, hits read from Resource Timing
   fingerprint/ the reading of the browser: ID, identifying bits, location, drawing, ID card, loading overlay
   home/        the page sections (hero, how it works, what it means, protection ladder)
   i18n/        translations (locales/*.json), language detection, language switcher
@@ -220,8 +221,7 @@ src/
   signals/     signal contract, registry, runner, explorer, spec references; one folder per signal
   technical/   the technical view: "Under the hood" and "Further reading"
   test/        test setup and the code-conventions guard
-edge/          the Cloudflare Worker: router, GET /api/info with reverse DNS, and the CSS probe with its
-               memory-only Durable Object
+edge/          the Cloudflare Worker: router, GET /api/info with reverse DNS, and the CSS probe stylesheet
 e2e/           Playwright end-to-end tests
 scripts/       development tooling: `npm run dev`, the dev proxy's error answer, the build details and
                the install-script policy
@@ -229,8 +229,8 @@ docs/          decisions (ADRs), release notes, agent guides and screenshots
 ```
 
 **Stack:** React 19, zustand 5, i18next + react-i18next, TypeScript 7, Vite 8, Vitest 5 + Testing Library,
-Playwright, Biome, self-hosted Archivo and Overpass Mono fonts, Cloudflare Workers (static assets, API and a
-Durable Object, run locally with wrangler).
+Playwright, Biome, self-hosted Archivo and Overpass Mono fonts, Cloudflare Workers (static assets and API, run
+locally with wrangler).
 
 ## Code flow
 
@@ -255,8 +255,9 @@ sequenceDiagram
     Runner->>Collector: collect(context) per signal
     Collector->>Edge: GET /api/info (once, shared by server signals)
     Edge-->>Collector: IP, reverse DNS, location, network, TLS, headers
-    Collector->>Edge: probe stylesheet, image hits, result
-    Edge-->>Collector: which CSS conditions hold
+    Collector->>Edge: probe stylesheet
+    Edge-->>Collector: @supports and @media rules
+    Note over Collector: the browser loads the static image of each rule that holds;<br/>the page reads which ones loaded from Resource Timing
   end
   Runner->>Collector: GPU signals last, one at a time
   Runner->>Runner: SHA-256 of each ok value
@@ -286,8 +287,8 @@ Security by design is non-negotiable here. It covers the architecture, the code 
   ([ADR 0006](docs/decisions/0006-stateless-edge-api.md)). Cross-site requests are rejected by a fetch-metadata
   gate, and each IP gets 300 requests per minute
   ([ADR 0009](docs/decisions/0009-api-fetch-metadata-gate-and-rate-limit.md)).
-- **All input is untrusted.** Server answers, the CSS probe's results and persisted settings are validated
-  against schemas before use. React escapes all text, and `dangerouslySetInnerHTML` and `eval` are lint errors.
+- **All input is untrusted.** Server answers and persisted settings are validated against schemas, and the CSS
+  probe's hits against its catalogue and the reading's token, before use. React escapes all text, and `dangerouslySetInnerHTML` and `eval` are lint errors.
 - **Supply chain.** Exact-pinned dependencies installed from the lockfile, `npm audit` with registry signature
   checks, a 7-day release-age cooldown, dependency install scripts denied unless reviewed
   ([ADR 0010](docs/decisions/0010-dependency-install-scripts-policy.md)), GitHub Actions pinned to commit SHAs, CodeQL, zizmor and a gitleaks
@@ -316,10 +317,11 @@ add its JSON file, import it in `src/i18n/constants/locale-resources.constants.t
 - [0004 Deploy via Cloudflare Workers](docs/decisions/0004-deploy-via-cloudflare-workers.md)
 - [0005 Translations with react-i18next](docs/decisions/0005-i18n-with-react-i18next.md)
 - [0006 A stateless edge API](docs/decisions/0006-stateless-edge-api.md)
-- [0007 CSS-only probes with a memory-only Durable Object](docs/decisions/0007-css-probes-in-memory-durable-object.md)
+- [0007 CSS-only probes with a memory-only Durable Object](docs/decisions/0007-css-probes-in-memory-durable-object.md) (superseded by 0011)
 - [0008 "Bold" design system with aligned, equal-size grids](docs/decisions/0008-bold-design-system.md)
 - [0009 A fetch-metadata gate and a per-IP rate limit for the edge API](docs/decisions/0009-api-fetch-metadata-gate-and-rate-limit.md)
 - [0010 Dependency install scripts are denied unless reviewed](docs/decisions/0010-dependency-install-scripts-policy.md)
+- [0011 CSS probe hits as static files, read from Resource Timing](docs/decisions/0011-css-probe-hits-as-static-files.md)
 
 Every release is listed in [CHANGELOG.md](CHANGELOG.md), with notes in [docs/releases/](docs/releases/).
 

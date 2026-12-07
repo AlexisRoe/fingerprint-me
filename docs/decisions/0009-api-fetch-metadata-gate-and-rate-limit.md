@@ -3,6 +3,8 @@
 - Status: accepted
 - Date: 2026-12-06
 - Extends: [0006](0006-stateless-edge-api.md)
+- Amended by: [0011](0011-css-probe-hits-as-static-files.md) (CSS probe hits no longer reach the API: a
+  reading now costs 2 API requests, and there is no Durable Object left)
 
 ## Context
 
