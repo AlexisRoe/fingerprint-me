@@ -26,7 +26,9 @@ describe("Disclaimer", () => {
       "Nothing about you is stored: no database, no logs, no cookies. Based on public research by Mozilla, Apple, Brave, CISPA and UC San Diego.",
     );
     expect(popover).toHaveTextContent(/stun\.cloudflare\.com.*Neither answer is stored\./);
-    expect(popover).toHaveTextContent(/at most two minutes and forgets them once read\./);
+    expect(popover).toHaveTextContent(
+      /Cloudflare delivers them, this page reads which ones loaded in your browser, and nothing is recorded\./,
+    );
   });
 
   it("closes when pressed again", async () => {

@@ -1,6 +1,6 @@
 # 0007: CSS-only probes with a memory-only Durable Object
 
-- Status: accepted
+- Status: superseded by [0011](0011-css-probe-hits-as-static-files.md)
 - Date: 2026-12-06
 - Extends: [0006](0006-stateless-edge-api.md)
 

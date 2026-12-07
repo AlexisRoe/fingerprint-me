@@ -110,7 +110,7 @@
       "close": "Cerrar aviso",
       "note": "No se guarda nada sobre ti: ni base de datos, ni registros, ni cookies. Basado en investigación pública de Mozilla, Apple, Brave, CISPA y UC San Diego.",
       "requests": "Para probar la dirección WebRTC, tu navegador pregunta al servidor STUN público de Cloudflare (stun.cloudflare.com) qué dirección ve, y esta página consulta una vez su propio servidor. No se guarda ninguna respuesta.",
-      "cssProbe": "Las dos señales «solo CSS» cargan una hoja de estilos del propio servidor de esta página; solo el estilo de tu navegador decide qué imágenes diminutas pide después. El servidor guarda las respuestas en memoria como máximo dos minutos y las olvida en cuanto se leen."
+      "cssProbe": "Las dos señales «solo CSS» cargan una hoja de estilos del propio servidor de esta página; solo el estilo de tu navegador decide qué imágenes diminutas pide después. Esas imágenes son archivos simples: Cloudflare las entrega, la página lee en tu navegador cuáles se cargaron y no se guarda nada."
     }
   },
   "loading": {
@@ -455,7 +455,7 @@
           "Los investigadores proponen cargar siempre todas las imágenes de estilo."
         ],
         "technical": {
-          "how": "Una hoja de estilos del propio servidor de la página contiene, para cada función probada, una regla @supports y su gemela not. Cada regla da a un elemento oculto una URL de imagen de fondo; el navegador carga solo aquellas cuya condición se cumple, y el servidor las anota. Ningún script evalúa una condición.",
+          "how": "Una hoja de estilos del propio servidor de la página contiene, para cada función probada, una regla @supports y su gemela not. Cada regla da a un elemento oculto una URL de imagen de fondo; el navegador carga solo aquellas cuya condición se cumple, y la página lee en Resource Timing cuáles se cargaron. Ningún script evalúa una condición.",
           "value": "Listas de las funciones compatibles y no compatibles."
         }
       },
@@ -1033,7 +1033,7 @@
         },
         "cssProbe": {
           "title": "La sonda solo CSS",
-          "text": "Para las dos señales «solo CSS», la página carga una hoja de estilos del worker con un token aleatorio. Sus reglas @supports y @media dan imágenes de fondo a elementos ocultos, y solo los estilos del navegador deciden qué URL de imagen pide. Un Durable Object reúne los aciertos de ese token solo en memoria, como mucho dos minutos, y los entrega una vez."
+          "text": "Para las dos señales «solo CSS», la página carga una hoja de estilos del worker con un token aleatorio. Sus reglas @supports y @media dan imágenes de fondo a elementos ocultos, y solo los estilos del navegador deciden qué URL de imagen pide. Las imágenes son un archivo estático con el token, la prueba y el valor en la consulta, que Cloudflare sirve sin ejecutar el worker; la página lee en la lista Resource Timing del navegador cuáles se cargaron. El servidor no guarda nada."
         },
         "checks": {
           "title": "Comprobaciones de coherencia",

@@ -6,6 +6,22 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-07
+
+### Changed
+
+- **The CSS-only probe costs 2 worker requests instead of about 60 (#37):**
+  - **Hits are a static file:** each probe hit is now the static file `/css-probe/hit.gif?t=<token>&test=…&value=…`. Cloudflare serves it without running the worker.
+  - **The page reads the answers itself:** it reads which hit files loaded from the browser's Resource Timing list, instead of asking the server. CSS alone still decides the answers, and they are the same as before.
+  - **Cost per reading:** only `/api/info` and the probe stylesheet reach the worker. There are no Durable Object requests, so the free plan and the per-IP rate limit go much further.
+  - **Docs:** [ADR 0011](docs/decisions/0011-css-probe-hits-as-static-files.md) replaces ADR 0007.
+- **Disclaimer and technical texts:** the CSS probe notes now say that the images are plain files Cloudflare delivers, that the page reads which ones loaded, and that nothing is recorded. English, German and Spanish.
+
+### Removed
+
+- **The probe's `hit` and `result` API routes** now answer 404.
+- **The `CssProbeSession` Durable Object:** migration `v2` deletes it on the next deploy. The server holds no state per reading any more.
+
 ## [1.0.2] - 2026-12-07
 
 ### Fixed
@@ -470,7 +486,8 @@ All new texts are available in English, German and Spanish.
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.19.0...v1.0.0

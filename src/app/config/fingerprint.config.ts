@@ -17,16 +17,10 @@ export const SERVER_INFO_TIMEOUT_MS = 2500;
 export const WEBRTC_GATHER_TIMEOUT_MS = 2000;
 
 /**
- * Longest the CSS-only probe waits for its stylesheet and hits, in milliseconds; the result request
- * then gets `CSS_PROBE_RESULT_TIMEOUT_MS` of its own.
+ * Longest the CSS-only probe waits for its stylesheet and hits, in milliseconds; it then reads the
+ * hits that loaded by then.
  */
 export const CSS_PROBE_TIMEOUT_MS = 2000;
-
-/**
- * Longest the CSS-only probe's result request may take, in milliseconds. Its own budget, so a page
- * busy with other signals past the probe's deadline still gets the answer.
- */
-export const CSS_PROBE_RESULT_TIMEOUT_MS = 800;
 
 /** Extra wait after the last expected probe hit, for media hits still in flight, in milliseconds. */
 export const CSS_PROBE_SETTLE_MS = 150;

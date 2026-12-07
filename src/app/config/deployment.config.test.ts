@@ -78,11 +78,13 @@ describe("Cloudflare deployment", () => {
     expect(wrangler.assets.run_worker_first).toEqual(["/api/*"]);
   });
 
-  it("binds the memory-only CSS probe sessions as a Durable Object (free-plan SQLite class)", () => {
-    expect(wrangler.durable_objects).toEqual({
-      bindings: [{ name: "CSS_PROBE", class_name: "CssProbeSession" }],
-    });
-    expect(wrangler.migrations).toEqual([{ tag: "v1", new_sqlite_classes: ["CssProbeSession"] }]);
+  it("binds no Durable Object and deletes the former CSS probe sessions (ADR 0011)", () => {
+    expect(wrangler.durable_objects).toBeUndefined();
+    expect(wrangler.env.local.durable_objects).toBeUndefined();
+    expect(wrangler.migrations).toEqual([
+      { tag: "v1", new_sqlite_classes: ["CssProbeSession"] },
+      { tag: "v2", deleted_classes: ["CssProbeSession"] },
+    ]);
   });
 
   it("limits each IP to 300 API requests per minute in production (ADR 0009)", () => {
@@ -95,7 +97,6 @@ describe("Cloudflare deployment", () => {
     const local = wrangler.env.local;
 
     expect(local.routes).toEqual([]);
-    expect(local.durable_objects).toEqual(wrangler.durable_objects);
     expect(local.ratelimits).toHaveLength(1);
     expect(local.ratelimits[0]).toMatchObject({ name: "API_LIMITER", simple: { period: 60 } });
     expect(local.ratelimits[0]?.simple.limit).toBeGreaterThan(
@@ -147,6 +148,10 @@ describe("Cloudflare deployment", () => {
 
   it("revalidates the index page on every request so a new release is picked up at once", () => {
     expect(headers.get("/index.html")?.get("cache-control")).toBe("no-cache");
+  });
+
+  it("never caches the CSS probe's hit file, so every reading's hits really load (ADR 0011)", () => {
+    expect(headers.get("/css-probe/*")?.get("cache-control")).toBe("no-store");
   });
 
   it("lets browsers keep content-hashed build assets for a year without asking again", () => {

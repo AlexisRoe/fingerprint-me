@@ -9,16 +9,16 @@ describe("buildProbeStylesheet", () => {
     const css = buildProbeStylesheet(PROBE_SESSION);
 
     expect(css).toContain(
-      `@supports (display: grid) { .fpm-css-probe__grid--yes { background-image: url("/api/css/${PROBE_SESSION}/hit/grid/yes"); } }`,
+      `@supports (display: grid) { .fpm-css-probe__grid--yes { background-image: url("/css-probe/hit.gif?t=${PROBE_SESSION}&test=grid&value=yes"); } }`,
     );
     expect(css).toContain(
-      `@supports not (display: grid) { .fpm-css-probe__grid--no { background-image: url("/api/css/${PROBE_SESSION}/hit/grid/no"); } }`,
+      `@supports not (display: grid) { .fpm-css-probe__grid--no { background-image: url("/css-probe/hit.gif?t=${PROBE_SESSION}&test=grid&value=no"); } }`,
     );
   });
 
   it("has a media rule per media value", () => {
     expect(buildProbeStylesheet(PROBE_SESSION)).toContain(
-      `@media (prefers-color-scheme: dark) { .fpm-css-probe__color-scheme--dark { background-image: url("/api/css/${PROBE_SESSION}/hit/color-scheme/dark"); } }`,
+      `@media (prefers-color-scheme: dark) { .fpm-css-probe__color-scheme--dark { background-image: url("/css-probe/hit.gif?t=${PROBE_SESSION}&test=color-scheme&value=dark"); } }`,
     );
   });
 
@@ -29,9 +29,13 @@ describe("buildProbeStylesheet", () => {
 
     expect(urls).toEqual(
       listCssProbeTargets().map(
-        ({ test, value }) => `/api/css/${PROBE_SESSION}/hit/${test}/${value}`,
+        ({ test, value }) => `/css-probe/hit.gif?t=${PROBE_SESSION}&test=${test}&value=${value}`,
       ),
     );
+  });
+
+  it("sends no hit to the worker's /api/ routes, so hits cost no worker request", () => {
+    expect(buildProbeStylesheet(PROBE_SESSION)).not.toContain("/api/");
   });
 
   it("keeps the probe elements rendered but off-screen, so their backgrounds load", () => {

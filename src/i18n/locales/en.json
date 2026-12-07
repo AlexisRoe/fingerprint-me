@@ -109,7 +109,7 @@
       "close": "Close disclaimer",
       "note": "Nothing about you is stored: no database, no logs, no cookies. Based on public research by Mozilla, Apple, Brave, CISPA and UC San Diego.",
       "requests": "To test the WebRTC address, your browser asks Cloudflare's public STUN server (stun.cloudflare.com) which address it sees, and this page asks its own server once. Neither answer is stored.",
-      "cssProbe": "The two “CSS only” signals load a style sheet from this page's own server; your browser's styling alone decides which tiny images it then requests. The server keeps the answers in memory for at most two minutes and forgets them once read."
+      "cssProbe": "The two “CSS only” signals load a style sheet from this page's own server; your browser's styling alone decides which tiny images it then requests. Those images are plain files: Cloudflare delivers them, this page reads which ones loaded in your browser, and nothing is recorded."
     }
   },
   "loading": {
@@ -445,7 +445,7 @@
           "Researchers propose loading all style images always, so the answer cannot leak."
         ],
         "technical": {
-          "how": "A style sheet from the page's own server holds an @supports rule and its not twin for each tested feature. Each rule gives a hidden element a background image URL; the browser loads only those whose condition holds, and the server records them. No script evaluates a condition.",
+          "how": "A style sheet from the page's own server holds an @supports rule and its not twin for each tested feature. Each rule gives a hidden element a background image URL; the browser loads only those whose condition holds, and the page reads from Resource Timing which ones loaded. No script evaluates a condition.",
           "value": "Lists of the supported and unsupported features."
         }
       },
@@ -999,7 +999,7 @@
         },
         "cssProbe": {
           "title": "The CSS-only probe",
-          "text": "For the two CSS-only signals the page loads a style sheet from the worker under a random token. Its @supports and @media rules give hidden elements background images, and the browser's styling alone decides which of those image URLs it requests. A Durable Object collects the hits for that token in memory only, for at most two minutes, and hands them out once."
+          "text": "For the two CSS-only signals the page loads a style sheet from the worker under a random token. Its @supports and @media rules give hidden elements background images, and the browser's styling alone decides which of those image URLs it requests. The images are one static file with the token, test and value in the query, which Cloudflare serves without running the worker; the page reads which ones loaded from the browser's Resource Timing list. The server keeps nothing."
         },
         "checks": {
           "title": "Consistency checks",

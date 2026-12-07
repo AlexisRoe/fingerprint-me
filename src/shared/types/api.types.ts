@@ -136,16 +136,6 @@ export interface BotManagementInfo {
   ja4: string | null;
 }
 
-/**
- * What `GET /api/css/<token>/result` returns: the probe hits the browser's CSS caused, by test, each
- * with the values that matched (e.g. `{ "grid": ["yes"], "color-scheme": ["dark"] }`). Returned once;
- * the session is forgotten right after.
- */
-export interface CssProbeResultResponse {
-  /** Matched values per test identifier, only for tests that had hits. */
-  hits: Record<string, string[]>;
-}
-
 /** Body of every error response of the edge API; deliberately carries no internals. */
 export interface ApiErrorResponse {
   /**

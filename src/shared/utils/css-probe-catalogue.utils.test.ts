@@ -2,9 +2,19 @@ import { describe, expect, it } from "vitest";
 import {
   CSS_FEATURE_TESTS,
   CSS_MEDIA_TESTS,
+  CSS_PROBE_HIT_PATH,
   CSS_PROBE_TOKEN_PATTERN,
 } from "@/shared/constants/css-probe-catalogue.constants";
-import { isCssProbeTarget, listCssProbeTargets } from "@/shared/utils/css-probe-catalogue.utils";
+import {
+  buildCssProbeHitUrl,
+  isCssProbeTarget,
+  listCssProbeTargets,
+  parseCssProbeHitUrl,
+} from "@/shared/utils/css-probe-catalogue.utils";
+
+const PROBE_SESSION = "3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b";
+const OTHER_SESSION = "11111111-1111-4111-8111-111111111111";
+const ORIGIN = "https://fingerprint-me.mnrv.cc";
 
 describe("the CSS probe catalogue", () => {
   it("uses only safe kebab-case identifiers and values, without duplicates", () => {
@@ -61,5 +71,97 @@ describe("isCssProbeTarget", () => {
     ["", "", false],
   ])("%s / %s → %s", (test, value, expected) => {
     expect(isCssProbeTarget(test, value)).toBe(expected);
+  });
+});
+
+describe("CSS_PROBE_HIT_PATH", () => {
+  it("is a static file outside the worker's /api/ routes", () => {
+    expect(CSS_PROBE_HIT_PATH.startsWith("/api/")).toBe(false);
+  });
+
+  it("avoids words that common ad-block and privacy filter lists block", () => {
+    expect(CSS_PROBE_HIT_PATH).not.toMatch(/pixel|beacon|track|fingerprint|analytics|collect/i);
+  });
+});
+
+describe("buildCssProbeHitUrl", () => {
+  it("points a hit at the static file, with the reading's token and the answer in the query", () => {
+    expect(buildCssProbeHitUrl(PROBE_SESSION, "grid", "yes")).toBe(
+      `/css-probe/hit.gif?t=${PROBE_SESSION}&test=grid&value=yes`,
+    );
+  });
+
+  it("builds a URL for every hit of the catalogue that parses back to the same hit", () => {
+    for (const { test, value } of listCssProbeTargets()) {
+      const url = `${ORIGIN}${buildCssProbeHitUrl(PROBE_SESSION, test, value)}`;
+      expect(parseCssProbeHitUrl(url, PROBE_SESSION, ORIGIN)).toEqual({ test, value });
+    }
+  });
+
+  it.each([
+    ["an invalid token", "../../etc", "grid", "yes"],
+    ["an uppercase token", PROBE_SESSION.toUpperCase(), "grid", "yes"],
+    ["an unknown test", PROBE_SESSION, "evil", "yes"],
+    ["an unknown value", PROBE_SESSION, "grid", "maybe"],
+    ["a value that would end the CSS url()", PROBE_SESSION, "grid", 'yes");}*{x:url("'],
+  ])("throws on %s", (_case, token, test, value) => {
+    expect(() => buildCssProbeHitUrl(token, test, value)).toThrow();
+  });
+});
+
+describe("parseCssProbeHitUrl", () => {
+  const hit = (query: string, path = CSS_PROBE_HIT_PATH, origin = ORIGIN) =>
+    `${origin}${path}?${query}`;
+
+  it("reads the test and value of this reading's hit", () => {
+    expect(
+      parseCssProbeHitUrl(
+        hit(`t=${PROBE_SESSION}&test=color-gamut&value=p3`),
+        PROBE_SESSION,
+        ORIGIN,
+      ),
+    ).toEqual({ test: "color-gamut", value: "p3" });
+  });
+
+  it("accepts the parameters in any order", () => {
+    expect(
+      parseCssProbeHitUrl(hit(`value=yes&test=grid&t=${PROBE_SESSION}`), PROBE_SESSION, ORIGIN),
+    ).toEqual({
+      test: "grid",
+      value: "yes",
+    });
+  });
+
+  it.each([
+    ["another reading's token", hit(`t=${OTHER_SESSION}&test=grid&value=yes`)],
+    ["an unknown test", hit(`t=${PROBE_SESSION}&test=evil&value=yes`)],
+    ["an unknown value", hit(`t=${PROBE_SESSION}&test=grid&value=maybe`)],
+    ["a value of another test", hit(`t=${PROBE_SESSION}&test=grid&value=dark`)],
+    ["a missing token", hit("test=grid&value=yes")],
+    ["a missing test", hit(`t=${PROBE_SESSION}&value=yes`)],
+    ["a missing value", hit(`t=${PROBE_SESSION}&test=grid`)],
+    ["an empty value", hit(`t=${PROBE_SESSION}&test=grid&value=`)],
+    ["a duplicated value", hit(`t=${PROBE_SESSION}&test=grid&value=yes&value=no`)],
+    ["a duplicated token", hit(`t=${PROBE_SESSION}&t=${PROBE_SESSION}&test=grid&value=yes`)],
+    ["an extra parameter", hit(`t=${PROBE_SESSION}&test=grid&value=yes&x=1`)],
+    ["an encoded value", hit(`t=${PROBE_SESSION}&test=grid&value=%79es%00`)],
+    ["a unicode look-alike", hit(`t=${PROBE_SESSION}&test=grid&value=y%D0%B5s`)],
+    ["a path traversal", hit(`t=${PROBE_SESSION}&test=..%2F..%2Fgrid&value=yes`)],
+    ["a script payload", hit(`t=${PROBE_SESSION}&test=%3Cscript%3E&value=yes`)],
+    ["another path", hit(`t=${PROBE_SESSION}&test=grid&value=yes`, "/css-probe/other.gif")],
+    ["the old API path", `${ORIGIN}/api/css/${PROBE_SESSION}/hit/grid/yes`],
+    [
+      "another origin",
+      hit(`t=${PROBE_SESSION}&test=grid&value=yes`, CSS_PROBE_HIT_PATH, "https://evil.example"),
+    ],
+    ["a fragment", `${hit(`t=${PROBE_SESSION}&test=grid&value=yes`)}#x`],
+    ["something that is not a URL", "not a url"],
+    ["an empty string", ""],
+  ])("returns null for %s", (_case, url) => {
+    expect(parseCssProbeHitUrl(url, PROBE_SESSION, ORIGIN)).toBeNull();
+  });
+
+  it("returns null when the expected token itself is invalid", () => {
+    expect(parseCssProbeHitUrl(hit("t=x&test=grid&value=yes"), "x", ORIGIN)).toBeNull();
   });
 });

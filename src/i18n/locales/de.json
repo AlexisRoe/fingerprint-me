@@ -109,7 +109,7 @@
       "close": "Hinweis schließen",
       "note": "Nichts über dich wird gespeichert: keine Datenbank, keine Logs, keine Cookies. Grundlage ist öffentliche Forschung von Mozilla, Apple, Brave, CISPA und UC San Diego.",
       "requests": "Für die WebRTC-Adresse fragt dein Browser den öffentlichen STUN-Server von Cloudflare (stun.cloudflare.com), welche Adresse er sieht, und diese Seite fragt einmal ihren eigenen Server. Keine Antwort wird gespeichert.",
-      "cssProbe": "Die zwei „Nur CSS“-Signale laden ein Stylesheet vom eigenen Server dieser Seite; allein die Darstellung deines Browsers entscheidet, welche winzigen Bilder er dann anfordert. Der Server hält die Antworten höchstens zwei Minuten im Speicher und vergisst sie, sobald sie gelesen wurden."
+      "cssProbe": "Die zwei „Nur CSS“-Signale laden ein Stylesheet vom eigenen Server dieser Seite; allein die Darstellung deines Browsers entscheidet, welche winzigen Bilder er dann anfordert. Diese Bilder sind einfache Dateien: Cloudflare liefert sie aus, die Seite liest in deinem Browser ab, welche geladen wurden, und nichts wird gespeichert."
     }
   },
   "loading": {
@@ -448,7 +448,7 @@
           "Forscher schlagen vor, alle Stilbilder immer zu laden."
         ],
         "technical": {
-          "how": "Ein Stylesheet vom eigenen Server der Seite enthält für jede getestete Funktion eine @supports-Regel und ihr not-Gegenstück. Jede Regel gibt einem versteckten Element eine Hintergrundbild-URL; der Browser lädt nur die, deren Bedingung zutrifft, und der Server merkt sie sich. Kein Skript prüft eine Bedingung.",
+          "how": "Ein Stylesheet vom eigenen Server der Seite enthält für jede getestete Funktion eine @supports-Regel und ihr not-Gegenstück. Jede Regel gibt einem versteckten Element eine Hintergrundbild-URL; der Browser lädt nur die, deren Bedingung zutrifft, und die Seite liest aus Resource Timing ab, welche geladen wurden. Kein Skript prüft eine Bedingung.",
           "value": "Listen der unterstützten und nicht unterstützten Funktionen."
         }
       },
@@ -1008,7 +1008,7 @@
         },
         "cssProbe": {
           "title": "Die reine CSS-Probe",
-          "text": "Für die beiden „nur CSS“-Signale lädt die Seite ein Stylesheet vom Worker unter einem zufälligen Token. Seine @supports- und @media-Regeln geben versteckten Elementen Hintergrundbilder, und allein das Styling des Browsers entscheidet, welche dieser Bild-URLs er anfragt. Ein Durable Object sammelt die Treffer zu diesem Token nur im Arbeitsspeicher, höchstens zwei Minuten lang, und gibt sie einmal heraus."
+          "text": "Für die beiden „nur CSS“-Signale lädt die Seite ein Stylesheet vom Worker unter einem zufälligen Token. Seine @supports- und @media-Regeln geben versteckten Elementen Hintergrundbilder, und allein das Styling des Browsers entscheidet, welche dieser Bild-URLs er anfragt. Die Bilder sind eine statische Datei mit Token, Test und Wert in der Abfrage, die Cloudflare ausliefert, ohne den Worker zu starten; die Seite liest aus der Resource-Timing-Liste des Browsers ab, welche geladen wurden. Der Server behält nichts."
         },
         "checks": {
           "title": "Stimmigkeitsprüfungen",
