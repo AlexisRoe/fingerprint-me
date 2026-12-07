@@ -24,6 +24,7 @@ import type {
 } from "@/fingerprint/types/fingerprint.types";
 import { createServerInfoLoader } from "@/server-info/clients/info.client";
 import type { InfoResponse } from "@/shared/types/api.types";
+import { clearResourceTimings } from "@/shared/utils/resource-timing.utils";
 import { collectSignals } from "@/signals/services/collect-signals.service";
 import type { SignalDefinition, SignalResult } from "@/signals/types/signal.types";
 import type { BrowserDescription } from "@/signals/version/types/version.types";
@@ -84,6 +85,9 @@ export function useFingerprint(): UseFingerprintReturn {
     if (!state.startReading()) return "busy";
     // A GPU test would disturb the graphics signals and belongs to the old reading.
     state.cancelGpuTiming();
+    // The CSS probe and the RTT signal read Resource Timing; a full list would hide this reading's
+    // requests from them (#38).
+    clearResourceTimings();
     const loadServerInfo = createServerInfoLoader();
     let serverAsked = false;
     const context = {

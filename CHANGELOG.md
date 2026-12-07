@@ -6,6 +6,16 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-07
+
+### Fixed
+
+- **"Read again" stays fast and current, however often it is clicked (#38):** the browser keeps at most 250
+  entries in its Resource Timing list and records nothing more once it is full, which happened from the 4th
+  re-read in a page. From then on the CSS probe waited its full 2 s before asking for its answers, and the RTT
+  card's "seen by the page" round trip showed an earlier reading's value. Every reading now empties the list
+  first, so it sees only its own requests.
+
 ## [1.0.1] - 2026-12-07
 
 No change to the app's behaviour.
@@ -460,7 +470,8 @@ All new texts are available in English, German and Spanish.
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.19.0...v1.0.0
 [0.19.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.18.0...v0.19.0
