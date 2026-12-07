@@ -108,6 +108,27 @@ describe("useFingerprint", () => {
     expect(controller.signal.aborted).toBe(true);
   });
 
+  it("clears the resource timing list before every reading collects its signals (#38)", async () => {
+    const events: string[] = [];
+    vi.stubGlobal("performance", {
+      now: () => Date.now(),
+      getEntriesByType: () => [],
+      clearResourceTimings: () => events.push("clear"),
+    });
+    const { result } = renderFingerprint([
+      definition("cpu", async () => {
+        events.push("collect");
+        return { status: "ok", value: 8, summary: { key: "cpuCores" } };
+      }),
+    ]);
+    await waitFor(() => expect(result.current.status).toBe("done"));
+
+    await act(() => result.current.readAgain());
+    await act(() => result.current.readAgain());
+
+    expect(events).toEqual(["clear", "collect", "clear", "collect", "clear", "collect"]);
+  });
+
   it("reports whether reading again kept the ID", async () => {
     let cores = 8;
     const { result } = renderFingerprint([
