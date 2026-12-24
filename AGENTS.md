@@ -5,7 +5,7 @@ task, whether it is a feature, a fix or a refactor.
 
 ## What this is
 
-**fingerprint-me**: A small application to demonstrate fingerprinting technologies
+**Minerva: fingerprint me**: A small application to demonstrate fingerprinting technologies
 
 ## Commands
 

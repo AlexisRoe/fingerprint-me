@@ -11,7 +11,7 @@ import type { Report, ReportInput } from "@/report/types/report.types";
 export function buildReport(input: ReportInput): Report {
   const inId = new Set(input.definitions.filter((d) => d.partOfId).map((d) => d.id));
   return {
-    generator: "fingerprint-me",
+    generator: "minerva-fingerprint-me",
     generatedAt: input.now.toISOString(),
     browserId: input.browserId,
     identifyingBits: input.identifyingBits,
@@ -38,7 +38,7 @@ export function buildReport(input: ReportInput): Report {
  * The report as indented JSON text, ready for the clipboard.
  *
  * @example
- * formatReport(report); // "{\n  \"generator\": \"fingerprint-me\", …"
+ * formatReport(report); // "{\n  \"generator\": \"minerva-fingerprint-me\", …"
  */
 export function formatReport(report: Report): string {
   return JSON.stringify(report, null, 2);

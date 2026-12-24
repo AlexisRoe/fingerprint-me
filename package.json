@@ -1,6 +1,6 @@
 {
-  "name": "fingerprint-me",
-  "version": "1.0.3",
+  "name": "minerva-fingerprint-me",
+  "version": "1.0.4",
   "private": true,
   "type": "module",
   "description": "A small application to demonstrate fingerprinting technologies",
@@ -9,13 +9,13 @@
     "fingerprinting",
     "react"
   ],
-  "homepage": "https://github.com/AlexisRoe/fingerprint-me#readme",
+  "homepage": "https://github.com/AlexisRoe/minerva-fingerprint-me#readme",
   "bugs": {
-    "url": "https://github.com/AlexisRoe/fingerprint-me/issues"
+    "url": "https://github.com/AlexisRoe/minerva-fingerprint-me/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AlexisRoe/fingerprint-me.git"
+    "url": "git+https://github.com/AlexisRoe/minerva-fingerprint-me.git"
   },
   "license": "MIT",
   "author": "Alexis Roehrling",

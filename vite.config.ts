@@ -12,7 +12,7 @@ const CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY_DIRECTIVES.join("; ");
 /** Adds the CSP meta tag to `index.html` in production builds only. */
 function contentSecurityPolicy(): Plugin {
   return {
-    name: "fingerprint-me:content-security-policy",
+    name: "minerva-fingerprint-me:content-security-policy",
     apply: "build",
     transformIndexHtml: () => [
       {

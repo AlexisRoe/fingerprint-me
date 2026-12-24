@@ -1,7 +1,7 @@
 # Security policy
 
-fingerprint-me is an educational website that shows visitors what a website can learn about their browser. It
-has no accounts and no database. Collected values are shown to the visitor only; the only thing kept is the
+Minerva: fingerprint me is an educational website that shows visitors what a website can learn about their
+browser. It has no accounts and no database. Collected values are shown to the visitor only; the only thing kept is the
 visitor's own display preferences, in their browser's localStorage. A small stateless API on the edge
 (`GET /api/info`) reflects what the server sees about a request back to the visitor and stores nothing.
 
@@ -14,7 +14,7 @@ Only the latest release gets security fixes. Fixes are released as a new version
 **Please do not open a public issue, discussion or pull request for a security problem.**
 
 Report it privately through GitHub:
-[Security → Report a vulnerability](https://github.com/AlexisRoe/fingerprint-me/security/advisories/new).
+[Security → Report a vulnerability](https://github.com/AlexisRoe/minerva-fingerprint-me/security/advisories/new).
 
 Please include the affected version and browser, what an attacker can achieve and what they need, steps or a
 minimal proof of concept, and a suggested fix if you have one.

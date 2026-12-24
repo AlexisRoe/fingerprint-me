@@ -3,12 +3,16 @@ import { commitUrl } from "@/shared/utils/repository-link.utils";
 
 describe("commitUrl", () => {
   it("links a short build hash to its commit on GitHub", () => {
-    expect(commitUrl("510f390")).toBe("https://github.com/AlexisRoe/fingerprint-me/commit/510f390");
+    expect(commitUrl("510f390")).toBe(
+      "https://github.com/AlexisRoe/minerva-fingerprint-me/commit/510f390",
+    );
   });
 
   it("accepts a full 40-character hash", () => {
     const hash = "a".repeat(40);
-    expect(commitUrl(hash)).toBe(`https://github.com/AlexisRoe/fingerprint-me/commit/${hash}`);
+    expect(commitUrl(hash)).toBe(
+      `https://github.com/AlexisRoe/minerva-fingerprint-me/commit/${hash}`,
+    );
   });
 
   it.each([

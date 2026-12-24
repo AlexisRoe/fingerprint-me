@@ -18,8 +18,8 @@ merge, only the tag is created and the draft is published.
    `Security`; date = the day the PR is ready to merge) and update the links at the bottom:
 
    ```markdown
-   [Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/vX.Y.Z...HEAD
-   [X.Y.Z]: https://github.com/AlexisRoe/fingerprint-me/compare/vPREVIOUS...vX.Y.Z
+   [Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/vX.Y.Z...HEAD
+   [X.Y.Z]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/vPREVIOUS...vX.Y.Z
    ```
 
 4. **Release notes** in `docs/releases/vX.Y.Z.md` (template below).
@@ -53,7 +53,7 @@ Never move, delete or re-push an existing tag; a broken release is fixed by the 
 ## Release notes template
 
 ```markdown
-# fingerprint-me vX.Y.Z
+# Minerva: fingerprint me vX.Y.Z
 
 <one or two sentences: what this release brings and for whom>
 

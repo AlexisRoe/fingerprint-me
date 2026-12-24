@@ -6,6 +6,16 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-24
+
+### Changed
+
+- **The project is now called "Minerva: fingerprint me":** the repository and the package are named
+  `minerva-fingerprint-me`. GitHub redirects links to the old repository. The website, its address
+  (https://fingerprint-me.mnrv.cc) and its behaviour stay the same.
+- **"Copy my report" names the new project:** the report's `generator` value is now `minerva-fingerprint-me`
+  instead of `fingerprint-me`.
+
 ## [1.0.3] - 2026-12-07
 
 ### Changed
@@ -486,32 +496,33 @@ All new texts are available in English, German and Spanish.
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.3...HEAD
-[1.0.3]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.2...v1.0.3
-[1.0.2]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.1...v1.0.2
-[1.0.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.19.0...v1.0.0
-[0.19.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.18.0...v0.19.0
-[0.18.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.17.0...v0.18.0
-[0.17.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.16.0...v0.17.0
-[0.16.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.15.0...v0.16.0
-[0.15.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.14.0...v0.15.0
-[0.14.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.13.0...v0.14.0
-[0.13.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.12.0...v0.13.0
-[0.12.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.11.0...v0.12.0
-[0.11.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.10.0...v0.11.0
-[0.10.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.1...v0.10.0
-[0.9.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.9.0...v0.9.1
-[0.9.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.8.0...v0.9.0
-[0.8.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.2...v0.8.0
-[0.7.2]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.1...v0.7.2
-[0.7.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.7.0...v0.7.1
-[0.7.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.1...v0.4.0
-[0.3.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.3.0...v0.3.1
-[0.3.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.1...v0.2.0
-[0.1.1]: https://github.com/AlexisRoe/fingerprint-me/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/AlexisRoe/fingerprint-me/releases/tag/v0.1.0
+[Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.3...v1.0.4
+[1.0.3]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.2...v1.0.3
+[1.0.2]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.19.0...v1.0.0
+[0.19.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.18.0...v0.19.0
+[0.18.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.17.0...v0.18.0
+[0.17.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.16.0...v0.17.0
+[0.16.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.15.0...v0.16.0
+[0.15.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.14.0...v0.15.0
+[0.14.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.13.0...v0.14.0
+[0.13.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.12.0...v0.13.0
+[0.12.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.11.0...v0.12.0
+[0.11.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.10.0...v0.11.0
+[0.10.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.9.1...v0.10.0
+[0.9.1]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.9.0...v0.9.1
+[0.9.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.7.2...v0.8.0
+[0.7.2]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.7.1...v0.7.2
+[0.7.1]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.7.0...v0.7.1
+[0.7.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.3.1...v0.4.0
+[0.3.1]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/releases/tag/v0.1.0

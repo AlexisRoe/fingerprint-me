@@ -53,7 +53,7 @@ describe("useReport", () => {
     expect(copied).toBe(true);
     const report = JSON.parse(writeText.mock.calls[0]?.[0] ?? "{}");
     expect(report).toMatchObject({
-      generator: "fingerprint-me",
+      generator: "minerva-fingerprint-me",
       browserId: fingerprintStore.getState().fingerprintId,
       identifyingBits: 2,
       signals: [{ id: "cpu", status: "ok", value: 8, partOfId: true }],
