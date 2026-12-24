@@ -38,7 +38,7 @@ describe("SiteFooter", () => {
     const link = screen.getByRole("link", { name: "0000000" });
     expect(link).toHaveAttribute(
       "href",
-      "https://github.com/AlexisRoe/fingerprint-me/commit/0000000",
+      "https://github.com/AlexisRoe/minerva-fingerprint-me/commit/0000000",
     );
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");

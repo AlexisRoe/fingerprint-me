@@ -63,7 +63,7 @@ describe("buildReport", () => {
 
   it("contains the ID, every signal, every check and what the server saw", () => {
     expect(buildReport(INPUT)).toEqual({
-      generator: "fingerprint-me",
+      generator: "minerva-fingerprint-me",
       generatedAt: "2026-12-06T12:00:00.000Z",
       browserId: "a3f91c07e2b4",
       identifyingBits: 38,
@@ -116,7 +116,7 @@ describe("formatReport", () => {
     const report = buildReport(INPUT);
     const text = formatReport(report);
 
-    expect(text.split("\n")[1]).toBe('  "generator": "fingerprint-me",');
+    expect(text.split("\n")[1]).toBe('  "generator": "minerva-fingerprint-me",');
     expect(JSON.parse(text)).toEqual(report);
   });
 });

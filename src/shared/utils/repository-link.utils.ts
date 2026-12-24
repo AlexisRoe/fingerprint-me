@@ -7,7 +7,7 @@ import { COMMIT_HASH_PATTERN, REPOSITORY_URL } from "@/shared/constants/reposito
  * @returns The commit URL, or `null` for anything that is not a valid hash (e.g. `unknown`), so an
  * unknown build never links anywhere.
  * @example
- * commitUrl("510f390"); // "https://github.com/AlexisRoe/fingerprint-me/commit/510f390"
+ * commitUrl("510f390"); // "https://github.com/AlexisRoe/minerva-fingerprint-me/commit/510f390"
  * commitUrl("unknown"); // null
  */
 export function commitUrl(commit: string): string | null {

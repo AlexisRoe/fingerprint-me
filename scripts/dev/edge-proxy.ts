@@ -6,7 +6,7 @@ export const EDGE_UNAVAILABLE_BODY = JSON.stringify({ error: "edge_unavailable" 
 
 /** Printed once in the terminal when `/api` is requested without the worker. */
 export const EDGE_UNAVAILABLE_HINT =
-  "[fingerprint-me] /api needs the local worker: run `npm run dev` (interface and worker) " +
+  "[minerva-fingerprint-me] /api needs the local worker: run `npm run dev` (interface and worker) " +
   "or `npm run dev:edge` in a second terminal.";
 
 /** The part of Node's `ServerResponse` the handler writes to. */

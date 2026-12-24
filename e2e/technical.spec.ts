@@ -85,7 +85,7 @@ test("links the footer's build hash to its commit on GitHub", async ({ page }) =
   const commit = page.getByRole("contentinfo").getByRole("link", { name: /^[0-9a-f]{7}$/ });
   await expect(commit).toHaveAttribute(
     "href",
-    /^https:\/\/github\.com\/AlexisRoe\/fingerprint-me\/commit\/[0-9a-f]{7}$/,
+    /^https:\/\/github\.com\/AlexisRoe\/minerva-fingerprint-me\/commit\/[0-9a-f]{7}$/,
   );
   await expect(commit).toHaveAttribute("rel", "noopener noreferrer");
 });

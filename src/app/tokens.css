@@ -1,6 +1,6 @@
 /*
- * Design tokens of fingerprint-me (Fingerprint Inspector "Bold" design, ADR 0008): cream, ink and
- * orange, square 2px borders, hard offset shadows, condensed uppercase headings. Components use these
+ * Design tokens of Minerva: fingerprint me (Fingerprint Inspector "Bold" design, ADR 0008): cream,
+ * ink and orange, square 2px borders, hard offset shadows, condensed uppercase headings. Components use these
  * variables only, never literal values.
  *
  * Breakpoints cannot be variables (CSS does not allow var() in @media); use these literals and keep

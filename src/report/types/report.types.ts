@@ -43,7 +43,7 @@ export interface ReportCheck {
  */
 export interface Report {
   /** Which page made it. */
-  generator: "fingerprint-me";
+  generator: "minerva-fingerprint-me";
   /** When it was made, ISO 8601. */
   generatedAt: string;
   /** The browser ID (12 hex characters), or `null`. */

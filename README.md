@@ -1,10 +1,10 @@
-# fingerprint-me
+# Minerva: fingerprint me
 
 **See what your browser tells every website you visit, without cookies, logins or permission prompts.**
 
-fingerprint-me is a small web app that reads the browser fingerprint of whoever opens it. It shows the result
-live and explains every value. Nothing is stored or tracked: the readings stay in the visitor's browser, and
-the only thing kept is the interface language they chose.
+Minerva: fingerprint me is a small web app that reads the browser fingerprint of whoever opens it. It shows
+the result live and explains every value. Nothing is stored or tracked: the readings stay in the visitor's
+browser, and the only thing kept is the interface language they chose.
 
 The project has two goals:
 
@@ -122,8 +122,8 @@ Requirements:
 - [gitleaks](https://github.com/gitleaks/gitleaks) for the pre-commit secret scan (`brew install gitleaks`).
 
 ```bash
-git clone https://github.com/AlexisRoe/fingerprint-me.git
-cd fingerprint-me
+git clone https://github.com/AlexisRoe/minerva-fingerprint-me.git
+cd minerva-fingerprint-me
 npm ci               # install from the lockfile (also installs the git hooks)
 npm run e2e:install  # download the Playwright browser (once)
 npm run dev          # the worker (/api) and the interface's dev server together
