@@ -1,7 +1,7 @@
 # Specs
 
 What will be built, and how anyone can check that it is done. Decisions that are hard to reverse go into
-[docs/adr](../adr/) as well.
+[docs/adr](../adr/) as well. New ones start from the [template](TEMPLATE.md).
 
 ## Alignment with minerva-ui-lib
 

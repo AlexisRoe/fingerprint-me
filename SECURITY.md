@@ -43,39 +43,6 @@ techniques themselves, which the app demonstrates on purpose.
 
 ## How the app is secured
 
-- **Strict Content Security Policy** in production builds: `default-src 'none'` with only same-origin
-  sources allowed by name, no inline scripts, no workers, `object-src 'none'`,
-  `base-uri 'none'`, `form-action 'none'`, and `require-trusted-types-for 'script'`
-  with a default Trusted Types policy that only admits the app's own built scripts.
-- **Security headers** on the deployment (https://fingerprint-me.mnrv.cc, `public/_headers`): the same CSP as a
-  header plus `frame-ancestors 'none'`, HSTS, `X-Content-Type-Options: nosniff`,
-  `Referrer-Policy: no-referrer`, COOP/CORP, `X-Frame-Options: DENY` and a `Permissions-Policy` that blocks 45
-  browser features. What is deliberately not blocked, and why:
-  [ADR 0014](docs/adr/0014-strict-security-headers.md).
-- **Stateless edge API** ([ADR 0006](docs/adr/0006-stateless-edge-api.md)): GET only, no logs
-  (Workers observability off), `no-store`, no CORS, credentials and access tokens never echoed, its own
-  security headers (HSTS and `X-Frame-Options: DENY` included), and a reverse DNS lookup only for the
-  validated connecting IP, to a fixed host.
-- **API abuse limits** ([ADR 0009](docs/adr/0009-api-fetch-metadata-gate-and-rate-limit.md)): requests
-  another website makes the browser send (`Sec-Fetch-Site` other than `same-origin`/`none`) get 403, and each
-  IP gets 300 API requests per minute (429 with `Retry-After` above), checked before any lookup.
-  The counter lives in Cloudflare's memory for the period only and is never stored.
-- **No HTML or code injection sinks**: React renders all text escaped; `dangerouslySetInnerHTML` and `eval`
-  are lint errors.
-- **Persisted data is untrusted**: it is validated against an allowlist on load; anything invalid falls back
-  to the defaults ([ADR 0003](docs/adr/0003-state-in-localstorage.md)).
-- **Supply chain**: exact-pinned dependencies installed from the lockfile, `npm audit` and registry signature
-  verification, a 7-day release-age cooldown for npm installs and Dependabot updates (only the owner's
-  own `minerva-ui-lib` is exempt from it on install,
-  [ADR 0012](docs/adr/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)), dependency install scripts denied unless reviewed (an unreviewed one fails the install), GitHub Actions pinned to
-  commit SHAs, and a secret scan (gitleaks) before every commit and on every pull request.
-
-## Automated checks
-
-GitHub Actions start without any permission, each job gets only what it needs, and none keeps the checkout
-credentials. Each concern has its own workflow ([ADR 0001](docs/adr/0001-ci-and-supply-chain-pipelines.md)): Security (CodeQL, dependency
-review, fixed versions, audit and signatures, gitleaks, zizmor; also every night), PR checks (title and description, commitlint, release, gitleaks), Lint,
-Test (coverage thresholds) and Build (production build + Playwright).
-
-How security is handled in day-to-day work is described in
-[docs/guides/security-checklist.md](docs/guides/security-checklist.md).
+What could go wrong, what prevents it, and which risks remain is in the
+[threat model](docs/security/threat-model.md). How security is handled in day-to-day work is described in the
+[security checklist](docs/guides/security-checklist.md).

@@ -1,7 +1,8 @@
 # Security checklist
 
 Read before designing a feature or changing input handling, authentication, data access, dependencies, CI or
-containers. Record the threat model and anything relevant from this list in the PR under "Security and risks".
+containers. Record the threat model and anything relevant from this list in the pull request under "Risk", and update the
+[threat model](../security/threat-model.md) when something in it changes.
 
 ## Architecture and code
 
