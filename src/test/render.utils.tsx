@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import type { i18n } from "i18next";
+import { MinervaProviders } from "minerva-ui-lib/app";
 import type { ReactElement, ReactNode } from "react";
-import { I18nextProvider } from "react-i18next";
 import { type BehaviourStore, createBehaviourStore } from "@/behaviour/store/behaviour.store";
 import { BehaviourStoreContext } from "@/behaviour/store/behaviour-store.context";
 import {
@@ -40,7 +40,7 @@ interface TestProvidersProps {
   children: ReactNode;
 }
 
-/** The providers the app sets up around every screen (i18n, settings, fingerprint, behaviour). */
+/** The providers the app sets up around every screen (design library with i18n and toasts, settings, fingerprint, behaviour). */
 function TestProviders({
   i18n,
   settingsStore,
@@ -49,13 +49,13 @@ function TestProviders({
   children,
 }: TestProvidersProps) {
   return (
-    <I18nextProvider i18n={i18n}>
+    <MinervaProviders i18n={i18n}>
       <SettingsStoreContext value={settingsStore}>
         <FingerprintStoreContext value={fingerprintStore}>
           <BehaviourStoreContext value={behaviourStore}>{children}</BehaviourStoreContext>
         </FingerprintStoreContext>
       </SettingsStoreContext>
-    </I18nextProvider>
+    </MinervaProviders>
   );
 }
 

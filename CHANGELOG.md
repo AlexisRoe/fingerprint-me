@@ -6,6 +6,43 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-25
+
+### Added
+
+- **A menu on phones and tablets:** below 1024px the links to the page's sections are now in a menu. Before, phones
+  did not show them at all.
+- **"Further reading" is in the navigation**, in the header and in the menu.
+- **Invisible characters in raw values are shown:** "All data received" marks characters that could hide or
+  reorder text, such as U+202E.
+
+### Changed
+
+- **A new design from [minerva-ui-lib](https://github.com/AlexisRoe/minerva-ui-lib) 0.8.0:** its components, fonts
+  (Inter and Roboto Mono), icons and colours replace the app's own "Bold" design. The dark bands and the orange
+  are gone. Check outcomes and the person-or-script verdict are told apart by words and icons, not by colour.
+- **The Minerva owl** is the new logo and app icon.
+- **Wide screens** show 3 signal cards and checks per row instead of 4.
+- **The language menu** opened with Enter now focuses the first language instead of the current one.
+- **The navigation links follow the order of the page:** "How this works" is now second.
+- **The language menu lists names only:** the country flags are gone.
+- **Page size:** the script grew from 186 KB to about 314 KB (gzipped), because of the library's accessible menus,
+  popovers and form controls.
+- **For developers:** Tailwind CSS 4 is used for layout
+  ([ADR 0013](docs/decisions/0013-minerva-ui-lib-design.md) replaces ADR 0008). `minerva-ui-lib` is exempt from the
+  7-day npm cooldown, its dependencies are not
+  ([ADR 0012](docs/decisions/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)).
+
+### Removed
+
+- The app's own design tokens, component style sheets, toast, globe icon and rating dots, and the Archivo and
+  Overpass Mono font packages.
+
+### Fixed
+
+- **The browser ID no longer depends on the page's design:** the emoji signal inherited its font weight from the
+  page. It now sets every text style that changes sizes, so the ID stays the same with the new design.
+
 ## [1.0.4] - 2026-12-24
 
 ### Changed
@@ -496,7 +533,8 @@ All new texts are available in English, German and Spanish.
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.4...HEAD
+[Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.4...v1.1.0
 [1.0.4]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.1...v1.0.2

@@ -13,7 +13,7 @@ function demo(page: Page) {
  */
 async function open(page: Page) {
   await page.goto("/");
-  await expect(page.locator(".fpm-id-card__id")).toHaveText(/^[0-9a-f]{4} /, {
+  await expect(page.getByTestId("browser-id")).toHaveText(/^[0-9a-f]{4} /, {
     timeout: 15_000,
   });
   await expect(page.getByRole("status").filter({ hasText: "Reading your browser…" })).toBeHidden({
@@ -97,7 +97,9 @@ test("keeps the demo out of the copied report until the visitor ticks the box", 
   await open(page);
   const copy = async () => {
     await page.getByRole("button", { name: "Copy my report" }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Report copied" })).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: "Notifications" }).getByText(/^Report copied/),
+    ).toBeVisible();
     return JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
   };
   await demo(page)

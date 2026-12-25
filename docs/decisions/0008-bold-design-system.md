@@ -1,6 +1,6 @@
 # 0008: "Bold" design system with aligned, equal-size grids
 
-- Status: accepted
+- Status: superseded by [0013](0013-minerva-ui-lib-design.md)
 - Date: 2026-12-06
 
 ## Context

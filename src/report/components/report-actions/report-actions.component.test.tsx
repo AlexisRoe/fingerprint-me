@@ -34,9 +34,11 @@ describe("ReportActions", () => {
 
     await user.click(copy);
 
-    expect(await screen.findByRole("status")).toHaveTextContent(
-      "Report copied: a JSON summary of every reading is on your clipboard.",
-    );
+    expect(
+      await screen.findByText(
+        "Report copied: a JSON summary of every reading is on your clipboard.",
+      ),
+    ).toBeInTheDocument();
     const copied = JSON.parse(await navigator.clipboard.readText());
     expect(copied.signals[0]).toMatchObject({ id: "cpu", value: 8 });
   });
@@ -70,6 +72,21 @@ describe("ReportActions", () => {
     expect(
       await screen.findByText("Read again: your ID changed, so something randomises your signals."),
     ).toBeInTheDocument();
+  });
+
+  it("replaces its message instead of stacking the same one", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<ReportActions />, { fingerprintStore: cpuStore(() => 8) });
+    const copy = screen.getByRole("button", { name: "Copy my report" });
+    await waitFor(() => expect(copy).toBeEnabled());
+
+    await user.click(copy);
+    await screen.findByText(/^Report copied/);
+    await user.click(copy);
+    await user.click(screen.getByRole("button", { name: "Read again" }));
+
+    expect(await screen.findByText("Read again: your ID did not change.")).toBeInTheDocument();
+    expect(screen.queryByText(/^Report copied/)).not.toBeInTheDocument();
   });
 
   it("waits while the browser is being read", () => {

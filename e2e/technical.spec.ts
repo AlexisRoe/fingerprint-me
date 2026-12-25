@@ -17,7 +17,7 @@ test("shows every detected font and the value's hash under 'All data received'",
 }) => {
   const errors = collectErrors(page);
   await page.goto("/");
-  await expect(page.locator(".fpm-id-card")).toHaveAttribute("aria-busy", "false", {
+  await expect(page.getByTestId("id-card")).toHaveAttribute("aria-busy", "false", {
     timeout: 15_000,
   });
   const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });

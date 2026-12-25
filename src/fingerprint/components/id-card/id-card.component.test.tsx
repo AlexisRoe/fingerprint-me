@@ -93,8 +93,8 @@ describe("IdCard", () => {
     renderCard([CPU, version(FIREFOX_UA)]);
 
     const meter = await screen.findByRole("meter", { name: "Identifying power: 38 of 44 bits" });
-    await waitFor(() => expect(meter).toHaveAttribute("value", "38"));
-    expect(meter).toHaveAttribute("max", "44");
+    await waitFor(() => expect(meter).toHaveAttribute("aria-valuenow", "38"));
+    expect(meter).toHaveAttribute("aria-valuemax", "44");
   });
 
   it("shows the location seen by the server", async () => {

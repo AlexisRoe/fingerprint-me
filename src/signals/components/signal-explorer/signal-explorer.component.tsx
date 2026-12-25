@@ -1,8 +1,29 @@
+import { Button } from "minerva-ui-lib/components/button";
+import { Container } from "minerva-ui-lib/components/container";
+import {
+  EmptyState,
+  EmptyStateContent,
+  EmptyStateDescription,
+  EmptyStateHeader,
+  EmptyStateTitle,
+} from "minerva-ui-lib/components/empty-state";
+import { Field, FieldLabel } from "minerva-ui-lib/components/field";
+import { SearchField } from "minerva-ui-lib/components/search-field";
+import { Section } from "minerva-ui-lib/components/section";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "minerva-ui-lib/components/select";
+import { Text } from "minerva-ui-lib/components/text";
+import { ToggleGroup, ToggleGroupItem } from "minerva-ui-lib/components/toggle-group";
+import { SectionHeader } from "minerva-ui-lib/minerva/section-header";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { useFingerprint } from "@/fingerprint/hooks/use-fingerprint.hook";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
-import { cx } from "@/shared/utils/cx.utils";
 import { SignalCard } from "@/signals/components/signal-card/signal-card.component";
 import {
   CATEGORY_FILTERS,
@@ -10,8 +31,17 @@ import {
   SOURCE_FILTERS,
 } from "@/signals/constants/signal-explorer.constants";
 import { useSignalExplorer } from "@/signals/hooks/use-signal-explorer.hook";
-import type { SignalSort } from "@/signals/types/signal-explorer.types";
-import "@/signals/components/signal-explorer/signal-explorer.component.css";
+
+/**
+ * The option a visitor pressed in a group where one always stays on: pressing the active one again
+ * empties the group's value, which finds nothing, so nothing changes.
+ */
+function pressedOption<Option extends string>(
+  options: readonly Option[],
+  pressed: readonly string[],
+): Option | undefined {
+  return options.find((option) => pressed.includes(option));
+}
 
 /**
  * "N signals, and where each one comes from": every signal as a card with search, source filter,
@@ -24,163 +54,132 @@ export function SignalExplorer() {
   const explorer = useSignalExplorer(definitions, results);
   const { filters } = explorer;
   const titleId = `${SECTION_IDS.signals}-title`;
-  const searchId = useId();
-  const sortId = useId();
+  const sourceId = useId();
+  const sorts = SIGNAL_SORTS.map((sort) => ({ value: sort, label: t(`signals.sorts.${sort}`) }));
 
   return (
-    <section id={SECTION_IDS.signals} className="fpm-signal-explorer" aria-labelledby={titleId}>
-      <div className="fpm-signal-explorer__intro">
-        <h2 id={titleId} className="fpm-signal-explorer__title">
-          {t("signals.title", { count: explorer.total })}
-        </h2>
-        <p className="fpm-signal-explorer__lead">{t("signals.lead")}</p>
-      </div>
+    <Section id={SECTION_IDS.signals} aria-labelledby={titleId}>
+      <Container className="flex flex-col gap-12">
+        <SectionHeader title={t("signals.title", { count: explorer.total })} titleId={titleId}>
+          {t("signals.lead")}
+        </SectionHeader>
 
-      <div className="fpm-signal-explorer__tools">
-        <div className="fpm-signal-explorer__field">
-          <label htmlFor={searchId} className="fpm-signal-explorer__label">
-            {t("signals.searchLabel")}
-          </label>
-          <div className="fpm-signal-explorer__search">
-            <svg
-              className="fpm-signal-explorer__search-icon"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="8.5" cy="8.5" r="6" />
-              <path d="M13 13l5 5" />
-            </svg>
-            <input
-              id={searchId}
-              type="search"
-              className="fpm-signal-explorer__input"
-              value={filters.query}
-              placeholder={t("signals.searchPlaceholder")}
-              onChange={(event) => explorer.setQuery(event.target.value)}
-              autoComplete="off"
-              spellCheck={false}
-            />
-            {filters.query !== "" && (
-              <button
-                type="button"
-                className="fpm-signal-explorer__clear"
-                aria-label={t("signals.clear")}
-                onClick={() => explorer.setQuery("")}
+        <div className="flex flex-col gap-6">
+          <div className="grid items-end gap-4 md:grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_auto_auto]">
+            <Field className="md:col-span-full lg:col-span-1">
+              <FieldLabel>{t("signals.searchLabel")}</FieldLabel>
+              <SearchField
+                value={filters.query}
+                onValueChange={explorer.setQuery}
+                placeholder={t("signals.searchPlaceholder")}
+                autoComplete="off"
+                spellCheck={false}
+              />
+            </Field>
+            <div className="flex flex-col gap-2">
+              <span id={sourceId} className="text-label">
+                {t("signals.sourceLabel")}
+              </span>
+              <ToggleGroup
+                variant="outline"
+                aria-labelledby={sourceId}
+                value={[filters.source]}
+                onValueChange={(pressed) => {
+                  const source = pressedOption(SOURCE_FILTERS, pressed);
+                  if (source) explorer.setSource(source);
+                }}
               >
-                <span aria-hidden="true">×</span>
-              </button>
+                {SOURCE_FILTERS.map((source) => (
+                  <ToggleGroupItem key={source} value={source}>
+                    {t(`signals.sources.${source}`)}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </div>
+            <Field>
+              <FieldLabel nativeLabel={false} render={<div />}>
+                {t("signals.sortLabel")}
+              </FieldLabel>
+              <Select
+                items={sorts}
+                value={filters.sort}
+                onValueChange={(sort) => {
+                  if (sort) explorer.setSort(sort);
+                }}
+              >
+                <SelectTrigger className="w-full md:w-52">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {sorts.map((sort) => (
+                    <SelectItem key={sort.value} value={sort.value}>
+                      {sort.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+          </div>
+
+          <ToggleGroup
+            variant="outline"
+            aria-label={t("signals.categoryLabel")}
+            value={[filters.category]}
+            onValueChange={(pressed) => {
+              const category = pressedOption(CATEGORY_FILTERS, pressed);
+              if (category) explorer.setCategory(category);
+            }}
+          >
+            {CATEGORY_FILTERS.map((category) => (
+              <ToggleGroupItem key={category} value={category}>
+                {t(`signals.categories.${category}`)}{" "}
+                <span className="font-mono text-caption">{explorer.categoryCounts[category]}</span>
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+
+          <div className="flex min-h-11 flex-wrap items-center justify-between gap-3">
+            <Text size="label" aria-live="polite">
+              {t("signals.showing", { shown: explorer.cards.length, count: explorer.total })}
+            </Text>
+            {explorer.filtered && (
+              <Button variant="ghost" onClick={explorer.reset}>
+                {t("signals.reset")}
+              </Button>
             )}
           </div>
-        </div>
 
-        <fieldset className="fpm-signal-explorer__field fpm-signal-explorer__fieldset">
-          <legend className="fpm-signal-explorer__label">{t("signals.sourceLabel")}</legend>
-          <div className="fpm-signal-explorer__segments">
-            {SOURCE_FILTERS.map((source) => (
-              <button
-                key={source}
-                type="button"
-                className={cx("fpm-signal-explorer__segment", [
-                  "fpm-signal-explorer__segment--active",
-                  filters.source === source,
-                ])}
-                aria-pressed={filters.source === source}
-                onClick={() => explorer.setSource(source)}
-              >
-                {source !== "all" && (
-                  <span
-                    className={`fpm-signal-explorer__dot fpm-signal-explorer__dot--${source}`}
-                    aria-hidden="true"
-                  />
-                )}
-                {t(`signals.sources.${source}`)}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-
-        <div className="fpm-signal-explorer__field">
-          <label htmlFor={sortId} className="fpm-signal-explorer__label">
-            {t("signals.sortLabel")}
-          </label>
-          <select
-            id={sortId}
-            className="fpm-signal-explorer__select"
-            value={filters.sort}
-            onChange={(event) => explorer.setSort(event.target.value as SignalSort)}
-          >
-            {SIGNAL_SORTS.map((sort) => (
-              <option key={sort} value={sort}>
-                {t(`signals.sorts.${sort}`)}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <fieldset className="fpm-signal-explorer__fieldset">
-        <legend className="fpm-signal-explorer__legend-hidden">{t("signals.categoryLabel")}</legend>
-        <div className="fpm-signal-explorer__chips">
-          {CATEGORY_FILTERS.map((category) => (
-            <button
-              key={category}
-              type="button"
-              className={cx("fpm-signal-explorer__chip", [
-                "fpm-signal-explorer__chip--active",
-                filters.category === category,
-              ])}
-              aria-pressed={filters.category === category}
-              onClick={() => explorer.setCategory(category)}
+          {explorer.cards.length === 0 ? (
+            <EmptyState>
+              <EmptyStateHeader>
+                <EmptyStateTitle>{t("signals.empty", { query: filters.query })}</EmptyStateTitle>
+                <EmptyStateDescription>{t("signals.emptyHint")}</EmptyStateDescription>
+              </EmptyStateHeader>
+              <EmptyStateContent>
+                <Button variant="secondary" onClick={explorer.reset}>
+                  {t("signals.reset")}
+                </Button>
+              </EmptyStateContent>
+            </EmptyState>
+          ) : (
+            // Every card takes three rows (name, value, ratings) and shares them through a subgrid, so
+            // they line up. Dense packing fills the gap an open, full-width card would leave.
+            <div
+              data-testid="signal-grid"
+              className="grid grid-flow-row-dense grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
             >
-              {t(`signals.categories.${category}`)}{" "}
-              <span className="fpm-signal-explorer__count">
-                {explorer.categoryCounts[category]}
-              </span>
-            </button>
-          ))}
+              {explorer.cards.map((card) => (
+                <SignalCard
+                  key={card.id}
+                  card={card}
+                  onToggle={() => explorer.toggle(card.id)}
+                  onToggleAllData={() => explorer.toggleAllData(card.id)}
+                />
+              ))}
+            </div>
+          )}
         </div>
-      </fieldset>
-
-      <div className="fpm-signal-explorer__status">
-        <p className="fpm-signal-explorer__showing" aria-live="polite">
-          {t("signals.showing", { shown: explorer.cards.length, count: explorer.total })}
-        </p>
-        {explorer.filtered && (
-          <button type="button" className="fpm-signal-explorer__reset" onClick={explorer.reset}>
-            {t("signals.reset")}
-          </button>
-        )}
-      </div>
-
-      {explorer.cards.length === 0 ? (
-        <div className="fpm-signal-explorer__empty">
-          <p className="fpm-signal-explorer__empty-title">
-            {t("signals.empty", { query: filters.query })}
-          </p>
-          <p className="fpm-signal-explorer__empty-hint">{t("signals.emptyHint")}</p>
-          <button
-            type="button"
-            className="fpm-signal-explorer__empty-reset"
-            onClick={explorer.reset}
-          >
-            {t("signals.reset")}
-          </button>
-        </div>
-      ) : (
-        <div className="fpm-signal-explorer__grid">
-          {explorer.cards.map((card) => (
-            <SignalCard
-              key={card.id}
-              card={card}
-              onToggle={() => explorer.toggle(card.id)}
-              onToggleAllData={() => explorer.toggleAllData(card.id)}
-            />
-          ))}
-        </div>
-      )}
-    </section>
+      </Container>
+    </Section>
   );
 }

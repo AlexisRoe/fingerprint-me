@@ -1,6 +1,13 @@
+/*
+ * The only component with CSS of its own: utility classes cannot draw one ridge after another.
+ * All ridges together (22 x step + draw) stay within INITIAL_LOADING_MIN_MS.
+ */
 .fpm-fingerprint-drawing {
-  inline-size: var(--fpm-size-drawing-width);
-  block-size: var(--fpm-size-drawing-height);
+  --fpm-ridge-draw: 400ms;
+  --fpm-ridge-step: 50ms;
+
+  inline-size: 8.5rem;
+  block-size: 9.75rem;
   transition: opacity 0.3s ease;
 }
 
@@ -8,14 +15,14 @@
   opacity: 0.35;
 }
 
-/* Ridges take the text colour of where the drawing sits (light on the ID card, ink elsewhere). */
+/* Grey ridges; the few accents stand out by ink and width. */
 .fpm-fingerprint-drawing__ridge {
-  stroke: currentcolor;
+  stroke: var(--muted-foreground);
   stroke-width: 2.4;
 }
 
 .fpm-fingerprint-drawing__ridge--accent {
-  stroke: var(--fpm-color-accent);
+  stroke: var(--foreground);
   stroke-width: 3.2;
 }
 
@@ -28,8 +35,8 @@
 .fpm-fingerprint-drawing--animated .fpm-fingerprint-drawing__ridge {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: fpm-fingerprint-drawing-ridge var(--fpm-duration-ridge-draw) ease-out forwards;
-  animation-delay: calc(var(--fpm-ridge-index) * var(--fpm-duration-ridge-step));
+  animation: fpm-fingerprint-drawing-ridge var(--fpm-ridge-draw) ease-out forwards;
+  animation-delay: calc(var(--fpm-ridge-index) * var(--fpm-ridge-step));
 }
 
 @keyframes fpm-fingerprint-drawing-ridge {

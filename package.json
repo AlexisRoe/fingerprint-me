@@ -1,6 +1,6 @@
 {
   "name": "minerva-fingerprint-me",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "A small application to demonstrate fingerprinting technologies",
@@ -43,9 +43,8 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "5.3.0",
-    "@fontsource/overpass-mono": "5.3.0",
     "i18next": "27.2.10",
+    "minerva-ui-lib": "0.8.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-i18next": "18.0.3",
@@ -57,6 +56,7 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
@@ -69,6 +69,7 @@
     "husky": "9.1.7",
     "jsdom": "31.0.1",
     "rolldown": "1.3.4",
+    "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "vite": "8.4.1",
     "vitest": "5.1.2",

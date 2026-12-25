@@ -23,7 +23,7 @@ interface LayoutViewport {
   checkColumns: number;
 }
 
-/** Breakpoints: phone <= 600px, tablet <= 1024px, desktop, wide >= 1440px (see app/tokens.css). */
+/** The content is at most 1280px wide, so wide screens show the same columns as a desktop. */
 const VIEWPORTS: readonly LayoutViewport[] = [
   {
     name: "phone",
@@ -56,19 +56,19 @@ const VIEWPORTS: readonly LayoutViewport[] = [
     name: "wide",
     width: 1440,
     height: 900,
-    signalColumns: 4,
+    signalColumns: 3,
     meaningColumns: 4,
     howColumns: 3,
-    checkColumns: 4,
+    checkColumns: 3,
   },
   {
     name: "extra-wide",
     width: 1920,
     height: 1080,
-    signalColumns: 4,
+    signalColumns: 3,
     meaningColumns: 4,
     howColumns: 3,
-    checkColumns: 4,
+    checkColumns: 3,
   },
 ];
 
@@ -126,14 +126,19 @@ async function firstBox(locator: Locator): Promise<Box> {
 async function openPage(page: Page, viewport: LayoutViewport): Promise<void> {
   await page.setViewportSize({ width: viewport.width, height: viewport.height });
   await page.goto("/");
-  await expect(page.locator(".fpm-id-card")).toHaveAttribute("aria-busy", "false", {
+  await expect(page.getByTestId("id-card")).toHaveAttribute("aria-busy", "false", {
     timeout: 15_000,
   });
 }
 
 /** The closed signal cards of the explorer. */
 function closedCards(page: Page): Locator {
-  return page.locator(".fpm-signal-explorer__grid > .fpm-signal-card:not(.fpm-signal-card--open)");
+  return page.locator('[data-testid="signal-card"][data-closed]');
+}
+
+/** The one open signal card of the explorer. */
+function openCard(page: Page): Locator {
+  return page.locator('[data-testid="signal-card"][data-open]');
 }
 
 test.use({ locale: "en-US" });
@@ -165,11 +170,7 @@ for (const viewport of VIEWPORTS) {
       const cards = await boxes(closedCards(page));
 
       for (const part of ["name", "value", "ratings"]) {
-        const parts = await boxes(
-          page.locator(
-            `.fpm-signal-explorer__grid > .fpm-signal-card:not(.fpm-signal-card--open) .fpm-signal-card__${part}`,
-          ),
-        );
+        const parts = await boxes(closedCards(page).getByTestId(`signal-${part}`));
         expectAllEqual(
           parts.map((box, index) => box.y - (cards[index]?.y ?? Number.NaN)),
           `${part} offsets`,
@@ -179,21 +180,21 @@ for (const viewport of VIEWPORTS) {
 
     test("opens a card across the full width without leaving a hole", async ({ page }) => {
       await openPage(page, viewport);
-      const grid = await firstBox(page.locator(".fpm-signal-explorer__grid"));
+      const grid = await firstBox(page.getByTestId("signal-grid"));
 
-      await page.locator(".fpm-signal-card__toggle").nth(1).click();
-      const open = await firstBox(page.locator(".fpm-signal-card--open"));
+      await closedCards(page).nth(1).getByRole("button").click();
+      const open = await firstBox(openCard(page));
       const above = (await boxes(closedCards(page))).filter((card) => card.y < open.y);
 
       expect(Math.abs(open.width - grid.width)).toBeLessThanOrEqual(TOLERANCE);
-      const value = await firstBox(page.locator(".fpm-signal-card--open .fpm-signal-card__value"));
+      const value = await firstBox(openCard(page).getByTestId("signal-value"));
       expect(value.height, "the open card shows its value").toBeGreaterThan(0);
       expect(above.length % viewport.signalColumns).toBe(0);
     });
 
     test("gives every 'what it means' card the same size", async ({ page }) => {
       await openPage(page, viewport);
-      const cards = await boxes(page.locator(".fpm-meaning__card"));
+      const cards = await boxes(page.getByTestId("meaning-card"));
 
       expect(columnCount(cards)).toBe(viewport.meaningColumns);
       expectAllEqual(
@@ -208,7 +209,7 @@ for (const viewport of VIEWPORTS) {
 
     test("lines up the 'how this page works' columns", async ({ page }) => {
       await openPage(page, viewport);
-      const titles = await boxes(page.locator(".fpm-how-it-works__item-title"));
+      const titles = await boxes(page.getByTestId("how-item").getByRole("heading"));
 
       expect(columnCount(titles)).toBe(viewport.howColumns);
       const firstRow = titles.slice(0, viewport.howColumns);
@@ -222,7 +223,7 @@ for (const viewport of VIEWPORTS) {
       await openPage(page, viewport);
 
       for (const part of ["rank", "name", "cost", "bar"]) {
-        const parts = await boxes(page.locator(`.fpm-protect-ladder__${part}`));
+        const parts = await boxes(page.getByTestId(`rung-${part}`));
         expect(parts).toHaveLength(6);
         expectAllEqual(
           parts.map((box) => box.x),
@@ -230,33 +231,28 @@ for (const viewport of VIEWPORTS) {
         );
       }
       expectAllEqual(
-        (await boxes(page.locator(".fpm-protect-ladder__bar"))).map((bar) => bar.width),
+        (await boxes(page.getByTestId("rung-bar"))).map((bar) => bar.width),
         "bar widths",
       );
     });
 
-    test("shows 'how you type and move' as a full-width dark band like 'what it means'", async ({
-      page,
-    }) => {
+    test("keeps every section on one ground, without bands of another colour", async ({ page }) => {
       await openPage(page, viewport);
-      const band = await firstBox(page.locator(".fpm-behaviour"));
-      const colours = await page.evaluate(() =>
-        [".fpm-behaviour", ".fpm-meaning"].map((selector) => {
-          const element = document.querySelector(selector);
-          return element ? getComputedStyle(element).backgroundColor : null;
-        }),
-      );
-      const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
 
-      expect(colours[0]).toBe(colours[1]);
-      expect(colours[0]).not.toBe("rgba(0, 0, 0, 0)");
-      expect(Math.abs(band.width - viewportWidth)).toBeLessThanOrEqual(TOLERANCE);
+      const colours = await page
+        .locator("main > section")
+        .evaluateAll((sections) =>
+          sections.map((section) => getComputedStyle(section).backgroundColor),
+        );
+
+      expect(colours).toHaveLength(10);
+      expect(new Set(colours)).toEqual(new Set(["rgba(0, 0, 0, 0)"]));
     });
 
     test("starts each trade-off level with its rung's description", async ({ page }) => {
       await openPage(page, viewport);
-      const descriptions = await boxes(page.locator(".fpm-protect-ladder__description"));
-      const costs = await boxes(page.locator(".fpm-protect-ladder__cost"));
+      const descriptions = await boxes(page.getByTestId("rung-description"));
+      const costs = await boxes(page.getByTestId("rung-cost"));
 
       expect(costs).toHaveLength(descriptions.length);
       costs.forEach((cost, index) => {
@@ -277,7 +273,7 @@ for (const viewport of VIEWPORTS) {
       page,
     }) => {
       await openPage(page, viewport);
-      const items = await boxes(page.locator(".fpm-check-list__item"));
+      const items = await boxes(page.getByTestId("check-item"));
 
       expect(columnCount(items)).toBe(viewport.checkColumns);
       expectAllEqual(
@@ -291,3 +287,56 @@ for (const viewport of VIEWPORTS) {
     });
   });
 }
+
+for (const locale of ["en-US", "de-DE", "es-ES"]) {
+  test.describe(`header navigation in ${locale}`, () => {
+    test.use({ locale });
+
+    test("fits every section link on one line at the narrowest width that shows them", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1024, height: 768 });
+      await page.goto("/");
+      const header = page.getByRole("banner");
+      const links = header.getByRole("navigation").getByRole("link");
+      await expect(links).toHaveCount(6);
+
+      const items = await boxes(links);
+      expectAllEqual(
+        items.map((item) => item.y),
+        "top edges",
+      );
+      expectAllEqual(
+        items.map((item) => item.height),
+        "heights",
+      );
+      const lines = await links.evaluateAll((elements) =>
+        elements.map((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          return range.getClientRects().length;
+        }),
+      );
+      expect(lines).toEqual([1, 1, 1, 1, 1, 1]);
+
+      const languageButton = await firstBox(header.locator('button[aria-haspopup="menu"]'));
+      const last = items[items.length - 1];
+      expect((last?.x ?? 0) + (last?.width ?? 0)).toBeLessThanOrEqual(languageButton.x);
+    });
+  });
+}
+
+test("lists the section links in the order of the sections on the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const links = page.getByRole("banner").getByRole("navigation").getByRole("link");
+  await expect(links).toHaveCount(6);
+  const targets = await links.evaluateAll((elements) =>
+    elements.map((element) => element.getAttribute("href") ?? ""),
+  );
+
+  const tops: number[] = [];
+  for (const target of targets) tops.push((await firstBox(page.locator(target))).y);
+
+  expect(tops).toEqual([...tops].sort((a, b) => a - b));
+});

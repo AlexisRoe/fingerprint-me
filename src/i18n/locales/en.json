@@ -15,7 +15,8 @@
     "meaning": "What it means",
     "protect": "Protect yourself",
     "how": "How this works",
-    "technical": "Under the hood"
+    "technical": "Under the hood",
+    "furtherReading": "Further reading"
   },
   "hero": {
     "title": "This is what your browser tells every website you visit",

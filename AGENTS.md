@@ -71,8 +71,8 @@ file name says what is inside. Enforced by `src/test/code-conventions.test.ts`
 src/
   app/                          entry, app.component.tsx (composition root), config/*.config.ts, types/
   <domain>/                     e.g. home/, settings/
-    home.view.tsx               route screen at the domain root (+ .view.css, .view.test.tsx)
-    components/<name>/          <name>.component.tsx (+ .component.css, .component.test.tsx)
+    home.view.tsx               route screen at the domain root (+ .view.test.tsx)
+    components/<name>/          <name>.component.tsx (+ .component.test.tsx)
     hooks/                      use-<name>.hook.ts: all UI state, orchestration and data access
     services/                   <name>.service.ts: business rules, pure and framework-free
     store/                      <name>.store.ts (zustand) and <name>-store.context.ts
@@ -142,15 +142,23 @@ the code does what it should without reading it. Examples: [docs/agents/document
 - Inline comments only explain **why** something non-obvious is done, never what.
 - Architectural and tooling decisions get an ADR in `docs/decisions/NNNN-title.md`; keep `README.md` current.
 
-## CSS conventions
+## Design and CSS conventions
 
-- **BEM** classes prefixed `fpm-`: block `.fpm-button`, element
-  `.fpm-button__icon`, modifier `.fpm-button--filled`. Never use raw or generic class names.
-- **Never hardcode** sizes, colors, borders or fonts: use design tokens (`var(--fpm-size-*)`,
-  `var(--fpm-color-*)`, `var(--fpm-border-*)`). Add a token instead of a one-off literal.
-- One `<name>.component.css` per component, imported directly by its `<name>.component.tsx`.
-- App-level CSS is for layout only (grid/flex, spacing, positioning).
+The design comes from `minerva-ui-lib` ([ADR 0013](docs/decisions/0013-minerva-ui-lib-design.md)). Its docs ship
+with the package: start with `node_modules/minerva-ui-lib/docs/`.
+
+- **Use the library's component** for everything it offers, imported from its own path
+  (`minerva-ui-lib/components/button`); icons only from `minerva-ui-lib/icons`. If something is missing, propose
+  it for the library instead of building a workaround.
+- **Tailwind classes are for layout** (grid, flex, spacing, width). `className` on a library component never
+  changes its colours, shadows or focus style.
+- **Never hardcode** colours, fonts or font sizes: use token classes (`bg-card`, `text-muted-foreground`,
+  `text-label`, `border-border`).
+- **No colour for a verdict**: words and icons carry the meaning. One primary button per view.
+- Own CSS only where classes cannot do it (today: the animation of `fingerprint-drawing`): one
+  `<name>.component.css` imported by its component, **BEM** classes prefixed `fpm-`, values from the library's variables.
 - Merge conditional classes with the shared `cx` helper; never reimplement `.filter(Boolean).join(" ")`.
+- Tests query by role and text; add a `data-testid` only when neither can name the element.
 
 ## Git and pull requests
 

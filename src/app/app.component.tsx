@@ -1,5 +1,7 @@
 import type { i18n } from "i18next";
-import { I18nextProvider } from "react-i18next";
+import { MinervaProviders } from "minerva-ui-lib/app";
+import { GridRails } from "minerva-ui-lib/minerva/grid-rails";
+import { TOAST_DURATION_MS } from "@/app/config/ui.config";
 import type { BehaviourStore } from "@/behaviour/store/behaviour.store";
 import { BehaviourStoreContext } from "@/behaviour/store/behaviour-store.context";
 import { LoadingOverlay } from "@/fingerprint/components/loading-overlay/loading-overlay.component";
@@ -11,10 +13,6 @@ import { SiteHeader } from "@/layout/components/site-header/site-header.componen
 import type { SettingsStore } from "@/settings/store/settings.store";
 import { SettingsStoreContext } from "@/settings/store/settings-store.context";
 import { MAIN_CONTENT_ID } from "@/shared/constants/sections.constants";
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource/overpass-mono/400.css";
-import "@fontsource/overpass-mono/600.css";
-import "@/app/tokens.css";
 import "@/app/app.component.css";
 
 /** Props accepted by {@link App}. */
@@ -30,7 +28,7 @@ export interface AppProps {
 }
 
 /**
- * The app: provides translations and the stores to every screen and lays out header, page and footer,
+ * The app: provides translations, toasts, an error page and the stores to every screen and lays out header, page and footer,
  * covered by the loading overlay until the first reading of the browser is shown.
  *
  * @example
@@ -49,14 +47,15 @@ export interface AppProps {
  */
 export function App({ settingsStore, fingerprintStore, behaviourStore, i18n }: AppProps) {
   return (
-    <I18nextProvider i18n={i18n}>
+    <MinervaProviders i18n={i18n} toast={{ timeout: TOAST_DURATION_MS }}>
       <SettingsStoreContext value={settingsStore}>
         <FingerprintStoreContext value={fingerprintStore}>
           <BehaviourStoreContext value={behaviourStore}>
             <LoadingOverlay>
-              <div className="fpm-app">
+              <div className="relative flex min-h-dvh flex-col wrap-break-word">
+                <GridRails />
                 <SiteHeader />
-                <main id={MAIN_CONTENT_ID} className="fpm-app__main" tabIndex={-1}>
+                <main id={MAIN_CONTENT_ID} className="relative flex-1" tabIndex={-1}>
                   <HomeView />
                 </main>
                 <SiteFooter />
@@ -65,6 +64,6 @@ export function App({ settingsStore, fingerprintStore, behaviourStore, i18n }: A
           </BehaviourStoreContext>
         </FingerprintStoreContext>
       </SettingsStoreContext>
-    </I18nextProvider>
+    </MinervaProviders>
   );
 }

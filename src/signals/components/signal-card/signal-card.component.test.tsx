@@ -55,9 +55,9 @@ describe("SignalCard", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(toggle).toHaveTextContent("Script");
     expect(toggle).toHaveTextContent("176 voices installed");
-    expect(screen.getByRole("img", { name: "Identifies: 4 of 5" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Stable: 3 of 5" })).toBeInTheDocument();
-    expect(screen.queryByText("Tor Browser offers no voices.")).not.toBeVisible();
+    // Inside a button only its words are read out, so the ratings are written into its name.
+    expect(toggle).toHaveAccessibleName(/Identifies: 4 of 5.*Stable: 3 of 5/);
+    expect(screen.queryByText("Tor Browser offers no voices.")).not.toBeInTheDocument();
   });
 
   it("is a heading, so screen reader users can jump between signals", () => {
@@ -112,7 +112,8 @@ describe("SignalCard", () => {
       />,
     );
 
-    expect(screen.getByText("blocked")).toHaveClass("fpm-signal-card__value--missing");
+    expect(screen.getByTestId("signal-value")).toHaveTextContent("blocked");
+    expect(screen.getByTestId("signal-value")).toHaveAttribute("data-status", "blocked");
   });
 
   describe("technical details", () => {
@@ -145,21 +146,21 @@ describe("SignalCard", () => {
         <SignalCard card={CARD} onToggle={() => {}} onToggleAllData={() => {}} />,
       );
 
-      expect(screen.getByRole("link", { name: "Web Speech API", hidden: true })).not.toBeVisible();
+      expect(
+        screen.queryByRole("link", { name: "Web Speech API", hidden: true }),
+      ).not.toBeInTheDocument();
     });
   });
 
   describe("all data received", () => {
-    it("offers a collapsed 'All data received' button that controls the panel", () => {
+    it("offers a collapsed 'All data received' button and keeps the data out of the page", () => {
       renderWithProviders(
         <SignalCard card={OPEN} onToggle={() => {}} onToggleAllData={() => {}} />,
       );
       const button = screen.getByRole("button", { name: /All data received/ });
 
       expect(button).toHaveAttribute("aria-expanded", "false");
-      const panel = document.getElementById(button.getAttribute("aria-controls") ?? "");
-      expect(panel).not.toBeNull();
-      expect(panel).not.toBeVisible();
+      expect(screen.queryByText("SHA-256 of the value")).not.toBeInTheDocument();
     });
 
     it("asks to open the panel when the button is pressed", async () => {
@@ -236,6 +237,22 @@ describe("SignalCard", () => {
 
       expect(screen.getByText("No data was received for this signal.")).toBeVisible();
       expect(screen.queryByText("SHA-256 of the value")).not.toBeInTheDocument();
+    });
+
+    it("shows a long value in full, because the panel promises all data", () => {
+      const long = "x".repeat(5000);
+      renderAllData({ rawValue: { kind: "text", text: long } });
+
+      expect(screen.getByText(long)).toBeVisible();
+    });
+
+    it("makes invisible characters in a value visible instead of letting them act", () => {
+      const { container } = renderAllData({
+        rawValue: { kind: "list", items: ["Arial\u202Etxt.exe"] },
+      });
+
+      expect(screen.getByText("U+202E")).toBeVisible();
+      expect(container.textContent).not.toContain("\u202E");
     });
 
     it.each([

@@ -24,7 +24,7 @@ describe("ProtectLadder", () => {
     renderWithProviders(<ProtectLadder />);
 
     const meters = screen.getAllByRole("meter");
-    const values = meters.map((meter) => (meter as HTMLMeterElement).value);
+    const values = meters.map((meter) => Number(meter.getAttribute("aria-valuenow")));
     expect(values).toEqual([98, 86, 70, 55, 35, 15]);
     expect(screen.getByRole("meter", { name: "Protection: 98 %" })).toBeInTheDocument();
   });

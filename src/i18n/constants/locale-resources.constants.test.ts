@@ -15,7 +15,7 @@ function placeholders(text: unknown): string[] {
   return [...String(text).matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map((match) => match[1] ?? "").sort();
 }
 
-const english = new Map(leaves(LOCALE_RESOURCES.en.translation));
+const english = new Map(leaves(LOCALE_RESOURCES.en.app));
 const translations = SUPPORTED_LANGUAGES.filter((language) => language !== "en");
 
 /** Suffix i18next adds to a key per plural form, e.g. `voices_one`. */
@@ -29,7 +29,7 @@ function baseKey(key: string): string {
 /** The plural forms of each pluralised key in a language, e.g. `values.voices` → `one,other`. */
 function pluralForms(language: (typeof SUPPORTED_LANGUAGES)[number]): Map<string, string> {
   const forms = new Map<string, string[]>();
-  for (const [key] of leaves(LOCALE_RESOURCES[language].translation)) {
+  for (const [key] of leaves(LOCALE_RESOURCES[language].app)) {
     const form = PLURAL_SUFFIX.exec(key)?.[1];
     if (form) forms.set(baseKey(key), [...(forms.get(baseKey(key)) ?? []), form]);
   }
@@ -47,7 +47,7 @@ describe("locale resources", () => {
   });
 
   it.each(SUPPORTED_LANGUAGES)("has only non-empty strings in %s", (language) => {
-    for (const [key, text] of leaves(LOCALE_RESOURCES[language].translation)) {
+    for (const [key, text] of leaves(LOCALE_RESOURCES[language].app)) {
       expect(typeof text, key).toBe("string");
       expect(String(text).trim(), key).not.toBe("");
     }
@@ -56,9 +56,7 @@ describe("locale resources", () => {
   it.each(translations)(
     "has exactly the English keys in %s, apart from plural forms",
     (language) => {
-      const keys = new Set(
-        leaves(LOCALE_RESOURCES[language].translation).map(([key]) => baseKey(key)),
-      );
+      const keys = new Set(leaves(LOCALE_RESOURCES[language].app).map(([key]) => baseKey(key)));
 
       expect([...keys].sort()).toEqual([...new Set([...english.keys()].map(baseKey))].sort());
     },
@@ -79,7 +77,7 @@ describe("locale resources", () => {
   );
 
   it.each(translations)("uses the same placeholders as English in %s", (language) => {
-    for (const [key, text] of leaves(LOCALE_RESOURCES[language].translation)) {
+    for (const [key, text] of leaves(LOCALE_RESOURCES[language].app)) {
       expect(placeholders(text), key).toEqual(placeholders(englishFor(key)));
     }
   });
@@ -87,7 +85,7 @@ describe("locale resources", () => {
   it.each(SUPPORTED_LANGUAGES)(
     "uses {{count}} in every plural form in %s, except a spelled-out one",
     (language) => {
-      for (const [key, text] of leaves(LOCALE_RESOURCES[language].translation)) {
+      for (const [key, text] of leaves(LOCALE_RESOURCES[language].app)) {
         if (!PLURAL_SUFFIX.test(key) || key.endsWith("_one")) continue;
         expect(String(text), key).toContain("{{count}}");
       }
@@ -95,7 +93,7 @@ describe("locale resources", () => {
   );
 
   it.each(SUPPORTED_LANGUAGES)("contains no markup in %s", (language) => {
-    for (const [key, text] of leaves(LOCALE_RESOURCES[language].translation)) {
+    for (const [key, text] of leaves(LOCALE_RESOURCES[language].app)) {
       expect(String(text), key).not.toMatch(/<[a-z/!]/i);
     }
   });

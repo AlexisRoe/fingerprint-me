@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 /** The browser ID as the card shows it, once reading has finished. */
 async function readId(page: Page): Promise<string> {
-  const id = page.locator(".fpm-id-card__id");
+  const id = page.getByTestId("browser-id");
   await expect(id).toHaveText(/^[0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}$/, { timeout: 15_000 });
   return (await id.textContent()) ?? "";
 }
@@ -21,7 +21,7 @@ async function runGpuTest(page: Page): Promise<number> {
 /** The GPU timing consistency check's list item. */
 function gpuCheck(page: Page) {
   return page
-    .locator(".fpm-check-list__item")
+    .getByTestId("check-item")
     .filter({ has: page.getByRole("heading", { name: "GPU timing vs. claimed graphics chip" }) });
 }
 
@@ -40,7 +40,7 @@ test("runs the GPU test only on request, sends nothing and leaves the ID alone",
   // Headless Chromium usually has WebGPU but no adapter; with one, the test finishes normally.
   await expect(
     page
-      .locator(".fpm-gpu-timing__result")
+      .getByTestId("gpu-timing-result")
       .getByText(
         /^(Run 1: signature [0-9a-f]{12}|No WebGPU adapter is available in this browser\.)$/,
       ),

@@ -5,9 +5,9 @@ declare module "i18next" {
   /** Makes `t()` keys type-checked against the English texts. */
   interface CustomTypeOptions {
     /** The namespace every key lives in. */
-    defaultNS: "translation";
+    defaultNS: "app";
     /** The texts of the default namespace. */
-    resources: { translation: TranslationResource };
+    resources: { app: TranslationResource };
     /** `t()` never returns `null`; missing keys fall back to English. */
     returnNull: false;
   }

@@ -11,17 +11,6 @@ export const MAX_SHOWN_TEXT_LENGTH = 80;
 /** Brand names Chromium adds to its client hints to keep parsers honest (GREASE), e.g. "Not A(Brand". */
 export const GREASE_BRAND_PATTERN = /not.?a.?brand/i;
 
-/** The symbol next to each outcome; decorative, the outcome is also written out. */
-export const OUTCOME_SYMBOLS = {
-  consistent: "✓",
-  mismatch: "!",
-  info: "i",
-  unknown: "–",
-} as const;
-
-/** Decorative symbol of a check that waits for the reading. */
-export const PENDING_SYMBOL = "…";
-
 /** Patched API names a check explanation lists before it shortens the list with "…". */
 export const SHOWN_PATCHED_APIS = 3;
 
