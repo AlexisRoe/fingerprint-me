@@ -122,6 +122,26 @@ test.describe("the edge API, served by the local Cloudflare Worker", () => {
     expect(await response.json()).toEqual({ error: "not_found" });
   });
 
+  test("lets browsers ask again for build files, existing or missing, instead of keeping them", async ({
+    request,
+  }) => {
+    const page = await (await request.get("/")).text();
+    const script = /\/assets\/index-[\w-]+\.js/.exec(page)?.[0] ?? "";
+    const existing = await request.get(script);
+    const missing = await request.get("/assets/index-missing0.js");
+
+    expect(existing.headers()["content-type"]).toContain("javascript");
+    expect(missing.headers()["content-type"]).toContain("text/html");
+    for (const response of [existing, missing]) {
+      expect(response.headers()["cache-control"]).toBe("public, max-age=0, must-revalidate");
+    }
+
+    const again = await request.get(script, {
+      headers: { "if-none-match": existing.headers().etag ?? "" },
+    });
+    expect(again.status()).toBe(304);
+  });
+
   test("still serves the app with its security headers and asks for client hints", async ({
     request,
   }) => {
