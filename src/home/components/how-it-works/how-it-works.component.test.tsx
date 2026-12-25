@@ -1,21 +1,23 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HowItWorks } from "@/home/components/how-it-works/how-it-works.component";
 import { renderWithProviders } from "@/test/render.utils";
 
 describe("HowItWorks", () => {
-  it("explains the page's three promises under one heading", () => {
+  it("tells what happens during a visit as three steps in order", () => {
     renderWithProviders(<HowItWorks />);
 
     expect(
       screen.getByRole("heading", { level: 2, name: "How this page works" }),
     ).toBeInTheDocument();
     expect(
-      screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent),
+      within(screen.getByRole("list"))
+        .getAllByRole("listitem")
+        .map((step) => within(step).getByRole("heading", { level: 3 }).textContent),
     ).toEqual([
       "Made like a real tracker, shown to you",
-      "Nothing is logged or stored",
       "The small server part",
+      "Nothing is logged or stored",
     ]);
   });
 

@@ -28,6 +28,7 @@
   },
   "how": {
     "title": "Cómo funciona esta página",
+    "lead": "Una visita de principio a fin, en tres pasos.",
     "items": {
       "tracker": {
         "title": "Hecha como un rastreador real, pero a la vista",
@@ -62,6 +63,34 @@
       "protects": {
         "title": "También te protege",
         "text": "Bancos y tiendas usan las mismas señales para detectar cuentas robadas y bots. Una huella nueva de repente puede activar una comprobación de seguridad extra."
+      }
+    },
+    "comparison": {
+      "label": "Comparación entre cookie y huella",
+      "action": "Lo que haces",
+      "cookie": "Cookie",
+      "fingerprint": "Huella",
+      "rows": {
+        "clear": {
+          "action": "Borrar el historial",
+          "cookie": "Desaparece",
+          "fingerprint": "Se queda"
+        },
+        "privateWindow": {
+          "action": "Abrir una ventana privada",
+          "cookie": "No se envía",
+          "fingerprint": "Se queda"
+        },
+        "see": {
+          "action": "Mirar lo que está guardado",
+          "cookie": "Visible",
+          "fingerprint": "No se ve nada"
+        },
+        "block": {
+          "action": "Bloquear en los ajustes",
+          "cookie": "Funciona",
+          "fingerprint": "Solo en parte"
+        }
       }
     }
   },

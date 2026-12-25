@@ -27,6 +27,7 @@
   },
   "how": {
     "title": "How this page works",
+    "lead": "A visit from start to end, in three steps.",
     "items": {
       "tracker": {
         "title": "Made like a real tracker, shown to you",
@@ -61,6 +62,34 @@
       "protects": {
         "title": "It also protects you",
         "text": "Banks and shops use the same signals to spot stolen accounts and bots. A sudden new fingerprint on your account can trigger an extra security check."
+      }
+    },
+    "comparison": {
+      "label": "Cookie and fingerprint compared",
+      "action": "What you do",
+      "cookie": "Cookie",
+      "fingerprint": "Fingerprint",
+      "rows": {
+        "clear": {
+          "action": "Clear your history",
+          "cookie": "Gone",
+          "fingerprint": "Stays"
+        },
+        "privateWindow": {
+          "action": "Open a private window",
+          "cookie": "Not sent",
+          "fingerprint": "Stays"
+        },
+        "see": {
+          "action": "Look at what is stored",
+          "cookie": "Visible",
+          "fingerprint": "Nothing to see"
+        },
+        "block": {
+          "action": "Block it in the settings",
+          "cookie": "Works",
+          "fingerprint": "Only in part"
+        }
       }
     }
   },

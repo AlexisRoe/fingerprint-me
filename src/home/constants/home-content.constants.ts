@@ -1,7 +1,17 @@
-/** Keys of the three "How this page works" columns, in display order (texts under `how.items`). */
-export const HOW_IT_WORKS_ITEMS = ["tracker", "nothingStored", "server"] as const;
+/**
+ * Keys of the three "How this page works" steps (texts under `how.items`), in the order things happen:
+ * the page reads the browser, the server adds what only it sees, and in the end nothing is kept.
+ */
+export const HOW_IT_WORKS_ITEMS = ["tracker", "server", "nothingStored"] as const;
 
-/** Keys of the four "What fingerprinting means for you" cards, in display order (`meaning.items`). */
+/**
+ * Rows of the comparison between a cookie and a fingerprint, in display order (texts under
+ * `meaning.comparison.rows`).
+ */
+export const COOKIE_COMPARISON_ROWS = ["clear", "privateWindow", "see", "block"] as const;
+
+/** Keys of the four "What fingerprinting means for you" cards, in display order (`meaning.items`);
+ * the first one is the large card. */
 export const MEANING_ITEMS = ["survivesClearing", "linksSites", "silent", "protects"] as const;
 
 /** One step of the "Ways to avoid it" ladder. */

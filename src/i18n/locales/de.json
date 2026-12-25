@@ -27,6 +27,7 @@
   },
   "how": {
     "title": "So funktioniert diese Seite",
+    "lead": "Ein Besuch von Anfang bis Ende, in drei Schritten.",
     "items": {
       "tracker": {
         "title": "Gebaut wie ein echter Tracker, aber offen",
@@ -61,6 +62,34 @@
       "protects": {
         "title": "Er schützt dich auch",
         "text": "Banken und Shops erkennen mit denselben Signalen gestohlene Konten und Bots. Ein plötzlich neuer Fingerabdruck kann eine zusätzliche Sicherheitsprüfung auslösen."
+      }
+    },
+    "comparison": {
+      "label": "Cookie und Fingerabdruck im Vergleich",
+      "action": "Was du tust",
+      "cookie": "Cookie",
+      "fingerprint": "Abdruck",
+      "rows": {
+        "clear": {
+          "action": "Verlauf löschen",
+          "cookie": "Weg",
+          "fingerprint": "Bleibt"
+        },
+        "privateWindow": {
+          "action": "Privates Fenster öffnen",
+          "cookie": "Nicht gesendet",
+          "fingerprint": "Bleibt"
+        },
+        "see": {
+          "action": "Speicher ansehen",
+          "cookie": "Sichtbar",
+          "fingerprint": "Nichts zu sehen"
+        },
+        "block": {
+          "action": "Im Browser blockieren",
+          "cookie": "Klappt",
+          "fingerprint": "Nur zum Teil"
+        }
       }
     }
   },
