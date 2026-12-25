@@ -39,7 +39,7 @@ export interface UseFingerprintReturn {
   strokes: DrawingStroke[];
   /** Identifying information in bits. */
   bits: number;
-  /** Bits at which the power bar is full. */
+  /** Bits at the end of the "identifying power" scale. */
   maxBits: number;
   /** Number of signals that could be read. */
   signalsRead: number;

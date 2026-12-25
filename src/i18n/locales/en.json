@@ -26,7 +26,9 @@
     "inspect_other": "Inspect all {{count}} signals"
   },
   "how": {
+    "eyebrow": "Method",
     "title": "How this page works",
+    "lead": "A visit from start to end, in three steps.",
     "items": {
       "tracker": {
         "title": "Made like a real tracker, shown to you",
@@ -43,6 +45,7 @@
     }
   },
   "meaning": {
+    "eyebrow": "Meaning",
     "title": "What fingerprinting means for you",
     "lead": "Unlike a cookie, a fingerprint is not stored on your device. You cannot see it, delete it or easily refuse it.",
     "items": {
@@ -62,9 +65,38 @@
         "title": "It also protects you",
         "text": "Banks and shops use the same signals to spot stolen accounts and bots. A sudden new fingerprint on your account can trigger an extra security check."
       }
+    },
+    "comparison": {
+      "label": "Cookie and fingerprint compared",
+      "action": "What you do",
+      "cookie": "Cookie",
+      "fingerprint": "Fingerprint",
+      "rows": {
+        "clear": {
+          "action": "Clear your history",
+          "cookie": "Gone",
+          "fingerprint": "Stays"
+        },
+        "privateWindow": {
+          "action": "Open a private window",
+          "cookie": "Not sent",
+          "fingerprint": "Stays"
+        },
+        "see": {
+          "action": "Look at what is stored",
+          "cookie": "Visible",
+          "fingerprint": "Nothing to see"
+        },
+        "block": {
+          "action": "Block it in the settings",
+          "cookie": "Works",
+          "fingerprint": "Only in part"
+        }
+      }
     }
   },
   "protect": {
+    "eyebrow": "Protection",
     "title": "Ways to avoid it, from extreme to light",
     "lead": "The best defence is to look like many other people, not to hide. Combine one browser step with one network step: either alone leaves the other side open.",
     "strength": "Protection: {{value}} %",
@@ -130,11 +162,21 @@
     "reading": "Reading your browser…",
     "unknownBrowser": "Unknown browser",
     "browserValue": "{{browser}} on {{os}}",
-    "bitsNote_one": "33 bits are enough to single out one person among 8 billion. Your browser gives away {{count}} bit.",
-    "bitsNote_other": "33 bits are enough to single out one person among 8 billion. Your browser gives away {{count}} bits.",
-    "powerMeter": "Identifying power: {{bits}} of {{max}} bits"
+    "powerMeter": "Identifying power: {{bits}} of {{max}} bits",
+    "you": "You",
+    "landmarksTitle": "Enough to single out one person in",
+    "landmarkBits_one": "{{count}} bit",
+    "landmarkBits_other": "{{count}} bits",
+    "landmarks": {
+      "village": "a village of 1,000 people",
+      "city": "a city of 1 million",
+      "world": "the whole world, 8 billion people"
+    },
+    "reached": "Reached",
+    "notReached": "Not reached"
   },
   "signals": {
+    "eyebrow": "Signals",
     "title_one": "{{count}} signal, and where it comes from",
     "title_other": "{{count}} signals, and where each one comes from",
     "lead": "Search, filter or sort the signals. Open one to see where it comes from, how reliable it is for tracking, and how to block it.",
@@ -740,6 +782,7 @@
     "seconds_other": "{{count}} seconds"
   },
   "behaviour": {
+    "eyebrow": "Behaviour",
     "title": "How you type and move",
     "lead": "Fingerprinting can also measure the person, not just the device. How long you hold keys, the gaps between them and how you move a mouse or finger form a rhythm. Bot detection uses it to tell people from scripts, and research uses it to recognise people.",
     "privacy": "Try it: only the timing of your keys is measured, never which keys you press. Nothing is sent or stored, and nothing is measured until you type or move in the boxes below.",
@@ -866,6 +909,7 @@
     "speakerCount_other": "{{count}} speakers"
   },
   "checks": {
+    "eyebrow": "Checks",
     "title": "Does your browser tell a consistent story?",
     "lead": "Anti-fraud systems compare what your browser says with what your connection shows. A mismatch proves nothing on its own, but it is how VPNs, spoofing extensions and bots get noticed.",
     "summary": "{{consistent}} of {{total}} checks consistent",
@@ -975,6 +1019,7 @@
   },
   "technical": {
     "underTheHood": {
+      "eyebrow": "Technology",
       "title": "Under the hood",
       "lead": "How this page works technically, for developers and the curious. There are no secrets to hide: the app uses no API keys or tokens, and everything described here is public in the repository.",
       "items": {
@@ -1010,9 +1055,31 @@
           "title": "Security model",
           "text": "Everything comes from one origin. A strict Content Security Policy allows only the page's own scripts, styles, images and connections, and a Trusted Types policy guards every script URL. The Permissions Policy switches off camera, microphone and geolocation, no referrer is ever sent, and the page cannot be embedded in a frame. No cookies, no analytics, no database."
         }
+      },
+      "live": {
+        "label": "Your reading, just now",
+        "canvasNote": "Your browser drew these test pictures. Graphics chip, driver and fonts change tiny details in them.",
+        "canvasText": "The test text, drawn by your browser",
+        "canvasShapes": "The test shapes, drawn by your browser",
+        "yourId": "Your ID",
+        "noId": "No ID could be made",
+        "more_one": "and {{count}} more signal",
+        "more_other": "and {{count}} more signals",
+        "bits_one": "{{count}} bit",
+        "bits_other": "{{count}} bits",
+        "total_one": "≈ {{count}} bit in total",
+        "total_other": "≈ {{count}} bits in total",
+        "nothing": "No signal could be read.",
+        "place": "Place",
+        "provider": "Provider",
+        "connection": "Connection",
+        "dataCentre": "Data centre",
+        "unknown": "Unknown",
+        "unreachable": "The server could not be reached."
       }
     },
     "furtherReading": {
+      "eyebrow": "Sources",
       "title": "Further reading",
       "lead": "Studies, standards and guides for going deeper, from universities, security research, standards bodies and browser makers. Each link shows when it was added here.",
       "addedOn": "Added {{date}}",

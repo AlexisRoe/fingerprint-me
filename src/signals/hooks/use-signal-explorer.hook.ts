@@ -121,6 +121,8 @@ export function useSignalExplorer(
     return {
       id: signal.id,
       name: signal.name,
+      category: signal.category,
+      categoryLabel: signal.categoryLabel,
       source: signal.source,
       sourceLabel: t(`signals.sources.${signal.source}`),
       identifies: signal.identifies,

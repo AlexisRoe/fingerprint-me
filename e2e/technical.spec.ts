@@ -89,3 +89,29 @@ test("links the footer's build hash to its commit on GitHub", async ({ page }) =
   );
   await expect(commit).toHaveAttribute("rel", "noopener noreferrer");
 });
+
+test("shows the visitor's own reading under the hood, with the same ID as the ID card", async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await page.goto("/");
+  await expect(page.getByTestId("id-card")).toHaveAttribute("aria-busy", "false", {
+    timeout: 15_000,
+  });
+  const underTheHood = page.getByRole("region", { name: "Under the hood" });
+
+  const id = await page.getByTestId("browser-id").textContent();
+  await expect(underTheHood.getByTestId("live-id")).toHaveText(id ?? "missing");
+
+  for (const name of ["The test text", "The test shapes"]) {
+    const picture = underTheHood.getByRole("img", { name: `${name}, drawn by your browser` });
+    const drawnPixels = await picture.evaluate((canvas: HTMLCanvasElement) => {
+      const pixels = canvas.getContext("2d")?.getImageData(0, 0, canvas.width, canvas.height).data;
+      return pixels?.filter((_value, index) => index % 4 === 3).filter(Boolean).length ?? 0;
+    });
+    expect(drawnPixels, name).toBeGreaterThan(500);
+  }
+  await expect(underTheHood.getByRole("meter")).toHaveCount(4);
+  await expect(underTheHood.getByText("Data centre", { exact: true })).toBeVisible();
+  expect(errors).toEqual([]);
+});

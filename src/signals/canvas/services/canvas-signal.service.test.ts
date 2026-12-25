@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collectCanvas } from "@/signals/canvas/services/canvas-signal.service";
+import { collectCanvas, showTestImage } from "@/signals/canvas/services/canvas-signal.service";
 
 /** What one fake canvas returns, given whether anything was drawn and its call number. */
 type Pixels = (drawn: boolean, call: number) => string;
@@ -92,5 +92,28 @@ describe("collectCanvas", () => {
     ["no document", {}],
   ])("is unsupported with %s", async (_, source) => {
     await expect(collectCanvas(source)).resolves.toEqual({ status: "unsupported" });
+  });
+});
+
+describe("showTestImage", () => {
+  it.each([
+    ["text", 240, 60],
+    ["shapes", 122, 110],
+  ] as const)("draws the %s image at the size that is measured", (image, width, height) => {
+    const canvas = documentWith(stable).createElement() as unknown as HTMLCanvasElement;
+
+    showTestImage(canvas, image);
+
+    expect([canvas.width, canvas.height]).toEqual([width, height]);
+    expect(canvas.toDataURL()).toContain("DRAWN");
+  });
+
+  it("does nothing without 2D support", () => {
+    const canvas = documentWith(stable, {
+      noContext: true,
+    }).createElement() as unknown as HTMLCanvasElement;
+
+    expect(() => showTestImage(canvas, "text")).not.toThrow();
+    expect(canvas.toDataURL()).toContain("BLANK");
   });
 });

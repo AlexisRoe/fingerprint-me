@@ -6,6 +6,25 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-25
+
+### Added
+
+- **"Under the hood" shows your own reading:** the test pictures your browser drew, the hashes that lead to your ID,
+  the signals that give away the most, and what the server saw.
+
+### Changed
+
+- **Your fingerprint opens the page:** a large drawing of it stands beside the headline, and the ID card below it
+  uses the full width. The ridges are smooth curves now, so the drawing looks different; the ID is the same.
+- **Identifying power is a scale:** it shows where you stand, and which group your bits are enough to single out one
+  person in: a village (10 bits), a city (20) or the whole world (33). Before, the bar was full from 44 bits on.
+- **Sections look less alike:** "How this page works" shows a visit as three connected steps. "What fingerprinting
+  means for you" has one large card, with a new comparison of a cookie and a fingerprint, above three small ones. The
+  signals, "Ways to avoid it" and "Further reading" start at the left edge.
+- **Icons and section names:** every signal shows the icon of its category, as do the filters. The cards of "What
+  fingerprinting means for you" and "Under the hood" have icons, and a short name stands above each headline.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
@@ -533,7 +552,8 @@ All new texts are available in English, German and Spanish.
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.4...v1.1.0
 [1.0.4]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.2...v1.0.3

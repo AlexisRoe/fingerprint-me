@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { UnderTheHood } from "@/technical/components/under-the-hood/under-the-hood.component";
 import { renderWithProviders } from "@/test/render.utils";
@@ -19,6 +19,21 @@ describe("UnderTheHood", () => {
       "The CSS-only probe",
       "Consistency checks",
       "Security model",
+    ]);
+  });
+
+  it("shows the visitor's own reading in the first four topics", () => {
+    renderWithProviders(<UnderTheHood />);
+
+    const withView = screen
+      .getAllByTestId("technical-item")
+      .filter((card) => within(card).queryByTestId("live-view"))
+      .map((card) => within(card).getByRole("heading").textContent);
+    expect(withView).toEqual([
+      "Reading the signals",
+      "From readings to an ID",
+      "Estimating how unique you are",
+      "The edge worker",
     ]);
   });
 

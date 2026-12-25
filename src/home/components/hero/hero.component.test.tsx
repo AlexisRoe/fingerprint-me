@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { createFingerprintStore } from "@/fingerprint/store/fingerprint.store";
 import { Hero } from "@/home/components/hero/hero.component";
@@ -42,6 +42,26 @@ describe("Hero", () => {
     renderWithProviders(<Hero />);
 
     expect(screen.getByText("Your browser ID")).toBeInTheDocument();
+  });
+
+  it("shows one large drawing of the visitor's ID, without a visible caption", () => {
+    renderWithProviders(<Hero />, {
+      fingerprintStore: createFingerprintStore(SIGNAL_DEFINITIONS.slice(0, 1)),
+    });
+
+    const drawing = screen.getByRole("img", { name: "drawn from your ID" });
+    expect(drawing).toHaveClass("fpm-fingerprint-drawing--large");
+    expect(screen.queryByText("drawn from your ID")).not.toBeInTheDocument();
+  });
+
+  it("fades the drawing until the browser has been read", async () => {
+    renderWithProviders(<Hero />, {
+      fingerprintStore: createFingerprintStore([]),
+    });
+
+    const drawing = screen.getByRole("img", { name: "drawn from your ID" });
+    expect(drawing).toHaveClass("fpm-fingerprint-drawing--pending");
+    await waitFor(() => expect(drawing).not.toHaveClass("fpm-fingerprint-drawing--pending"));
   });
 
   it("is the target of the 'Your fingerprint' navigation link", () => {

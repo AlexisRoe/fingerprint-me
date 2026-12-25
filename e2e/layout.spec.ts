@@ -15,10 +15,8 @@ interface LayoutViewport {
   height: number;
   /** Signal cards per row. */
   signalColumns: number;
-  /** "What it means" cards per row. */
-  meaningColumns: number;
-  /** "How this page works" items per row. */
-  howColumns: number;
+  /** Whether there is room for content beside a headline or a large card. */
+  sideBySide: boolean;
   /** Consistency checks per row. */
   checkColumns: number;
 }
@@ -30,8 +28,7 @@ const VIEWPORTS: readonly LayoutViewport[] = [
     width: 390,
     height: 844,
     signalColumns: 1,
-    meaningColumns: 1,
-    howColumns: 1,
+    sideBySide: false,
     checkColumns: 1,
   },
   {
@@ -39,8 +36,7 @@ const VIEWPORTS: readonly LayoutViewport[] = [
     width: 768,
     height: 1024,
     signalColumns: 2,
-    meaningColumns: 2,
-    howColumns: 1,
+    sideBySide: false,
     checkColumns: 2,
   },
   {
@@ -48,8 +44,7 @@ const VIEWPORTS: readonly LayoutViewport[] = [
     width: 1280,
     height: 800,
     signalColumns: 3,
-    meaningColumns: 4,
-    howColumns: 3,
+    sideBySide: true,
     checkColumns: 3,
   },
   {
@@ -57,8 +52,7 @@ const VIEWPORTS: readonly LayoutViewport[] = [
     width: 1440,
     height: 900,
     signalColumns: 3,
-    meaningColumns: 4,
-    howColumns: 3,
+    sideBySide: true,
     checkColumns: 3,
   },
   {
@@ -66,8 +60,7 @@ const VIEWPORTS: readonly LayoutViewport[] = [
     width: 1920,
     height: 1080,
     signalColumns: 3,
-    meaningColumns: 4,
-    howColumns: 3,
+    sideBySide: true,
     checkColumns: 3,
   },
 ];
@@ -192,31 +185,63 @@ for (const viewport of VIEWPORTS) {
       expect(above.length % viewport.signalColumns).toBe(0);
     });
 
-    test("gives every 'what it means' card the same size", async ({ page }) => {
+    test("shows the fingerprint beside the headline, or below it without room", async ({
+      page,
+    }) => {
       await openPage(page, viewport);
-      const cards = await boxes(page.getByTestId("meaning-card"));
+      const title = await firstBox(page.getByRole("heading", { level: 1 }));
+      const drawing = await firstBox(page.getByTestId("hero-drawing").getByRole("img"));
+      const card = await firstBox(page.getByTestId("id-card"));
 
-      expect(columnCount(cards)).toBe(viewport.meaningColumns);
-      expectAllEqual(
-        cards.map((card) => card.width),
-        "meaning widths",
-      );
-      expectAllEqual(
-        cards.map((card) => card.height),
-        "meaning heights",
-      );
+      if (viewport.sideBySide) {
+        expect(drawing.x).toBeGreaterThanOrEqual(title.x + title.width);
+        expect(drawing.width).toBeGreaterThan(viewport.width / 4 - 60);
+      } else {
+        expect(drawing.y).toBeGreaterThan(title.y + title.height);
+      }
+      expect(drawing.x + drawing.width).toBeLessThanOrEqual(viewport.width);
+      expect(card.y).toBeGreaterThanOrEqual(drawing.y + drawing.height);
     });
 
-    test("lines up the 'how this page works' columns", async ({ page }) => {
+    test("sets one wide 'what it means' card above three equal ones", async ({ page }) => {
       await openPage(page, viewport);
-      const titles = await boxes(page.getByTestId("how-item").getByRole("heading"));
+      const [wide, ...small] = await boxes(page.getByTestId("meaning-card"));
+      const [first] = small;
+      if (!wide || !first) throw new Error("cards not found");
 
-      expect(columnCount(titles)).toBe(viewport.howColumns);
-      const firstRow = titles.slice(0, viewport.howColumns);
+      expect(small).toHaveLength(3);
+      expect(columnCount(small)).toBe(viewport.sideBySide ? 3 : 1);
+      expect(first.y).toBeGreaterThan(wide.y + wide.height);
       expectAllEqual(
-        firstRow.map((title) => title.y),
-        "how titles",
+        small.map((card) => card.width),
+        "small card widths",
       );
+      if (viewport.sideBySide) {
+        expectAllEqual(
+          small.map((card) => card.height),
+          "small card heights",
+        );
+        const last = small[2];
+        expectAllEqual([wide.x + wide.width, (last?.x ?? 0) + (last?.width ?? 0)], "right edges");
+      }
+    });
+
+    test("connects the 'how this page works' steps below each other", async ({ page }) => {
+      await openPage(page, viewport);
+      const steps = await boxes(page.getByTestId("how-item"));
+      const title = await firstBox(page.getByRole("heading", { name: "How this page works" }));
+      const [first] = steps;
+      if (!first) throw new Error("steps not found");
+
+      expect(steps).toHaveLength(3);
+      expect(columnCount(steps)).toBe(1);
+      steps.slice(1).forEach((step, index) => {
+        const before = steps[index];
+        // No gap: the line that joins two steps belongs to the lower one.
+        expectAllEqual([step.y, (before?.y ?? 0) + (before?.height ?? 0)], `step ${index + 2}`);
+      });
+      if (viewport.sideBySide) expect(first.x).toBeGreaterThan(title.x + title.width);
+      else expect(first.y).toBeGreaterThan(title.y + title.height);
     });
 
     test("lines up the columns of every protection rung", async ({ page }) => {

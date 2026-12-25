@@ -25,6 +25,8 @@ projects. Keeping both means maintaining the same things twice.
   the loading overlay and the pointer area of the behaviour demo.
 - **Kept from 0008:** cards of a grid have equal sizes, signal cards share their rows through a subgrid, an open
   card fills the width, and dense packing closes the gap it leaves.
+- **Sections differ in layout, not in colour** (since 1.2.0): connected steps, a wide card above small ones, lists
+  that start at the left edge, and icons. The one large picture is the visitor's own fingerprint.
 - **The Content Security Policy does not change.** `defineMinervaConfig` is not used, because it would add a
   second set of headers beside `public/_headers`. Only the Tailwind plugin joins the Vite config.
 - **Tests find elements by role and text.** Where layout tests need a hook, it is a `data-testid`.
