@@ -4,6 +4,9 @@ import { useTranslation } from "react-i18next";
 import type { ReadAgainOutcome } from "@/fingerprint/types/fingerprint.types";
 import { useReport } from "@/report/hooks/use-report.hook";
 
+/** One id for every toast of these buttons, so a new message replaces the last instead of stacking. */
+const REPORT_TOAST_ID = "report";
+
 /** The toast text for each outcome of "Read again"; `null` shows nothing. */
 const READ_AGAIN_TOASTS = {
   same: "report.toastSame",
@@ -23,11 +26,14 @@ export function ReportActions() {
 
   const copy = async () => {
     const copied = await report.copyReport();
-    toast.add({ title: t(copied ? "report.toastCopied" : "report.toastCopyFailed") });
+    toast.add({
+      id: REPORT_TOAST_ID,
+      title: t(copied ? "report.toastCopied" : "report.toastCopyFailed"),
+    });
   };
   const readAgain = async () => {
     const key = READ_AGAIN_TOASTS[await report.readAgain()];
-    if (key) toast.add({ title: t(key) });
+    if (key) toast.add({ id: REPORT_TOAST_ID, title: t(key) });
   };
 
   return (

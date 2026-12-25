@@ -74,6 +74,21 @@ describe("ReportActions", () => {
     ).toBeInTheDocument();
   });
 
+  it("replaces its message instead of stacking the same one", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<ReportActions />, { fingerprintStore: cpuStore(() => 8) });
+    const copy = screen.getByRole("button", { name: "Copy my report" });
+    await waitFor(() => expect(copy).toBeEnabled());
+
+    await user.click(copy);
+    await screen.findByText(/^Report copied/);
+    await user.click(copy);
+    await user.click(screen.getByRole("button", { name: "Read again" }));
+
+    expect(await screen.findByText("Read again: your ID did not change.")).toBeInTheDocument();
+    expect(screen.queryByText(/^Report copied/)).not.toBeInTheDocument();
+  });
+
   it("waits while the browser is being read", () => {
     const store = createFingerprintStore([]);
     store.getState().startReading();
