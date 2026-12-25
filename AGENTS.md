@@ -97,7 +97,7 @@ edge/                           the Cloudflare Worker (`/api/*`), same domain/ki
 - Direct imports, no `index.ts` barrels, `@/*` alias. Strict TypeScript: no `any`, `import type`, no enums
   (`as const` objects + unions).
 - **Formatting is Biome's job, never yours**: run `npm run format`, don't format by hand and don't change the format of
-  lines the task doesn't touch. The settings are in `biome.json`.
+  lines the task doesn't touch. The settings are in `biome.json`: single quotes, semicolons only where needed, 160 columns.
 
 ## Testing: proof that the task is done
 
