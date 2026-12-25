@@ -38,6 +38,7 @@
     "coverage": "vitest run --coverage",
     "e2e:install": "playwright install chromium",
     "e2e": "playwright test",
+    "check:pr": "node scripts/pull-request/check-pr.ts",
     "check:release": "node scripts/release/check-release.ts",
     "security": "npm audit && npm audit signatures --min-release-age=0",
     "check": "npm run lint && npm run typecheck && npm run coverage && npm run build",

@@ -1,4 +1,4 @@
-# Guardrails for every pull request: the description documents the task and its proof, every commit
+# Guardrails for every pull request: the title and description document the task and its proof, every commit
 # follows Conventional Commits 1.0.0 (checked by commitlint, as in the local hook), no commit adds a secret, and the
 # version rises exactly when the app changes.
 # Actions are pinned to commit SHAs; untrusted PR data only reaches scripts through environment variables.
@@ -17,28 +17,27 @@ concurrency:
 
 jobs:
   description:
-    name: Description has the required sections
-    # Dependabot writes its own description and commit messages; the secret scan below still runs for it.
-    if: github.event.pull_request.user.login != 'dependabot[bot]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    name: Title and description
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - name: Check PR description sections
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: "false"
+      - name: Check the title and description
         env:
-          BODY: ${{ github.event.pull_request.body }}
-        run: |
-          missing=0
-          for section in "## Task" "## Implemented" "## Proof" "## How it was verified"; do
-            if ! printf '%s\n' "$BODY" | tr -d '\r' | grep -qE "^${section}[[:space:]]*$"; then
-              echo "::error::The PR description is missing the section '${section}'."
-              missing=1
-            fi
-          done
-          exit "$missing"
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node scripts/pull-request/check-pr.ts
 
   commits:
     name: Commits follow Conventional Commits
-    # Dependabot writes its own description and commit messages; the secret scan below still runs for it.
+    # A PR with a single commit uses that commit's title on main, so the commits count too. Dependabot writes its own.
     if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
