@@ -198,6 +198,9 @@ flowchart LR
   Info --> DoH
 ```
 
+What runs on Cloudflare, how a request passes the worker, and which Cloudflare settings protect the site:
+**[The edge: Worker and Cloudflare settings](docs/edge.md)**.
+
 ### Project layout
 
 Code is organized by domain, then by kind (see [AGENTS.md](AGENTS.md) and
@@ -225,7 +228,7 @@ edge/          the Cloudflare Worker: router, GET /api/info with reverse DNS, an
 e2e/           Playwright end-to-end tests
 scripts/       development tooling: `npm run dev`, the dev proxy's error answer, the build details and
                the install-script policy
-docs/          decisions (ADRs), release notes, agent guides and screenshots
+docs/          the edge and Cloudflare settings, decisions (ADRs), specs, release notes, agent guides and screenshots
 ```
 
 **Stack:** React 19, zustand 5, i18next + react-i18next, TypeScript 7, Vite 8, Vitest 5 + Testing Library,
@@ -297,6 +300,7 @@ Security by design is non-negotiable here. It covers the architecture, the code 
   secret scan before every commit and on every pull request
   ([ADR 0001](docs/decisions/0001-ci-and-supply-chain-pipelines.md)).
 
+The settings of the Cloudflare account that protect the site are listed in [docs/edge.md](docs/edge.md).
 Read [SECURITY.md](SECURITY.md) for the full model and for how to report a vulnerability (privately, please).
 Contributors follow the [security checklist](docs/agents/security-checklist.md).
 
@@ -326,6 +330,8 @@ add its JSON file, import it in `src/i18n/constants/locale-resources.constants.t
 - [0011 CSS probe hits as static files, read from Resource Timing](docs/decisions/0011-css-probe-hits-as-static-files.md)
 - [0012 minerva-ui-lib is exempt from the npm release-age cooldown](docs/decisions/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)
 - [0013 The design comes from minerva-ui-lib, with Tailwind for layout](docs/decisions/0013-minerva-ui-lib-design.md)
+
+Planned work is described in the [specs](docs/specs/README.md).
 
 Every release is listed in [CHANGELOG.md](CHANGELOG.md), with notes in [docs/releases/](docs/releases/).
 
