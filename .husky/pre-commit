@@ -1,10 +1,13 @@
-# Secret scan of the staged changes. Needs the gitleaks binary (`brew install gitleaks`).
+# Format the staged files and apply safe lint fixes, so nobody has to think of it. A lint error that Biome cannot
+# fix stops the commit. Biome changes the files on disk, and the second command stages them again. So a file that
+# was staged in part (`git add -p`) is committed as a whole.
+npx --no -- biome check --write --staged --no-errors-on-unmatched
+git update-index --again
+
+# Secret scan of the staged changes. Needs the gitleaks binary (`brew install gitleaks`). It comes last, because
+# staging again can add lines to the commit that were not staged before.
 if ! command -v gitleaks >/dev/null 2>&1; then
   echo "gitleaks is not installed (brew install gitleaks); refusing to commit without a secret scan." >&2
   exit 1
 fi
 gitleaks git --pre-commit --redact --staged --verbose
-
-# Lint and format check of the staged files (the same rules as `npm run lint` and CI), so problems show up
-# before the push. Checks only; fix with `npm run format` or `npx biome check --write .`.
-npx --no -- biome check --staged --no-errors-on-unmatched

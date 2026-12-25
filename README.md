@@ -119,7 +119,8 @@ visitor's history does not fit a transparent demo.
 Requirements:
 
 - Node.js 26 (exact version in `.nvmrc`, e.g. `nvm use`);
-- [gitleaks](https://github.com/gitleaks/gitleaks) for the pre-commit secret scan (`brew install gitleaks`).
+- [gitleaks](https://github.com/gitleaks/gitleaks) for the secret scan (`brew install gitleaks`). The pre-commit hook
+  runs it, and formats the staged files.
 
 ```bash
 git clone https://github.com/AlexisRoe/minerva-fingerprint-me.git
@@ -142,8 +143,7 @@ npm run build          # tsc -b && vite build
 npm run preview        # vite preview of the production build (static files only, no /api)
 npm run typecheck      # tsc -b
 npm run lint           # biome check
-npm run lint:fix       # biome check --write
-npm run format         # biome format --write .
+npm run format         # biome check --write . (formatting, import order and safe lint fixes)
 npm test               # vitest run
 npm run test:watch     # vitest in watch mode
 npm run test:changed   # vitest run --changed (only tests affected by uncommitted changes)
