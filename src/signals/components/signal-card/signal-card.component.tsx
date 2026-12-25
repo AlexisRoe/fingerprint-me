@@ -1,58 +1,48 @@
-import { Badge } from "minerva-ui-lib/components/badge";
-import { Button } from "minerva-ui-lib/components/button";
-import {
-  Collapsible,
-  CollapsibleArrow,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "minerva-ui-lib/components/collapsible";
-import {
-  DescriptionDetails,
-  DescriptionItem,
-  DescriptionList,
-  DescriptionTerm,
-} from "minerva-ui-lib/components/description-list";
-import { Link } from "minerva-ui-lib/components/link";
-import { Meter } from "minerva-ui-lib/components/meter";
-import { ScrollArea } from "minerva-ui-lib/components/scroll-area";
-import { Text } from "minerva-ui-lib/components/text";
-import { UntrustedText } from "minerva-ui-lib/security";
-import type { ComponentProps, ReactNode } from "react";
-import { useTranslation } from "react-i18next";
-import { cx } from "@/shared/utils/cx.utils";
-import { CATEGORY_ICONS } from "@/signals/constants/category-icons.constants";
-import { STRENGTH_SCALE } from "@/signals/constants/strength.constants";
-import type { RawValueView } from "@/signals/types/raw-value.types";
-import type { SignalSource, Strength } from "@/signals/types/signal.types";
-import type { SignalCardModel } from "@/signals/types/signal-explorer.types";
+import { Badge } from 'minerva-ui-lib/components/badge'
+import { Button } from 'minerva-ui-lib/components/button'
+import { Collapsible, CollapsibleArrow, CollapsibleContent, CollapsibleTrigger } from 'minerva-ui-lib/components/collapsible'
+import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from 'minerva-ui-lib/components/description-list'
+import { Link } from 'minerva-ui-lib/components/link'
+import { Meter } from 'minerva-ui-lib/components/meter'
+import { ScrollArea } from 'minerva-ui-lib/components/scroll-area'
+import { Text } from 'minerva-ui-lib/components/text'
+import { UntrustedText } from 'minerva-ui-lib/security'
+import type { ComponentProps, ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { cx } from '@/shared/utils/cx.utils'
+import { CATEGORY_ICONS } from '@/signals/constants/category-icons.constants'
+import { STRENGTH_SCALE } from '@/signals/constants/strength.constants'
+import type { RawValueView } from '@/signals/types/raw-value.types'
+import type { SignalSource, Strength } from '@/signals/types/signal.types'
+import type { SignalCardModel } from '@/signals/types/signal-explorer.types'
 
 /** The badge of each source. They only help to tell sources apart; the words name them. */
 const SOURCE_BADGES = {
-  script: "secondary",
-  css: "outline",
-  server: "default",
-} as const satisfies Record<SignalSource, ComponentProps<typeof Badge>["variant"]>;
+  script: 'secondary',
+  css: 'outline',
+  server: 'default',
+} as const satisfies Record<SignalSource, ComponentProps<typeof Badge>['variant']>
 
 /** Props of {@link SignalCard}. */
 export interface SignalCardProps {
   /** What the card shows. */
-  card: SignalCardModel;
+  card: SignalCardModel
   /** Called when the visitor opens or closes the card. */
-  onToggle: () => void;
+  onToggle: () => void
   /** Called when the visitor opens or closes the "All data received" panel. */
-  onToggleAllData: () => void;
+  onToggleAllData: () => void
 }
 
 /** Props of {@link RawData}. */
 interface RawDataProps {
   /** The prepared raw value. */
-  value: RawValueView;
+  value: RawValueView
 }
 
 /** Props of {@link RawText}. */
 interface RawTextProps {
   /** Text the browser or the visitor's system chose, e.g. a font name. */
-  text: string;
+  text: string
 }
 
 /**
@@ -60,17 +50,17 @@ interface RawTextProps {
  * an infinite limit as 0, so the limit is the largest safe integer.
  */
 function RawText({ text }: RawTextProps) {
-  return <UntrustedText text={text} maxLength={Number.MAX_SAFE_INTEGER} />;
+  return <UntrustedText text={text} maxLength={Number.MAX_SAFE_INTEGER} />
 }
 
 /** Props of {@link Rating}. */
 interface RatingProps {
   /** What is rated, e.g. "Identifies". */
-  name: string;
+  name: string
   /** The rating. */
-  value: Strength;
+  value: Strength
   /** Name and value in words, for screen readers. */
-  label: string;
+  label: string
 }
 
 /** A rating as steps. It sits inside a button, where only its words are read out. */
@@ -80,24 +70,18 @@ function Rating({ name, value, label }: RatingProps) {
       <span aria-hidden="true" className="text-caption">
         {name}
       </span>
-      <Meter
-        value={value}
-        max={STRENGTH_SCALE}
-        segments={STRENGTH_SCALE}
-        render={<span />}
-        aria-hidden="true"
-      />
+      <Meter value={value} max={STRENGTH_SCALE} segments={STRENGTH_SCALE} render={<span />} aria-hidden="true" />
       <span className="sr-only">{label}</span>
     </span>
-  );
+  )
 }
 
 /** Props of {@link Detail}. */
 interface DetailProps {
   /** Heading of the block. */
-  title: string;
+  title: string
   /** What it explains. */
-  children: ReactNode;
+  children: ReactNode
 }
 
 /** One titled block of the open card. */
@@ -107,7 +91,7 @@ function Detail({ title, children }: DetailProps) {
       <h4 className="font-medium">{title}</h4>
       {children}
     </section>
-  );
+  )
 }
 
 /**
@@ -115,12 +99,12 @@ function Detail({ title, children }: DetailProps) {
  * text is untrusted (font or voice names) and shown as text, so it cannot inject markup.
  */
 function RawData({ value }: RawDataProps) {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
-  if (value.kind === "list") {
+  if (value.kind === 'list') {
     return (
       <>
-        <Text size="label">{t("signals.itemCount", { count: value.items.length })}</Text>
+        <Text size="label">{t('signals.itemCount', { count: value.items.length })}</Text>
         <ol className="list-decimal ps-10 text-label">
           {value.items.map((item, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: static list, position is the identity
@@ -130,12 +114,12 @@ function RawData({ value }: RawDataProps) {
           ))}
         </ol>
       </>
-    );
+    )
   }
-  if (value.kind === "entries") {
+  if (value.kind === 'entries') {
     return (
       <>
-        <Text size="label">{t("signals.fieldCount", { count: value.entries.length })}</Text>
+        <Text size="label">{t('signals.fieldCount', { count: value.entries.length })}</Text>
         <DescriptionList>
           {value.entries.map((entry) => (
             <DescriptionItem key={entry.key}>
@@ -149,13 +133,13 @@ function RawData({ value }: RawDataProps) {
           ))}
         </DescriptionList>
       </>
-    );
+    )
   }
   return (
     <p className="text-label">
       <RawText text={value.text} />
     </p>
-  );
+  )
 }
 
 /**
@@ -166,9 +150,9 @@ function RawData({ value }: RawDataProps) {
  * full row. Specification links open in a new tab without referrer or opener.
  */
 export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps) {
-  const { t } = useTranslation();
-  const CategoryIcon = CATEGORY_ICONS[card.category];
-  const technicalTitleId = `signal-${card.id}-technical`;
+  const { t } = useTranslation()
+  const CategoryIcon = CATEGORY_ICONS[card.category]
+  const technicalTitleId = `signal-${card.id}-technical`
 
   return (
     <Collapsible
@@ -177,22 +161,12 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
       onOpenChange={onToggle}
       render={<article />}
       data-testid="signal-card"
-      className={cx(
-        "grid grid-rows-subgrid gap-y-0",
-        ["row-span-3", !card.open],
-        ["col-span-full row-span-4", card.open],
-      )}
+      className={cx('grid grid-rows-subgrid gap-y-0', ['row-span-3', !card.open], ['col-span-full row-span-4', card.open])}
     >
       <h3 className="row-span-3 grid grid-rows-subgrid gap-y-0">
         <CollapsibleTrigger className="row-span-3 grid grid-cols-1 grid-rows-subgrid gap-y-3">
           <span className="flex items-start justify-between gap-3">
-            <span
-              data-testid="signal-name"
-              className={cx("min-w-0 grow text-lead font-medium hyphens-auto", [
-                "min-h-[2lh]",
-                !card.open,
-              ])}
-            >
+            <span data-testid="signal-name" className={cx('min-w-0 grow text-lead font-medium hyphens-auto', ['min-h-[2lh]', !card.open])}>
               {card.name}
             </span>
             {/* Shown before the name, but read after it: the name comes first in the button's name. */}
@@ -207,28 +181,20 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
           <span
             data-testid="signal-value"
             data-status={card.status}
-            className={cx(
-              "wrap-anywhere",
-              ["line-clamp-2 min-h-[2lh]", !card.open],
-              ["text-muted-foreground italic", card.status !== "ok"],
-            )}
+            className={cx('wrap-anywhere', ['line-clamp-2 min-h-[2lh]', !card.open], ['text-muted-foreground italic', card.status !== 'ok'])}
           >
             {card.valueText}
           </span>
           <span data-testid="signal-ratings" className="grid grid-cols-2 gap-6 self-end">
             <Rating
-              name={t("signals.identifies")}
+              name={t('signals.identifies')}
               value={card.identifies}
-              label={t("signals.strength", {
-                label: t("signals.identifies"),
+              label={t('signals.strength', {
+                label: t('signals.identifies'),
                 value: card.identifies,
               })}
             />
-            <Rating
-              name={t("signals.stable")}
-              value={card.stability}
-              label={t("signals.strength", { label: t("signals.stable"), value: card.stability })}
-            />
+            <Rating name={t('signals.stable')} value={card.stability} label={t('signals.strength', { label: t('signals.stable'), value: card.stability })} />
           </span>
         </CollapsibleTrigger>
       </h3>
@@ -236,13 +202,13 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
       {card.open && (
         <CollapsibleContent className="flex flex-col gap-6">
           <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
-            <Detail title={t("signals.where")}>
+            <Detail title={t('signals.where')}>
               <Text>{card.where}</Text>
             </Detail>
-            <Detail title={t("signals.reliability")}>
+            <Detail title={t('signals.reliability')}>
               <Text>{card.reliability}</Text>
             </Detail>
-            <Detail title={t("signals.block")}>
+            <Detail title={t('signals.block')}>
               <ul className="list-disc ps-5">
                 {card.block.map((tip) => (
                   <li key={tip}>{tip}</li>
@@ -250,31 +216,28 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
               </ul>
             </Detail>
           </div>
-          <section
-            aria-labelledby={technicalTitleId}
-            className="flex flex-col gap-4 border-t border-border pt-6"
-          >
+          <section aria-labelledby={technicalTitleId} className="flex flex-col gap-4 border-t border-border pt-6">
             <h4 id={technicalTitleId} className="font-medium">
-              {t("signals.technical")}
+              {t('signals.technical')}
             </h4>
             <DescriptionList>
               <DescriptionItem>
-                <DescriptionTerm>{t("signals.technicalHow")}</DescriptionTerm>
+                <DescriptionTerm>{t('signals.technicalHow')}</DescriptionTerm>
                 <DescriptionDetails>{card.technicalHow}</DescriptionDetails>
               </DescriptionItem>
               <DescriptionItem>
-                <DescriptionTerm>{t("signals.technicalValue")}</DescriptionTerm>
+                <DescriptionTerm>{t('signals.technicalValue')}</DescriptionTerm>
                 <DescriptionDetails>{card.technicalValue}</DescriptionDetails>
               </DescriptionItem>
               <DescriptionItem>
-                <DescriptionTerm>{t("signals.specs")}</DescriptionTerm>
+                <DescriptionTerm>{t('signals.specs')}</DescriptionTerm>
                 <DescriptionDetails>
                   <ul className="flex list-none flex-col gap-1">
                     {card.references.map((reference) => (
                       <li key={reference.url}>
                         <Link href={reference.url} target="_blank">
                           {reference.title}
-                        </Link>{" "}
+                        </Link>{' '}
                         <span className="text-muted-foreground">({reference.publisher})</span>
                       </li>
                     ))}
@@ -284,29 +247,24 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
             </DescriptionList>
             <Collapsible variant="plain" open={card.showAllData} onOpenChange={onToggleAllData}>
               <CollapsibleTrigger render={<Button variant="secondary" />}>
-                {t("signals.allData")}
+                {t('signals.allData')}
                 <CollapsibleArrow />
               </CollapsibleTrigger>
               <CollapsibleContent className="pt-4">
-                <ScrollArea
-                  aria-label={t("signals.allData")}
-                  className="flex max-h-96 flex-col rounded-lg border border-border"
-                >
+                <ScrollArea aria-label={t('signals.allData')} className="flex max-h-96 flex-col rounded-lg border border-border">
                   <div className="flex flex-col gap-3 p-4">
                     {card.rawValue === null ? (
-                      <Text size="label">{t("signals.noData")}</Text>
+                      <Text size="label">{t('signals.noData')}</Text>
                     ) : (
                       <>
                         <DescriptionList>
                           <DescriptionItem>
-                            <DescriptionTerm>{t("signals.hash")}</DescriptionTerm>
-                            <DescriptionDetails>{card.hash ?? "—"}</DescriptionDetails>
+                            <DescriptionTerm>{t('signals.hash')}</DescriptionTerm>
+                            <DescriptionDetails>{card.hash ?? '—'}</DescriptionDetails>
                           </DescriptionItem>
                         </DescriptionList>
-                        <Text size="label">
-                          {card.partOfId ? t("signals.partOfId") : t("signals.notPartOfId")}
-                        </Text>
-                        {card.randomised && <Text size="label">{t("signals.randomised")}</Text>}
+                        <Text size="label">{card.partOfId ? t('signals.partOfId') : t('signals.notPartOfId')}</Text>
+                        {card.randomised && <Text size="label">{t('signals.randomised')}</Text>}
                         <RawData value={card.rawValue} />
                       </>
                     )}
@@ -318,5 +276,5 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
         </CollapsibleContent>
       )}
     </Collapsible>
-  );
+  )
 }

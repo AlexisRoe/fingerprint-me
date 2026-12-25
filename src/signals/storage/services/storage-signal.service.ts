@@ -1,35 +1,35 @@
-import type { SignalReading } from "@/signals/types/signal.types";
-import { finiteOrNull } from "@/signals/utils/value-guards.utils";
+import type { SignalReading } from '@/signals/types/signal.types'
+import { finiteOrNull } from '@/signals/utils/value-guards.utils'
 
 /** Bytes per GB, as storage quotas are reported in decimal units. */
-const BYTES_PER_GB = 1e9;
+const BYTES_PER_GB = 1e9
 
 /** The browser globals the storage signal reads. */
 export interface StorageSource {
   /** The browser's `navigator`. */
   navigator?: {
     /** Whether cookies are allowed. */
-    cookieEnabled?: boolean;
+    cookieEnabled?: boolean
     /** The Storage API; missing in insecure contexts. */
     storage?: {
       /** Quota and usage in bytes; the quota is much smaller in private windows. */
-      estimate?: () => Promise<{ quota?: number; usage?: number }>;
-    };
-  };
+      estimate?: () => Promise<{ quota?: number; usage?: number }>
+    }
+  }
   /** Present unless storage is disabled. */
-  localStorage?: unknown;
+  localStorage?: unknown
   /** Present unless storage is disabled. */
-  sessionStorage?: unknown;
+  sessionStorage?: unknown
   /** Present unless storage is disabled. */
-  indexedDB?: unknown;
+  indexedDB?: unknown
 }
 
 /** Whether reading the property throws (some browsers throw when storage is disabled). */
 function available(read: () => unknown): boolean {
   try {
-    return read() !== undefined && read() !== null;
+    return read() !== undefined && read() !== null
   } catch {
-    return false;
+    return false
   }
 }
 
@@ -42,27 +42,25 @@ function available(read: () => unknown): boolean {
  * @example
  * await collectStorage();
  */
-export async function collectStorage(
-  source: StorageSource = globalThis as unknown as StorageSource,
-): Promise<SignalReading> {
-  const navigator = source.navigator;
-  if (!navigator) return { status: "unsupported" };
+export async function collectStorage(source: StorageSource = globalThis as unknown as StorageSource): Promise<SignalReading> {
+  const navigator = source.navigator
+  if (!navigator) return { status: 'unsupported' }
 
-  let quota: number | null = null;
-  let usage: number | null = null;
+  let quota: number | null = null
+  let usage: number | null = null
   try {
-    const estimate = await navigator.storage?.estimate?.();
-    quota = typeof estimate?.quota === "number" ? estimate.quota : null;
-    usage = finiteOrNull(estimate?.usage);
+    const estimate = await navigator.storage?.estimate?.()
+    quota = typeof estimate?.quota === 'number' ? estimate.quota : null
+    usage = finiteOrNull(estimate?.usage)
   } catch {
-    quota = null;
+    quota = null
   }
-  const cookies = navigator.cookieEnabled === true;
-  const quotaGb = quota === null ? null : Math.round((quota / BYTES_PER_GB) * 10) / 10;
-  const cookiesToken = { token: cookies ? "on" : "off" } as const;
+  const cookies = navigator.cookieEnabled === true
+  const quotaGb = quota === null ? null : Math.round((quota / BYTES_PER_GB) * 10) / 10
+  const cookiesToken = { token: cookies ? 'on' : 'off' } as const
 
   return {
-    status: "ok",
+    status: 'ok',
     value: {
       cookies,
       localStorage: available(() => source.localStorage),
@@ -73,7 +71,7 @@ export async function collectStorage(
     },
     summary:
       quotaGb === null
-        ? { key: "storageNoQuota", params: { cookies: cookiesToken } }
-        : { key: "storageQuota", params: { cookies: cookiesToken, quota: quotaGb } },
-  };
+        ? { key: 'storageNoQuota', params: { cookies: cookiesToken } }
+        : { key: 'storageQuota', params: { cookies: cookiesToken, quota: quotaGb } },
+  }
 }

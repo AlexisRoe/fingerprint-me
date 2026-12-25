@@ -1,43 +1,31 @@
-import { useCallback, useEffect, useMemo } from "react";
-import {
-  useFingerprintStore,
-  useFingerprintStoreApi,
-} from "@/fingerprint/store/fingerprint-store.context";
-import {
-  GPU_TIMING_SIZE,
-  runGpuTiming,
-  summariseGpuTiming,
-} from "@/signals/webgpu-timing/services/gpu-timing.service";
-import type {
-  GpuLike,
-  GpuTimingResult,
-  GpuTimingSize,
-  GpuTimingSummary,
-} from "@/signals/webgpu-timing/types/gpu-timing.types";
+import { useCallback, useEffect, useMemo } from 'react'
+import { useFingerprintStore, useFingerprintStoreApi } from '@/fingerprint/store/fingerprint-store.context'
+import { GPU_TIMING_SIZE, runGpuTiming, summariseGpuTiming } from '@/signals/webgpu-timing/services/gpu-timing.service'
+import type { GpuLike, GpuTimingResult, GpuTimingSize, GpuTimingSummary } from '@/signals/webgpu-timing/types/gpu-timing.types'
 
 /** What {@link useGpuTiming} returns. */
 export interface UseGpuTimingReturn {
   /** Whether the browser offers WebGPU at all; without it the test cannot start. */
-  available: boolean;
+  available: boolean
   /** Whether the browser has been read; the test waits for that, so it never disturbs it. */
-  readingDone: boolean;
+  readingDone: boolean
   /** Whether the test runs now. */
-  running: boolean;
+  running: boolean
   /** Whether the test may start now: WebGPU exists, the browser has been read, nothing runs. */
-  canRun: boolean;
+  canRun: boolean
   /** The last finished test's result; `null` until the visitor has run it. */
-  result: GpuTimingResult | null;
+  result: GpuTimingResult | null
   /** What to show of a finished `ok` result; `null` otherwise. */
-  summary: GpuTimingSummary | null;
+  summary: GpuTimingSummary | null
   /** How big the test is, for its explanation. */
-  size: GpuTimingSize;
+  size: GpuTimingSize
   /** Starts the test; does nothing while it cannot run. Resolves when it has finished. */
-  run: () => Promise<void>;
+  run: () => Promise<void>
 }
 
 /** The browser's `navigator.gpu`, or `undefined` without WebGPU. */
 function browserGpu(): GpuLike | undefined {
-  return (globalThis.navigator as unknown as { gpu?: GpuLike } | undefined)?.gpu;
+  return (globalThis.navigator as unknown as { gpu?: GpuLike } | undefined)?.gpu
 }
 
 /**
@@ -51,43 +39,40 @@ function browserGpu(): GpuLike | undefined {
  * const { canRun, running, result, run } = useGpuTiming();
  */
 export function useGpuTiming(gpu: GpuLike | undefined = browserGpu()): UseGpuTimingReturn {
-  const store = useFingerprintStoreApi();
-  const readingDone = useFingerprintStore((state) => state.status === "done");
-  const gpuTiming = useFingerprintStore((state) => state.gpuTiming);
-  const running = gpuTiming.phase === "running";
-  const available = gpu !== undefined;
+  const store = useFingerprintStoreApi()
+  const readingDone = useFingerprintStore((state) => state.status === 'done')
+  const gpuTiming = useFingerprintStore((state) => state.gpuTiming)
+  const running = gpuTiming.phase === 'running'
+  const available = gpu !== undefined
 
   const run = useCallback(async () => {
-    const state = store.getState();
-    if (!gpu || state.status !== "done") return;
-    const controller = new AbortController();
-    if (!state.startGpuTiming(controller)) return;
-    const result = await runGpuTiming(gpu, { signal: controller.signal });
-    store.getState().finishGpuTiming(controller, result);
-  }, [store, gpu]);
+    const state = store.getState()
+    if (!gpu || state.status !== 'done') return
+    const controller = new AbortController()
+    if (!state.startGpuTiming(controller)) return
+    const result = await runGpuTiming(gpu, { signal: controller.signal })
+    store.getState().finishGpuTiming(controller, result)
+  }, [store, gpu])
 
   useEffect(() => {
-    if (!running) return;
-    const cancel = () => store.getState().cancelGpuTiming();
+    if (!running) return
+    const cancel = () => store.getState().cancelGpuTiming()
     const onVisibility = () => {
-      if (document.visibilityState === "hidden") cancel();
-    };
-    globalThis.addEventListener("pagehide", cancel);
-    document.addEventListener("visibilitychange", onVisibility);
+      if (document.visibilityState === 'hidden') cancel()
+    }
+    globalThis.addEventListener('pagehide', cancel)
+    document.addEventListener('visibilitychange', onVisibility)
     return () => {
-      globalThis.removeEventListener("pagehide", cancel);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [running, store]);
+      globalThis.removeEventListener('pagehide', cancel)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [running, store])
 
   // Leaving the page section (unmount) stops a running test.
-  useEffect(() => () => store.getState().cancelGpuTiming(), [store]);
+  useEffect(() => () => store.getState().cancelGpuTiming(), [store])
 
-  const result = gpuTiming.phase === "done" ? gpuTiming.result : null;
-  const summary = useMemo(
-    () => (result?.status === "ok" ? summariseGpuTiming(result) : null),
-    [result],
-  );
+  const result = gpuTiming.phase === 'done' ? gpuTiming.result : null
+  const summary = useMemo(() => (result?.status === 'ok' ? summariseGpuTiming(result) : null), [result])
 
   return {
     available,
@@ -98,5 +83,5 @@ export function useGpuTiming(gpu: GpuLike | undefined = browserGpu()): UseGpuTim
     summary,
     size: GPU_TIMING_SIZE,
     run,
-  };
+  }
 }

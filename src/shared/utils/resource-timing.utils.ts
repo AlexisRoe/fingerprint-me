@@ -1,7 +1,7 @@
 /** The part of `Performance` that {@link clearResourceTimings} uses; tests pass a fake. */
 export interface ResourceTimingClearer {
   /** Empties the resource timing list; missing in engines without Resource Timing. */
-  clearResourceTimings?: unknown;
+  clearResourceTimings?: unknown
 }
 
 /**
@@ -18,13 +18,11 @@ export interface ResourceTimingClearer {
  * @example
  * clearResourceTimings(); // the reading's own requests are the only entries from now on
  */
-export function clearResourceTimings(
-  performanceLike: ResourceTimingClearer | undefined = globalThis.performance,
-): void {
-  const clear = performanceLike?.clearResourceTimings;
-  if (typeof clear !== "function") return;
+export function clearResourceTimings(performanceLike: ResourceTimingClearer | undefined = globalThis.performance): void {
+  const clear = performanceLike?.clearResourceTimings
+  if (typeof clear !== 'function') return
   try {
-    clear.call(performanceLike);
+    clear.call(performanceLike)
   } catch {
     // Not clearing only makes later readings slower; it must never stop a reading.
   }

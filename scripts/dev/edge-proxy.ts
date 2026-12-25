@@ -1,22 +1,21 @@
 /** Status of the dev server's answer when the local worker is not running. */
-export const EDGE_UNAVAILABLE_STATUS = 503;
+export const EDGE_UNAVAILABLE_STATUS = 503
 
 /** Body of that answer, in the shape of the API's error responses (`ApiErrorResponse`). */
-export const EDGE_UNAVAILABLE_BODY = JSON.stringify({ error: "edge_unavailable" });
+export const EDGE_UNAVAILABLE_BODY = JSON.stringify({ error: 'edge_unavailable' })
 
 /** Printed once in the terminal when `/api` is requested without the worker. */
 export const EDGE_UNAVAILABLE_HINT =
-  "[minerva-fingerprint-me] /api needs the local worker: run `npm run dev` (interface and worker) " +
-  "or `npm run dev:edge` in a second terminal.";
+  '[minerva-fingerprint-me] /api needs the local worker: run `npm run dev` (interface and worker) ' + 'or `npm run dev:edge` in a second terminal.'
 
 /** The part of Node's `ServerResponse` the handler writes to. */
 export interface EdgeProxyResponse {
   /** Whether a status line was already sent (then nothing more is written). */
-  headersSent: boolean;
+  headersSent: boolean
   /** Sends the status line and headers. */
-  writeHead: (status: number, headers: Record<string, string>) => EdgeProxyResponse;
+  writeHead: (status: number, headers: Record<string, string>) => EdgeProxyResponse
   /** Sends the body and finishes the response. */
-  end: (body: string) => unknown;
+  end: (body: string) => unknown
 }
 
 /**
@@ -30,24 +29,22 @@ export interface EdgeProxyResponse {
  * @example
  * proxy: { "/api": { target, configure: (proxy) => proxy.on("error", createEdgeProxyErrorHandler()) } }
  */
-export function createEdgeProxyErrorHandler(
-  warn: (message: string) => void = console.warn,
-): (error: Error, request: unknown, response: unknown) => void {
-  let warned = false;
+export function createEdgeProxyErrorHandler(warn: (message: string) => void = console.warn): (error: Error, request: unknown, response: unknown) => void {
+  let warned = false
   return (_error, _request, response) => {
     if (!warned) {
-      warned = true;
-      warn(EDGE_UNAVAILABLE_HINT);
+      warned = true
+      warn(EDGE_UNAVAILABLE_HINT)
     }
-    if (typeof response !== "object" || response === null || !("writeHead" in response)) return;
-    const target = response as EdgeProxyResponse;
-    if (target.headersSent) return;
+    if (typeof response !== 'object' || response === null || !('writeHead' in response)) return
+    const target = response as EdgeProxyResponse
+    if (target.headersSent) return
     target
       .writeHead(EDGE_UNAVAILABLE_STATUS, {
-        "content-type": "application/json; charset=utf-8",
-        "cache-control": "no-store",
-        "x-content-type-options": "nosniff",
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+        'x-content-type-options': 'nosniff',
       })
-      .end(EDGE_UNAVAILABLE_BODY);
-  };
+      .end(EDGE_UNAVAILABLE_BODY)
+  }
 }

@@ -277,10 +277,7 @@
         "name": "Dibujo 3D con WebGL",
         "where": "La página hace que tu chip gráfico dibuje fuera de la pantalla una pequeña escena 3D sombreada y lee los píxeles. El redondeo del chip y del controlador hace que el resultado difiera incluso entre dispositivos con la misma tarjeta gráfica.",
         "reliability": "Estable hasta una actualización del controlador o del navegador. Añade detalle donde muchos comparten el mismo nombre de tarjeta gráfica.",
-        "block": [
-          "Brave y Firefox con resistFingerprinting añaden ruido a los píxeles.",
-          "Tor Browser y Safari limitan lo que revela WebGL."
-        ],
+        "block": ["Brave y Firefox con resistFingerprinting añaden ruido a los píxeles.", "Tor Browser y Safari limitan lo que revela WebGL."],
         "technical": {
           "how": "El chip gráfico dibuja con WebGL, en un canvas fuera de pantalla, una pequeña escena 3D de triángulos sombreados y superpuestos, y readPixels devuelve el resultado. El redondeo, el antialiasing y las matemáticas de los shaders varían entre modelos de GPU y controladores. Se dibuja dos veces para detectar ruido.",
           "value": "Un hash SHA-256 de los píxeles dibujados."
@@ -290,11 +287,7 @@
         "name": "Adaptador WebGPU",
         "where": "La interfaz gráfica más nueva describe la familia del chip y sus límites. Las pruebas de tiempo pueden distinguir dos chips del mismo modelo.",
         "reliability": "La descripción es muy estable. Las pruebas de tiempo son más nuevas y varían entre visitas.",
-        "block": [
-          "Brave vacía la descripción.",
-          "Tor y Mullvad Browser desactivan WebGPU.",
-          "En Chrome se puede desactivar en chrome://flags."
-        ],
+        "block": ["Brave vacía la descripción.", "Tor y Mullvad Browser desactivan WebGPU.", "En Chrome se puede desactivar en chrome://flags."],
         "technical": {
           "how": "navigator.gpu.requestAdapter() devuelve el adaptador de GPU sin dibujar nada. Su información indica fabricante, arquitectura y, en algunos navegadores, dispositivo y descripción; el adaptador enumera además sus funciones opcionales y sus límites.",
           "value": "Fabricante, arquitectura, dispositivo, descripción, si es un adaptador de software, las funciones y los límites."
@@ -304,11 +297,7 @@
         "name": "Procesamiento de audio",
         "where": "Se genera y procesa en memoria un sonido mudo. Los números exactos dependen del procesador y del código de audio del sistema.",
         "reliability": "Muy estable, fuerza media. Dispositivos parecidos suelen compartir valor.",
-        "block": [
-          "Brave y Safari añaden un ruido mínimo.",
-          "Firefox Estricto lo normaliza.",
-          "Tor Browser da a todos el mismo valor."
-        ],
+        "block": ["Brave y Safari añaden un ruido mínimo.", "Firefox Estricto lo normaliza.", "Tor Browser da a todos el mismo valor."],
         "technical": {
           "how": "Un OfflineAudioContext genera en memoria, nunca en los altavoces, un oscilador que pasa por un compresor, y se suma parte de las muestras. Las matemáticas de coma flotante del procesador y el código de audio del navegador cambian los últimos dígitos. Se genera dos veces: una suma distinta indica que el navegador añade ruido.",
           "value": "Un número: la suma de las muestras generadas."
@@ -318,10 +307,7 @@
         "name": "Funciones de WebAssembly",
         "where": "La página pregunta al motor de WebAssembly cuáles de doce funciones nuevas admite, comprobando pequeños módulos de prueba. No se ejecuta nada.",
         "reliability": "Cambia con las actualizaciones del navegador. Fecha tu motor y distingue motores de la misma edad.",
-        "block": [
-          "Solo se oculta desactivando WebAssembly.",
-          "El modo de aislamiento de Safari desactiva WebAssembly."
-        ],
+        "block": ["Solo se oculta desactivando WebAssembly.", "El modo de aislamiento de Safari desactiva WebAssembly."],
         "technical": {
           "how": "WebAssembly.validate() comprueba doce módulos diminutos hechos a mano, cada uno con una función nueva (SIMD, hilos, excepciones, recolección de basura, llamadas de cola, memoria de 64 bits y más). Solo se validan: no se compila ni se ejecuta nada.",
           "value": "Un true o false por cada función probada."
@@ -331,10 +317,7 @@
         "name": "Hardware de vídeo y DRM",
         "where": "La página pregunta lo bien que tu navegador reproduce y graba formatos comunes de vídeo y audio, por hardware o por software, y qué sistemas anticopia (DRM) ofrece. No se reproduce ni descarga nada.",
         "reliability": "La decodificación por hardware depende de tu chip gráfico. El DRM distingue navegadores y versiones. Las respuestas pueden tardar en una página ocupada, por eso no forma parte del ID.",
-        "block": [
-          "Firefox permite desactivar el DRM en sus ajustes.",
-          "Tor Browser no ofrece DRM."
-        ],
+        "block": ["Firefox permite desactivar el DRM en sus ajustes.", "Tor Browser no ofrece DRM."],
         "technical": {
           "how": "navigator.mediaCapabilities.decodingInfo() y encodingInfo() indican para configuraciones comunes de vídeo y audio si son compatibles, fluidas y eficientes (en hardware); navigator.requestMediaKeySystemAccess() comprueba qué sistemas DRM se ofrecen. Cada pregunta tiene un límite de tiempo corto; no se reproduce nada.",
           "value": "Respuestas por configuración de decodificación y codificación, y los sistemas DRM encontrados."
@@ -344,10 +327,7 @@
         "name": "Precisión del reloj",
         "where": "La página lee el reloj de alta precisión en un bucle y mide su paso más pequeño. Los navegadores hacen el reloj más grueso contra ataques de tiempo, cada uno a su manera.",
         "reliability": "Distingue familias de navegadores: Chrome 100 µs, Firefox y Safari 1 ms, Tor Browser 100 ms. Varía un poco, por eso no forma parte del ID.",
-        "block": [
-          "Tor Browser y Firefox con resistFingerprinting lo llevan a 100 ms.",
-          "No se puede cambiar en Chrome ni en Safari."
-        ],
+        "block": ["Tor Browser y Firefox con resistFingerprinting lo llevan a 100 ms.", "No se puede cambiar en Chrome ni en Safari."],
         "technical": {
           "how": "performance.now() se lee en un bucle cerrado y se guarda el paso más pequeño entre dos lecturas distintas. Los navegadores reducen la precisión de este reloj contra ataques de tiempo como Spectre; las páginas con aislamiento de origen cruzado pueden recibir uno más fino.",
           "value": "El paso más pequeño en microsegundos y si la página tiene aislamiento de origen cruzado."
@@ -357,10 +337,7 @@
         "name": "Colores del sistema",
         "where": "Las reglas de estilo preguntan cómo dibuja tu sistema el color de acento, la selección de texto, botones y campos, y qué altura tiene la pantalla con y sin barras del navegador.",
         "reliability": "Pocas personas cambian el color de acento o de resaltado, así que uno cambiado es raro. El modo oscuro lo cambia, por eso no forma parte del ID.",
-        "block": [
-          "Firefox con resistFingerprinting da colores fijos.",
-          "Mantener los colores del sistema te hace común."
-        ],
+        "block": ["Firefox con resistFingerprinting da colores fijos.", "Mantener los colores del sistema te hace común."],
         "technical": {
           "how": "A un elemento oculto se le aplican colores de sistema CSS (AccentColor, Highlight, ButtonFace, Field y más) y getComputedStyle revela los valores rgb() resueltos. Darle una altura de 100svh, 100lvh y 100dvh da las alturas pequeña, grande y dinámica del viewport.",
           "value": "El color resuelto por palabra clave (null si es desconocida) y las tres alturas del viewport en píxeles."
@@ -383,10 +360,7 @@
         "name": "Salida de audio",
         "where": "La página pregunta al sistema de audio por tus altavoces o auriculares: frecuencia de muestreo, retardo y número de canales. No se reproduce nada ni hace falta permiso.",
         "reliability": "Cambia al conectar auriculares o un altavoz Bluetooth, por eso no forma parte del ID. Un retardo largo delata el audio Bluetooth.",
-        "block": [
-          "Tor Browser y Firefox con resistFingerprinting dan valores fijos.",
-          "No se puede ocultar en Chrome ni en Safari."
-        ],
+        "block": ["Tor Browser y Firefox con resistFingerprinting dan valores fijos.", "No se puede ocultar en Chrome ni en Safari."],
         "technical": {
           "how": "Se crea un AudioContext y se cierra enseguida; no suena nada. Su frecuencia de muestreo, sus latencias base y de salida y el número de canales del destino describen el dispositivo de salida actual.",
           "value": "Frecuencia de muestreo, latencias y número máximo de canales de la salida."
@@ -396,10 +370,7 @@
         "name": "Ventana del navegador",
         "where": "El tamaño de la página y de toda la ventana, dónde está la ventana en la pantalla y cómo está girada la pantalla. La diferencia entre ambos tamaños es la altura de tus pestañas y barras.",
         "reliability": "Cambia cada vez que mueves o redimensionas la ventana, por eso no forma parte del ID. Durante una visita enlaza pestañas de la misma ventana.",
-        "block": [
-          "Tor y Mullvad Browser redondean el tamaño de la ventana (letterboxing).",
-          "Las ventanas maximizadas son más difíciles de distinguir."
-        ],
+        "block": ["Tor y Mullvad Browser redondean el tamaño de la ventana (letterboxing).", "Las ventanas maximizadas son más difíciles de distinguir."],
         "technical": {
           "how": "innerWidth e innerHeight dan el tamaño de la página, outerWidth y outerHeight el de toda la ventana; la diferencia son las barras del navegador. screenX y screenY indican dónde está la ventana y la API Screen Orientation su orientación.",
           "value": "Tamaño de la página y de la ventana, posición de la ventana en la pantalla y orientación; null cuando el navegador no da un valor."
@@ -409,11 +380,7 @@
         "name": "Pantalla",
         "where": "Tamaño, densidad de píxeles, profundidad de color y el espacio del dock o la barra de tareas.",
         "reliability": "Cambia al conectar otro monitor o hacer zoom. Los portátiles del mismo modelo la comparten.",
-        "block": [
-          "Safari indica tamaños estándar.",
-          "Tor y Mullvad redondean el tamaño de la ventana.",
-          "Firefox oculta la barra de tareas."
-        ],
+        "block": ["Safari indica tamaños estándar.", "Tor y Mullvad redondean el tamaño de la ventana.", "Firefox oculta la barra de tareas."],
         "technical": {
           "how": "El objeto window.screen informa del tamaño de pantalla en píxeles CSS, del área disponible sin barra de tareas o dock y de dónde empieza, y de la profundidad de color y de píxel; window.devicePixelRatio da el escalado y screen.isExtended si hay más pantallas conectadas.",
           "value": "Ancho, alto, ancho y alto disponibles, borde izquierdo y superior disponibles, profundidad de color y de píxel, relación de píxeles y si la pantalla está extendida; null cuando el navegador no da un valor."
@@ -423,11 +390,7 @@
         "name": "Procesador y memoria",
         "where": "El navegador indica cuántos núcleos tiene el procesador y, en Chrome, una cantidad de memoria redondeada.",
         "reliability": "Nunca cambia en un dispositivo, pero muchos comparten los mismos valores.",
-        "block": [
-          "Firefox Estricto indica 4 u 8 núcleos.",
-          "Brave añade pequeños cambios aleatorios.",
-          "Safari no indica la memoria."
-        ],
+        "block": ["Firefox Estricto indica 4 u 8 núcleos.", "Brave añade pequeños cambios aleatorios.", "Safari no indica la memoria."],
         "technical": {
           "how": "navigator.hardwareConcurrency indica el número de núcleos lógicos del procesador; en Chromium, navigator.deviceMemory indica una clase de memoria redondeada en GB (de 0,25 a 8).",
           "value": "Número de núcleos y clase de memoria en GB; null cuando el navegador no da uno."
@@ -437,10 +400,7 @@
         "name": "Pantalla táctil",
         "where": "Cuántos dedos detecta la pantalla y si usas ratón o dedo.",
         "reliability": "Distingue móvil, tableta y ordenador; poco más.",
-        "block": [
-          "Difícil de ocultar y poco útil por sí solo.",
-          "Tor y Mullvad indican lo mismo para todos."
-        ],
+        "block": ["Difícil de ocultar y poco útil por sí solo.", "Tor y Mullvad indican lo mismo para todos."],
         "technical": {
           "how": "navigator.maxTouchPoints cuenta los puntos táctiles admitidos. Las media queries pointer y hover describen la entrada principal; any-pointer y any-hover, la más capaz de todas las conectadas.",
           "value": "Puntos táctiles, puntero y hover principales, y las respuestas de any-pointer y any-hover."
@@ -464,11 +424,7 @@
         "name": "Fuentes instaladas",
         "where": "La página mide texto en muchas fuentes. Una fuente instalada, por ejemplo con Office o programas de diseño, cambia el tamaño.",
         "reliability": "Muy identificadora en ordenadores, débil en móviles. Cambia al instalar programas.",
-        "block": [
-          "Brave y Safari limitan o varían la respuesta.",
-          "Tor y Mullvad permiten solo un conjunto fijo.",
-          "Evita instalar fuentes poco comunes."
-        ],
+        "block": ["Brave y Safari limitan o varían la respuesta.", "Tor y Mullvad permiten solo un conjunto fijo.", "Evita instalar fuentes poco comunes."],
         "technical": {
           "how": "En un canvas fuera de pantalla, measureText mide un texto de prueba en cada una de unas 120 fuentes, cada una con una fuente genérica de reserva (monospace, sans-serif, serif). Si el ancho difiere del de la reserva sola, la fuente está instalada. No se dibuja nada.",
           "value": "La lista ordenada de las fuentes encontradas."
@@ -478,11 +434,7 @@
         "name": "Voces de lectura",
         "where": "La lista de voces de texto a voz de tu sistema, según idiomas y descargas.",
         "reliability": "Sorprendentemente identificadora en ordenadores; estable hasta añadir un idioma.",
-        "block": [
-          "Brave devuelve una lista limitada.",
-          "Tor Browser no ofrece voces.",
-          "Elimina las voces que no uses."
-        ],
+        "block": ["Brave devuelve una lista limitada.", "Tor Browser no ofrece voces.", "Elimina las voces que no uses."],
         "technical": {
           "how": "speechSynthesis.getVoices() enumera las voces de síntesis; algunos navegadores las cargan con retraso, así que la página espera un momento al evento voiceschanged. No se pronuncia nada.",
           "value": "Una entrada por voz: nombre, idioma, si es local o en línea, si es la predeterminada y su URI."
@@ -506,10 +458,7 @@
         "name": "Extensiones y bloqueadores",
         "where": "Elementos cebo ocultos revelan si un bloqueador de anuncios los esconde; algunas extensiones cambian la página.",
         "reliability": "Aporta algunos bits; cambia al instalar o quitar extensiones.",
-        "block": [
-          "Usa pocas extensiones y populares.",
-          "Los navegadores con bloqueo integrado, como Brave, se parecen a muchos otros."
-        ],
+        "block": ["Usa pocas extensiones y populares.", "Los navegadores con bloqueo integrado, como Brave, se parecen a muchos otros."],
         "technical": {
           "how": "Se añade a la página un elemento señuelo invisible con nombres de clase que atacan las listas de filtros de anuncios. Tras una breve espera, getComputedStyle y el DOM muestran si un bloqueador lo ocultó o eliminó. El señuelo se vuelve a quitar.",
           "value": "Un indicador: si el señuelo fue bloqueado."
@@ -519,10 +468,7 @@
         "name": "Zona horaria",
         "where": "La zona horaria del reloj del sistema, leída por un script.",
         "reliability": "Estable mientras estés en casa. Si no coincide con la ubicación de red, sugiere una VPN.",
-        "block": [
-          "Tor y Firefox resistFingerprinting indican UTC.",
-          "Con VPN puede revelar tu región real."
-        ],
+        "block": ["Tor y Firefox resistFingerprinting indican UTC.", "Con VPN puede revelar tu región real."],
         "technical": {
           "how": "Intl.DateTimeFormat().resolvedOptions() da la zona horaria IANA, la configuración regional, el calendario y el sistema de numeración; Date.getTimezoneOffset() da el desfase actual y los del 1 de enero y el 1 de julio, que muestran si la zona tiene horario de verano.",
           "value": "Zona horaria, desfase actual en minutos, configuración regional, calendario, sistema de numeración, configuración de números, desfases de enero y julio y si hay horario de verano."
@@ -532,10 +478,7 @@
         "name": "Idiomas",
         "where": "Tus idiomas preferidos, en orden, enviados en cada petición y legibles por scripts.",
         "reliability": "Estable; las combinaciones raras identifican mucho.",
-        "block": [
-          "Usa una configuración de idioma común.",
-          "Tor y Mullvad proponen páginas en inglés."
-        ],
+        "block": ["Usa una configuración de idioma común.", "Tor y Mullvad proponen páginas en inglés."],
         "technical": {
           "how": "navigator.languages devuelve los idiomas preferidos como etiquetas BCP 47, en el orden configurado en el navegador; la misma lista llega a cada servidor en la cabecera Accept-Language.",
           "value": "La lista de etiquetas de idioma, en orden."
@@ -545,10 +488,7 @@
         "name": "Ubicación por dirección",
         "where": "Nuestro servidor busca la ciudad aproximada de tu dirección de internet. No se pregunta al navegador ni se usa GPS.",
         "reliability": "Solo a nivel de ciudad; cambia al viajar o con VPN.",
-        "block": [
-          "Una VPN o Tor muestra otra ubicación.",
-          "iCloud Private Relay la oculta en Safari."
-        ],
+        "block": ["Una VPN o Tor muestra otra ubicación.", "iCloud Private Relay la oculta en Safari."],
         "technical": {
           "how": "Cloudflare busca la dirección IP de la conexión en sus datos de geolocalización y pasa el resultado al worker con la petición. Nunca se consulta la API de geolocalización del navegador: sin aviso y sin GPS.",
           "value": "Ciudad, región, país, la zona horaria del lugar y coordenadas aproximadas."
@@ -558,10 +498,7 @@
         "name": "Modo oscuro y pantalla",
         "where": "Reglas de estilo comprueban modo oscuro, movimiento reducido, contraste y gama de color. Sin scripts.",
         "reliability": "Los ajustes cambian poco; cada uno suma algo.",
-        "block": [
-          "No se puede ocultar sin romper páginas.",
-          "El nivel «Más seguro» de Tor lo limita."
-        ],
+        "block": ["No se puede ocultar sin romper páginas.", "El nivel «Más seguro» de Tor lo limita."],
         "technical": {
           "how": "La hoja de estilos de la sonda CSS contiene reglas @media para esquema de color, movimiento reducido, contraste, transparencia reducida, colores forzados, gama de color, rango dinámico, puntero, hover y modo de visualización. El navegador carga una imagen solo para cada valor que coincide, sin que decida ningún script.",
           "value": "Para cada característica media, los valores que coincidieron."
@@ -571,10 +508,7 @@
         "name": "Peticiones de privacidad",
         "where": "Si tu navegador envía «Do Not Track» o la señal más nueva Global Privacy Control.",
         "reliability": "Aporta poco, pero activarlo te hace algo más raro.",
-        "block": [
-          "Activa Global Privacy Control: en California las webs deben respetarlo.",
-          "Brave y DuckDuckGo lo envían por defecto."
-        ],
+        "block": ["Activa Global Privacy Control: en California las webs deben respetarlo.", "Brave y DuckDuckGo lo envían por defecto."],
         "technical": {
           "how": "Se leen navigator.doNotTrack y navigator.globalPrivacyControl; los navegadores también los envían como cabeceras DNT y Sec-GPC.",
           "value": "El valor de Do Not Track y el indicador de Global Privacy Control."
@@ -584,10 +518,7 @@
         "name": "Cookies y almacenamiento",
         "where": "Si se permiten cookies y almacenamiento, y cuánto espacio ofrece el navegador.",
         "reliability": "Débil por sí solo; un ID guardado es exacto hasta que lo borras.",
-        "block": [
-          "Borra los datos de las webs con regularidad.",
-          "Las ventanas privadas empiezan vacías."
-        ],
+        "block": ["Borra los datos de las webs con regularidad.", "Las ventanas privadas empiezan vacías."],
         "technical": {
           "how": "navigator.cookieEnabled y accesos de prueba a localStorage, sessionStorage e indexedDB muestran qué almacenamiento se permite; navigator.storage.estimate() devuelve la cuota, que depende del tamaño del disco y se reduce en ventanas privadas, y los bytes que este sitio ya usa.",
           "value": "Disponibilidad de cookies, local, session e IndexedDB, cuota en GB y uso en bytes."
@@ -597,11 +528,7 @@
         "name": "Dirección de internet y proveedor",
         "where": "Cada petición lleva tu dirección de internet. Nuestro servidor la ve, junto con su proveedor.",
         "reliability": "Fuerte durante horas o semanas; cambia al reconectar el router o cambiar de red.",
-        "block": [
-          "Una VPN o Tor la sustituye.",
-          "iCloud Private Relay la oculta en Safari.",
-          "Los datos móviles dan otra dirección compartida."
-        ],
+        "block": ["Una VPN o Tor la sustituye.", "iCloud Private Relay la oculta en Safari.", "Los datos móviles dan otra dirección compartida."],
         "technical": {
           "how": "El worker en el borde lee la dirección de la conexión y los datos de red que Cloudflare añade a la petición (número de AS y organización). En IPv6 deduce la red /64. Pregunta a un resolutor público de DNS sobre HTTPS por el registro PTR de la dirección (DNS inverso).",
           "value": "Dirección, versión IP, red /64, nombre de DNS inverso, número de AS, organización del AS y si esa red pertenece a un proveedor de alojamiento."
@@ -611,10 +538,7 @@
         "name": "Estilo de conexión segura",
         "where": "Cómo abre tu navegador la conexión cifrada: qué métodos ofrece y en qué orden. Nuestro servidor lo ve antes de cargar la página.",
         "reliability": "Revela la familia del navegador, no a ti. Sirve para detectar un nombre falso.",
-        "block": [
-          "No se puede cambiar en navegadores normales.",
-          "Falsear el nombre del navegador queda expuesto."
-        ],
+        "block": ["No se puede cambiar en navegadores normales.", "Falsear el nombre del navegador queda expuesto."],
         "technical": {
           "how": "Cloudflare termina la conexión cifrada y le dice al worker cómo se negoció: versión de TLS, cifrado, versión de HTTP y hashes de las suites de cifrado y extensiones que el navegador ofreció en su ClientHello. Dependen de la biblioteca TLS del navegador, no de la página.",
           "value": "Versión de TLS y cifrado, protocolo HTTP, hashes de las suites y extensiones ofrecidas, y JA3/JA4 si Cloudflare los facilita (si no, null)."
@@ -634,10 +558,7 @@
         "name": "Forma de los emojis",
         "where": "La página dibuja algunos emojis y mide su ancho y alto exactos. Cada sistema trae su propia fuente de emojis, así que las medidas revelan el sistema operativo y su versión.",
         "reliability": "Estable hasta que una actualización cambia la fuente de emojis. Lo comparten todos con la misma versión del sistema.",
-        "block": [
-          "Tor Browser y Firefox resistFingerprinting usan un conjunto fijo de fuentes.",
-          "Chrome, Edge y Safari no tienen ajuste para ello."
-        ],
+        "block": ["Tor Browser y Firefox resistFingerprinting usan un conjunto fijo de fuentes.", "Chrome, Edge y Safari no tienen ajuste para ello."],
         "technical": {
           "how": "Un conjunto de emoji se coloca en un elemento fuera de pantalla y se mide la caja de cada uno con getBoundingClientRect. La fuente de emoji del sistema decide los tamaños; los emoji que la fuente aún no conoce se separan en varios glifos y son más anchos.",
           "value": "Ancho y alto en píxeles CSS de cada emoji probado, redondeados a dos decimales."
@@ -661,10 +582,7 @@
         "name": "Batería",
         "where": "Chrome y Edge indican a la página el nivel de batería y si se está cargando. Firefox y Safari lo eliminaron tras usarse para rastrear.",
         "reliability": "Cambia constantemente, así que no sirve para reconocerte después, pero puede unir dos pestañas abiertas a la vez.",
-        "block": [
-          "Usa Firefox o Safari, que no lo ofrecen.",
-          "Brave muestra siempre la batería llena."
-        ],
+        "block": ["Usa Firefox o Safari, que no lo ofrecen.", "Brave muestra siempre la batería llena."],
         "technical": {
           "how": "navigator.getBattery() devuelve un BatteryManager con el nivel de carga y si el dispositivo se está cargando. Solo Chromium lo sigue ofreciendo.",
           "value": "Nivel de carga como fracción de 0 a 1 y si se está cargando."
@@ -674,10 +592,7 @@
         "name": "Formatos de audio y vídeo",
         "where": "La página pregunta qué formatos de audio y vídeo puede reproducir o grabar tu navegador. Las respuestas varían según navegador, versión y sistema.",
         "reliability": "Solo cambia con actualizaciones del navegador o del sistema. La comparten muchas personas con la misma configuración.",
-        "block": [
-          "Tor Browser muestra una lista reducida e igual para todos.",
-          "Los navegadores habituales no tienen ajuste para ello."
-        ],
+        "block": ["Tor Browser muestra una lista reducida e igual para todos.", "Los navegadores habituales no tienen ajuste para ello."],
         "technical": {
           "how": "HTMLMediaElement.canPlayType() responde \"\", \"maybe\" o \"probably\" para una lista de tipos de audio y vídeo, MediaRecorder.isTypeSupported() para formatos de grabación, y RTCRtpSender.getCapabilities() enumera los códecs que puede enviar una llamada WebRTC, en el orden de preferencia del navegador.",
           "value": "Respuestas por tipo de reproducción, por tipo de grabación y las listas de códecs WebRTC de audio y vídeo."
@@ -687,10 +602,7 @@
         "name": "Motor matemático",
         "where": "La página calcula algunos valores difíciles como tan(-1e300). Las últimas cifras dependen del motor JavaScript del navegador y de la biblioteca matemática del sistema.",
         "reliability": "Muy estable, pero lo comparten todos con el mismo navegador y sistema, así que sobre todo distingue motores.",
-        "block": [
-          "Las ventanas privadas y el modo Estricto de Firefox para Android suavizan los resultados.",
-          "Por lo demás, no se puede desactivar."
-        ],
+        "block": ["Las ventanas privadas y el modo Estricto de Firefox para Android suavizan los resultados.", "Por lo demás, no se puede desactivar."],
         "technical": {
           "how": "Se evalúa un conjunto fijo de funciones Math (tan, sinh, expm1, cosh y otras) con argumentos fijos, algunos extremos como tan(-1e300). ECMA-262 permite a los motores aproximar estos resultados, así que los últimos dígitos revelan el motor de JavaScript y la biblioteca matemática que usa.",
           "value": "Un número por expresión."
@@ -700,10 +612,7 @@
         "name": "Funciones del navegador",
         "where": "La página comprueba cuáles de unas 30 interfaces nuevas existen, como Bluetooth, USB, pagos o realidad virtual. El conjunto revela el navegador, su versión y a veces sus ajustes.",
         "reliability": "Cambia con cada actualización, así que identifica la versión del navegador más que a ti.",
-        "block": [
-          "No se puede desactivar; así comprueban las webs qué funciona.",
-          "Las extensiones que falsean suelen fallar aquí y te hacen destacar."
-        ],
+        "block": ["No se puede desactivar; así comprueban las webs qué funciona.", "Las extensiones que falsean suelen fallar aquí y te hacen destacar."],
         "technical": {
           "how": "La página comprueba con el operador in si cada interfaz de una lista fija de APIs web recientes existe en window o navigator; no se leen sus valores, porque algunos getters tienen efectos secundarios. Qué interfaces expone un navegador lo define Web IDL.",
           "value": "La lista ordenada de interfaces presentes."
@@ -713,10 +622,7 @@
         "name": "Distribución del teclado",
         "where": "Chrome y Edge permiten leer qué carácter produce cada tecla. Eso muestra si escribes en QWERTY, QWERTZ o AZERTY, una pista sobre tu país.",
         "reliability": "Estable durante años. La comparten todos en un país, así que te acota más que te nombra.",
-        "block": [
-          "Firefox y Safari no lo ofrecen.",
-          "Brave y Chrome lo bloquean en algunos casos."
-        ],
+        "block": ["Firefox y Safari no lo ofrecen.", "Brave y Chrome lo bloquean en algunos casos."],
         "technical": {
           "how": "navigator.keyboard.getLayoutMap() asigna a cada código de tecla física (KeyQ, KeyY, Semicolon…) el carácter que escribe con la distribución actual. No hace falta pulsar ninguna tecla.",
           "value": "El carácter por código de tecla física."
@@ -726,10 +632,7 @@
         "name": "Permisos",
         "where": "Sin mostrar ningún aviso, una página puede preguntar si ya permitiste o bloqueaste ubicación, notificaciones, cámara y más para esta web.",
         "reliability": "No cambia hasta que modificas un ajuste. Casi nadie lo hace, así que aporta algo a la huella.",
-        "block": [
-          "Borrar los datos de la web restablece las respuestas.",
-          "Firefox y Safari responden para menos permisos."
-        ],
+        "block": ["Borrar los datos de la web restablece las respuestas.", "Firefox y Safari responden para menos permisos."],
         "technical": {
           "how": "Se pregunta a navigator.permissions.query() por el estado de una lista fija de permisos (notificaciones, ubicación, cámara y más). Nunca muestra un aviso; solo informa granted, denied o prompt.",
           "value": "El estado de cada permiso."

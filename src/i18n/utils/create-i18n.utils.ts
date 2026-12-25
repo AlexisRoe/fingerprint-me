@@ -1,8 +1,8 @@
-import type { i18n } from "i18next";
-import { createI18n as createLibraryI18n } from "minerva-ui-lib/i18n";
-import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from "@/i18n/constants/languages.constants";
-import { LOCALE_RESOURCES } from "@/i18n/constants/locale-resources.constants";
-import type { Language } from "@/i18n/types/language.types";
+import type { i18n } from 'i18next'
+import { createI18n as createLibraryI18n } from 'minerva-ui-lib/i18n'
+import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@/i18n/constants/languages.constants'
+import { LOCALE_RESOURCES } from '@/i18n/constants/locale-resources.constants'
+import type { Language } from '@/i18n/types/language.types'
 
 /**
  * Creates the app's i18next instance, ready to use synchronously: the bundled texts are loaded and
@@ -24,5 +24,5 @@ export function createI18n(language: Language): i18n {
     fallback: DEFAULT_LANGUAGE,
     language,
     resources: LOCALE_RESOURCES,
-  });
+  })
 }

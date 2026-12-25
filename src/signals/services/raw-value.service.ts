@@ -1,5 +1,5 @@
-import type { RawValueEntry, RawValueView } from "@/signals/types/raw-value.types";
-import type { JsonValue } from "@/signals/types/signal.types";
+import type { RawValueEntry, RawValueView } from '@/signals/types/raw-value.types'
+import type { JsonValue } from '@/signals/types/signal.types'
 
 /**
  * A JSON value as one line of text: a string as it is (no quotes), anything else as compact JSON.
@@ -9,7 +9,7 @@ import type { JsonValue } from "@/signals/types/signal.types";
  * valueText({ a: 1 }); // '{"a":1}'
  */
 function valueText(value: JsonValue): string {
-  return typeof value === "string" ? value : JSON.stringify(value);
+  return typeof value === 'string' ? value : JSON.stringify(value)
 }
 
 /**
@@ -26,14 +26,14 @@ function valueText(value: JsonValue): string {
  */
 export function describeRawValue(value: JsonValue): RawValueView {
   if (Array.isArray(value)) {
-    return { kind: "list", items: (value as readonly JsonValue[]).map(valueText) };
+    return { kind: 'list', items: (value as readonly JsonValue[]).map(valueText) }
   }
-  if (value !== null && typeof value === "object") {
+  if (value !== null && typeof value === 'object') {
     const entries: RawValueEntry[] = Object.entries(value).map(([key, item]) => ({
       key,
       text: valueText(item),
-    }));
-    return { kind: "entries", entries };
+    }))
+    return { kind: 'entries', entries }
   }
-  return { kind: "text", text: valueText(value) };
+  return { kind: 'text', text: valueText(value) }
 }

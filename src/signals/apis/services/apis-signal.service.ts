@@ -1,20 +1,20 @@
-import { API_PATHS } from "@/signals/apis/constants/apis.constants";
-import type { SignalReading } from "@/signals/types/signal.types";
+import { API_PATHS } from '@/signals/apis/constants/apis.constants'
+import type { SignalReading } from '@/signals/types/signal.types'
 
 /** Whether the path (e.g. `"navigator.usb"`) leads to a defined value from `root`. */
 function exists(root: object, path: string): boolean {
-  let current: unknown = root;
-  for (const part of path.split(".")) {
-    if (current === null || current === undefined) return false;
+  let current: unknown = root
+  for (const part of path.split('.')) {
+    if (current === null || current === undefined) return false
     try {
       // `in` instead of reading the value: some getters (e.g. navigator.xr) have side effects.
-      if (!(part in (current as object))) return false;
-      current = (current as Record<string, unknown>)[part];
+      if (!(part in (current as object))) return false
+      current = (current as Record<string, unknown>)[part]
     } catch {
-      return false;
+      return false
     }
   }
-  return current !== undefined && current !== null;
+  return current !== undefined && current !== null
 }
 
 /**
@@ -26,11 +26,11 @@ function exists(root: object, path: string): boolean {
  * await collectApis(); // summary "24 of 35 features present"
  */
 export async function collectApis(root: object = globalThis): Promise<SignalReading> {
-  const present = API_PATHS.filter((path) => exists(root, path));
+  const present = API_PATHS.filter((path) => exists(root, path))
 
   return {
-    status: "ok",
+    status: 'ok',
     value: [...present].sort(),
-    summary: { key: "apis", params: { present: present.length, tested: API_PATHS.length } },
-  };
+    summary: { key: 'apis', params: { present: present.length, tested: API_PATHS.length } },
+  }
 }

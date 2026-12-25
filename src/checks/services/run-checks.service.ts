@@ -1,4 +1,4 @@
-import type { CheckDefinition, CheckInput, CheckResult } from "@/checks/types/check.types";
+import type { CheckDefinition, CheckInput, CheckResult } from '@/checks/types/check.types'
 
 /**
  * Runs every check over one reading, in definition order. A check that throws despite its contract
@@ -7,15 +7,12 @@ import type { CheckDefinition, CheckInput, CheckResult } from "@/checks/types/ch
  * @example
  * runChecks(CHECK_DEFINITIONS, { results, serverInfo, now: new Date() });
  */
-export function runChecks(
-  definitions: readonly CheckDefinition[],
-  input: CheckInput,
-): CheckResult[] {
+export function runChecks(definitions: readonly CheckDefinition[], input: CheckInput): CheckResult[] {
   return definitions.map(({ id, run }) => {
     try {
-      return { id, ...run(input) };
+      return { id, ...run(input) }
     } catch {
-      return { id, outcome: "unknown", message: "notEnoughData" };
+      return { id, outcome: 'unknown', message: 'notEnoughData' }
     }
-  });
+  })
 }

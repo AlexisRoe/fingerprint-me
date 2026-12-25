@@ -1,12 +1,5 @@
-import {
-  GlobeIcon,
-  LaptopIcon,
-  LinkIcon,
-  PaletteIcon,
-  PanelLeftIcon,
-  SettingsIcon,
-} from "minerva-ui-lib/icons";
-import type { SignalCategory } from "@/signals/types/signal.types";
+import { GlobeIcon, LaptopIcon, LinkIcon, PaletteIcon, PanelLeftIcon, SettingsIcon } from 'minerva-ui-lib/icons'
+import type { SignalCategory } from '@/signals/types/signal.types'
 
 /**
  * The icon of each signal category, on the filter chips and the signal cards. They help to scan; the
@@ -19,4 +12,4 @@ export const CATEGORY_ICONS = {
   place: GlobeIcon,
   settings: SettingsIcon,
   network: LinkIcon,
-} as const satisfies Record<SignalCategory, typeof GlobeIcon>;
+} as const satisfies Record<SignalCategory, typeof GlobeIcon>

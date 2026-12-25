@@ -6,24 +6,24 @@ import {
   CSS_PROBE_HIT_PARAMS,
   CSS_PROBE_HIT_PATH,
   CSS_PROBE_TOKEN_PATTERN,
-} from "@/shared/constants/css-probe-catalogue.constants";
+} from '@/shared/constants/css-probe-catalogue.constants'
 
 /** One hit read back from a hit URL: a catalogue test and the value it matched. */
 export interface CssProbeHit {
   /** Test identifier from the catalogue. */
-  test: string;
+  test: string
   /** The matched value: `yes`/`no` for features, the media value for media tests. */
-  value: string;
+  value: string
 }
 
 /** One possible hit of the probe: a test, one of its answers, and the element that fetches it. */
 export interface CssProbeTarget {
   /** Test identifier. */
-  test: string;
+  test: string
   /** Answer: `yes`/`no` for features, the media value for media tests. */
-  value: string;
+  value: string
   /** Class of the probe element whose background image is the hit. */
-  className: string;
+  className: string
 }
 
 /**
@@ -37,12 +37,12 @@ export function listCssProbeTargets(): CssProbeTarget[] {
   const pairs = [
     ...CSS_FEATURE_TESTS.flatMap((test) => CSS_FEATURE_ANSWERS.map((value) => [test.id, value])),
     ...CSS_MEDIA_TESTS.flatMap((test) => test.values.map((value) => [test.id, value])),
-  ] as Array<[string, string]>;
+  ] as Array<[string, string]>
   return pairs.map(([test, value]) => ({
     test,
     value,
     className: `${CSS_PROBE_BLOCK}__${test}--${value}`,
-  }));
+  }))
 }
 
 /**
@@ -53,7 +53,7 @@ export function listCssProbeTargets(): CssProbeTarget[] {
  * isCssProbeTarget("grid", "../x"); // false
  */
 export function isCssProbeTarget(test: string, value: string): boolean {
-  return listCssProbeTargets().some((target) => target.test === test && target.value === value);
+  return listCssProbeTargets().some((target) => target.test === test && target.value === value)
 }
 
 /**
@@ -67,20 +67,20 @@ export function isCssProbeTarget(test: string, value: string): boolean {
  * // "/css-probe/hit.gif?t=3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b&test=grid&value=yes"
  */
 export function buildCssProbeHitUrl(token: string, test: string, value: string): string {
-  if (!CSS_PROBE_TOKEN_PATTERN.test(token)) throw new Error("invalid probe token");
-  if (!isCssProbeTarget(test, value)) throw new Error("unknown probe hit");
+  if (!CSS_PROBE_TOKEN_PATTERN.test(token)) throw new Error('invalid probe token')
+  if (!isCssProbeTarget(test, value)) throw new Error('unknown probe hit')
   const query = new URLSearchParams({
     [CSS_PROBE_HIT_PARAMS.token]: token,
     [CSS_PROBE_HIT_PARAMS.test]: test,
     [CSS_PROBE_HIT_PARAMS.value]: value,
-  });
-  return `${CSS_PROBE_HIT_PATH}?${query}`;
+  })
+  return `${CSS_PROBE_HIT_PATH}?${query}`
 }
 
 /** The only value of query parameter `name`, or `null` when it is missing or repeated. */
 function singleParam(params: URLSearchParams, name: string): string | null {
-  const values = params.getAll(name);
-  return values.length === 1 ? (values[0] ?? null) : null;
+  const values = params.getAll(name)
+  return values.length === 1 ? (values[0] ?? null) : null
 }
 
 /**
@@ -98,22 +98,17 @@ function singleParam(params: URLSearchParams, name: string): string | null {
  *   "https://fingerprint-me.mnrv.cc",
  * ); // { test: "grid", value: "yes" }
  */
-export function parseCssProbeHitUrl(
-  url: string,
-  token: string,
-  origin: string,
-): CssProbeHit | null {
-  if (!CSS_PROBE_TOKEN_PATTERN.test(token) || !URL.canParse(url)) return null;
-  const parsed = new URL(url);
-  if (parsed.origin !== origin || parsed.pathname !== CSS_PROBE_HIT_PATH || parsed.hash)
-    return null;
+export function parseCssProbeHitUrl(url: string, token: string, origin: string): CssProbeHit | null {
+  if (!CSS_PROBE_TOKEN_PATTERN.test(token) || !URL.canParse(url)) return null
+  const parsed = new URL(url)
+  if (parsed.origin !== origin || parsed.pathname !== CSS_PROBE_HIT_PATH || parsed.hash) return null
 
-  const params = parsed.searchParams;
-  const names = Object.values(CSS_PROBE_HIT_PARAMS) as string[];
-  if ([...params.keys()].some((name) => !names.includes(name))) return null;
-  const hitToken = singleParam(params, CSS_PROBE_HIT_PARAMS.token);
-  const test = singleParam(params, CSS_PROBE_HIT_PARAMS.test);
-  const value = singleParam(params, CSS_PROBE_HIT_PARAMS.value);
-  if (hitToken !== token || test === null || value === null) return null;
-  return isCssProbeTarget(test, value) ? { test, value } : null;
+  const params = parsed.searchParams
+  const names = Object.values(CSS_PROBE_HIT_PARAMS) as string[]
+  if ([...params.keys()].some((name) => !names.includes(name))) return null
+  const hitToken = singleParam(params, CSS_PROBE_HIT_PARAMS.token)
+  const test = singleParam(params, CSS_PROBE_HIT_PARAMS.test)
+  const value = singleParam(params, CSS_PROBE_HIT_PARAMS.value)
+  if (hitToken !== token || test === null || value === null) return null
+  return isCssProbeTarget(test, value) ? { test, value } : null
 }

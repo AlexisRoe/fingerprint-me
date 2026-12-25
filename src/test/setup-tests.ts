@@ -1,6 +1,6 @@
-import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
-import { afterEach, beforeEach } from "vitest";
+import '@testing-library/jest-dom/vitest'
+import { cleanup } from '@testing-library/react'
+import { afterEach, beforeEach } from 'vitest'
 
 /**
  * Stands in for the browser's `ResizeObserver`, which jsdom does not have. jsdom has no layout either,
@@ -15,12 +15,12 @@ class ResizeObserverStub implements ResizeObserver {
   disconnect(): void {}
 }
 
-globalThis.ResizeObserver ??= ResizeObserverStub;
+globalThis.ResizeObserver ??= ResizeObserverStub
 
 beforeEach(() => {
-  localStorage.clear();
-});
+  localStorage.clear()
+})
 
 afterEach(() => {
-  cleanup();
-});
+  cleanup()
+})

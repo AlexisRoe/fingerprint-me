@@ -270,10 +270,7 @@
         "name": "WebGL 3D drawing",
         "where": "The page has your graphics chip draw a small shaded 3D scene off screen and reads the pixels back. Rounding inside the chip and driver makes the result differ even between devices that report the same graphics card.",
         "reliability": "Stable until a driver or browser update. Adds detail where the graphics card name alone is shared by many.",
-        "block": [
-          "Brave and Firefox with resistFingerprinting add noise to the pixels.",
-          "Tor Browser and Safari limit what WebGL reveals."
-        ],
+        "block": ["Brave and Firefox with resistFingerprinting add noise to the pixels.", "Tor Browser and Safari limit what WebGL reveals."],
         "technical": {
           "how": "The graphics chip draws a small 3D scene of shaded, overlapping triangles with WebGL on an off-screen canvas, and readPixels returns the result. Rounding, anti-aliasing and shader maths differ between GPU models and drivers. Drawn twice to detect noise.",
           "value": "One SHA-256 hash of the rendered pixels."
@@ -283,11 +280,7 @@
         "name": "WebGPU adapter",
         "where": "The newest graphics interface describes the chip family and its limits. Timing tests on it can even tell apart two chips of the same model.",
         "reliability": "The description is very stable. Timing tests are newer and noisier between visits.",
-        "block": [
-          "Brave empties the description.",
-          "Tor and Mullvad Browser switch WebGPU off.",
-          "In Chrome you can turn it off under chrome://flags."
-        ],
+        "block": ["Brave empties the description.", "Tor and Mullvad Browser switch WebGPU off.", "In Chrome you can turn it off under chrome://flags."],
         "technical": {
           "how": "navigator.gpu.requestAdapter() returns the GPU adapter without drawing anything. Its info names vendor, architecture and, in some browsers, device and description; the adapter also lists its optional features and limits.",
           "value": "Vendor, architecture, device, description, whether it is a software fallback, the features and the limits."
@@ -297,11 +290,7 @@
         "name": "Audio processing",
         "where": "A silent sound is generated and processed in memory. The exact numbers depend on your processor and system audio code.",
         "reliability": "Very stable, medium strength. Similar devices often share a value.",
-        "block": [
-          "Brave and Safari add tiny noise.",
-          "Firefox Strict normalises it.",
-          "Tor Browser gives everyone the same value."
-        ],
+        "block": ["Brave and Safari add tiny noise.", "Firefox Strict normalises it.", "Tor Browser gives everyone the same value."],
         "technical": {
           "how": "An OfflineAudioContext renders an oscillator through a dynamics compressor into memory, never to the speakers, and part of the samples is summed. Floating-point maths of the processor and the browser's audio code change the last digits. Rendered twice: a different sum means the browser adds noise.",
           "value": "One number: the sum of the rendered samples."
@@ -311,10 +300,7 @@
         "name": "WebAssembly features",
         "where": "The page asks the WebAssembly engine which of twelve newer features it supports, by checking tiny test modules. Nothing is run.",
         "reliability": "Changes with browser updates. Dates your browser engine and tells engines of the same age apart.",
-        "block": [
-          "Cannot be hidden without switching WebAssembly off.",
-          "Safari Lockdown Mode switches WebAssembly off."
-        ],
+        "block": ["Cannot be hidden without switching WebAssembly off.", "Safari Lockdown Mode switches WebAssembly off."],
         "technical": {
           "how": "WebAssembly.validate() checks twelve tiny hand-made modules, each using one newer feature (SIMD, threads, exceptions, garbage collection, tail calls, 64-bit memory and more). Validation only: nothing is compiled or run.",
           "value": "One true or false per tested feature."
@@ -334,10 +320,7 @@
         "name": "Timer precision",
         "where": "The page reads the high-precision clock in a tight loop and measures its smallest step. Browsers coarsen the clock against timing attacks, each in its own way.",
         "reliability": "Tells browser families apart: Chrome 100 µs, Firefox and Safari 1 ms, Tor Browser 100 ms. Jitter makes it vary, so it is not part of the ID.",
-        "block": [
-          "Tor Browser and Firefox with resistFingerprinting coarsen it to 100 ms.",
-          "Cannot be changed in Chrome or Safari."
-        ],
+        "block": ["Tor Browser and Firefox with resistFingerprinting coarsen it to 100 ms.", "Cannot be changed in Chrome or Safari."],
         "technical": {
           "how": "performance.now() is read in a tight loop and the smallest step between two different readings is kept. Browsers coarsen this clock against timing attacks such as Spectre; cross-origin isolated pages may get a finer one.",
           "value": "The smallest step in microseconds and whether the page is cross-origin isolated."
@@ -347,10 +330,7 @@
         "name": "System colours",
         "where": "Style rules ask how your system draws accent colour, text selection, buttons and fields, and how tall the screen area is with and without browser bars.",
         "reliability": "Few people change their accent or highlight colour, so a changed one is rare. Dark mode changes it, so it is not part of the ID.",
-        "block": [
-          "Firefox with resistFingerprinting reports fixed colours.",
-          "Keeping the system's default colours makes you common."
-        ],
+        "block": ["Firefox with resistFingerprinting reports fixed colours.", "Keeping the system's default colours makes you common."],
         "technical": {
           "how": "A hidden element is styled with CSS system colour keywords (AccentColor, Highlight, ButtonFace, Field and more) and getComputedStyle reveals the resolved rgb() values. Setting its height to 100svh, 100lvh and 100dvh gives the small, large and dynamic viewport heights.",
           "value": "The resolved colour per keyword (null when unknown) and the three viewport heights in pixels."
@@ -373,10 +353,7 @@
         "name": "Audio output",
         "where": "The page asks the audio system about your speakers or headphones: sample rate, delay and number of channels. Nothing is played and no permission is needed.",
         "reliability": "Changes when you plug in headphones or connect a Bluetooth speaker, so it is not part of the ID. A long delay reveals Bluetooth audio.",
-        "block": [
-          "Tor Browser and Firefox with resistFingerprinting report fixed values.",
-          "Cannot be hidden in Chrome or Safari."
-        ],
+        "block": ["Tor Browser and Firefox with resistFingerprinting report fixed values.", "Cannot be hidden in Chrome or Safari."],
         "technical": {
           "how": "An AudioContext is created and closed straight away; no sound is played. Its sample rate, base and output latency and the destination's channel count describe the current output device.",
           "value": "Sample rate, latencies and maximum channel count of the output."
@@ -386,10 +363,7 @@
         "name": "Browser window",
         "where": "The size of the page and of the whole window, where the window sits on the screen and how the screen is rotated. The difference between both sizes is the height of your tabs and toolbars.",
         "reliability": "Changes whenever you move or resize the window, so it is not part of the ID. Within one visit it links tabs of the same window.",
-        "block": [
-          "Tor and Mullvad Browser round the window size (letterboxing).",
-          "Maximised windows are harder to tell apart."
-        ],
+        "block": ["Tor and Mullvad Browser round the window size (letterboxing).", "Maximised windows are harder to tell apart."],
         "technical": {
           "how": "innerWidth and innerHeight give the page size, outerWidth and outerHeight the whole window; the difference is the browser's toolbars. screenX and screenY tell where the window sits, and the Screen Orientation API its orientation.",
           "value": "Page and window size, window position on the screen and orientation; null where the browser does not report a value."
@@ -399,11 +373,7 @@
         "name": "Screen",
         "where": "Screen size, pixel density, colour depth and the space taken by the dock or taskbar.",
         "reliability": "Changes when you connect another monitor or zoom. Laptops of one model share it.",
-        "block": [
-          "Safari reports standard sizes.",
-          "Tor and Mullvad round the window size.",
-          "Firefox hides the taskbar size."
-        ],
+        "block": ["Safari reports standard sizes.", "Tor and Mullvad round the window size.", "Firefox hides the taskbar size."],
         "technical": {
           "how": "The window.screen object reports the screen size in CSS pixels, the available area without task bar or dock and where it starts, colour and pixel depth; window.devicePixelRatio gives the scaling and screen.isExtended whether more screens are attached.",
           "value": "Width, height, available width and height, available left and top, colour depth, pixel depth, pixel ratio and whether the display is extended; null where the browser does not report a value."
@@ -413,11 +383,7 @@
         "name": "Processor and memory",
         "where": "The browser reports how many processor cores you have and, in Chrome, a rounded amount of memory.",
         "reliability": "Never changes on one device, but many devices share the same values.",
-        "block": [
-          "Firefox Strict reports 4 or 8 cores.",
-          "Brave adds small random changes.",
-          "Safari does not report memory."
-        ],
+        "block": ["Firefox Strict reports 4 or 8 cores.", "Brave adds small random changes.", "Safari does not report memory."],
         "technical": {
           "how": "navigator.hardwareConcurrency reports the number of logical processor cores; in Chromium, navigator.deviceMemory reports a rounded memory class in GB (0.25 to 8).",
           "value": "Core count and memory class in GB; null where the browser does not report one."
@@ -427,10 +393,7 @@
         "name": "Touch support",
         "where": "How many fingers the screen can track, and whether you use a mouse or a finger.",
         "reliability": "Separates phones, tablets and computers; little more.",
-        "block": [
-          "Hard to hide and not worth hiding alone.",
-          "Tor and Mullvad report the same for everyone."
-        ],
+        "block": ["Hard to hide and not worth hiding alone.", "Tor and Mullvad report the same for everyone."],
         "technical": {
           "how": "navigator.maxTouchPoints counts the supported touch points. The media queries pointer and hover describe the primary input, any-pointer and any-hover the most capable of all attached inputs.",
           "value": "Touch points, primary pointer and hover, and the any-pointer and any-hover answers."
@@ -454,11 +417,7 @@
         "name": "Installed fonts",
         "where": "The page measures text in many fonts. A font you have installed, for example with Office or design software, changes the size.",
         "reliability": "Very identifying on computers, weak on phones. Changes when you install software.",
-        "block": [
-          "Brave and Safari limit or vary the answer.",
-          "Tor and Mullvad allow only a fixed set of fonts.",
-          "Avoid installing unusual fonts."
-        ],
+        "block": ["Brave and Safari limit or vary the answer.", "Tor and Mullvad allow only a fixed set of fonts.", "Avoid installing unusual fonts."],
         "technical": {
           "how": "On an off-screen canvas, measureText measures a test string in each of about 120 fonts, each with a generic fallback (monospace, sans-serif, serif). If the width differs from the fallback alone, the font is installed. Nothing is drawn.",
           "value": "The sorted list of fonts found."
@@ -468,11 +427,7 @@
         "name": "Speech voices",
         "where": "The list of text-to-speech voices on your system, which depends on its languages and downloads.",
         "reliability": "Surprisingly identifying on computers; stable until you add a language.",
-        "block": [
-          "Brave returns a limited list.",
-          "Tor Browser offers no voices.",
-          "Remove voices you do not use."
-        ],
+        "block": ["Brave returns a limited list.", "Tor Browser offers no voices.", "Remove voices you do not use."],
         "technical": {
           "how": "speechSynthesis.getVoices() lists the text-to-speech voices; some browsers load them lazily, so the page waits for the voiceschanged event for a moment. Nothing is spoken.",
           "value": "One entry per voice: name, language, whether it is local or online, whether it is the default, and its voice URI."
@@ -496,10 +451,7 @@
         "name": "Extensions and blockers",
         "where": "Hidden bait elements reveal whether an ad blocker hides them; some extensions also change the page in visible ways.",
         "reliability": "Adds a few bits; changes when you install or remove extensions.",
-        "block": [
-          "Use few, popular extensions.",
-          "Browsers with built-in blocking, such as Brave, look like many others."
-        ],
+        "block": ["Use few, popular extensions.", "Browsers with built-in blocking, such as Brave, look like many others."],
         "technical": {
           "how": "An invisible bait element with class names that ad filter lists target is added to the page. After a short wait, getComputedStyle and the DOM show whether a content blocker hid or removed it. The bait is removed again.",
           "value": "One flag: whether the bait was blocked."
@@ -509,10 +461,7 @@
         "name": "Time zone",
         "where": "Your system clock's time zone, read by a script.",
         "reliability": "Stable while you stay at home. A mismatch with your network location suggests a VPN.",
-        "block": [
-          "Tor and Firefox resistFingerprinting report UTC.",
-          "With a VPN, this can give your real region away."
-        ],
+        "block": ["Tor and Firefox resistFingerprinting report UTC.", "With a VPN, this can give your real region away."],
         "technical": {
           "how": "Intl.DateTimeFormat().resolvedOptions() gives the IANA time zone, locale, calendar and numbering system; Date.getTimezoneOffset() gives the current offset and the offsets on 1 January and 1 July, which show whether the zone observes summer time.",
           "value": "Time zone, current offset in minutes, locale, calendar, numbering system, number locale, January and July offsets and whether summer time applies."
@@ -532,10 +481,7 @@
         "name": "Location from address",
         "where": "Our server looks up the rough city that belongs to your internet address. Your browser is not asked and GPS is not used.",
         "reliability": "City-level only; changes when you travel or use a VPN.",
-        "block": [
-          "A VPN or Tor shows another location.",
-          "iCloud Private Relay hides it for Safari."
-        ],
+        "block": ["A VPN or Tor shows another location.", "iCloud Private Relay hides it for Safari."],
         "technical": {
           "how": "Cloudflare looks the connecting IP address up in its geolocation data and passes the result to the worker with the request. The browser's Geolocation API is never asked, so there is no prompt and no GPS.",
           "value": "City, region, country, the location's time zone and approximate coordinates."
@@ -555,10 +501,7 @@
         "name": "Privacy requests",
         "where": "Whether your browser sends “Do Not Track” or the newer Global Privacy Control signal.",
         "reliability": "Adds little, but turning it on makes you slightly rarer.",
-        "block": [
-          "Turn on Global Privacy Control: in California sites must respect it.",
-          "Brave and DuckDuckGo send it by default."
-        ],
+        "block": ["Turn on Global Privacy Control: in California sites must respect it.", "Brave and DuckDuckGo send it by default."],
         "technical": {
           "how": "navigator.doNotTrack and navigator.globalPrivacyControl are read; browsers also send them as the DNT and Sec-GPC headers.",
           "value": "The Do Not Track value and the Global Privacy Control flag."
@@ -578,11 +521,7 @@
         "name": "Internet address and provider",
         "where": "Every request carries your internet address. Our server sees it and the provider that owns it.",
         "reliability": "Strong for hours or weeks; changes when your router reconnects or you switch networks.",
-        "block": [
-          "A VPN or Tor replaces it.",
-          "iCloud Private Relay hides it in Safari.",
-          "Mobile data gives a different, shared address."
-        ],
+        "block": ["A VPN or Tor replaces it.", "iCloud Private Relay hides it in Safari.", "Mobile data gives a different, shared address."],
         "technical": {
           "how": "The edge worker reads the address of the connection and the network data Cloudflare attaches to the request (AS number and organisation). For IPv6 it derives the /64 network. It asks a public DNS-over-HTTPS resolver for the address's PTR record (reverse DNS).",
           "value": "Address, IP version, /64 network, reverse DNS name, AS number, AS organisation and whether that network belongs to a hosting provider."
@@ -592,10 +531,7 @@
         "name": "Secure connection style",
         "where": "How your browser opens the encrypted connection: which methods it offers, in which order. Our server sees this before any page loads.",
         "reliability": "Reveals the browser family, not you. Useful to spot a faked browser name.",
-        "block": [
-          "Cannot be changed in normal browsers.",
-          "Faking your browser name is exposed by this."
-        ],
+        "block": ["Cannot be changed in normal browsers.", "Faking your browser name is exposed by this."],
         "technical": {
           "how": "Cloudflare terminates the encrypted connection and tells the worker how it was negotiated: TLS version, cipher, HTTP version, and hashes of the cipher suites and extensions the browser offered in its ClientHello. These depend on the browser's TLS library, not on the page.",
           "value": "TLS version and cipher, HTTP protocol, hashes of the offered cipher suites and extensions, and JA3/JA4 when Cloudflare provides them (otherwise null)."
@@ -615,10 +551,7 @@
         "name": "Emoji shapes",
         "where": "The page draws a few emoji and measures their exact width and height. Each system ships its own emoji font, so the sizes reveal the operating system and its version.",
         "reliability": "Stable until a system update changes the emoji font. Shared by everyone on the same system version.",
-        "block": [
-          "Tor Browser and Firefox resistFingerprinting use one fixed font set.",
-          "There is no setting for it in Chrome, Edge or Safari."
-        ],
+        "block": ["Tor Browser and Firefox resistFingerprinting use one fixed font set.", "There is no setting for it in Chrome, Edge or Safari."],
         "technical": {
           "how": "A set of emoji is placed in an off-screen element and each one's box is measured with getBoundingClientRect. The system's emoji font decides the sizes; emoji the font does not know yet fall apart into several glyphs and get wider.",
           "value": "Width and height in CSS pixels of each tested emoji, rounded to two decimals."
@@ -642,10 +575,7 @@
         "name": "Battery",
         "where": "Chrome and Edge tell a page your battery level and whether it is charging. Firefox and Safari removed this after it was used for tracking.",
         "reliability": "Changes all the time, so it is useless for recognising you later, but it can link two tabs open at the same moment.",
-        "block": [
-          "Use Firefox or Safari, which do not offer it.",
-          "Brave reports a fixed full battery."
-        ],
+        "block": ["Use Firefox or Safari, which do not offer it.", "Brave reports a fixed full battery."],
         "technical": {
           "how": "navigator.getBattery() resolves to a BatteryManager with the charge level and whether the device is charging. Only Chromium still offers it.",
           "value": "Charge level as a fraction from 0 to 1 and the charging flag."
@@ -655,10 +585,7 @@
         "name": "Audio and video formats",
         "where": "The page asks which audio and video formats your browser can play or record. The answers differ by browser, version and operating system.",
         "reliability": "Changes only with browser or system updates. Shared by many people with the same setup.",
-        "block": [
-          "Tor Browser reports a reduced, uniform list.",
-          "There is no setting for it in mainstream browsers."
-        ],
+        "block": ["Tor Browser reports a reduced, uniform list.", "There is no setting for it in mainstream browsers."],
         "technical": {
           "how": "HTMLMediaElement.canPlayType() answers \"\", \"maybe\" or \"probably\" for a list of audio and video types, MediaRecorder.isTypeSupported() for recording formats, and RTCRtpSender.getCapabilities() lists the codecs a WebRTC call can send, in the browser's order of preference.",
           "value": "Answers per playback type, per recording type, and the WebRTC audio and video codec lists."
@@ -668,10 +595,7 @@
         "name": "Maths engine",
         "where": "The page calculates a few tricky values such as tan(-1e300). The last digits depend on the browser's JavaScript engine and the operating system's maths library.",
         "reliability": "Very stable, but shared by everyone with the same browser and system, so it mainly tells engines apart.",
-        "block": [
-          "Firefox private windows and Strict mode on Android smooth the results.",
-          "Otherwise there is nothing to switch off."
-        ],
+        "block": ["Firefox private windows and Strict mode on Android smooth the results.", "Otherwise there is nothing to switch off."],
         "technical": {
           "how": "A fixed set of Math functions (tan, sinh, expm1, cosh and others) is evaluated with fixed arguments, some of them extreme such as tan(-1e300). ECMA-262 lets engines approximate these results, so the last digits reveal the JavaScript engine and the maths library underneath.",
           "value": "One number per expression."
@@ -681,10 +605,7 @@
         "name": "Browser features",
         "where": "The page checks which of about 30 newer interfaces exist, such as Bluetooth, USB, payments or virtual reality. The set reveals the browser, its version and sometimes its settings.",
         "reliability": "Changes with every browser update, so it identifies the browser build more than you.",
-        "block": [
-          "Nothing to switch off; it is how websites test what works.",
-          "Spoofing extensions often get this wrong, which makes you stand out."
-        ],
+        "block": ["Nothing to switch off; it is how websites test what works.", "Spoofing extensions often get this wrong, which makes you stand out."],
         "technical": {
           "how": "The page checks with the in operator whether each interface of a fixed list of newer web APIs exists on window or navigator; their values are not read, because some getters have side effects. Which interfaces a browser exposes is defined by Web IDL.",
           "value": "The sorted list of interfaces present."
@@ -694,10 +615,7 @@
         "name": "Keyboard layout",
         "where": "Chrome and Edge let a page read which character each key produces. That shows whether you type on a QWERTY, QWERTZ or AZERTY keyboard, which hints at your country.",
         "reliability": "Stable for years. Shared by everyone in a country, so it narrows you down rather than naming you.",
-        "block": [
-          "Firefox and Safari do not offer it.",
-          "Brave and Chrome in some contexts block it."
-        ],
+        "block": ["Firefox and Safari do not offer it.", "Brave and Chrome in some contexts block it."],
         "technical": {
           "how": "navigator.keyboard.getLayoutMap() maps physical key codes (KeyQ, KeyY, Semicolon…) to the character they type with the current layout. No key press is needed.",
           "value": "The character per physical key code."
@@ -707,10 +625,7 @@
         "name": "Permissions",
         "where": "Without showing a prompt, a page can ask whether you already allowed or blocked location, notifications, camera and more for this site.",
         "reliability": "Stays the same until you change a setting. Most people never do, so it adds a little to the fingerprint.",
-        "block": [
-          "Clearing site data resets the answers.",
-          "Firefox and Safari answer for fewer permissions."
-        ],
+        "block": ["Clearing site data resets the answers.", "Firefox and Safari answer for fewer permissions."],
         "technical": {
           "how": "navigator.permissions.query() is asked for the state of a fixed list of permissions (notifications, geolocation, camera and more). It never shows a prompt; it only reports granted, denied or prompt.",
           "value": "The state per permission."

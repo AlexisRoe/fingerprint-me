@@ -1,4 +1,4 @@
-import type { BitsLandmark } from "@/fingerprint/types/bits-scale.types";
+import type { BitsLandmark } from '@/fingerprint/types/bits-scale.types'
 
 /**
  * How many bits single out one person in groups people can picture, smallest first. Every bit halves
@@ -6,7 +6,7 @@ import type { BitsLandmark } from "@/fingerprint/types/bits-scale.types";
  * 8.6 billion, which is everyone.
  */
 export const BITS_LANDMARKS: readonly BitsLandmark[] = [
-  { id: "village", bits: 10 },
-  { id: "city", bits: 20 },
-  { id: "world", bits: 33 },
-];
+  { id: 'village', bits: 10 },
+  { id: 'city', bits: 20 },
+  { id: 'world', bits: 33 },
+]

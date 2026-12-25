@@ -1,8 +1,8 @@
-import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from "@/i18n/constants/languages.constants";
-import type { Language } from "@/i18n/types/language.types";
+import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@/i18n/constants/languages.constants'
+import type { Language } from '@/i18n/types/language.types'
 
 /** Longest language tag considered; real BCP 47 tags are far shorter, anything longer is junk. */
-const MAX_TAG_LENGTH = 35;
+const MAX_TAG_LENGTH = 35
 
 /**
  * Whether a value is one of the supported language codes. Use it to validate a language from an
@@ -13,7 +13,7 @@ const MAX_TAG_LENGTH = 35;
  * isLanguage("fr"); // false
  */
 export function isLanguage(value: unknown): value is Language {
-  return typeof value === "string" && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
+  return typeof value === 'string' && (SUPPORTED_LANGUAGES as readonly string[]).includes(value)
 }
 
 /**
@@ -25,10 +25,10 @@ export function isLanguage(value: unknown): value is Language {
  * languageFromTag("fr-FR"); // null
  */
 export function languageFromTag(tag: string): Language | null {
-  if (tag.length === 0 || tag.length > MAX_TAG_LENGTH) return null;
-  const primary = tag.trim().split(/[-_]/)[0]?.toLowerCase();
+  if (tag.length === 0 || tag.length > MAX_TAG_LENGTH) return null
+  const primary = tag.trim().split(/[-_]/)[0]?.toLowerCase()
 
-  return isLanguage(primary) ? primary : null;
+  return isLanguage(primary) ? primary : null
 }
 
 /**
@@ -41,15 +41,12 @@ export function languageFromTag(tag: string): Language | null {
  * resolveLanguage(null, ["fr-FR", "de-DE"]); // "de"
  * resolveLanguage("es", ["de-DE"]); // "es"
  */
-export function resolveLanguage(
-  saved: Language | null,
-  browserLanguages: readonly string[],
-): Language {
-  if (saved) return saved;
+export function resolveLanguage(saved: Language | null, browserLanguages: readonly string[]): Language {
+  if (saved) return saved
 
   for (const tag of browserLanguages) {
-    const language = typeof tag === "string" ? languageFromTag(tag) : null;
-    if (language) return language;
+    const language = typeof tag === 'string' ? languageFromTag(tag) : null
+    if (language) return language
   }
-  return DEFAULT_LANGUAGE;
+  return DEFAULT_LANGUAGE
 }

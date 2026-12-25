@@ -1,16 +1,16 @@
-import type { SignalReading } from "@/signals/types/signal.types";
+import type { SignalReading } from '@/signals/types/signal.types'
 
 /** The browser globals the privacy signal reads. */
 export interface PrivacySource {
   /** The browser's `navigator`. */
   navigator?: {
     /** `"1"` when Do Not Track is on; `null`, `"0"` or `"unspecified"` otherwise. */
-    doNotTrack?: string | null;
+    doNotTrack?: string | null
     /** `true` when Global Privacy Control is on (Firefox, Brave, DuckDuckGo, extensions). */
-    globalPrivacyControl?: boolean;
-  };
+    globalPrivacyControl?: boolean
+  }
   /** Old Internet Explorer and Edge put Do Not Track on `window`. */
-  doNotTrack?: string | null;
+  doNotTrack?: string | null
 }
 
 /**
@@ -20,22 +20,20 @@ export interface PrivacySource {
  * @example
  * await collectPrivacy(); // summary "Do Not Track off · GPC on"
  */
-export async function collectPrivacy(
-  source: PrivacySource = globalThis as unknown as PrivacySource,
-): Promise<SignalReading> {
-  if (!source.navigator) return { status: "unsupported" };
-  const doNotTrack = (source.navigator.doNotTrack ?? source.doNotTrack) === "1";
-  const globalPrivacyControl = source.navigator.globalPrivacyControl === true;
+export async function collectPrivacy(source: PrivacySource = globalThis as unknown as PrivacySource): Promise<SignalReading> {
+  if (!source.navigator) return { status: 'unsupported' }
+  const doNotTrack = (source.navigator.doNotTrack ?? source.doNotTrack) === '1'
+  const globalPrivacyControl = source.navigator.globalPrivacyControl === true
 
   return {
-    status: "ok",
+    status: 'ok',
     value: { doNotTrack, globalPrivacyControl },
     summary: {
-      key: "privacy",
+      key: 'privacy',
       params: {
-        dnt: { token: doNotTrack ? "on" : "off" },
-        gpc: { token: globalPrivacyControl ? "on" : "off" },
+        dnt: { token: doNotTrack ? 'on' : 'off' },
+        gpc: { token: globalPrivacyControl ? 'on' : 'off' },
       },
     },
-  };
+  }
 }

@@ -1,31 +1,31 @@
 /** The subset of the Trusted Types API this app uses (not yet in TypeScript's DOM types). */
 interface TrustedTypesFactory {
   /** Registers a named policy; the browser routes script URL sinks through its rules. */
-  createPolicy: (name: string, rules: TrustedScriptUrlRules) => unknown;
+  createPolicy: (name: string, rules: TrustedScriptUrlRules) => unknown
 }
 
 /** Rules of the app's Trusted Types policy: only script URLs are ever created. */
 interface TrustedScriptUrlRules {
   /** Returns the URL unchanged when it may be loaded; throws to refuse it. */
-  createScriptURL: (input: string) => string;
+  createScriptURL: (input: string) => string
 }
 
 /** Same-origin script URLs the app may load: built JS chunks under `/assets/` (e.g. a worker). */
-const ALLOWED_SCRIPT_PATH = /^\/assets\/[\w.-]+\.js$/;
+const ALLOWED_SCRIPT_PATH = /^\/assets\/[\w.-]+\.js$/
 
 /**
  * Whether a script URL may be loaded: only same-origin, and only a built JS file under `/assets/`
  * (e.g. a web worker). Everything else is refused.
  */
 export function isAllowedScriptUrl(input: string, origin: string = location.origin): boolean {
-  let url: URL;
+  let url: URL
 
   try {
-    url = new URL(input, origin);
+    url = new URL(input, origin)
   } catch {
-    return false;
+    return false
   }
-  return url.origin === origin && url.search === "" && ALLOWED_SCRIPT_PATH.test(url.pathname);
+  return url.origin === origin && url.search === '' && ALLOWED_SCRIPT_PATH.test(url.pathname)
 }
 
 /**
@@ -36,13 +36,13 @@ export function isAllowedScriptUrl(input: string, origin: string = location.orig
  * @see https://developer.mozilla.org/docs/Web/API/Trusted_Types_API
  */
 export function installTrustedTypesPolicy(): void {
-  const factory = (globalThis as { trustedTypes?: TrustedTypesFactory }).trustedTypes;
-  if (!factory) return;
+  const factory = (globalThis as { trustedTypes?: TrustedTypesFactory }).trustedTypes
+  if (!factory) return
 
-  factory.createPolicy("default", {
+  factory.createPolicy('default', {
     createScriptURL: (input) => {
-      if (isAllowedScriptUrl(input)) return input;
-      throw new TypeError("Script URL not allowed.");
+      if (isAllowedScriptUrl(input)) return input
+      throw new TypeError('Script URL not allowed.')
     },
-  });
+  })
 }

@@ -1,5 +1,5 @@
-import { LAYOUT_KEYS, LAYOUT_NAME_KEYS } from "@/signals/keyboard/constants/keyboard.constants";
-import type { SignalReading } from "@/signals/types/signal.types";
+import { LAYOUT_KEYS, LAYOUT_NAME_KEYS } from '@/signals/keyboard/constants/keyboard.constants'
+import type { SignalReading } from '@/signals/types/signal.types'
 
 /** The browser globals the keyboard signal reads. */
 export interface KeyboardSource {
@@ -8,9 +8,9 @@ export interface KeyboardSource {
     /** The Keyboard API (Chromium only). */
     keyboard?: {
       /** Map from physical key code (e.g. `"KeyQ"`) to the character it types. */
-      getLayoutMap?: () => Promise<ReadonlyMap<string, string>>;
-    };
-  };
+      getLayoutMap?: () => Promise<ReadonlyMap<string, string>>
+    }
+  }
 }
 
 /**
@@ -21,22 +21,20 @@ export interface KeyboardSource {
  * @example
  * await collectKeyboard(); // summary "QWERTZ layout"
  */
-export async function collectKeyboard(
-  source: KeyboardSource = globalThis as unknown as KeyboardSource,
-): Promise<SignalReading> {
-  const keyboard = source.navigator?.keyboard;
-  if (!keyboard?.getLayoutMap) return { status: "unsupported" };
+export async function collectKeyboard(source: KeyboardSource = globalThis as unknown as KeyboardSource): Promise<SignalReading> {
+  const keyboard = source.navigator?.keyboard
+  if (!keyboard?.getLayoutMap) return { status: 'unsupported' }
 
-  let map: ReadonlyMap<string, string>;
+  let map: ReadonlyMap<string, string>
   try {
-    map = await keyboard.getLayoutMap();
+    map = await keyboard.getLayoutMap()
   } catch {
-    return { status: "blocked" };
+    return { status: 'blocked' }
   }
-  const value = Object.fromEntries(LAYOUT_KEYS.map((code) => [code, map.get(code) ?? null]));
-  const layout = LAYOUT_NAME_KEYS.map((code) => map.get(code) ?? "?")
-    .join("")
-    .toUpperCase();
+  const value = Object.fromEntries(LAYOUT_KEYS.map((code) => [code, map.get(code) ?? null]))
+  const layout = LAYOUT_NAME_KEYS.map((code) => map.get(code) ?? '?')
+    .join('')
+    .toUpperCase()
 
-  return { status: "ok", value, summary: { key: "keyboard", params: { layout } } };
+  return { status: 'ok', value, summary: { key: 'keyboard', params: { layout } } }
 }

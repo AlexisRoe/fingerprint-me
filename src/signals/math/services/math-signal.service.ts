@@ -1,26 +1,10 @@
-import type { SignalReading } from "@/signals/types/signal.types";
+import type { SignalReading } from '@/signals/types/signal.types'
 
 /** The maths functions the signal uses; only those with engine-specific last digits are needed. */
 export type MathSource = Pick<
   Math,
-  | "acos"
-  | "acosh"
-  | "asinh"
-  | "atanh"
-  | "atan"
-  | "sin"
-  | "sinh"
-  | "cos"
-  | "cosh"
-  | "tan"
-  | "tanh"
-  | "exp"
-  | "expm1"
-  | "log1p"
-  | "cbrt"
-  | "pow"
-  | "PI"
->;
+  'acos' | 'acosh' | 'asinh' | 'atanh' | 'atan' | 'sin' | 'sinh' | 'cos' | 'cosh' | 'tan' | 'tanh' | 'exp' | 'expm1' | 'log1p' | 'cbrt' | 'pow' | 'PI'
+>
 
 /**
  * Evaluates a fixed set of maths expressions whose last digits differ between JavaScript engines and
@@ -49,7 +33,7 @@ export async function collectMath(math: MathSource = Math): Promise<SignalReadin
     log1p: math.log1p(10),
     cbrt: math.cbrt(100),
     powPi: math.pow(math.PI, -100),
-  };
+  }
 
-  return { status: "ok", value, summary: { key: "math", params: { sample: String(value.tan) } } };
+  return { status: 'ok', value, summary: { key: 'math', params: { sample: String(value.tan) } } }
 }

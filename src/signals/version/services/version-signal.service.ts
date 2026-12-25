@@ -1,56 +1,45 @@
-import type { SignalReading } from "@/signals/types/signal.types";
-import { booleanOrNull, textOrNull } from "@/signals/utils/value-guards.utils";
-import { describeBrowser } from "@/signals/version/services/describe-browser.service";
-import type {
-  HighEntropyHints,
-  UaBrand,
-  VersionValue,
-} from "@/signals/version/types/version.types";
+import type { SignalReading } from '@/signals/types/signal.types'
+import { booleanOrNull, textOrNull } from '@/signals/utils/value-guards.utils'
+import { describeBrowser } from '@/signals/version/services/describe-browser.service'
+import type { HighEntropyHints, UaBrand, VersionValue } from '@/signals/version/types/version.types'
 
 /** High-entropy client hints the signal requests. */
-const HIGH_ENTROPY_HINTS = [
-  "platformVersion",
-  "fullVersionList",
-  "architecture",
-  "bitness",
-  "model",
-  "formFactors",
-];
+const HIGH_ENTROPY_HINTS = ['platformVersion', 'fullVersionList', 'architecture', 'bitness', 'model', 'formFactors']
 
 /** The browser globals the version signal reads. */
 export interface VersionSource {
   /** The browser's `navigator`. */
   navigator?: {
     /** The user agent string. */
-    userAgent?: string;
+    userAgent?: string
     /** Legacy platform string, e.g. `"MacIntel"`. */
-    platform?: string;
+    platform?: string
     /** Legacy vendor string, e.g. `"Google Inc."`. */
-    vendor?: string;
+    vendor?: string
     /** Legacy vendor version; empty in every current browser. */
-    vendorSub?: string;
+    vendorSub?: string
     /** Legacy version string, e.g. `"5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/…"`. */
-    appVersion?: string;
+    appVersion?: string
     /** Legacy build date: `"20030107"` in Chromium and Safari, `"20100101"` in Firefox. */
-    productSub?: string;
+    productSub?: string
     /** Build ID; Firefox only, frozen at `"20181001000000"` since Firefox 64. */
-    buildID?: string;
+    buildID?: string
     /** Whether PDFs open inside the browser; `false` when the built-in viewer is switched off. */
-    pdfViewerEnabled?: boolean;
+    pdfViewerEnabled?: boolean
     /** Whether the browser is remote-controlled (WebDriver, automation). */
-    webdriver?: boolean;
+    webdriver?: boolean
     /** User-Agent Client Hints (Chromium only). */
     userAgentData?: {
       /** Brands with major versions. */
-      brands?: UaBrand[];
+      brands?: UaBrand[]
       /** Whether the browser is mobile. */
-      mobile?: boolean;
+      mobile?: boolean
       /** OS name, e.g. `"macOS"`. */
-      platform?: string;
+      platform?: string
       /** Requests detailed hints; may reject when a policy forbids them. */
-      getHighEntropyValues?: (hints: string[]) => Promise<HighEntropyHints>;
-    };
-  };
+      getHighEntropyValues?: (hints: string[]) => Promise<HighEntropyHints>
+    }
+  }
 }
 
 /**
@@ -64,18 +53,16 @@ export interface VersionSource {
  * @example
  * await collectVersion();
  */
-export async function collectVersion(
-  source: VersionSource = globalThis as unknown as VersionSource,
-): Promise<SignalReading> {
-  const navigator = source.navigator;
-  if (!navigator || typeof navigator.userAgent !== "string") return { status: "unsupported" };
-  const data = navigator.userAgentData;
+export async function collectVersion(source: VersionSource = globalThis as unknown as VersionSource): Promise<SignalReading> {
+  const navigator = source.navigator
+  if (!navigator || typeof navigator.userAgent !== 'string') return { status: 'unsupported' }
+  const data = navigator.userAgentData
 
-  let highEntropy: HighEntropyHints | null = null;
+  let highEntropy: HighEntropyHints | null = null
   try {
-    highEntropy = (await data?.getHighEntropyValues?.(HIGH_ENTROPY_HINTS)) ?? null;
+    highEntropy = (await data?.getHighEntropyValues?.(HIGH_ENTROPY_HINTS)) ?? null
   } catch {
-    highEntropy = null;
+    highEntropy = null
   }
 
   const value: VersionValue = {
@@ -88,7 +75,7 @@ export async function collectVersion(
     buildID: textOrNull(navigator.buildID),
     pdfViewerEnabled: booleanOrNull(navigator.pdfViewerEnabled),
     brands: data?.brands ? data.brands.map(({ brand, version }) => ({ brand, version })) : null,
-    mobile: typeof data?.mobile === "boolean" ? data.mobile : null,
+    mobile: typeof data?.mobile === 'boolean' ? data.mobile : null,
     uaPlatform: textOrNull(data?.platform),
     highEntropy: highEntropy
       ? {
@@ -103,20 +90,20 @@ export async function collectVersion(
           formFactors: highEntropy.formFactors,
         }
       : null,
-    webdriver: typeof navigator.webdriver === "boolean" ? navigator.webdriver : null,
-  };
-  const described = describeBrowser(value);
+    webdriver: typeof navigator.webdriver === 'boolean' ? navigator.webdriver : null,
+  }
+  const described = describeBrowser(value)
 
   return {
-    status: "ok",
+    status: 'ok',
     value: JSON.parse(JSON.stringify(value)),
     summary: {
-      key: "version",
+      key: 'version',
       params: {
-        browser: described.browser ?? "?",
-        version: described.version ?? "",
-        os: described.os ?? "?",
+        browser: described.browser ?? '?',
+        version: described.version ?? '',
+        os: described.os ?? '?',
       },
     },
-  };
+  }
 }

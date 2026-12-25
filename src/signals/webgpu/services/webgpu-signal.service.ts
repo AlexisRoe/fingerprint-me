@@ -1,28 +1,28 @@
-import type { SignalReading } from "@/signals/types/signal.types";
-import { WEBGPU_LIMITS } from "@/signals/webgpu/constants/webgpu.constants";
+import type { SignalReading } from '@/signals/types/signal.types'
+import { WEBGPU_LIMITS } from '@/signals/webgpu/constants/webgpu.constants'
 
 /** What a WebGPU adapter tells about itself. */
 export interface GpuAdapterInfoLike {
   /** GPU vendor, e.g. `"apple"`; empty when the browser hides it. */
-  vendor?: string;
+  vendor?: string
   /** GPU family, e.g. `"metal-3"`. */
-  architecture?: string;
+  architecture?: string
   /** Device id, usually empty. */
-  device?: string;
+  device?: string
   /** Free-text description, usually empty. */
-  description?: string;
+  description?: string
 }
 
 /** The parts of a WebGPU adapter the signal uses. */
 export interface GpuAdapterLike {
   /** Adapter description (current browsers). */
-  info?: GpuAdapterInfoLike;
+  info?: GpuAdapterInfoLike
   /** Optional features the adapter supports, e.g. `"shader-f16"`. */
-  features: Iterable<string>;
+  features: Iterable<string>
   /** Numeric limits by name. */
-  limits: Record<string, unknown>;
+  limits: Record<string, unknown>
   /** Whether it is a software fallback adapter. */
-  isFallbackAdapter?: boolean;
+  isFallbackAdapter?: boolean
 }
 
 /** The browser globals the WebGPU signal uses. */
@@ -32,9 +32,9 @@ export interface WebGpuSource {
     /** WebGPU entry point; missing where WebGPU is off. */
     gpu?: {
       /** Asks for a GPU adapter; `null` when none is available. */
-      requestAdapter: () => Promise<GpuAdapterLike | null>;
-    };
-  };
+      requestAdapter: () => Promise<GpuAdapterLike | null>
+    }
+  }
 }
 
 /**
@@ -45,47 +45,45 @@ export interface WebGpuSource {
  * @example
  * await collectWebGpu();
  */
-export async function collectWebGpu(
-  source: WebGpuSource = globalThis as unknown as WebGpuSource,
-): Promise<SignalReading> {
-  const gpu = source.navigator?.gpu;
-  if (!gpu) return { status: "unsupported" };
+export async function collectWebGpu(source: WebGpuSource = globalThis as unknown as WebGpuSource): Promise<SignalReading> {
+  const gpu = source.navigator?.gpu
+  if (!gpu) return { status: 'unsupported' }
 
-  let adapter: GpuAdapterLike | null;
+  let adapter: GpuAdapterLike | null
   try {
-    adapter = await gpu.requestAdapter();
+    adapter = await gpu.requestAdapter()
   } catch {
-    return { status: "blocked" };
+    return { status: 'blocked' }
   }
-  if (!adapter) return { status: "unsupported" };
+  if (!adapter) return { status: 'unsupported' }
 
-  const info = adapter.info ?? {};
-  const features = [...adapter.features].sort();
+  const info = adapter.info ?? {}
+  const features = [...adapter.features].sort()
   const limits = Object.fromEntries(
     WEBGPU_LIMITS.map((name) => {
-      const limit = adapter.limits[name];
-      return [name, typeof limit === "number" ? limit : null];
+      const limit = adapter.limits[name]
+      return [name, typeof limit === 'number' ? limit : null]
     }),
-  );
+  )
 
   return {
-    status: "ok",
+    status: 'ok',
     value: {
-      vendor: info.vendor ?? "",
-      architecture: info.architecture ?? "",
-      device: info.device ?? "",
-      description: info.description ?? "",
+      vendor: info.vendor ?? '',
+      architecture: info.architecture ?? '',
+      device: info.device ?? '',
+      description: info.description ?? '',
       fallback: adapter.isFallbackAdapter === true,
       features,
       limits,
     },
     summary: {
-      key: "webgpu",
+      key: 'webgpu',
       params: {
-        vendor: info.vendor || "?",
-        architecture: info.architecture || "?",
+        vendor: info.vendor || '?',
+        architecture: info.architecture || '?',
         count: features.length,
       },
     },
-  };
+  }
 }

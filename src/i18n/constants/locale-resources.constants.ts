@@ -1,8 +1,8 @@
-import de from "@/i18n/locales/de.json";
-import en from "@/i18n/locales/en.json";
-import es from "@/i18n/locales/es.json";
-import type { Language } from "@/i18n/types/language.types";
-import type { TranslationResource } from "@/i18n/types/translation.types";
+import de from '@/i18n/locales/de.json'
+import en from '@/i18n/locales/en.json'
+import es from '@/i18n/locales/es.json'
+import type { Language } from '@/i18n/types/language.types'
+import type { TranslationResource } from '@/i18n/types/translation.types'
 
 /**
  * All interface texts, bundled into the app (no translation files are fetched at runtime, so the
@@ -13,4 +13,4 @@ export const LOCALE_RESOURCES: Readonly<Record<Language, { app: TranslationResou
   en: { app: en },
   de: { app: de },
   es: { app: es },
-};
+}
