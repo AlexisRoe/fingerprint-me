@@ -1,7 +1,7 @@
 # Specs
 
 What will be built, and how anyone can check that it is done. Decisions that are hard to reverse go into
-[docs/decisions](../decisions/) as well.
+[docs/adr](../adr/) as well.
 
 ## Alignment with minerva-ui-lib
 

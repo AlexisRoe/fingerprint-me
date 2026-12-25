@@ -5,7 +5,7 @@
 | **Status** | Implemented on 2026-12-25. The owner keeps Network Error Logging on; the site's documentation mentions it |
 | **Owner** | AlexisRoe |
 | **Created** | 2026-12-25 |
-| **Related** | [Overview](README.md), [The edge](../edge.md), ADRs [0004](../decisions/0004-deploy-via-cloudflare-workers.md), [0009](../decisions/0009-api-fetch-metadata-gate-and-rate-limit.md), [0010](../decisions/0010-dependency-install-scripts-policy.md) |
+| **Related** | [Overview](README.md), [The edge](../edge.md), ADRs [0004](../adr/0004-deploy-via-cloudflare-workers.md), [0009](../adr/0009-api-fetch-metadata-gate-and-rate-limit.md), [0010](../adr/0010-dependency-install-scripts-policy.md) |
 
 ## 1. Summary
 
@@ -17,7 +17,7 @@ the same. The application code does not change.
 - **A missing script file is cached for a year.** `/assets/<missing>.js` returns the index page with
   `max-age=31536000, immutable`. A visitor who loads the page during a deployment can keep a broken page.
 - **Cloudflare probably builds with npm 10.9.2.** That is its default, and `package.json` names no other version. npm
-  before 11.17 ignores the rules that block install scripts ([ADR 0010](../decisions/0010-dependency-install-scripts-policy.md)).
+  before 11.17 ignores the rules that block install scripts ([ADR 0010](../adr/0010-dependency-install-scripts-policy.md)).
 - **Nothing has to pass before a merge to `main`,** and every push to `main` is deployed.
 - **Dependabot's pull requests always fail** the description and commit checks.
 - **Browsers are asked to report network errors to Cloudflare,** which the page does not tell visitors.

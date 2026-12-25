@@ -2,7 +2,7 @@
 
 One file for each version, `docs/releases/vX.Y.Z.md`. When its tag arrives on GitHub, the
 [release workflow](../../.github/workflows/release.yml) publishes the file as the GitHub release. These files are the
-changelog; there is no second one ([ADR 0015](../decisions/0015-releases-from-a-tag.md)).
+changelog; there is no second one ([ADR 0015](../adr/0015-releases-from-a-tag.md)).
 
 A release does not deploy anything: Cloudflare deploys every push to `main`.
 
@@ -34,7 +34,7 @@ The highest one counts, from the version on `main`.
 ## Prepare, in the pull request of the task
 
 1. `npm version X.Y.Z --no-git-tag-version` raises the version in `package.json` and `package-lock.json`.
-2. Copy [`TEMPLATE.md`](../releases/TEMPLATE.md) to `docs/releases/vX.Y.Z.md` and fill in every section.
+2. Copy [`TEMPLATE.md`](TEMPLATE.md) to `docs/releases/vX.Y.Z.md` and fill in every section.
 3. Run `npm run check:release`.
 
 ## Release, after the merge

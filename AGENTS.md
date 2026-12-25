@@ -51,7 +51,7 @@ operations (PRs, issues, checks).
 
 Security is part of every task from the first design decision, for the architecture, the code **and** the
 tooling. **When designing a feature or touching input handling, auth, data access, dependencies, CI or
-containers, read [docs/agents/security-checklist.md](docs/agents/security-checklist.md) first.**
+containers, read [docs/guides/security-checklist.md](docs/guides/security-checklist.md) first.**
 
 - Note the threat model of each feature (data, who can reach it, what an attacker would try) in the PR.
 - Least privilege and deny by default, for users, services, tokens, processes and CI jobs.
@@ -67,7 +67,7 @@ containers, read [docs/agents/security-checklist.md](docs/agents/security-checkl
 
 Code is organized **by domain** (the business concept it serves), then **by kind** inside each domain; every
 file name says what is inside. Enforced by `src/test/code-conventions.test.ts`
-([ADR 0002](docs/decisions/0002-code-structure-and-documentation.md)).
+([ADR 0002](docs/adr/0002-code-structure-and-documentation.md)).
 
 ```
 src/
@@ -133,7 +133,7 @@ real or in-memory implementations instead of mocking the code under test), **end
 ## Documentation: intention, not implementation
 
 Doc comments explain **what something is for and how to use it**, so a human or AI reviewer can judge whether
-the code does what it should without reading it. Examples: [docs/agents/documentation.md](docs/agents/documentation.md).
+the code does what it should without reading it. Examples: [docs/guides/documentation.md](docs/guides/documentation.md).
 
 - Every exported or public type, constant, function, method, hook, component and class states what it
   represents or does and why, when to use it, and its contract: results per situation, errors and when, side
@@ -144,13 +144,13 @@ the code does what it should without reading it. Examples: [docs/agents/document
   a parameter only when it means more than its type says (unit, format, range, default).
 - Non-trivial functions include a usage example. Link `@see <url>` for external libraries.
 - Inline comments only explain **why** something non-obvious is done, never what.
-- Architectural and tooling decisions get an ADR in `docs/decisions/NNNN-title.md`; keep `README.md` current.
+- Architectural and tooling decisions get an ADR in `docs/adr/NNNN-title.md`, from `0000-template.md`; keep `README.md` current.
 
 ## Design and CSS conventions
 
 For UI work, read node_modules/minerva-ui-lib/docs/agents.md first.
 
-The design comes from `minerva-ui-lib` ([ADR 0013](docs/decisions/0013-minerva-ui-lib-design.md)). Its docs ship
+The design comes from `minerva-ui-lib` ([ADR 0013](docs/adr/0013-minerva-ui-lib-design.md)). Its docs ship
 with the package.
 
 - **Use the library's component** for everything it offers, imported from its own path
@@ -176,13 +176,13 @@ with the package.
 - Each task on its own branch (`feat/<short-name>`, `fix/<short-name>`); never commit to `main`.
 - **After the first commit, push** (`git push -u origin <branch>`) **and open a pull request** against `main`
   with `gh pr create --assignee <login>`, **assigned to the person who requested the task** (see
-  [docs/agents/pull-requests.md](docs/agents/pull-requests.md#assignee)); later commits for the task go to the
+  [docs/guides/tasks-and-pull-requests.md](docs/guides/tasks-and-pull-requests.md#assignee)); later commits for the task go to the
   same PR.
-- **Before opening or updating a PR, read [docs/agents/pull-requests.md](docs/agents/pull-requests.md)**: the
+- **Before opening or updating a PR, read [docs/guides/tasks-and-pull-requests.md](docs/guides/tasks-and-pull-requests.md)**: the
   description must quote the task and list what was implemented, the proof per requirement and how it was verified.
 - **Only a change to the app gets a release**: the new version and `docs/releases/vX.Y.Z.md` are then part of the PR.
   Documentation, workflows, tests, tool settings and formatting leave the version alone; write "None" and why under
   Release in the PR. `npm run check:release` tells which one applies. After the merge, pushing the tag `vX.Y.Z`
-  publishes the notes. Read [docs/agents/releases.md](docs/agents/releases.md) first.
+  publishes the notes. Read [docs/releases/README.md](docs/releases/README.md) first.
 - Git hooks and the PR checks enforce this; never bypass them with `--no-verify`.
 - Never force-push, rebase or amend pushed commits unless asked; never edit files under `.git/`.

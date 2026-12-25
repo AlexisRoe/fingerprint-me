@@ -1,6 +1,6 @@
 /**
  * When a pull request needs a release, and when a release is complete (ADR 0015). Pure rules over text;
- * `check-release.ts` feeds them from git. How to release: docs/agents/releases.md.
+ * `check-release.ts` feeds them from git. How to release: docs/releases/README.md.
  */
 import { unfilledSections, withoutComments } from '../shared/markdown-sections.ts'
 

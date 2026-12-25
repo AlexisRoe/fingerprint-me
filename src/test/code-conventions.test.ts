@@ -2,7 +2,7 @@ import { parseSync } from 'rolldown/utils'
 import { describe, expect, it } from 'vitest'
 
 /*
- * Guards the code conventions of ADR 0002 (docs/decisions/0002-code-structure-and-documentation.md):
+ * Guards the code conventions of ADR 0002 (docs/adr/0002-code-structure-and-documentation.md):
  * files sit in their domain's kind folder, tests sit next to the code they test, views and components
  * reach business logic only through hooks, and every type and property carries a JSDoc comment.
  */

@@ -6,16 +6,16 @@ fails when the title does not follow Conventional Commits, or when a section of 
 adds to the PR.
 
 **The title** becomes the commit on `main`: `type(scope): what changes`, without a full stop. It also decides whether a
-release is due ([releases.md](releases.md#when)).
+release is due ([releases](../releases/README.md#when)).
 
 **A pull request that changes the app ships its own release:** the new version and its notes are part of it. After the
-merge, only the tag is pushed ([releases.md](releases.md)).
+merge, only the tag is pushed ([releases](../releases/README.md)).
 
 ## Before opening the PR (or before asking for the merge)
 
 1. The task is done and proven: `npm run check` passes.
 2. Run `npm run check:release`. It says whether the app changed, so that a new version is due. If so, raise the version
-   and write the notes ([releases.md](releases.md)), in the task's commit or, when that is already pushed, as
+   and write the notes ([releases](../releases/README.md)), in the task's commit or, when that is already pushed, as
    `docs(release): prepare vX.Y.Z`.
 3. Open the PR, **assigned to the person who requested the task** (see [Assignee](#assignee)), with the
    filled-in [template](../../.github/pull_request_template.md) as its description:
