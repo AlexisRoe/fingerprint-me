@@ -38,12 +38,13 @@
     "coverage": "vitest run --coverage",
     "e2e:install": "playwright install chromium",
     "e2e": "playwright test",
+    "check:library": "minerva-ui-lib doctor",
     "check:pinned": "node scripts/security/check-pinned.mjs",
     "check:unused": "knip --no-progress",
     "check:pr": "node scripts/pull-request/check-pr.ts",
     "check:release": "node scripts/release/check-release.ts",
     "security": "npm audit && npm audit signatures --min-release-age=0",
-    "verify": "npm run check:pinned && npm run check:release && npm run lint && npm run check:unused && npm run typecheck && npm run coverage && npm run build && npm run e2e",
+    "verify": "npm run check:pinned && npm run check:release && npm run lint && npm run check:library && npm run check:unused && npm run typecheck && npm run coverage && npm run build && npm run e2e",
     "prepare": "husky"
   },
   "dependencies": {

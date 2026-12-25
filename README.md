@@ -151,12 +151,13 @@ npm run coverage       # vitest with coverage thresholds
 npm run e2e:install    # download the Playwright browser (once)
 npm run e2e            # playwright end-to-end tests against the production build, served by wrangler dev
 npm run security       # npm audit + npm audit signatures
+npm run check:library  # minerva-ui-lib doctor: are its headers, lint rules and install rules in place?
 npm run check:pinned   # does every dependency, action and runner have a fixed version?
 npm run check:pr       # are the title (PR_TITLE) and description (PR_BODY) of a pull request complete?
 npm run check:release  # does this branch need a new version, and is the release complete?
 npm run check:unused   # knip: files, exports and dependencies that nobody uses
-npm run verify         # everything CI runs: check:pinned, check:release, lint, check:unused, typecheck, coverage,
-                       # build and e2e (definition of done)
+npm run verify         # everything CI runs: check:pinned, check:release, lint, check:library, check:unused,
+                       # typecheck, coverage, build and e2e (definition of done)
 ```
 
 `npm run prepare` installs the git hooks (husky) and runs automatically with `npm ci`. Run a single test

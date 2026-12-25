@@ -27,6 +27,8 @@ jobs:
           persist-credentials: false
       - uses: $/.github/actions/setup
       - run: npm run lint
+      # Are the library's headers, lint rules and install rules still in place?
+      - run: npm run check:library
 
   unused:
     name: Unused code (knip)
