@@ -1,9 +1,22 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HomeView } from "@/home/home.view";
 import { renderWithProviders } from "@/test/render.utils";
 
 describe("HomeView", () => {
+  it.each([
+    ["How this page works", "Method"],
+    ["What fingerprinting means for you", "Meaning"],
+    ["Does your browser tell a consistent story?", "Checks"],
+    ["Under the hood", "Technology"],
+    ["Further reading", "Sources"],
+  ])("names the section '%s' with the short label '%s'", (title, label) => {
+    renderWithProviders(<HomeView />);
+
+    const section = screen.getByRole("region", { name: title });
+    expect(within(section).getByText(label)).toBeInTheDocument();
+  });
+
   it("shows one main heading and the sections in page order", () => {
     renderWithProviders(<HomeView />);
 

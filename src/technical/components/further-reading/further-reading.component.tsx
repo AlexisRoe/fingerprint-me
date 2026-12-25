@@ -20,7 +20,12 @@ export function FurtherReading() {
   return (
     <Section id={SECTION_IDS.furtherReading} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
-        <SectionHeader title={t("technical.furtherReading.title")} titleId={titleId} align="start">
+        <SectionHeader
+          eyebrow={t("technical.furtherReading.eyebrow")}
+          title={t("technical.furtherReading.title")}
+          titleId={titleId}
+          align="start"
+        >
           {t("technical.furtherReading.lead")}
         </SectionHeader>
         <ul className="grid list-none gap-x-12 md:grid-cols-2">

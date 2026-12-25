@@ -1,6 +1,16 @@
 import { Container } from "minerva-ui-lib/components/container";
 import { Section } from "minerva-ui-lib/components/section";
 import {
+  ChartColumnIcon,
+  GlobeIcon,
+  KeyRoundIcon,
+  LinkIcon,
+  ListFilterIcon,
+  PencilIcon,
+  SearchIcon,
+  UserIcon,
+} from "minerva-ui-lib/icons";
+import {
   FeatureCard,
   FeatureCardDescription,
   FeatureCardHeader,
@@ -8,8 +18,22 @@ import {
 } from "minerva-ui-lib/minerva/feature-card";
 import { SectionHeader } from "minerva-ui-lib/minerva/section-header";
 import { useTranslation } from "react-i18next";
+import { IconTile } from "@/shared/components/icon-tile/icon-tile.component";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
 import { useUnderTheHood } from "@/technical/hooks/use-under-the-hood.hook";
+import type { UnderTheHoodTopicId } from "@/technical/types/technical.types";
+
+/** The decorative icon of each topic. */
+const TOPIC_ICONS = {
+  pipeline: SearchIcon,
+  hashing: UserIcon,
+  entropy: ChartColumnIcon,
+  edge: GlobeIcon,
+  reverseDns: LinkIcon,
+  cssProbe: PencilIcon,
+  checks: ListFilterIcon,
+  security: KeyRoundIcon,
+} as const satisfies Record<UnderTheHoodTopicId, typeof SearchIcon>;
 
 /**
  * "Under the hood": how the page works technically (reading pipeline, hashing and ID, entropy, edge
@@ -25,20 +49,30 @@ export function UnderTheHood() {
   return (
     <Section id={SECTION_IDS.technical} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
-        <SectionHeader title={t("technical.underTheHood.title")} titleId={titleId}>
+        <SectionHeader
+          eyebrow={t("technical.underTheHood.eyebrow")}
+          title={t("technical.underTheHood.title")}
+          titleId={titleId}
+        >
           {t("technical.underTheHood.lead")}
         </SectionHeader>
         <div className="grid gap-6 md:grid-cols-2">
-          {items.map((item) => (
-            <FeatureCard key={item.id} data-testid="technical-item">
-              <FeatureCardHeader>
-                <FeatureCardTitle render={(props) => <h3 {...props} />}>
-                  {item.title}
-                </FeatureCardTitle>
-                <FeatureCardDescription>{item.text}</FeatureCardDescription>
-              </FeatureCardHeader>
-            </FeatureCard>
-          ))}
+          {items.map((item) => {
+            const Icon = TOPIC_ICONS[item.id];
+            return (
+              <FeatureCard key={item.id} data-testid="technical-item">
+                <FeatureCardHeader>
+                  <IconTile>
+                    <Icon />
+                  </IconTile>
+                  <FeatureCardTitle render={(props) => <h3 {...props} />}>
+                    {item.title}
+                  </FeatureCardTitle>
+                  <FeatureCardDescription>{item.text}</FeatureCardDescription>
+                </FeatureCardHeader>
+              </FeatureCard>
+            );
+          })}
         </div>
       </Container>
     </Section>

@@ -25,6 +25,7 @@ import { useTranslation } from "react-i18next";
 import { useFingerprint } from "@/fingerprint/hooks/use-fingerprint.hook";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
 import { SignalCard } from "@/signals/components/signal-card/signal-card.component";
+import { CATEGORY_ICONS } from "@/signals/constants/category-icons.constants";
 import {
   CATEGORY_FILTERS,
   SIGNAL_SORTS,
@@ -61,6 +62,7 @@ export function SignalExplorer() {
     <Section id={SECTION_IDS.signals} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
         <SectionHeader
+          eyebrow={t("signals.eyebrow")}
           title={t("signals.title", { count: explorer.total })}
           titleId={titleId}
           align="start"
@@ -134,12 +136,18 @@ export function SignalExplorer() {
               if (category) explorer.setCategory(category);
             }}
           >
-            {CATEGORY_FILTERS.map((category) => (
-              <ToggleGroupItem key={category} value={category}>
-                {t(`signals.categories.${category}`)}{" "}
-                <span className="font-mono text-caption">{explorer.categoryCounts[category]}</span>
-              </ToggleGroupItem>
-            ))}
+            {CATEGORY_FILTERS.map((category) => {
+              const Icon = category === "all" ? null : CATEGORY_ICONS[category];
+              return (
+                <ToggleGroupItem key={category} value={category}>
+                  {Icon && <Icon />}
+                  {t(`signals.categories.${category}`)}{" "}
+                  <span className="font-mono text-caption">
+                    {explorer.categoryCounts[category]}
+                  </span>
+                </ToggleGroupItem>
+              );
+            })}
           </ToggleGroup>
 
           <div className="flex min-h-11 flex-wrap items-center justify-between gap-3">

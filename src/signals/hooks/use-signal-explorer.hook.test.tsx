@@ -59,6 +59,7 @@ describe("useSignalExplorer", () => {
     expect(result.current.cards[0]).toMatchObject({
       name: "Speech voices",
       sourceLabel: "Script",
+      categoryLabel: "Browser",
       status: "ok",
       valueText: "176 voices installed",
     });

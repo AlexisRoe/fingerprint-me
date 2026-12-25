@@ -27,6 +27,7 @@
     "inspect_other": "Ver las {{count}} señales"
   },
   "how": {
+    "eyebrow": "Método",
     "title": "Cómo funciona esta página",
     "lead": "Una visita de principio a fin, en tres pasos.",
     "items": {
@@ -45,6 +46,7 @@
     }
   },
   "meaning": {
+    "eyebrow": "Significado",
     "title": "Qué significa la huella digital para ti",
     "lead": "A diferencia de una cookie, la huella no se guarda en tu dispositivo. No puedes verla, borrarla ni rechazarla fácilmente.",
     "items": {
@@ -95,6 +97,7 @@
     }
   },
   "protect": {
+    "eyebrow": "Protección",
     "title": "Formas de evitarlo, de extremas a ligeras",
     "lead": "La mejor defensa es parecerse a mucha gente, no esconderse. Combina un paso en el navegador con uno en la red: uno solo deja abierto el otro lado.",
     "strength": "Protección: {{value}} %",
@@ -176,6 +179,7 @@
     "notReached": "No alcanzado"
   },
   "signals": {
+    "eyebrow": "Señales",
     "title_one": "{{count}} señal y de dónde viene",
     "title_many": "{{count}} señales y de dónde viene cada una",
     "title_other": "{{count}} señales y de dónde viene cada una",
@@ -801,6 +805,7 @@
     "seconds_other": "{{count}} segundos"
   },
   "behaviour": {
+    "eyebrow": "Comportamiento",
     "title": "Cómo escribes y te mueves",
     "lead": "El fingerprinting también puede medir a la persona, no solo el dispositivo. Cuánto tiempo mantienes las teclas, las pausas entre ellas y cómo mueves el ratón o el dedo forman un ritmo. La detección de bots lo usa para distinguir personas de scripts, y la investigación, para reconocer a personas.",
     "privacy": "Pruébalo: solo se mide el ritmo de tus teclas, nunca qué teclas pulsas. No se envía ni se guarda nada, y no se mide nada hasta que escribes o te mueves en los recuadros de abajo.",
@@ -938,6 +943,7 @@
     "speakerCount_other": "{{count}} altavoces"
   },
   "checks": {
+    "eyebrow": "Comprobaciones",
     "title": "¿Cuenta tu navegador una historia coherente?",
     "lead": "Los sistemas antifraude comparan lo que dice tu navegador con lo que muestra tu conexión. Una contradicción no prueba nada por sí sola, pero así se detectan VPN, extensiones de camuflaje y bots.",
     "summary": "{{consistent}} de {{total}} comprobaciones coherentes",
@@ -1047,6 +1053,7 @@
   },
   "technical": {
     "underTheHood": {
+      "eyebrow": "Tecnología",
       "title": "Bajo el capó",
       "lead": "Cómo funciona esta página por dentro, para desarrolladores y curiosos. No hay secretos que ocultar: la aplicación no usa claves de API ni tokens, y todo lo descrito aquí es público en el repositorio.",
       "items": {
@@ -1085,6 +1092,7 @@
       }
     },
     "furtherReading": {
+      "eyebrow": "Fuentes",
       "title": "Para saber más",
       "lead": "Estudios, estándares y guías para profundizar, de universidades, investigación en seguridad, organismos de estandarización y fabricantes de navegadores. Cada enlace muestra cuándo se añadió aquí.",
       "addedOn": "Añadido el {{date}}",

@@ -56,7 +56,7 @@ stateless API that reflects back what the server sees about the request.
 
 | Your browser ID | Mobile |
 | --- | --- |
-| ![The hero with the browser ID card: ID, drawing, signals read, identifying bits, browser and location](docs/screenshots/hero.png) | ![The same page on a phone](docs/screenshots/mobile.png) |
+| ![The hero with a large drawing of the fingerprint, above the ID card with the scale of identifying bits](docs/screenshots/hero.png) | ![The same page on a phone](docs/screenshots/mobile.png) |
 
 | Signal explorer | Consistency checks |
 | --- | --- |

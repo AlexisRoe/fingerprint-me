@@ -26,6 +26,7 @@
     "inspect_other": "Inspect all {{count}} signals"
   },
   "how": {
+    "eyebrow": "Method",
     "title": "How this page works",
     "lead": "A visit from start to end, in three steps.",
     "items": {
@@ -44,6 +45,7 @@
     }
   },
   "meaning": {
+    "eyebrow": "Meaning",
     "title": "What fingerprinting means for you",
     "lead": "Unlike a cookie, a fingerprint is not stored on your device. You cannot see it, delete it or easily refuse it.",
     "items": {
@@ -94,6 +96,7 @@
     }
   },
   "protect": {
+    "eyebrow": "Protection",
     "title": "Ways to avoid it, from extreme to light",
     "lead": "The best defence is to look like many other people, not to hide. Combine one browser step with one network step: either alone leaves the other side open.",
     "strength": "Protection: {{value}} %",
@@ -173,6 +176,7 @@
     "notReached": "Not reached"
   },
   "signals": {
+    "eyebrow": "Signals",
     "title_one": "{{count}} signal, and where it comes from",
     "title_other": "{{count}} signals, and where each one comes from",
     "lead": "Search, filter or sort the signals. Open one to see where it comes from, how reliable it is for tracking, and how to block it.",
@@ -778,6 +782,7 @@
     "seconds_other": "{{count}} seconds"
   },
   "behaviour": {
+    "eyebrow": "Behaviour",
     "title": "How you type and move",
     "lead": "Fingerprinting can also measure the person, not just the device. How long you hold keys, the gaps between them and how you move a mouse or finger form a rhythm. Bot detection uses it to tell people from scripts, and research uses it to recognise people.",
     "privacy": "Try it: only the timing of your keys is measured, never which keys you press. Nothing is sent or stored, and nothing is measured until you type or move in the boxes below.",
@@ -904,6 +909,7 @@
     "speakerCount_other": "{{count}} speakers"
   },
   "checks": {
+    "eyebrow": "Checks",
     "title": "Does your browser tell a consistent story?",
     "lead": "Anti-fraud systems compare what your browser says with what your connection shows. A mismatch proves nothing on its own, but it is how VPNs, spoofing extensions and bots get noticed.",
     "summary": "{{consistent}} of {{total}} checks consistent",
@@ -1013,6 +1019,7 @@
   },
   "technical": {
     "underTheHood": {
+      "eyebrow": "Technology",
       "title": "Under the hood",
       "lead": "How this page works technically, for developers and the curious. There are no secrets to hide: the app uses no API keys or tokens, and everything described here is public in the repository.",
       "items": {
@@ -1051,6 +1058,7 @@
       }
     },
     "furtherReading": {
+      "eyebrow": "Sources",
       "title": "Further reading",
       "lead": "Studies, standards and guides for going deeper, from universities, security research, standards bodies and browser makers. Each link shows when it was added here.",
       "addedOn": "Added {{date}}",

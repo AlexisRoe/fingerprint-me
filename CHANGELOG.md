@@ -17,6 +17,8 @@ All notable changes to this project are documented in this file. The format foll
 - **Sections look less alike:** "How this page works" shows a visit as three connected steps. "What fingerprinting
   means for you" has one large card, with a new comparison of a cookie and a fingerprint, above three small ones. The
   signals, "Ways to avoid it" and "Further reading" start at the left edge.
+- **Icons and section names:** every signal shows the icon of its category, as do the filters. The cards of "What
+  fingerprinting means for you" and "Under the hood" have icons, and a short name stands above each headline.
 
 ## [1.1.0] - 2026-12-25
 

@@ -8,6 +8,8 @@ import { renderWithProviders } from "@/test/render.utils";
 const CARD: SignalCardModel = {
   id: "voices",
   name: "Speech voices",
+  category: "browser",
+  categoryLabel: "Browser",
   source: "script",
   sourceLabel: "Script",
   identifies: 4,
@@ -48,6 +50,13 @@ function renderAllData(card: Partial<SignalCardModel> = {}) {
 }
 
 describe("SignalCard", () => {
+  it("shows the icon of its category and names it after the signal", () => {
+    renderWithProviders(<SignalCard card={CARD} onToggle={() => {}} onToggleAllData={() => {}} />);
+
+    expect(screen.getByRole("img", { name: "Browser" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Speech voices\s*Browser\s*Script/ })).toBeVisible();
+  });
+
   it("shows name, source, reading and ratings on a closed toggle", () => {
     renderWithProviders(<SignalCard card={CARD} onToggle={() => {}} onToggleAllData={() => {}} />);
     const toggle = screen.getByRole("button", { name: /Speech voices/ });

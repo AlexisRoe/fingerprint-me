@@ -20,7 +20,12 @@ export function ProtectLadder() {
   return (
     <Section id={SECTION_IDS.protect} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
-        <SectionHeader title={t("protect.title")} titleId={titleId} align="start">
+        <SectionHeader
+          eyebrow={t("protect.eyebrow")}
+          title={t("protect.title")}
+          titleId={titleId}
+          align="start"
+        >
           {t("protect.lead")}
         </SectionHeader>
         {/* One grid for the whole ladder, passed down to every rung, so its columns line up. */}

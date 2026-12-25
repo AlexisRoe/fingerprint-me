@@ -20,6 +20,7 @@ import { UntrustedText } from "minerva-ui-lib/security";
 import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { cx } from "@/shared/utils/cx.utils";
+import { CATEGORY_ICONS } from "@/signals/constants/category-icons.constants";
 import { STRENGTH_SCALE } from "@/signals/constants/strength.constants";
 import type { RawValueView } from "@/signals/types/raw-value.types";
 import type { SignalSource, Strength } from "@/signals/types/signal.types";
@@ -158,7 +159,7 @@ function RawData({ value }: RawDataProps) {
 }
 
 /**
- * One signal: name, source badge, the reading and its two ratings on a button that opens the details
+ * One signal: category icon, name, source badge, the reading and its two ratings on a button that opens the details
  * (where it comes from, how reliable it is, how to block it) and the technical details (how it is read,
  * what the value contains, links to the specifications). A second button reveals all data received:
  * the complete raw value, its SHA-256 and whether it counts towards the ID. An open card spans the
@@ -166,6 +167,7 @@ function RawData({ value }: RawDataProps) {
  */
 export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps) {
   const { t } = useTranslation();
+  const CategoryIcon = CATEGORY_ICONS[card.category];
   const technicalTitleId = `signal-${card.id}-technical`;
 
   return (
@@ -186,9 +188,16 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
           <span className="flex items-start justify-between gap-3">
             <span
               data-testid="signal-name"
-              className={cx("text-lead font-medium hyphens-auto", ["min-h-[2lh]", !card.open])}
+              className={cx("min-w-0 grow text-lead font-medium hyphens-auto", [
+                "min-h-[2lh]",
+                !card.open,
+              ])}
             >
               {card.name}
+            </span>
+            {/* Shown before the name, but read after it: the name comes first in the button's name. */}
+            <span className="order-first flex h-lh shrink-0 items-center text-lead">
+              <CategoryIcon label={card.categoryLabel} />
             </span>
             <span className="flex shrink-0 items-center gap-2">
               <Badge variant={SOURCE_BADGES[card.source]}>{card.sourceLabel}</Badge>

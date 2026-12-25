@@ -78,7 +78,7 @@ src/
     store/                      <name>.store.ts (zustand) and <name>-store.context.ts
     types/ constants/ schema/ utils/ errors/ fixtures/ clients/ workers/   one kind per folder
     <name>.integration.test.ts  tests across modules
-  shared/                       hooks/, store/, types/, utils/, constants/ (never imports a domain)
+  shared/                       components/, hooks/, store/, types/, utils/, constants/ (never imports a domain)
 edge/                           the Cloudflare Worker (`/api/*`), same domain/kind rules, `@edge/*` alias;
                                 API types shared with the app live in src/shared/types/api.types.ts
 ```

@@ -69,6 +69,10 @@ export interface SignalCardModel {
   id: SignalId;
   /** Signal name. */
   name: string;
+  /** Topic; picks the icon. */
+  category: SignalCategory;
+  /** Translated category name, e.g. "Device"; what the icon says to screen readers. */
+  categoryLabel: string;
   /** Who can see it; picks the badge colour. */
   source: SignalSource;
   /** Badge text, e.g. "Script". */

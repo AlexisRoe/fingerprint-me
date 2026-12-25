@@ -8,6 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "minerva-ui-lib/components/table";
+import { BellIcon, LinkIcon, RefreshCwIcon, UserIcon } from "minerva-ui-lib/icons";
 import {
   FeatureCard,
   FeatureCardDescription,
@@ -18,8 +19,17 @@ import {
 import { SectionHeader } from "minerva-ui-lib/minerva/section-header";
 import { useTranslation } from "react-i18next";
 import { COOKIE_COMPARISON_ROWS, MEANING_ITEMS } from "@/home/constants/home-content.constants";
+import { IconTile } from "@/shared/components/icon-tile/icon-tile.component";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
 import { cx } from "@/shared/utils/cx.utils";
+
+/** The decorative icon of each card. */
+const CARD_ICONS = {
+  survivesClearing: RefreshCwIcon,
+  linksSites: LinkIcon,
+  silent: BellIcon,
+  protects: UserIcon,
+} as const satisfies Record<(typeof MEANING_ITEMS)[number], typeof LinkIcon>;
 
 /** What a visitor can do about a cookie and about a fingerprint, as a small table. */
 function CookieComparison() {
@@ -66,32 +76,38 @@ export function Meaning() {
   return (
     <Section id={SECTION_IDS.meaning} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
-        <SectionHeader title={t("meaning.title")} titleId={titleId}>
+        <SectionHeader eyebrow={t("meaning.eyebrow")} title={t("meaning.title")} titleId={titleId}>
           {t("meaning.lead")}
         </SectionHeader>
         <div className="grid gap-6 lg:grid-cols-3">
-          {MEANING_ITEMS.map((item) => (
-            <FeatureCard
-              key={item}
-              data-testid="meaning-card"
-              className={cx(undefined, [
-                "lg:col-span-full lg:grid lg:grid-cols-2 lg:items-center lg:gap-12",
-                item === largest,
-              ])}
-            >
-              <FeatureCardHeader>
-                <FeatureCardTitle render={(props) => <h3 {...props} />}>
-                  {t(`meaning.items.${item}.title`)}
-                </FeatureCardTitle>
-                <FeatureCardDescription>{t(`meaning.items.${item}.text`)}</FeatureCardDescription>
-              </FeatureCardHeader>
-              {item === largest && (
-                <FeatureCardView>
-                  <CookieComparison />
-                </FeatureCardView>
-              )}
-            </FeatureCard>
-          ))}
+          {MEANING_ITEMS.map((item) => {
+            const Icon = CARD_ICONS[item];
+            return (
+              <FeatureCard
+                key={item}
+                data-testid="meaning-card"
+                className={cx(undefined, [
+                  "lg:col-span-full lg:grid lg:grid-cols-2 lg:items-center lg:gap-12",
+                  item === largest,
+                ])}
+              >
+                <FeatureCardHeader>
+                  <IconTile>
+                    <Icon />
+                  </IconTile>
+                  <FeatureCardTitle render={(props) => <h3 {...props} />}>
+                    {t(`meaning.items.${item}.title`)}
+                  </FeatureCardTitle>
+                  <FeatureCardDescription>{t(`meaning.items.${item}.text`)}</FeatureCardDescription>
+                </FeatureCardHeader>
+                {item === largest && (
+                  <FeatureCardView>
+                    <CookieComparison />
+                  </FeatureCardView>
+                )}
+              </FeatureCard>
+            );
+          })}
         </div>
       </Container>
     </Section>

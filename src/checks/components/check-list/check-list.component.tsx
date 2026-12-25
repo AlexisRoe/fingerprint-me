@@ -93,7 +93,7 @@ export function CheckList() {
     <Section id={SECTION_IDS.checks} aria-labelledby={titleId} aria-busy={!ready}>
       <Container className="flex flex-col gap-12">
         <div className="flex flex-col items-center gap-4 text-center">
-          <SectionHeader title={t("checks.title")} titleId={titleId}>
+          <SectionHeader eyebrow={t("checks.eyebrow")} title={t("checks.title")} titleId={titleId}>
             {t("checks.lead")}
           </SectionHeader>
           <Text className="font-medium" aria-live="polite">

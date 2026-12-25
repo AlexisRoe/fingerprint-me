@@ -70,7 +70,11 @@ export function BehaviourDemo() {
     <Section id={SECTION_IDS.behaviour} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
         <div className="flex flex-col items-center gap-4 text-center">
-          <SectionHeader title={t("behaviour.title")} titleId={titleId}>
+          <SectionHeader
+            eyebrow={t("behaviour.eyebrow")}
+            title={t("behaviour.title")}
+            titleId={titleId}
+          >
             {t("behaviour.lead")}
           </SectionHeader>
           <Text className="max-w-xl">{t("behaviour.privacy")}</Text>
