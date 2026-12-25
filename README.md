@@ -33,7 +33,7 @@ The project has two goals:
 - [How to start](#how-to-start)
 - [Commands](#commands)
 - [Architecture](#architecture)
-- [Code flow](#code-flow)
+- [Code flow](docs/architecture.md#from-the-visit-to-the-id)
 - [Security](#security)
 - [Translations](#translations)
 - [Decisions](#decisions)
@@ -130,8 +130,8 @@ npm run e2e:install  # download the Playwright browser (once)
 npm run dev          # the worker (/api) and the interface's dev server together
 ```
 
-Then open the URL that Vite prints. Before contributing, read [AGENTS.md](AGENTS.md): it describes how every
-task is done (tests first, `npm run check`, one commit per task, a release for every change to the app).
+Then open the URL that Vite prints. Before contributing, read [AGENTS.md](AGENTS.md): it is short, and
+leads to the guide for each kind of task.
 
 ## Commands
 
@@ -204,84 +204,9 @@ flowchart LR
   Info --> DoH
 ```
 
-What runs on Cloudflare, how a request passes the worker, and which Cloudflare settings protect the site:
-**[The edge: Worker and Cloudflare settings](docs/edge.md)**.
-
-### Project layout
-
-Code is organized by domain, then by kind (see [AGENTS.md](AGENTS.md) and
-[ADR 0002](docs/adr/0002-code-structure-and-documentation.md)). Views and components only render; hooks
-hold UI state and data access; services hold the business rules and stay pure.
-
-```
-src/
-  app/         entry, composition root, config, Trusted Types policy, style sheet entry
-  behaviour/   the opt-in behaviour demo (typing and pointer dynamics)
-  checks/      consistency checks: what the browser says vs. what the connection shows (VPN, spoofing, bots)
-  css-probe/   client of the CSS-only probe: stylesheet, hidden elements, hits read from Resource Timing
-  fingerprint/ the reading of the browser: ID, identifying bits, location, drawing, ID card, loading overlay
-  home/        the page sections (hero, how it works, what it means, protection ladder)
-  i18n/        translations (locales/*.json), language detection, language switcher
-  layout/      header (navigation, language switcher), footer with build line and disclaimer
-  report/      "Copy my report" (JSON to the visitor's own clipboard) and "Read again"
-  server-info/ client and validator for GET /api/info, one request per reading
-  settings/    persisted visitor preferences (store, schema, hook)
-  shared/      cross-domain hooks, constants, types and utilities (never imports a domain)
-  signals/     signal contract, registry, runner, explorer, spec references; one folder per signal
-  technical/   the technical view: "Under the hood" and "Further reading"
-  test/        test setup and the code-conventions guard
-edge/          the Cloudflare Worker: router, GET /api/info with reverse DNS, and the CSS probe stylesheet
-e2e/           Playwright end-to-end tests
-scripts/       development tooling: `npm run dev`, the dev proxy's error answer, the build details and
-               the install-script policy
-docs/          the edge and Cloudflare settings, decisions (ADRs), specs, release notes, agent guides and screenshots
-```
-
-**Stack:** React 19, zustand 5, i18next + react-i18next, TypeScript 7, Vite 8, Vitest 5 + Testing Library,
-Playwright, Biome, [minerva-ui-lib](https://github.com/AlexisRoe/minerva-ui-lib) (components, design tokens and
-self-hosted fonts) with Tailwind CSS 4 for layout, Cloudflare Workers (static assets and API, run
-locally with wrangler).
-
-## Code flow
-
-`src/app/main.tsx` creates the stores and the translations and renders `App`. A loading overlay covers the page
-until the first reading is shown. `useFingerprint` starts the reading once, and again on "Read again":
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant Main as main.tsx
-  participant Hook as useFingerprint (hook)
-  participant Store as fingerprint store
-  participant Runner as collectSignals (service)
-  participant Collector as signal collectors
-  participant Edge as edge worker (/api)
-  participant Checks as useChecks / runChecks
-
-  Main->>Hook: render App, first mount
-  Hook->>Store: startReading()
-  Hook->>Runner: collectSignals(definitions, 3 s timeout, context)
-  par in parallel
-    Runner->>Collector: collect(context) per signal
-    Collector->>Edge: GET /api/info (once, shared by server signals)
-    Edge-->>Collector: IP, reverse DNS, location, network, TLS, headers
-    Collector->>Edge: probe stylesheet
-    Edge-->>Collector: @supports and @media rules
-    Note over Collector: the browser loads the static image of each rule that holds;<br/>the page reads which ones loaded from Resource Timing
-  end
-  Runner->>Collector: GPU signals last, one at a time
-  Runner->>Runner: SHA-256 of each ok value
-  Runner-->>Hook: results (ok, unsupported, blocked or failed)
-  Hook->>Hook: computeFingerprintId (SHA-256 over stable hashes)
-  Hook->>Store: finishReading(results, id, serverInfo)
-  Store-->>Checks: results and serverInfo
-  Checks-->>Hook: consistent, mismatch or not checked per check
-  Note over Hook,Checks: views render the ID card, bits, explorer and checks from the hooks
-```
-
-Each collector takes the browser globals as a parameter, so it can be tested with fakes. A collector that throws
-or takes longer than its timeout is marked `failed` without affecting the others. Without Web Crypto (an
-insecure context) the readings still show, but there is no ID.
+- **[Architecture](docs/architecture.md):** the folders, the stack, and how a reading becomes an ID.
+- **[The edge](docs/edge.md):** what runs on Cloudflare, how a request passes the worker, and which settings protect
+  the site.
 
 ## Security
 
@@ -309,7 +234,8 @@ Security by design is non-negotiable here. It covers the architecture, the code 
   ([ADR 0001](docs/adr/0001-ci-and-supply-chain-pipelines.md)).
 
 The settings of the Cloudflare account that protect the site are listed in [docs/edge.md](docs/edge.md).
-Read [SECURITY.md](SECURITY.md) for the full model and for how to report a vulnerability (privately, please).
+What could go wrong, and what prevents it, is in the [threat model](docs/security/threat-model.md).
+Read [SECURITY.md](SECURITY.md) for how to report a vulnerability (privately, please).
 Contributors follow the [security checklist](docs/guides/security-checklist.md).
 
 ## Translations

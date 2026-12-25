@@ -1,32 +1,25 @@
-# Pull requests
+# Tasks and pull requests
 
-A reviewer, human or AI, must be able to check the work from the description alone. The check `Title and description`
-fails when the title does not follow Conventional Commits, or when a section of the
-[template](../../.github/pull_request_template.md) is missing or empty. Update the description whenever a later commit
-adds to the PR.
+How a task becomes a merged change. For people and agents.
 
-**The title** becomes the commit on `main`: `type(scope): what changes`, without a full stop. It also decides whether a
-release is due ([releases](../releases/README.md#when)).
-
-**A pull request that changes the app ships its own release:** the new version and its notes are part of it. After the
-merge, only the tag is pushed ([releases](../releases/README.md)).
-
-## Before opening the PR (or before asking for the merge)
-
-1. The task is done and proven: `npm run check` passes.
-2. Run `npm run check:release`. It says whether the app changed, so that a new version is due. If so, raise the version
-   and write the notes ([releases](../releases/README.md)), in the task's commit or, when that is already pushed, as
-   `docs(release): prepare vX.Y.Z`.
-3. Open the PR, **assigned to the person who requested the task** (see [Assignee](#assignee)), with the
-   filled-in [template](../../.github/pull_request_template.md) as its description:
+1. **Understand.** Write down what must be true when the task is done, and what could go wrong for security. If two readings lead to different results, ask. If it takes more than a day or touches security, write a [spec](../specs/TEMPLATE.md) first.
+2. **Branch** from the current `main`: `type/short-topic` ([commits](commits.md)). Never commit to `main`.
+3. **List the cases, then write the tests** ([testing](testing.md)).
+4. **Build, and commit often.** Each commit is one step that works and could be undone alone.
+5. **Prove it.** `npm run check` passes. Changes people can see get screenshots.
+6. **Prepare the release** if one is due. `npm run check:release` tells you ([releases](../releases/README.md)).
+7. **Open the pull request,** assigned to the person who asked for the task ([assignee](#assignee)):
 
    ```bash
    PR_TITLE="<title>" PR_BODY="$(cat <file>)" npm run check:pr
-   gh pr create --base main --assignee <requester-login> --title "<title>" --body-file <file>
+   gh pr create --base main --assignee <login> --title "<title>" --body-file <file>
    ```
 
-When a later commit changes what the PR does, update the release notes in the same push. If another PR with the same
-version is merged first, merge `main` into this branch and take the next free version.
+8. **Watch the checks** until they are green: `gh pr checks <number> --watch`. A failure is part of the task. Fix the cause, never the check.
+9. **The owner merges.** Don't merge yourself, unless the owner said so for this pull request.
+10. **Push the tag** after the merge, if the pull request prepared a release and the task includes it.
+
+An agent that did not write the change can review it first: [Reviewing pull requests](reviewing-pull-requests.md).
 
 ## Assignee
 
@@ -54,3 +47,9 @@ answer, with the reason if it is not obvious.
   their real output. What could not be checked is "Not verified", with the reason.
 - **Risk**: security, privacy and breaking changes, and what someone who runs their own copy has to do about them.
 - **Checklist**: delete what does not apply and tick the rest once it is true.
+
+**Update the description** when a later commit changes what the pull request does, and the release notes with it.
+
+## Size
+
+One pull request does one thing. If the description needs "and also", split it. Say which one builds on which.
