@@ -72,9 +72,9 @@ techniques themselves, which the app demonstrates on purpose.
 
 ## Automated checks
 
-GitHub Actions run with read-only permissions by default and never keep the checkout credentials. Each concern
-has its own workflow ([ADR 0001](docs/decisions/0001-ci-and-supply-chain-pipelines.md)): Security (dependency
-review, audit and signatures, gitleaks, zizmor), CodeQL, PR checks (title and description, commitlint, release, gitleaks), Lint,
+GitHub Actions start without any permission, each job gets only what it needs, and none keeps the checkout
+credentials. Each concern has its own workflow ([ADR 0001](docs/decisions/0001-ci-and-supply-chain-pipelines.md)): Security (CodeQL, dependency
+review, fixed versions, audit and signatures, gitleaks, zizmor; also every night), PR checks (title and description, commitlint, release, gitleaks), Lint,
 Test (coverage thresholds) and Build (production build + Playwright).
 
 How security is handled in day-to-day work is described in

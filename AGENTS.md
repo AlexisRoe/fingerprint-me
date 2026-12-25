@@ -25,6 +25,7 @@ npm run coverage   # vitest run --coverage (fails below the thresholds)
 npm run e2e:install  # download the Playwright browser (once)
 npm run e2e        # playwright end-to-end tests
 npm run security   # npm audit + npm audit signatures
+npm run check:pinned  # does every dependency, action and runner have a fixed version?
 npm run check:pr   # are the title (PR_TITLE) and description (PR_BODY) of a pull request complete?
 npm run check:release  # does this branch need a new version, and is the release complete?
 npm run check      # lint + typecheck + coverage + build
