@@ -7,11 +7,18 @@ const BLOCKED: ReadonlySet<string> = new Set(BLOCKED_BROWSER_FEATURES);
 /** What Chromium writes to the console when the page breaks a policy of its headers. */
 const VIOLATION = /content security policy|permissions[- ]policy|trusted ?(types|script|html)/i;
 
+/**
+ * Chromium's note that it skips a feature name it does not know. Which names it knows depends on the
+ * platform (`bluetooth` is unknown on Linux), and nothing the page did broke a policy.
+ */
+const UNKNOWN_FEATURE = /^Error with Permissions-Policy header: Unrecognized feature: '[\w-]+'\.$/;
+
 /** Collects every console message about a broken policy, whatever its level, from now on. */
 function collectViolations(page: Page): string[] {
   const violations: string[] = [];
   page.on("console", (message) => {
-    if (VIOLATION.test(message.text())) violations.push(message.text());
+    const text = message.text();
+    if (VIOLATION.test(text) && !UNKNOWN_FEATURE.test(text)) violations.push(text);
   });
   page.on("pageerror", (error) => {
     if (VIOLATION.test(error.message)) violations.push(error.message);

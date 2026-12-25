@@ -16,7 +16,8 @@ function ([spec 0001](../specs/0001-quick-fixes-and-strict-headers.md)).
 - **Content Security Policy:** `default-src 'none'`, so every kind of request has to be allowed by name.
   `worker-src 'none'`, because the app starts no worker. The other directives stay.
 - **`Permissions-Policy`** blocks 45 features the app never uses. The list is `BLOCKED_BROWSER_FEATURES` in
-  `src/app/config/deployment.config.ts`; a test keeps `public/_headers` equal to it. Browsers skip names they don't know.
+  `src/app/config/deployment.config.ts`; a test keeps `public/_headers` equal to it. Browsers skip names they don't know;
+  Chromium notes each one in the console (on Linux: `bluetooth`).
 - **New headers:** `X-Frame-Options: DENY`, `Origin-Agent-Cluster: ?1`, `X-Permitted-Cross-Domain-Policies: none`.
 
 Deliberately not used, because they change what the app reads:
