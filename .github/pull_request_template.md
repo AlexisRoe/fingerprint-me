@@ -32,7 +32,7 @@ Write "before" or "after the merge" for each. "None" if merging is all.
 
 **Not done, or done differently than asked:** 
 
-**Decisions:** <!-- Link the ADR in docs/decisions/ if this is hard to reverse. -->
+**Decisions:** <!-- Link the ADR in docs/adr/ if this is hard to reverse. -->
 
 ## Proof
 

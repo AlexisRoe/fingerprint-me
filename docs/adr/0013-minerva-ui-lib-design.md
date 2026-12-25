@@ -37,3 +37,14 @@ projects. Keeping both means maintaining the same things twice.
 - The colours in `canvas-signal.service.ts` and the `fpm-css-probe` classes are measurement input, not design.
   They must never change with the design.
 - `index.html` and `site.webmanifest` cannot read tokens and repeat the value of Paper (`#f4f4f4`).
+
+## Note of 25 December 2026: what the migration showed
+
+The migration plan (`MIGRATION.md`) is done and was deleted. These facts stay useful:
+
+- **The emoji signal sets its own text styles.** It used to inherit the font weight from the page, so the new design
+  changed the browser ID. Compare the ID and the raw values in the same browser whenever the page's styles change.
+- **The language menu** opened by keyboard focuses the first language, not the current one, as every menu of the library
+  does.
+- **Not proposed for the library:** coloured badges for sources or outcomes (against its design rules), an expandable
+  signal card (one use, one app) and a wider `Container` (the rails depend on its width).

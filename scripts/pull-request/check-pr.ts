@@ -1,5 +1,5 @@
 /**
- * Checks the title and description of a pull request (docs/agents/pull-requests.md); exits with 1 and names every
+ * Checks the title and description of a pull request (docs/guides/tasks-and-pull-requests.md); exits with 1 and names every
  * problem. Taken over from minerva-ui-lib (`scripts/check-pr.ts`).
  *
  *   PR_TITLE="feat(home): add a menu" PR_BODY="$(cat body.md)" npm run check:pr
@@ -42,7 +42,7 @@ if (import.meta.main) {
   // Dependabot writes its own description.
   if (process.env.PR_AUTHOR !== 'dependabot[bot]') problems.push(...checkBody(process.env.PR_BODY ?? '', template))
   if (problems.length > 0) {
-    console.error(`${problems.join('\n')}\n\nSee docs/agents/pull-requests.md.`)
+    console.error(`${problems.join('\n')}\n\nSee docs/guides/tasks-and-pull-requests.md.`)
     process.exitCode = 1
   } else {
     console.log('Title and description are fine.')

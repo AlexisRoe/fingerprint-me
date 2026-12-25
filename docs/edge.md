@@ -3,10 +3,10 @@
 What runs on Cloudflare for https://fingerprint-me.mnrv.cc, and which settings protect it. For people who change
 `edge/`, `wrangler.jsonc` or `public/_headers`, and for the owner of the Cloudflare account.
 
-The reasons are in the decision records: [0004](decisions/0004-deploy-via-cloudflare-workers.md) (deployment),
-[0006](decisions/0006-stateless-edge-api.md) (stateless API),
-[0009](decisions/0009-api-fetch-metadata-gate-and-rate-limit.md) (abuse limits) and
-[0011](decisions/0011-css-probe-hits-as-static-files.md) (CSS probe).
+The reasons are in the decision records: [0004](adr/0004-deploy-via-cloudflare-workers.md) (deployment),
+[0006](adr/0006-stateless-edge-api.md) (stateless API),
+[0009](adr/0009-api-fetch-metadata-gate-and-rate-limit.md) (abuse limits) and
+[0011](adr/0011-css-probe-hits-as-static-files.md) (CSS probe).
 
 ## What runs where
 
@@ -82,7 +82,7 @@ tests run in Node.js.
 | `send_metrics` is off | `wrangler.jsonc` | Wrangler reports nothing about its use |
 | Rate limit `API_LIMITER`, 300 in 60 seconds | `wrangler.jsonc` | Limits floods. The counter is in memory only |
 | `env.local` has no routes | `wrangler.jsonc` | Its high limit can never reach the live domain |
-| Security headers of the files | `public/_headers` | Content Security Policy, blocked browser features, HSTS and others. What is left out, and why: [0014](decisions/0014-strict-security-headers.md) |
+| Security headers of the files | `public/_headers` | Content Security Policy, blocked browser features, HSTS and others. What is left out, and why: [0014](adr/0014-strict-security-headers.md) |
 | Security headers of the API | `edge/shared/constants/api-headers.constants.ts` | `_headers` does not apply to answers of the Worker |
 
 There are no secrets: the Worker has no variables, and GitHub holds no Cloudflare credentials.
@@ -100,10 +100,10 @@ written down in a decision record, but only the dashboard can confirm it. "Confi
 | HTTP/3 and Encrypted Client Hello | On | Seen in the DNS record |
 | DNSSEC | On | Seen: signed answers |
 | Custom domain of the Worker | `fingerprint-me.mnrv.cc` | Seen |
-| Rate limiting rule for `/api/`, about 150 requests in 10 seconds per IP | On | Confirmed. Recorded in [0009](decisions/0009-api-fetch-metadata-gate-and-rate-limit.md) |
-| Bot Fight Mode | Off on purpose. It would block Tor and privacy browsers, and break the API calls | Confirmed, but JavaScript Detections is still seen. Recorded in [0009](decisions/0009-api-fetch-metadata-gate-and-rate-limit.md) |
+| Rate limiting rule for `/api/`, about 150 requests in 10 seconds per IP | On | Confirmed. Recorded in [0009](adr/0009-api-fetch-metadata-gate-and-rate-limit.md) |
+| Bot Fight Mode | Off on purpose. It would block Tor and privacy browsers, and break the API calls | Confirmed, but JavaScript Detections is still seen. Recorded in [0009](adr/0009-api-fetch-metadata-gate-and-rate-limit.md) |
 | JavaScript Detections | **On. Should be off** | Seen: an inline script in the page, which the policy blocks |
-| Build on every push to `main`: `npm ci && npm run build`, then `npx wrangler deploy` | On | Recorded in [0004](decisions/0004-deploy-via-cloudflare-workers.md) |
+| Build on every push to `main`: `npm ci && npm run build`, then `npx wrangler deploy` | On | Recorded in [0004](adr/0004-deploy-via-cloudflare-workers.md) |
 | npm version of the build | 11.21.3, from `packageManager` in `package.json` | Confirmed in the build log |
 | Two-factor sign-in | On | Confirmed |
 | Network Error Logging | On, by decision of the owner | Seen: `nel` and `report-to` headers on every answer |

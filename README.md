@@ -81,7 +81,7 @@ stateless API that reflects back what the server sees about the request.
 - **CSS-only signals.** Two signals are read without JavaScript: a probe stylesheet makes the browser load tiny
   images whose `@supports` and `@media` conditions hold. The images are a static file, and the page reads which
   ones loaded, so a reading costs only two worker requests
-  ([ADR 0011](docs/decisions/0011-css-probe-hits-as-static-files.md)).
+  ([ADR 0011](docs/adr/0011-css-probe-hits-as-static-files.md)).
 - **12 consistency checks.** WebRTC vs. server address, clock vs. IP time zone, home network vs. data centre,
   network delay, languages, user agent, Client Hints, automation, tampering, GPU timing, country vs. language
   and private mode.
@@ -210,7 +210,7 @@ What runs on Cloudflare, how a request passes the worker, and which Cloudflare s
 ### Project layout
 
 Code is organized by domain, then by kind (see [AGENTS.md](AGENTS.md) and
-[ADR 0002](docs/decisions/0002-code-structure-and-documentation.md)). Views and components only render; hooks
+[ADR 0002](docs/adr/0002-code-structure-and-documentation.md)). Views and components only render; hooks
 hold UI state and data access; services hold the business rules and stay pure.
 
 ```
@@ -291,26 +291,26 @@ Security by design is non-negotiable here. It covers the architecture, the code 
   One exception carries no reading: a browser that cannot reach the site may report the failed connection to Cloudflare
   ([Network Error Logging](docs/edge.md#settings-in-the-cloudflare-dashboard)).
   Only the interface language is persisted, in localStorage, and validated against an allowlist on load
-  ([ADR 0003](docs/decisions/0003-state-in-localstorage.md)).
+  ([ADR 0003](docs/adr/0003-state-in-localstorage.md)).
 - **Strict Content Security Policy and Trusted Types.** No inline scripts, `default-src 'none'`,
   `require-trusted-types-for 'script'`, plus HSTS, COOP/CORP and a `Permissions-Policy` that blocks 45 browser features
-  (`public/_headers`, [ADR 0014](docs/decisions/0014-strict-security-headers.md)).
+  (`public/_headers`, [ADR 0014](docs/adr/0014-strict-security-headers.md)).
 - **A stateless edge API.** GET only, `no-store`, no CORS, credentials never echoed, observability off
-  ([ADR 0006](docs/decisions/0006-stateless-edge-api.md)). Cross-site requests are rejected by a fetch-metadata
+  ([ADR 0006](docs/adr/0006-stateless-edge-api.md)). Cross-site requests are rejected by a fetch-metadata
   gate, and each IP gets 300 requests per minute
-  ([ADR 0009](docs/decisions/0009-api-fetch-metadata-gate-and-rate-limit.md)).
+  ([ADR 0009](docs/adr/0009-api-fetch-metadata-gate-and-rate-limit.md)).
 - **All input is untrusted.** Server answers and persisted settings are validated against schemas, and the CSS
   probe's hits against its catalogue and the reading's token, before use. React escapes all text, and `dangerouslySetInnerHTML` and `eval` are lint errors.
 - **Supply chain.** Exact-pinned dependencies installed from the lockfile, `npm audit` with registry signature
   checks, a 7-day release-age cooldown (only the owner's own `minerva-ui-lib` is exempt,
-  [ADR 0012](docs/decisions/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)), dependency install scripts denied unless reviewed
-  ([ADR 0010](docs/decisions/0010-dependency-install-scripts-policy.md)), GitHub Actions pinned to commit SHAs, CodeQL, zizmor and a gitleaks
+  [ADR 0012](docs/adr/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)), dependency install scripts denied unless reviewed
+  ([ADR 0010](docs/adr/0010-dependency-install-scripts-policy.md)), GitHub Actions pinned to commit SHAs, CodeQL, zizmor and a gitleaks
   secret scan before every commit and on every pull request
-  ([ADR 0001](docs/decisions/0001-ci-and-supply-chain-pipelines.md)).
+  ([ADR 0001](docs/adr/0001-ci-and-supply-chain-pipelines.md)).
 
 The settings of the Cloudflare account that protect the site are listed in [docs/edge.md](docs/edge.md).
 Read [SECURITY.md](SECURITY.md) for the full model and for how to report a vulnerability (privately, please).
-Contributors follow the [security checklist](docs/agents/security-checklist.md).
+Contributors follow the [security checklist](docs/guides/security-checklist.md).
 
 ## Translations
 
@@ -321,25 +321,25 @@ localStorage.
 Texts live in `src/i18n/locales/{en,de,es}.json`, and English is the reference. When you add or change a key,
 change it in all three files: a test fails when the keys or the `{{placeholders}}` differ. To add a language,
 add its JSON file, import it in `src/i18n/constants/locale-resources.constants.ts` and list it in
-`src/i18n/constants/languages.constants.ts` ([ADR 0005](docs/decisions/0005-i18n-with-react-i18next.md)).
+`src/i18n/constants/languages.constants.ts` ([ADR 0005](docs/adr/0005-i18n-with-react-i18next.md)).
 
 ## Decisions
 
-- [0001 CI and supply-chain pipelines](docs/decisions/0001-ci-and-supply-chain-pipelines.md)
-- [0002 Code structure and documentation](docs/decisions/0002-code-structure-and-documentation.md)
-- [0003 State in localStorage](docs/decisions/0003-state-in-localstorage.md)
-- [0004 Deploy via Cloudflare Workers](docs/decisions/0004-deploy-via-cloudflare-workers.md)
-- [0005 Translations with react-i18next](docs/decisions/0005-i18n-with-react-i18next.md)
-- [0006 A stateless edge API](docs/decisions/0006-stateless-edge-api.md)
-- [0007 CSS-only probes with a memory-only Durable Object](docs/decisions/0007-css-probes-in-memory-durable-object.md) (superseded by 0011)
-- [0008 "Bold" design system with aligned, equal-size grids](docs/decisions/0008-bold-design-system.md) (superseded by 0013)
-- [0009 A fetch-metadata gate and a per-IP rate limit for the edge API](docs/decisions/0009-api-fetch-metadata-gate-and-rate-limit.md)
-- [0010 Dependency install scripts are denied unless reviewed](docs/decisions/0010-dependency-install-scripts-policy.md)
-- [0011 CSS probe hits as static files, read from Resource Timing](docs/decisions/0011-css-probe-hits-as-static-files.md)
-- [0012 minerva-ui-lib is exempt from the npm release-age cooldown](docs/decisions/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)
-- [0013 The design comes from minerva-ui-lib, with Tailwind for layout](docs/decisions/0013-minerva-ui-lib-design.md)
-- [0014 The strictest headers under which every signal still reads the same](docs/decisions/0014-strict-security-headers.md)
-- [0015 A release for every change to the app, published from its tag](docs/decisions/0015-releases-from-a-tag.md)
+- [0001 CI and supply-chain pipelines](docs/adr/0001-ci-and-supply-chain-pipelines.md)
+- [0002 Code structure and documentation](docs/adr/0002-code-structure-and-documentation.md)
+- [0003 State in localStorage](docs/adr/0003-state-in-localstorage.md)
+- [0004 Deploy via Cloudflare Workers](docs/adr/0004-deploy-via-cloudflare-workers.md)
+- [0005 Translations with react-i18next](docs/adr/0005-i18n-with-react-i18next.md)
+- [0006 A stateless edge API](docs/adr/0006-stateless-edge-api.md)
+- [0007 CSS-only probes with a memory-only Durable Object](docs/adr/0007-css-probes-in-memory-durable-object.md) (superseded by 0011)
+- [0008 "Bold" design system with aligned, equal-size grids](docs/adr/0008-bold-design-system.md) (superseded by 0013)
+- [0009 A fetch-metadata gate and a per-IP rate limit for the edge API](docs/adr/0009-api-fetch-metadata-gate-and-rate-limit.md)
+- [0010 Dependency install scripts are denied unless reviewed](docs/adr/0010-dependency-install-scripts-policy.md)
+- [0011 CSS probe hits as static files, read from Resource Timing](docs/adr/0011-css-probe-hits-as-static-files.md)
+- [0012 minerva-ui-lib is exempt from the npm release-age cooldown](docs/adr/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)
+- [0013 The design comes from minerva-ui-lib, with Tailwind for layout](docs/adr/0013-minerva-ui-lib-design.md)
+- [0014 The strictest headers under which every signal still reads the same](docs/adr/0014-strict-security-headers.md)
+- [0015 A release for every change to the app, published from its tag](docs/adr/0015-releases-from-a-tag.md)
 
 Planned work is described in the [specs](docs/specs/README.md).
 

@@ -1,5 +1,5 @@
 /**
- * The install-script policy of ADR 0010 (docs/decisions/0010-dependency-install-scripts-policy.md),
+ * The install-script policy of ADR 0010 (docs/adr/0010-dependency-install-scripts-policy.md),
  * as checks over the text of `.npmrc` and `package.json`: dependency install scripts never run unless
  * reviewed, an unreviewed one fails the install, and every approval is narrowed to the exact version
  * that was reviewed. `install-scripts-policy.test.ts` applies them to the repository's own files.

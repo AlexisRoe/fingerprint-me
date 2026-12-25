@@ -65,7 +65,7 @@ const tag = process.argv[2]
 const current = JSON.parse(read('package.json')) as PackageJson
 const problems = tag === undefined ? checkBranch(current) : checkTag(tag, readRelease(current.version))
 if (problems.length > 0) {
-  console.error(`${problems.join('\n')}\n\nSee docs/agents/releases.md.`)
+  console.error(`${problems.join('\n')}\n\nSee docs/releases/README.md.`)
   process.exitCode = 1
 } else {
   console.log(`The version ${current.version} is right.`)
