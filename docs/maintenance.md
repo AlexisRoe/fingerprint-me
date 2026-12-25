@@ -59,7 +59,7 @@ They exist only in the repository's settings (**Settings → Rules → Rulesets*
 
 | Ruleset | What it does |
 | --- | --- |
-| `main` | No direct push, no force push, no deletion. Required checks: `Biome`, `TypeScript`, `Vitest with coverage`, `Production build`, `Playwright`, `Title and description`, `Commits follow Conventional Commits`, `No secrets in the commits`, `Release when the app changes`, `Security`. CodeQL findings stop a merge from "high", or if they are errors |
+| `main` | No direct push, no force push, no deletion. Required checks: `Biome`, `Unused code (knip)`, `TypeScript`, `Vitest with coverage`, `Production build`, `Playwright`, `Title and description`, `Commits follow Conventional Commits`, `No secrets in the commits`, `Release when the app changes`, `Security`. CodeQL findings stop a merge from "high", or if they are errors |
 | `release tags: create` | Only the admin role creates `v*` tags |
 | `release tags: protect` | Nobody moves or deletes a `v*` tag |
 
