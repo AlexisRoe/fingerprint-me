@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-25
+
+### Changed
+
+- **Clearer icons:** signals about the device show a laptop, and those about graphics and sound a palette. Before, they
+  showed a USB plug and a video camera.
+- **Fewer parts of our own:** the signal cards and the icon tiles come from `minerva-ui-lib` 0.9.0.
+
 ## [1.2.0] - 2026-12-25
 
 ### Added
@@ -552,7 +560,8 @@ All new texts are available in English, German and Spanish.
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.4...v1.1.0
 [1.0.4]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.3...v1.0.4

@@ -16,10 +16,10 @@ import {
   FeatureCardHeader,
   FeatureCardTitle,
 } from "minerva-ui-lib/minerva/feature-card";
+import { IconTile } from "minerva-ui-lib/minerva/icon-tile";
 import { SectionHeader } from "minerva-ui-lib/minerva/section-header";
 import type { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
-import { IconTile } from "@/shared/components/icon-tile/icon-tile.component";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
 import { LiveBits } from "@/technical/components/live-bits/live-bits.component";
 import { LiveCanvas } from "@/technical/components/live-canvas/live-canvas.component";
@@ -76,7 +76,7 @@ export function UnderTheHood() {
             return (
               <FeatureCard key={item.id} data-testid="technical-item" className="justify-between">
                 <FeatureCardHeader>
-                  <IconTile>
+                  <IconTile className="mb-2">
                     <Icon />
                   </IconTile>
                   <FeatureCardTitle render={(props) => <h3 {...props} />}>

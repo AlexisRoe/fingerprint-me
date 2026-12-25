@@ -2,7 +2,7 @@
 
 Replaces the app's own "Bold" design ([ADR 0008](docs/decisions/0008-bold-design-system.md)) with the components, layouts and design of [`minerva-ui-lib`](https://github.com/AlexisRoe/minerva-ui-lib).
 
-**Status:** the library changes L1 to L6 are merged and released as `v0.8.0`. The app is migrated in release 1.1.0.
+**Status:** the library changes L1 to L6 are merged and released as `v0.8.0`. The app is migrated in release 1.1.0. Release 1.2.1 replaces the app's own icon tile and card surface with parts of `v0.9.0`.
 
 **Library version:** the inventory was made against `v0.2.0`, the migration uses `v0.8.0`.
 

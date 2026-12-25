@@ -16,10 +16,10 @@ import {
   FeatureCardTitle,
   FeatureCardView,
 } from "minerva-ui-lib/minerva/feature-card";
+import { IconTile } from "minerva-ui-lib/minerva/icon-tile";
 import { SectionHeader } from "minerva-ui-lib/minerva/section-header";
 import { useTranslation } from "react-i18next";
 import { COOKIE_COMPARISON_ROWS, MEANING_ITEMS } from "@/home/constants/home-content.constants";
-import { IconTile } from "@/shared/components/icon-tile/icon-tile.component";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
 import { cx } from "@/shared/utils/cx.utils";
 
@@ -92,7 +92,7 @@ export function Meaning() {
                 ])}
               >
                 <FeatureCardHeader>
-                  <IconTile>
+                  <IconTile className="mb-2">
                     <Icon />
                   </IconTile>
                   <FeatureCardTitle render={(props) => <h3 {...props} />}>

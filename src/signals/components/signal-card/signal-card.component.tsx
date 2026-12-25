@@ -2,6 +2,7 @@ import { Badge } from "minerva-ui-lib/components/badge";
 import { Button } from "minerva-ui-lib/components/button";
 import {
   Collapsible,
+  CollapsibleArrow,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "minerva-ui-lib/components/collapsible";
@@ -15,7 +16,6 @@ import { Link } from "minerva-ui-lib/components/link";
 import { Meter } from "minerva-ui-lib/components/meter";
 import { ScrollArea } from "minerva-ui-lib/components/scroll-area";
 import { Text } from "minerva-ui-lib/components/text";
-import { ChevronDownIcon } from "minerva-ui-lib/icons";
 import { UntrustedText } from "minerva-ui-lib/security";
 import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -172,19 +172,19 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
 
   return (
     <Collapsible
-      variant="plain"
+      variant="raised"
       open={card.open}
       onOpenChange={onToggle}
       render={<article />}
       data-testid="signal-card"
       className={cx(
-        "grid grid-rows-subgrid gap-y-0 rounded-xl bg-card text-card-foreground shadow-card",
+        "grid grid-rows-subgrid gap-y-0",
         ["row-span-3", !card.open],
         ["col-span-full row-span-4", card.open],
       )}
     >
       <h3 className="row-span-3 grid grid-rows-subgrid gap-y-0">
-        <CollapsibleTrigger className="group row-span-3 grid cursor-pointer grid-cols-1 grid-rows-subgrid gap-y-3 rounded-xl p-6 text-start">
+        <CollapsibleTrigger className="row-span-3 grid grid-cols-1 grid-rows-subgrid gap-y-3">
           <span className="flex items-start justify-between gap-3">
             <span
               data-testid="signal-name"
@@ -201,7 +201,7 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
             </span>
             <span className="flex shrink-0 items-center gap-2">
               <Badge variant={SOURCE_BADGES[card.source]}>{card.sourceLabel}</Badge>
-              <ChevronDownIcon className="transition-[rotate] duration-200 group-data-panel-open:rotate-180" />
+              <CollapsibleArrow />
             </span>
           </span>
           <span
@@ -234,7 +234,7 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
       </h3>
       {/* Removed at once on closing: a panel still folding up would lie over the closed card. */}
       {card.open && (
-        <CollapsibleContent className="mx-6 flex flex-col gap-6 border-t border-border py-6">
+        <CollapsibleContent className="flex flex-col gap-6">
           <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
             <Detail title={t("signals.where")}>
               <Text>{card.where}</Text>
@@ -283,9 +283,9 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
               </DescriptionItem>
             </DescriptionList>
             <Collapsible variant="plain" open={card.showAllData} onOpenChange={onToggleAllData}>
-              <CollapsibleTrigger render={<Button variant="secondary" />} className="group">
+              <CollapsibleTrigger render={<Button variant="secondary" />}>
                 {t("signals.allData")}
-                <ChevronDownIcon className="transition-[rotate] duration-200 group-data-panel-open:rotate-180" />
+                <CollapsibleArrow />
               </CollapsibleTrigger>
               <CollapsibleContent className="pt-4">
                 <ScrollArea
