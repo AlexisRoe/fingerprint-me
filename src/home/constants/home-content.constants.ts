@@ -24,8 +24,8 @@ export interface ProtectionRung {
 
 /**
  * Ways to avoid fingerprinting, from the most to the least effective, with their relative strength.
- * Ranking and strengths follow the research in `concept/` (Appendix B: Tor > Mullvad + VPN > Brave >
- * Safari / Firefox Strict > blockers > habits).
+ * Ranking and strengths follow the research done before the first version (Tor > Mullvad + VPN >
+ * Brave > Safari / Firefox Strict > blockers > habits).
  */
 export const PROTECTION_LADDER: readonly ProtectionRung[] = [
   { id: "tor", strength: 98 },

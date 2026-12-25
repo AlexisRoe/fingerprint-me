@@ -91,13 +91,13 @@ export interface SignalDefinition {
   category: SignalCategory;
   /** Who can see it. */
   source: SignalSource;
-  /** How strongly it singles a browser out (explorer dots), from the research in `concept/`. */
+  /** How strongly it singles a browser out (explorer dots). */
   identifies: Strength;
   /** How long it stays the same (explorer dots). */
   stability: Strength;
   /** Rough identifying information in bits, from published studies; adds up to the hero's total. */
   entropyBits: number;
-  /** Whether it is stable enough to be part of the fingerprint ID (concept: ✅ yes, ⚠️/❌ no). */
+  /** Whether it is stable enough to be part of the fingerprint ID. */
   partOfId: boolean;
   /** Extra search words in all languages, e.g. `"gpu grafik"`. */
   keywords?: string;

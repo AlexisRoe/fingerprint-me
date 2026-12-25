@@ -13,8 +13,7 @@ containers. Record the threat model and anything relevant from this list in the 
   Validate at the boundary (type, format, length, range) against an allowlist; reject instead of silently
   repairing.
 - **Injection**: parameterized queries; no string-built SQL, shell commands, HTML or file paths. No `eval`,
-  `new Function`, `dangerouslySetInnerHTML`, `pickle` / `yaml.load` on untrusted data, or `shell=True`. Encode
-  output for its context (HTML, attribute, URL, SQL, shell).
+  `new Function`, or `dangerouslySetInnerHTML`. Encode output for its context (HTML, attribute, URL, SQL, shell).
 - **Paths and URLs**: resolve and check paths stay inside their base directory; allowlist outbound hosts (SSRF).
 - **Authentication and authorization**: checked on the server for every request; every data access is scoped
   to its owner (no "find by id" without the user or tenant).
@@ -25,18 +24,17 @@ containers. Record the threat model and anything relevant from this list in the 
   wildcard.
 - **Abuse of public endpoints**: refuse cross-site browser calls with fetch metadata (`Sec-Fetch-Site`, not
   `Origin`, which same-origin GETs don't send), rate-limit per client before any expensive work (lookups,
-  storage, Durable Objects), and fail closed when the limiter fails. In this repo: `edge/app/router.ts`,
+  storage), and fail closed when the limiter fails. In this repo: `edge/app/router.ts`,
   ADR 0009.
 - **Data minimization**: collect, store and log only what the feature needs; define retention.
 
 ## Tooling and supply chain
 
-- Pin exact dependency versions, commit the lockfile, install from it (`npm ci`, `uv sync --locked`,
-  `cargo build --locked`).
+- Pin exact dependency versions, commit the lockfile, install from it (`npm ci`).
 - Dependency install scripts stay denied unless reviewed: an install that fails with `ESTRICTALLOWSCRIPTS`
   means reading the script, then `npm install-scripts deny <pkg>` or a pinned `approve` (ADR 0010).
 - Prefer no new dependency. Justify each one (maintenance, adoption, license, known advisories) in the PR or an ADR.
-- Run the dependency audit (`npm audit`, `pip-audit`, `cargo deny`) as part of the checks.
+- Run the dependency audit (`npm audit`) as part of the checks.
 - GitHub Actions: pin actions to commit SHAs, least-privilege `permissions:`, `persist-credentials: false`, pass
   untrusted event data only through environment variables, never run fork code with secrets
   (`pull_request_target`).

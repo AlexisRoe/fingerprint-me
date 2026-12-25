@@ -20,6 +20,8 @@ runs:
       with:
         node-version-file: .nvmrc
         cache: ${{ inputs.cache-node-modules != 'true' && 'npm' || '' }}
+        # Off: it would cache npm's downloads in every job because package.json names npm as packageManager.
+        package-manager-cache: "false"
     - name: Restore node_modules
       if: inputs.cache-node-modules == 'true'
       id: modules

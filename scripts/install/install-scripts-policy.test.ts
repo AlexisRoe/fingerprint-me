@@ -40,6 +40,38 @@ describe("the repository's release-age cooldown (ADR 0012)", () => {
   });
 });
 
+describe("the repository's package sources (spec 0001, R3)", () => {
+  const npmrc = readRootFile(".npmrc");
+
+  it.each(["allow-git", "allow-remote"])(
+    "sets %s=root exactly once, so no dependency can pull code from outside the registry",
+    (key) => {
+      expect(npmrc.match(new RegExp(`^\\s*${key}\\s*=.*$`, "gm"))).toEqual([`${key}=root`]);
+    },
+  );
+});
+
+describe("the repository's toolchain versions (spec 0001, R2)", () => {
+  const { packageManager } = JSON.parse(readRootFile("package.json")) as {
+    packageManager?: string;
+  };
+
+  it("names the npm version that ships with the Node.js in .nvmrc", () => {
+    expect(packageManager).toBe("npm@11.21.3");
+    expect(readRootFile(".nvmrc").trim()).toBe("26.15.1");
+  });
+
+  it("uses npm 11.17 or newer, which enforces the install-script policy", () => {
+    const [, major, minor] = /^npm@(\d+)\.(\d+)\.\d+$/.exec(packageManager ?? "") ?? [];
+
+    expect(Number(major) * 1000 + Number(minor)).toBeGreaterThanOrEqual(11_017);
+  });
+
+  it("names the same Node.js version in .nvmrc and .node-version", () => {
+    expect(readRootFile(".node-version")).toBe(readRootFile(".nvmrc"));
+  });
+});
+
 describe("findPolicyViolations", () => {
   it("accepts strict mode with exactly the reviewed decisions", () => {
     expect(findPolicyViolations(VALID_NPMRC, VALID_PACKAGE)).toEqual([]);

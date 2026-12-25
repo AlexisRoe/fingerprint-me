@@ -18,8 +18,7 @@ import type { CheckDefinition } from "@/checks/types/check.types";
 
 /**
  * Every consistency check, in the order the page lists them: the network checks anti-fraud systems
- * use to spot VPNs and proxies first, then spoofing and automation (with the opt-in GPU timing test), then the soft hints. Follows
- * Part 3 of `concept/CONCEPT.md`.
+ * use to spot VPNs and proxies first, then spoofing and automation (with the opt-in GPU timing test), then the soft hints.
  */
 export const CHECK_DEFINITIONS: readonly CheckDefinition[] = [
   { id: "webrtcLeak", run: checkWebRtcLeak },
