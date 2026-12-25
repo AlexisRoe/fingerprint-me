@@ -116,8 +116,9 @@ of a report. It can be switched off under **Network → Network Error Logging Mo
 **JavaScript Detections** is Cloudflare's bot check. It adds an inline script to the page that would load
 `/cdn-cgi/challenge-platform/scripts/jsd/main.js`. The Content Security Policy blocks it, so it never runs and only leaves
 an error in the browser's console. Bot Fight Mode always switches it on
-([Cloudflare](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/)); on other plans it has its own switch
-under **Security → Settings**.
+([Cloudflare](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/)). That mode is off here, and
+the owner found no switch for JavaScript Detections in the dashboard, so why it is still added is open. Cloudflare's API
+has the setting as `enable_js` ([Bot Management](https://developers.cloudflare.com/api/resources/bot_management/)).
 
 These have not been checked:
 
