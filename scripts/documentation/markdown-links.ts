@@ -3,6 +3,7 @@
  * the network, and would make the tests depend on other sites. `markdown-links.test.ts` runs it over the repository.
  */
 import { posix } from 'node:path'
+import { withoutComments } from '../shared/markdown-sections.ts'
 
 /** What the check needs to know about the repository. */
 export interface Repository {
@@ -19,7 +20,7 @@ function withoutCode(text: string): string {
 
 /** The targets of all links and images: inline, by reference, and in HTML. */
 export function findLinkTargets(markdown: string): string[] {
-  const text = withoutCode(markdown).replace(/<!--[\s\S]*?-->/g, '')
+  const text = withoutComments(withoutCode(markdown))
   const patterns = [
     /\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^)]*)?\)/g,
     /^ {0,3}\[[^\]]+\]:\s*<?([^\s>]+)/gm,

@@ -71,6 +71,10 @@ describe('findLinkTargets', () => {
     expect(findLinkTargets(markdown).toSorted()).toEqual(['a.md', 'b.md', 'b.png', 'd.md', 'e.md', 'f.png'])
   })
 
+  it('ignores everything after a comment that never closes, as GitHub does', () => {
+    expect(findLinkTargets('[a](a.md)\n<!-- one --> [b](b.md)\n<!-- [c](c.md)')).toEqual(['a.md', 'b.md'])
+  })
+
   it('ignores code and comments', () => {
     expect(findLinkTargets('`[a](a.md)`\n\n```md\n[b](b.md)\n```\n\n<!-- [c](c.md) -->\n\n``a ` [d](d.md)``')).toEqual([])
   })
