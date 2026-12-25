@@ -41,3 +41,4 @@ check messages, although the library has something similar.
 | `CHANGELOG.md` | Dropped. The release notes in `docs/releases/` replace it |
 | Security headers | As strict as possible without losing a function. Different headers for different kinds of apps are fine |
 | Application logic | Does not change |
+| `preload` in `Strict-Transport-Security` | Dropped, so the app and the library send the same value |
