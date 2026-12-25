@@ -46,7 +46,7 @@ const ROLE_FOLDERS: ReadonlyArray<readonly [suffix: RegExp, folder: string | nul
 ]
 
 /** Module kinds that hold business logic or state; views and components reach them through hooks. */
-const LOGIC_IMPORT = /\.(service|store|context|schema|client|worker)"/
+const LOGIC_MODULE = /\.(service|store|context|schema|client|worker)$/
 
 /** The composition root: wires the stores into React context and stays at the root of `app/`. */
 const COMPOSITION_ROOT = 'app/app.component.tsx'
@@ -116,15 +116,6 @@ function orphanTestError(path: SourcePath, all: ReadonlySet<SourcePath>): string
   return candidates.some((candidate) => all.has(candidate)) ? null : `${path}: no source file next to it`
 }
 
-/** Imports of logic modules from a view or component file. */
-function logicImportErrors(path: SourcePath, code: string): string[] {
-  if (path === COMPOSITION_ROOT || !/\.(view|component)\.tsx$/.test(path)) return []
-  return code
-    .split('\n')
-    .filter((line) => line.startsWith('import') && LOGIC_IMPORT.test(line))
-    .map((line) => `${path}: imports logic directly (${line.trim()}); go through a hook`)
-}
-
 /** A node of the oxc ESTree-compatible AST, as far as these checks need it. */
 interface AstNode {
   /** Node kind, e.g. `TSInterfaceDeclaration`. */
@@ -141,6 +132,19 @@ function isNode(value: unknown): value is AstNode {
 
 function children(node: AstNode): AstNode[] {
   return Object.values(node).flatMap((value) => (Array.isArray(value) ? value.filter(isNode) : isNode(value) ? [value] : []))
+}
+
+/**
+ * Imports of logic modules from a view or component file. Reads the syntax and not the text, so quotes and line breaks
+ * don't matter.
+ */
+function logicImportErrors(path: SourcePath, code: string): string[] {
+  if (path === COMPOSITION_ROOT || !/\.(view|component)\.tsx$/.test(path)) return []
+  const { program } = parseSync(path, code, { lang: 'tsx' })
+  return children(program as unknown as AstNode)
+    .map((node) => (node.source as { value?: string } | null | undefined)?.value ?? '')
+    .filter((source) => LOGIC_MODULE.test(source))
+    .map((source) => `${path}: imports logic directly (${source}); go through a hook`)
 }
 
 const MEMBER_TYPES = new Set(['TSPropertySignature', 'TSMethodSignature', 'TSIndexSignature'])
@@ -237,10 +241,22 @@ describe('code conventions (ADR 0002)', () => {
       expect(orphanTestError('game/services/game.service.test.ts', all)).toBeNull()
     })
 
-    it('reports a view importing a service or store', () => {
-      const code = 'import { abandonGame } from "@/game/services/game.service";\n'
+    it.each([
+      ['in single quotes', "import { abandonGame } from '@/game/services/game.service'"],
+      ['in double quotes', 'import { abandonGame } from "@/game/services/game.service";'],
+      ['over several lines', "import {\n  abandonGame,\n} from '@/game/services/game.service'"],
+      ['of a type', "import type { GameStore } from '@/game/store/game.store'"],
+      ['without a name', "import '@/game/store/game.store'"],
+      ['by exporting it again', "export { abandonGame } from '@/game/services/game.service'"],
+    ])('reports a view importing logic %s', (_case, code) => {
       expect(logicImportErrors('game/game.view.tsx', code)).toHaveLength(1)
+      expect(logicImportErrors('game/components/menu/menu.component.tsx', code)).toHaveLength(1)
       expect(logicImportErrors('game/hooks/use-game.hook.ts', code)).toEqual([])
+    })
+
+    it('accepts a view importing a hook, a component and a type', () => {
+      const code = ["import { useGame } from '@/game/hooks/use-game.hook'", "import type { Game } from '@/game/types/game.types'", "const text = 'x.service'"]
+      expect(logicImportErrors('game/game.view.tsx', code.join('\n'))).toEqual([])
     })
   })
 
