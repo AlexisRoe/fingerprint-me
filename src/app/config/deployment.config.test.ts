@@ -154,9 +154,15 @@ describe("Cloudflare deployment", () => {
     expect(headers.get("/css-probe/*")?.get("cache-control")).toBe("no-store");
   });
 
-  it("lets browsers keep content-hashed build assets for a year without asking again", () => {
-    expect(headers.get("/assets/*")?.get("cache-control")).toBe(
-      "public, max-age=31536000, immutable",
-    );
+  it("lets no path be kept without asking again, because a missing file answers with the index page", () => {
+    const cacheRules = [...headers].flatMap(([path, rule]) => {
+      const value = rule.get("cache-control");
+      return value === undefined ? [] : [[path, value]];
+    });
+
+    expect(cacheRules).toEqual([
+      ["/index.html", "no-cache"],
+      ["/css-probe/*", "no-store"],
+    ]);
   });
 });
