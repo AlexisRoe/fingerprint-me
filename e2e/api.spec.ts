@@ -92,7 +92,7 @@ test.describe("the edge API, served by the local Cloudflare Worker", () => {
     expect(headers["cache-control"]).toBe("no-store");
     expect(headers["cross-origin-resource-policy"]).toBe("same-origin");
     expect(headers["x-content-type-options"]).toBe("nosniff");
-    expect(headers["content-security-policy"]).toContain("default-src 'self'");
+    expect(headers["content-security-policy"]).toContain("default-src 'none'");
     expect((await response.body()).subarray(0, 6).toString("latin1")).toBe("GIF89a");
   });
 
@@ -130,5 +130,9 @@ test.describe("the edge API, served by the local Cloudflare Worker", () => {
     expect(response.status()).toBe(200);
     expect(response.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
     expect(response.headers()["accept-ch"]).toContain("Sec-CH-UA-Full-Version-List");
+    expect(response.headers()["x-frame-options"]).toBe("DENY");
+    expect(response.headers()["origin-agent-cluster"]).toBe("?1");
+    expect(response.headers()["x-permitted-cross-domain-policies"]).toBe("none");
+    expect(response.headers()["permissions-policy"]?.split(", ")).toHaveLength(45);
   });
 });

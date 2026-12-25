@@ -82,7 +82,7 @@ tests run in Node.js.
 | `send_metrics` is off | `wrangler.jsonc` | Wrangler reports nothing about its use |
 | Rate limit `API_LIMITER`, 300 in 60 seconds | `wrangler.jsonc` | Limits floods. The counter is in memory only |
 | `env.local` has no routes | `wrangler.jsonc` | Its high limit can never reach the live domain |
-| Security headers of the files | `public/_headers` | Content Security Policy, HSTS and others |
+| Security headers of the files | `public/_headers` | Content Security Policy, blocked browser features, HSTS and others. What is left out, and why: [0014](decisions/0014-strict-security-headers.md) |
 | Security headers of the API | `edge/shared/constants/api-headers.constants.ts` | `_headers` does not apply to answers of the Worker |
 
 There are no secrets: the Worker has no variables, and GitHub holds no Cloudflare credentials.
