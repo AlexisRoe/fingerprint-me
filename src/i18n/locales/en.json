@@ -36,7 +36,7 @@
       },
       "nothingStored": {
         "title": "Nothing is logged or stored",
-        "text": "Your results exist only in this browser tab. We keep no database, no logs and no cookies, and nothing is shared with anyone. Close the tab and it is gone. Your ID is calculated fresh on every visit."
+        "text": "Your results exist only in this browser tab. We keep no database, no logs and no cookies, and nothing is shared with anyone. If your browser cannot reach this page, it may report the failed connection to Cloudflare, which hosts it. Close the tab and it is gone. Your ID is calculated fresh on every visit."
       },
       "server": {
         "title": "The small server part",

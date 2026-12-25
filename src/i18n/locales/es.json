@@ -37,7 +37,7 @@
       },
       "nothingStored": {
         "title": "No se registra ni se guarda nada",
-        "text": "Tus resultados solo existen en esta pestaña. No tenemos base de datos, registros ni cookies, y no compartimos nada. Al cerrar la pestaña, desaparece. Tu ID se calcula de nuevo en cada visita."
+        "text": "Tus resultados solo existen en esta pestaña. No tenemos base de datos, registros ni cookies, y no compartimos nada. Si tu navegador no puede acceder a esta página, es posible que informe de la conexión fallida a Cloudflare, que la aloja. Al cerrar la pestaña, desaparece. Tu ID se calcula de nuevo en cada visita."
       },
       "server": {
         "title": "La pequeña parte del servidor",

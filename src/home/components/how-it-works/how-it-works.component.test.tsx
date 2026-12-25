@@ -30,6 +30,28 @@ describe("HowItWorks", () => {
     );
   });
 
+  it.each([
+    [
+      "en",
+      "If your browser cannot reach this page, it may report the failed connection to Cloudflare, which hosts it.",
+    ],
+    [
+      "de",
+      "Wenn dein Browser diese Seite nicht erreicht, meldet er die fehlgeschlagene Verbindung möglicherweise an Cloudflare, wo sie gehostet wird.",
+    ],
+    [
+      "es",
+      "Si tu navegador no puede acceder a esta página, es posible que informe de la conexión fallida a Cloudflare, que la aloja.",
+    ],
+  ] as const)(
+    "tells in %s that a failed connection may be reported to Cloudflare",
+    (language, notice) => {
+      renderWithProviders(<HowItWorks />, { language });
+
+      expect(screen.getByText(notice, { exact: false })).toBeInTheDocument();
+    },
+  );
+
   it("is translated", () => {
     renderWithProviders(<HowItWorks />, { language: "de" });
 
