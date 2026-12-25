@@ -13,7 +13,7 @@ Nothing beyond this file is required up front. Don't read whole folders.
 | Interface | `node_modules/minerva-ui-lib/docs/agents.md` first, then [the interface rules](docs/guides/code-structure.md#interface) |
 | Comments, Markdown | [Documentation](docs/guides/documentation.md) |
 | Input, headers, storage, API, dependencies, CI | [Security checklist](docs/guides/security-checklist.md), [threat model](docs/security/threat-model.md) |
-| `edge/`, `wrangler.jsonc`, `public/_headers` | [The edge](docs/edge.md) |
+| `edge/`, `wrangler.jsonc`, `src/app/config/deployment.config.ts` | [The edge](docs/edge.md) |
 | A change to the app, or a release | [Releases](docs/releases/README.md) |
 | Reviewing a pull request | [Reviewing](docs/guides/reviewing-pull-requests.md). Change nothing |
 | How parts fit together | [Architecture](docs/architecture.md) |

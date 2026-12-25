@@ -2,35 +2,32 @@
 export const PRODUCTION_DOMAIN = 'fingerprint-me.mnrv.cc'
 
 /**
- * Content Security Policy of the production build. Nothing is allowed unless listed, and what is
- * listed is same-origin: the app loads no external scripts, fonts or assets, starts no worker, and every script URL handed to a DOM sink must pass the Trusted
- * Types policy in `src/app/trusted-types.ts`.
- * The build puts it into `index.html` as a meta tag (dev excluded: the dev server injects inline
- * scripts for hot reloading); Cloudflare sends it as a header too (`public/_headers`), where it
- * additionally gets `frame-ancestors 'none'`, which a meta tag cannot carry. Keep both in sync.
+ * Which security headers the site sends. `minerva-ui-lib` owns their values (ADR 0016): the strictest profile, which
+ * allows nothing from elsewhere, plus the one Trusted Types policy of `src/app/trusted-types.ts`. `vite.config.ts`
+ * passes this on, and the build writes the headers to `dist/_headers` for Cloudflare.
  */
-export const CONTENT_SECURITY_POLICY_DIRECTIVES = [
-  "default-src 'none'",
-  "script-src 'self'",
-  "style-src 'self'",
-  "img-src 'self'",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "worker-src 'none'",
-  "manifest-src 'self'",
-  "object-src 'none'",
-  "base-uri 'none'",
-  "form-action 'none'",
-  "require-trusted-types-for 'script'",
-  'trusted-types default',
-] as const
+export const SECURITY_HEADER_OPTIONS = { profile: 'self-contained', trustedTypes: ['default'] } as const
 
 /**
- * Browser features no script on the page may use, not even an injected one: `public/_headers` sends each
- * as `feature=()` in `Permissions-Policy`. Keep both in sync.
+ * What single paths get on top of the security headers. Nothing under `/assets/` may be kept for long, because a missing
+ * file answers with the index page.
+ */
+export const CLOUDFLARE_RULES = {
+  // The client hints the server part shows. Chromium sends them only when asked.
+  '/*': {
+    'Accept-CH': 'Sec-CH-UA-Full-Version-List, Sec-CH-UA-Platform-Version, Sec-CH-UA-Arch, Sec-CH-UA-Bitness, Sec-CH-UA-Model, Sec-CH-UA-Form-Factors',
+  },
+  '/index.html': { 'Cache-Control': 'no-cache' },
+  // Every reading has to load the hits again (ADR 0011).
+  '/css-probe/*': { 'Cache-Control': 'no-store' },
+} as const
+
+/**
+ * Browser features no script on the page may use, not even an injected one. The library sends the list; this copy is what
+ * the app expects of it, so a library update that changes the list fails the tests.
  *
- * Leave out every feature whose block would change what a signal reads, such as `encrypted-media`,
- * `midi`, `local-fonts` or `ch-ua-*`: see ADR 0014 before adding one. Browsers skip names they don't know.
+ * A feature whose block would change what a signal reads, such as `encrypted-media`, `midi`, `local-fonts` or `ch-ua-*`,
+ * must never be on it: see ADR 0014. Browsers skip names they don't know.
  *
  * @see https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Permissions-Policy
  */

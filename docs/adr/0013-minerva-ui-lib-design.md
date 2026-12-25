@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-12-25
 - Supersedes: [0008](0008-bold-design-system.md)
+- Amended by: [0016](0016-headers-from-minerva-ui-lib.md), which uses `defineMinervaConfig`
 
 ## Context
 

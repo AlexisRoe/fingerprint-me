@@ -28,7 +28,7 @@ Report findings only. Change nothing. If you find nothing, say so.
 ## Steps
 
 1. **Read the task before the code.** `gh pr view <number>` shows the description. Write down what you expect to find, then read on. That way you notice what is missing.
-2. **Read the diff.** `gh pr diff <number>`. In a large one, start with the files where a mistake costs most: `edge/`, `public/_headers`, `wrangler.jsonc`, `src/app/config/`, workflows, scripts, dependencies. Then signals, then components and documents.
+2. **Read the diff.** `gh pr diff <number>`. In a large one, start with the files where a mistake costs most: `edge/`, `vite.config.ts`, `wrangler.jsonc`, `src/app/config/`, workflows, scripts, dependencies. Then signals, then components and documents.
 3. **Read around it.** Open the whole file where the diff alone does not explain a line.
 4. **Go through the questions** below.
 5. **Look at CI:** `gh pr checks <number>`. Name what is red or still running. Don't wait for it.

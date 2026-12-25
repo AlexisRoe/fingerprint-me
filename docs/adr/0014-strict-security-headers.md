@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-12-25
 - Amends: [0004](0004-deploy-via-cloudflare-workers.md)
+- Amended by: [0016](0016-headers-from-minerva-ui-lib.md), which moves the values to `minerva-ui-lib`
 
 ## Context
 
