@@ -90,7 +90,8 @@ There are no secrets: the Worker has no variables, and GitHub holds no Cloudflar
 ## Settings in the Cloudflare dashboard
 
 Nothing in this repository can enforce these. "Seen" means checked from outside on 25 December 2026. "Recorded" means
-written down in a decision record, but only the dashboard can confirm it.
+written down in a decision record, but only the dashboard can confirm it. "Confirmed" means the owner looked there on
+25 December 2026.
 
 | Setting | State | How it is known |
 | --- | --- | --- |
@@ -99,20 +100,29 @@ written down in a decision record, but only the dashboard can confirm it.
 | HTTP/3 and Encrypted Client Hello | On | Seen in the DNS record |
 | DNSSEC | On | Seen: signed answers |
 | Custom domain of the Worker | `fingerprint-me.mnrv.cc` | Seen |
-| Rate limiting rule for `/api/`, about 150 requests in 10 seconds per IP | On | Recorded in [0009](decisions/0009-api-fetch-metadata-gate-and-rate-limit.md) |
-| Bot Fight Mode | Off on purpose. It would block Tor and privacy browsers, and break the API calls | Recorded in [0009](decisions/0009-api-fetch-metadata-gate-and-rate-limit.md) |
+| Rate limiting rule for `/api/`, about 150 requests in 10 seconds per IP | On | Confirmed. Recorded in [0009](decisions/0009-api-fetch-metadata-gate-and-rate-limit.md) |
+| Bot Fight Mode | Off on purpose. It would block Tor and privacy browsers, and break the API calls | Confirmed, but JavaScript Detections is still seen. Recorded in [0009](decisions/0009-api-fetch-metadata-gate-and-rate-limit.md) |
+| JavaScript Detections | **On. Should be off** | Seen: an inline script in the page, which the policy blocks |
 | Build on every push to `main`: `npm ci && npm run build`, then `npx wrangler deploy` | On | Recorded in [0004](decisions/0004-deploy-via-cloudflare-workers.md) |
-| Network Error Logging | **On. Should be off** | Seen: `nel` and `report-to` headers on every answer |
+| npm version of the build | 11.21.3, from `packageManager` in `package.json` | Confirmed in the build log |
+| Two-factor sign-in | On | Confirmed |
+| Network Error Logging | On, by decision of the owner | Seen: `nel` and `report-to` headers on every answer |
 | CAA record: which authorities may issue certificates | **None** | Seen |
 
 **Network Error Logging** asks browsers to report failed connections to `a.nel.cloudflare.com`. Cloudflare says it drops
-the IP address at once. It is still a request the site does not tell visitors about. It can be switched off under
-**Network → Network Error Logging Monitoring**.
+the IP address at once. The owner keeps it on, to see when visitors cannot reach the site. No signal or reading is part
+of a report. It can be switched off under **Network → Network Error Logging Monitoring**.
 
-These cannot be seen from outside and have not been checked:
+**JavaScript Detections** is Cloudflare's bot check. It adds an inline script to the page that would load
+`/cdn-cgi/challenge-platform/scripts/jsd/main.js`. The Content Security Policy blocks it, so it never runs and only leaves
+an error in the browser's console. Bot Fight Mode always switches it on
+([Cloudflare](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/)). That mode is off here, and
+the owner found no switch for JavaScript Detections in the dashboard, so why it is still added is open. Cloudflare's API
+has the setting as `enable_js` ([Bot Management](https://developers.cloudflare.com/api/resources/bot_management/)).
 
-- the npm version that Cloudflare builds with (it uses 10.9.2 unless `package.json` names another one);
-- who has access to the account, and whether two-factor sign-in is required;
+These have not been checked:
+
+- who has access to the account;
 - Web Analytics, which must stay off because it would add a script.
 
 ## Check it yourself

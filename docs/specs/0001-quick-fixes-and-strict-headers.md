@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Draft |
+| **Status** | Implemented on 2026-12-25. The owner keeps Network Error Logging on; the site's documentation mentions it |
 | **Owner** | AlexisRoe |
 | **Created** | 2026-12-25 |
 | **Related** | [Overview](README.md), [The edge](../edge.md), ADRs [0004](../decisions/0004-deploy-via-cloudflare-workers.md), [0009](../decisions/0009-api-fetch-metadata-gate-and-rate-limit.md), [0010](../decisions/0010-dependency-install-scripts-policy.md) |
