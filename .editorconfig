@@ -8,5 +8,9 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 
+# The line width of biome.json, for the editor's ruler and wrapping. Biome does the formatting.
+[*.{ts,tsx,js,mjs,cjs,css,json,jsonc}]
+max_line_length = 160
+
 [*.md]
 trim_trailing_whitespace = false
