@@ -17,8 +17,7 @@ npm run dev:edge   # build, then run the Cloudflare Worker locally (wrangler dev
 npm run build      # tsc -b && vite build
 npm run typecheck  # tsc -b (incremental, both projects)
 npm run lint       # biome check
-npm run lint:fix   # biome check --write (apply safe fixes and formatting)
-npm run format     # biome format --write .
+npm run format     # biome check --write . (formatting, import order and safe lint fixes)
 npm test           # vitest run
 npm run test:watch # vitest in watch mode
 npm run test:changed  # vitest run --changed (only tests affected by uncommitted changes)
@@ -96,8 +95,8 @@ edge/                           the Cloudflare Worker (`/api/*`), same domain/ki
   exported functions and types; `shared/` never imports from a domain.
 - Direct imports, no `index.ts` barrels, `@/*` alias. Strict TypeScript: no `any`, `import type`, no enums
   (`as const` objects + unions).
-- **Formatting is Biome's job, never yours**: run `npm run format`, don't format by hand and don't change the format of
-  lines the task doesn't touch. The settings are in `biome.json`: single quotes, semicolons only where needed, 160 columns.
+- **Formatting is Biome's job, never yours**: the pre-commit hook formats the files of every commit, and `npm run format`
+  formats everything. The settings are in `biome.json`: single quotes, semicolons only where needed, 160 columns.
 
 ## Testing: proof that the task is done
 
