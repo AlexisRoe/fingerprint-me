@@ -53,7 +53,7 @@ A test sits next to its file: `foo.service.ts`, `foo.service.test.ts`. A test en
 
 1. Write down what must be true when the task is done. Branch `type/short-topic` from `main`.
 2. List happy path, errors, edge cases and hostile input. Write the tests, then build. Commit often.
-3. `npm run check` passes. Code that compiles proves nothing.
+3. `npm run verify` passes. Code that compiles proves nothing.
 4. Open a pull request with a Conventional Commit title, **assigned to whoever asked for the task:** `gh pr create --assignee @me`.
 5. Fill in every section of the template. Quote the task word for word, give real output as proof, and write "Not verified" where you have none.
 6. Watch the checks until green. **The owner merges**, unless they said otherwise.
@@ -63,7 +63,7 @@ A test sits next to its file: `foo.service.ts`, `foo.service.test.ts`. A test en
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | The Worker and the interface, locally |
-| `npm run check` | Lint, types, tests with coverage, build |
+| `npm run verify` | Everything CI runs: versions, release, lint, unused code, types, tests, build, browser tests |
 | `npm test`, `npm run typecheck`, `npm run lint` | One check. One file: `npx vitest run <file>` |
 | `npm run e2e` | The browser tests |
 | `npm run format` | Formats, and applies safe fixes |

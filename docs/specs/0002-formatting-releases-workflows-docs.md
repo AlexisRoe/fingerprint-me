@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | In progress. Steps 1 to 5 are implemented |
+| **Status** | Implemented on 2026-12-25 |
 | **Owner** | AlexisRoe |
 | **Created** | 2026-12-25 |
 | **Related** | [Overview](README.md), needs step 1 of [0001](0001-quick-fixes-and-strict-headers.md) |

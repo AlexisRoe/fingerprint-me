@@ -1,6 +1,6 @@
 # Maintenance
 
-Recipes for the work that keeps this repository healthy. After each, run `npm run check`.
+Recipes for the work that keeps this repository healthy. After each, run `npm run verify`.
 
 ## Update dependencies
 
@@ -50,6 +50,7 @@ Tags are never moved or deleted. Release the next patch version, as described in
 | `Workflow audit (zizmor)` | A newer rule | Fix the workflow. Don't silence the rule |
 | `CodeQL` | A newer rule, or a finding in changed code | Fix the code. If it is a false alarm, the owner dismisses it on GitHub with a reason |
 | `Playwright` | A measurement that depends on the computer, or a test that does not wait | Download the trace (`gh run download <id>`) and look at the times. Fix the test's waiting, not its limit |
+| `Unused code (knip)` | Something lost its last user, or a tool was updated | Delete it. Add an exception to `knip.jsonc` only with a reason |
 | `Release when the app changes` | Another pull request released the same version first | Merge `main` and take the next version |
 
 ## Rules on GitHub
@@ -58,7 +59,7 @@ They exist only in the repository's settings (**Settings → Rules → Rulesets*
 
 | Ruleset | What it does |
 | --- | --- |
-| `main` | No direct push, no force push, no deletion. Required checks: `Biome`, `TypeScript`, `Vitest with coverage`, `Production build`, `Playwright`, `Title and description`, `Commits follow Conventional Commits`, `No secrets in the commits`, `Release when the app changes`, `Security`. CodeQL findings stop a merge from "high", or if they are errors |
+| `main` | No direct push, no force push, no deletion. Required checks: `Biome`, `Unused code (knip)`, `TypeScript`, `Vitest with coverage`, `Production build`, `Playwright`, `Title and description`, `Commits follow Conventional Commits`, `No secrets in the commits`, `Release when the app changes`, `Security`. CodeQL findings stop a merge from "high", or if they are errors |
 | `release tags: create` | Only the admin role creates `v*` tags |
 | `release tags: protect` | Nobody moves or deletes a `v*` tag |
 

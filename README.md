@@ -154,7 +154,9 @@ npm run security       # npm audit + npm audit signatures
 npm run check:pinned   # does every dependency, action and runner have a fixed version?
 npm run check:pr       # are the title (PR_TITLE) and description (PR_BODY) of a pull request complete?
 npm run check:release  # does this branch need a new version, and is the release complete?
-npm run check          # lint + typecheck + coverage + build (definition of done)
+npm run check:unused   # knip: files, exports and dependencies that nobody uses
+npm run verify         # everything CI runs: check:pinned, check:release, lint, check:unused, typecheck, coverage,
+                       # build and e2e (definition of done)
 ```
 
 `npm run prepare` installs the git hooks (husky) and runs automatically with `npm ci`. Run a single test
