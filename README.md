@@ -131,7 +131,7 @@ npm run dev          # the worker (/api) and the interface's dev server together
 ```
 
 Then open the URL that Vite prints. Before contributing, read [AGENTS.md](AGENTS.md): it describes how every
-task is done (tests first, `npm run check`, one commit per task, a release in every pull request).
+task is done (tests first, `npm run check`, one commit per task, a release for every change to the app).
 
 ## Commands
 
@@ -151,11 +151,15 @@ npm run coverage       # vitest with coverage thresholds
 npm run e2e:install    # download the Playwright browser (once)
 npm run e2e            # playwright end-to-end tests against the production build, served by wrangler dev
 npm run security       # npm audit + npm audit signatures
+npm run check:release  # does this branch need a new version, and is the release complete?
 npm run check          # lint + typecheck + coverage + build (definition of done)
 ```
 
 `npm run prepare` installs the git hooks (husky) and runs automatically with `npm ci`. Run a single test
 with `npx vitest run path/to/file.test.ts`.
+
+To skip commits that only changed the formatting in `git blame`, run
+`git config blame.ignoreRevsFile .git-blame-ignore-revs` once. GitHub does it by itself.
 
 ## Architecture
 
@@ -333,10 +337,11 @@ add its JSON file, import it in `src/i18n/constants/locale-resources.constants.t
 - [0012 minerva-ui-lib is exempt from the npm release-age cooldown](docs/decisions/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)
 - [0013 The design comes from minerva-ui-lib, with Tailwind for layout](docs/decisions/0013-minerva-ui-lib-design.md)
 - [0014 The strictest headers under which every signal still reads the same](docs/decisions/0014-strict-security-headers.md)
+- [0015 A release for every change to the app, published from its tag](docs/decisions/0015-releases-from-a-tag.md)
 
 Planned work is described in the [specs](docs/specs/README.md).
 
-Every release is listed in [CHANGELOG.md](CHANGELOG.md), with notes in [docs/releases/](docs/releases/).
+What changed in each version is in the [release notes](docs/releases/).
 
 ## Acknowledgements
 

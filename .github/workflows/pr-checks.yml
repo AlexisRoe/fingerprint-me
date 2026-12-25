@@ -1,5 +1,6 @@
 # Guardrails for every pull request: the description documents the task and its proof, every commit
-# follows Conventional Commits 1.0.0 (checked by commitlint, as in the local hook), and no commit adds a secret.
+# follows Conventional Commits 1.0.0 (checked by commitlint, as in the local hook), no commit adds a secret, and the
+# version rises exactly when the app changes.
 # Actions are pinned to commit SHAs; untrusted PR data only reaches scripts through environment variables.
 name: PR checks
 
@@ -53,6 +54,27 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: npx --no -- commitlint --from "$BASE" --to "$HEAD" --verbose
+
+  release:
+    name: Release when the app changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # The merge of this PR into main. Its first parent is main, so the comparison is always with the current version.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: "false"
+      - name: Check the version and its notes
+        env:
+          BASE_REF: HEAD^1
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node scripts/release/check-release.ts
 
   secrets:
     name: No secrets in the commits

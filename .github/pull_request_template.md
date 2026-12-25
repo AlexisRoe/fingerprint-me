@@ -26,11 +26,7 @@
 
 ## Release
 
-<!-- Version and why (commit types), changelog section, release notes file, draft release URL. -->
-
-- Version:
-- Changelog / notes:
-- Draft release:
+<!-- Changes the app: the new version and why, and docs/releases/vX.Y.Z.md. Otherwise: "None", and why. -->
 
 ## Security and risks
 
