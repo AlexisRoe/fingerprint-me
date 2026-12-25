@@ -1055,6 +1055,27 @@
           "title": "Security model",
           "text": "Everything comes from one origin. A strict Content Security Policy allows only the page's own scripts, styles, images and connections, and a Trusted Types policy guards every script URL. The Permissions Policy switches off camera, microphone and geolocation, no referrer is ever sent, and the page cannot be embedded in a frame. No cookies, no analytics, no database."
         }
+      },
+      "live": {
+        "label": "Your reading, just now",
+        "canvasNote": "Your browser drew these test pictures. Graphics chip, driver and fonts change tiny details in them.",
+        "canvasText": "The test text, drawn by your browser",
+        "canvasShapes": "The test shapes, drawn by your browser",
+        "yourId": "Your ID",
+        "noId": "No ID could be made",
+        "more_one": "and {{count}} more signal",
+        "more_other": "and {{count}} more signals",
+        "bits_one": "{{count}} bit",
+        "bits_other": "{{count}} bits",
+        "total_one": "≈ {{count}} bit in total",
+        "total_other": "≈ {{count}} bits in total",
+        "nothing": "No signal could be read.",
+        "place": "Place",
+        "provider": "Provider",
+        "connection": "Connection",
+        "dataCentre": "Data centre",
+        "unknown": "Unknown",
+        "unreachable": "The server could not be reached."
       }
     },
     "furtherReading": {

@@ -8,6 +8,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [1.2.0] - 2026-12-25
 
+### Added
+
+- **"Under the hood" shows your own reading:** the test pictures your browser drew, the hashes that lead to your ID,
+  the signals that give away the most, and what the server saw.
+
 ### Changed
 
 - **Your fingerprint opens the page:** a large drawing of it stands beside the headline, and the ID card below it

@@ -1064,6 +1064,27 @@
           "title": "Sicherheitsmodell",
           "text": "Alles kommt von einem Ursprung. Eine strenge Content Security Policy erlaubt nur die eigenen Skripte, Styles, Bilder und Verbindungen der Seite, und eine Trusted-Types-Policy prüft jede Skript-URL. Die Permissions Policy schaltet Kamera, Mikrofon und Standort ab, es wird nie ein Referrer gesendet, und die Seite lässt sich nicht in einen Frame einbetten. Keine Cookies, keine Analyse, keine Datenbank."
         }
+      },
+      "live": {
+        "label": "Deine Messung, gerade eben",
+        "canvasNote": "Diese Testbilder hat dein Browser gezeichnet. Grafikchip, Treiber und Schriften ändern winzige Details darin.",
+        "canvasText": "Der Testtext, gezeichnet von deinem Browser",
+        "canvasShapes": "Die Testformen, gezeichnet von deinem Browser",
+        "yourId": "Deine ID",
+        "noId": "Es ließ sich keine ID bilden",
+        "more_one": "und {{count}} weiteres Signal",
+        "more_other": "und {{count}} weitere Signale",
+        "bits_one": "{{count}} Bit",
+        "bits_other": "{{count}} Bit",
+        "total_one": "≈ {{count}} Bit insgesamt",
+        "total_other": "≈ {{count}} Bit insgesamt",
+        "nothing": "Es ließ sich kein Signal lesen.",
+        "place": "Ort",
+        "provider": "Anbieter",
+        "connection": "Verbindung",
+        "dataCentre": "Rechenzentrum",
+        "unknown": "Unbekannt",
+        "unreachable": "Der Server war nicht erreichbar."
       }
     },
     "furtherReading": {

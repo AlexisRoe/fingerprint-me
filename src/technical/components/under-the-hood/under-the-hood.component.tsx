@@ -17,9 +17,14 @@ import {
   FeatureCardTitle,
 } from "minerva-ui-lib/minerva/feature-card";
 import { SectionHeader } from "minerva-ui-lib/minerva/section-header";
+import type { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { IconTile } from "@/shared/components/icon-tile/icon-tile.component";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
+import { LiveBits } from "@/technical/components/live-bits/live-bits.component";
+import { LiveCanvas } from "@/technical/components/live-canvas/live-canvas.component";
+import { LiveHashes } from "@/technical/components/live-hashes/live-hashes.component";
+import { LiveServer } from "@/technical/components/live-server/live-server.component";
 import { useUnderTheHood } from "@/technical/hooks/use-under-the-hood.hook";
 import type { UnderTheHoodTopicId } from "@/technical/types/technical.types";
 
@@ -35,11 +40,19 @@ const TOPIC_ICONS = {
   security: KeyRoundIcon,
 } as const satisfies Record<UnderTheHoodTopicId, typeof SearchIcon>;
 
+/** The topics that show the visitor's own reading below their text. */
+const LIVE_VIEWS: Partial<Record<UnderTheHoodTopicId, ComponentType>> = {
+  pipeline: LiveCanvas,
+  hashing: LiveHashes,
+  entropy: LiveBits,
+  edge: LiveServer,
+};
+
 /**
  * "Under the hood": how the page works technically (reading pipeline, hashing and ID, entropy, edge
  * worker, reverse DNS, CSS-only probe, consistency checks, security model), for developers and the
- * curious. The target of the header's "Under
- * the hood" link.
+ * curious. The first four topics show the visitor's own reading as an example. The target of the
+ * header's "Under the hood" link.
  */
 export function UnderTheHood() {
   const { t } = useTranslation();
@@ -59,8 +72,9 @@ export function UnderTheHood() {
         <div className="grid gap-6 md:grid-cols-2">
           {items.map((item) => {
             const Icon = TOPIC_ICONS[item.id];
+            const Live = LIVE_VIEWS[item.id];
             return (
-              <FeatureCard key={item.id} data-testid="technical-item">
+              <FeatureCard key={item.id} data-testid="technical-item" className="justify-between">
                 <FeatureCardHeader>
                   <IconTile>
                     <Icon />
@@ -70,6 +84,7 @@ export function UnderTheHood() {
                   </FeatureCardTitle>
                   <FeatureCardDescription>{item.text}</FeatureCardDescription>
                 </FeatureCardHeader>
+                {Live && <Live />}
               </FeatureCard>
             );
           })}

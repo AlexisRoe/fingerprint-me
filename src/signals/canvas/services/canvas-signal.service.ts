@@ -49,6 +49,31 @@ const drawGeometry: Draw = (context) => {
   context.fill("evenodd");
 };
 
+/** The two test images: the text and the blended shapes. */
+export type CanvasTestImage = "text" | "shapes";
+
+/** Size and drawing routine of each test image. */
+const TEST_IMAGES = {
+  text: { size: CANVAS_TEXT_SIZE, draw: drawText },
+  shapes: { size: CANVAS_GEOMETRY_SIZE, draw: drawGeometry },
+} as const satisfies Record<CanvasTestImage, unknown>;
+
+/**
+ * Draws a test image of the canvas signal on a canvas of the page, so visitors can see what is
+ * measured. Sets the canvas's size and replaces what it showed. Reads nothing back and is not part of
+ * the reading. Does nothing without 2D support.
+ *
+ * @example
+ * showTestImage(canvas, "text");
+ */
+export function showTestImage(canvas: HTMLCanvasElement, image: CanvasTestImage): void {
+  const { size, draw } = TEST_IMAGES[image];
+  canvas.width = size.width;
+  canvas.height = size.height;
+  const context = canvas.getContext("2d");
+  if (context) draw(context);
+}
+
 /** The canvas's pixels as a data URL, or `null` without 2D support. */
 function render(
   document: Pick<Document, "createElement">,

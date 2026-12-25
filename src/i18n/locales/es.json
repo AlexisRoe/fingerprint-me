@@ -1089,6 +1089,30 @@
           "title": "Modelo de seguridad",
           "text": "Todo procede de un único origen. Una Content Security Policy estricta solo permite los scripts, estilos, imágenes y conexiones propios de la página, y una política de Trusted Types vigila cada URL de script. La Permissions Policy desactiva cámara, micrófono y ubicación, nunca se envía un referrer y la página no se puede incrustar en un marco. Sin cookies, sin analítica, sin base de datos."
         }
+      },
+      "live": {
+        "label": "Tu lectura, ahora mismo",
+        "canvasNote": "Tu navegador ha dibujado estas imágenes de prueba. El chip gráfico, el controlador y las fuentes cambian detalles diminutos.",
+        "canvasText": "El texto de prueba, dibujado por tu navegador",
+        "canvasShapes": "Las formas de prueba, dibujadas por tu navegador",
+        "yourId": "Tu ID",
+        "noId": "No se pudo crear un ID",
+        "more_one": "y {{count}} señal más",
+        "more_many": "y {{count}} señales más",
+        "more_other": "y {{count}} señales más",
+        "bits_one": "{{count}} bit",
+        "bits_many": "{{count}} bits",
+        "bits_other": "{{count}} bits",
+        "total_one": "≈ {{count}} bit en total",
+        "total_many": "≈ {{count}} bits en total",
+        "total_other": "≈ {{count}} bits en total",
+        "nothing": "No se pudo leer ninguna señal.",
+        "place": "Lugar",
+        "provider": "Proveedor",
+        "connection": "Conexión",
+        "dataCentre": "Centro de datos",
+        "unknown": "Desconocido",
+        "unreachable": "No se pudo contactar con el servidor."
       }
     },
     "furtherReading": {
