@@ -24,6 +24,7 @@ All notable changes to this project are documented in this file. The format foll
 - **The Minerva owl** is the new logo and app icon.
 - **Wide screens** show 3 signal cards and checks per row instead of 4.
 - **The language menu** opened with Enter now focuses the first language instead of the current one.
+- **The navigation links follow the order of the page:** "How this works" is now second.
 - **The language menu lists names only:** the country flags are gone.
 - **Page size:** the script grew from 186 KB to about 314 KB (gzipped), because of the library's accessible menus,
   popovers and form controls.

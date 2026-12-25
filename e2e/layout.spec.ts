@@ -325,3 +325,18 @@ for (const locale of ["en-US", "de-DE", "es-ES"]) {
     });
   });
 }
+
+test("lists the section links in the order of the sections on the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const links = page.getByRole("banner").getByRole("navigation").getByRole("link");
+  await expect(links).toHaveCount(6);
+  const targets = await links.evaluateAll((elements) =>
+    elements.map((element) => element.getAttribute("href") ?? ""),
+  );
+
+  const tops: number[] = [];
+  for (const target of targets) tops.push((await firstBox(page.locator(target))).y);
+
+  expect(tops).toEqual([...tops].sort((a, b) => a - b));
+});

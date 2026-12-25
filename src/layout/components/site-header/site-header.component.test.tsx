@@ -38,9 +38,9 @@ describe("SiteHeader", () => {
     const links = within(nav).getAllByRole("link");
     expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
       ["Your fingerprint", "#fingerprint"],
+      ["How this works", "#how"],
       ["What it means", "#meaning"],
       ["Protect yourself", "#protect"],
-      ["How this works", "#how"],
       ["Under the hood", "#technical"],
       ["Further reading", "#further-reading"],
     ]);
@@ -65,9 +65,9 @@ describe("SiteHeader", () => {
     const links = within(menu).getAllByRole("link");
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "#fingerprint",
+      "#how",
       "#meaning",
       "#protect",
-      "#how",
       "#technical",
       "#further-reading",
     ]);
