@@ -1,10 +1,10 @@
 import {
   GlobeIcon,
+  LaptopIcon,
   LinkIcon,
+  PaletteIcon,
   PanelLeftIcon,
   SettingsIcon,
-  UsbIcon,
-  VideoIcon,
 } from "minerva-ui-lib/icons";
 import type { SignalCategory } from "@/signals/types/signal.types";
 
@@ -13,8 +13,8 @@ import type { SignalCategory } from "@/signals/types/signal.types";
  * category's name always says the same in words.
  */
 export const CATEGORY_ICONS = {
-  device: UsbIcon,
-  graphics: VideoIcon,
+  device: LaptopIcon,
+  graphics: PaletteIcon,
   browser: PanelLeftIcon,
   place: GlobeIcon,
   settings: SettingsIcon,

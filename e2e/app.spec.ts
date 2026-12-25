@@ -73,6 +73,10 @@ test("ends the page with centred report buttons, the build line and the disclaim
   const copy = footer.getByRole("button", { name: "Copy my report" });
   const again = footer.getByRole("button", { name: "Read again" });
 
+  // The page still grows while readings arrive, so it is measured once they are all there.
+  await expect(page.getByTestId("id-card")).toHaveAttribute("aria-busy", "false", {
+    timeout: 15_000,
+  });
   // The notes live in the closed disclaimer, not on the page.
   await expect(footer.getByText(/Nothing about you is stored/)).toBeHidden();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
