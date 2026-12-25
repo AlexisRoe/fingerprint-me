@@ -42,6 +42,7 @@ describe("SiteHeader", () => {
       ["Protect yourself", "#protect"],
       ["How this works", "#how"],
       ["Under the hood", "#technical"],
+      ["Further reading", "#further-reading"],
     ]);
   });
 
@@ -68,6 +69,7 @@ describe("SiteHeader", () => {
       "#protect",
       "#how",
       "#technical",
+      "#further-reading",
     ]);
   });
 

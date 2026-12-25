@@ -51,6 +51,19 @@ describe("LanguageSwitcher trigger", () => {
 });
 
 describe("LanguageSwitcher menu", () => {
+  it("lists the languages by name only, without flags", async () => {
+    installMatchMedia(false);
+    const user = userEvent.setup();
+    renderWithProviders(<LanguageSwitcher />);
+
+    await user.click(screen.getByRole("button", { name: "Language: English" }));
+
+    for (const name of ["Deutsch", "Español"]) {
+      const item = await screen.findByRole("menuitemradio", { name });
+      expect(item.querySelector("svg, img")).not.toBeInTheDocument();
+    }
+  });
+
   it("opens a menu with every language, the current one checked, and moves focus into it", async () => {
     installMatchMedia(true);
     const user = userEvent.setup();

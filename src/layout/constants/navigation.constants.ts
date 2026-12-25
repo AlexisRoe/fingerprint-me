@@ -5,7 +5,13 @@ export interface NavigationItem {
   /** `id` of the page section the link jumps to. */
   sectionId: string;
   /** Translation key of the link text. */
-  labelKey: "nav.fingerprint" | "nav.meaning" | "nav.protect" | "nav.how" | "nav.technical";
+  labelKey:
+    | "nav.fingerprint"
+    | "nav.meaning"
+    | "nav.protect"
+    | "nav.how"
+    | "nav.technical"
+    | "nav.furtherReading";
 }
 
 /** Header navigation links, in page order. */
@@ -15,4 +21,5 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { sectionId: SECTION_IDS.protect, labelKey: "nav.protect" },
   { sectionId: SECTION_IDS.how, labelKey: "nav.how" },
   { sectionId: SECTION_IDS.technical, labelKey: "nav.technical" },
+  { sectionId: SECTION_IDS.furtherReading, labelKey: "nav.furtherReading" },
 ];

@@ -22,7 +22,7 @@ projects. Keeping both means maintaining the same things twice.
 - **No colour for a verdict.** Check outcomes, person or script and signal sources are told apart by words,
   icons and badge style.
 - **Stays in the app:** the fingerprint drawing with its ridge animation (the only component with its own CSS),
-  the loading overlay, the country flags and the pointer area of the behaviour demo.
+  the loading overlay and the pointer area of the behaviour demo.
 - **Kept from 0008:** cards of a grid have equal sizes, signal cards share their rows through a subgrid, an open
   card fills the width, and dense packing closes the gap it leaves.
 - **The Content Security Policy does not change.** `defineMinervaConfig` is not used, because it would add a

@@ -12,6 +12,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - **A menu on phones and tablets:** below 1024px the links to the page's sections are now in a menu. Before, phones
   did not show them at all.
+- **"Further reading" is in the navigation**, in the header and in the menu.
 - **Invisible characters in raw values are shown:** "All data received" marks characters that could hide or
   reorder text, such as U+202E.
 
@@ -23,6 +24,7 @@ All notable changes to this project are documented in this file. The format foll
 - **The Minerva owl** is the new logo and app icon.
 - **Wide screens** show 3 signal cards and checks per row instead of 4.
 - **The language menu** opened with Enter now focuses the first language instead of the current one.
+- **The language menu lists names only:** the country flags are gone.
 - **Page size:** the script grew from 186 KB to about 314 KB (gzipped), because of the library's accessible menus,
   popovers and form controls.
 - **For developers:** Tailwind CSS 4 is used for layout

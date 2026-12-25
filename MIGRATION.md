@@ -38,7 +38,7 @@ Replaces the app's own "Bold" design ([ADR 0008](docs/decisions/0008-bold-design
 
 ## 2. Inventory
 
-Status: **direct** = direct replacement (composing library parts counts) · **extend** = library needs extending · **missing** = missing in library · **app** = stays in app. `L1` to `L6` refer to section 3.
+Status: **direct** = direct replacement (composing library parts counts) · **extend** = library needs extending · **missing** = missing in library · **app** = stays in app · **removed** = no longer needed. `L1` to `L6` refer to section 3.
 
 ### Components
 
@@ -49,7 +49,7 @@ Status: **direct** = direct replacement (composing library parts counts) · **ex
 | Skip link in `SiteHeader` | `SiteHeader` | `SkipLink` | direct | `targetId={MAIN_CONTENT_ID}`, text from the app |
 | `LanguageSwitcher` | `SiteHeader` | `DropdownMenu` + `DropdownMenuRadioGroup`, `IconButton` | direct | Removes the hand-written keyboard and outside-click code. Radio items need `closeOnClick` |
 | `LanguageIcon` | `LanguageSwitcher` | `GlobeIcon` | direct | Component deleted |
-| `FlagIcon` | `LanguageSwitcher` | none | app | Country flags are content with fixed colours, not design |
+| `FlagIcon` | `LanguageSwitcher` | none | removed | The language menu shows names only, at the owner's request |
 | `SiteFooter` | `App` | `SiteFooter`, `SiteFooterAside`, `Link` | direct | Holds build line and disclaimer. No `SiteFooterNav`, so its grid is reduced to one column |
 | `Disclaimer` | `SiteFooter` | `Popover*`, `PopoverClose` | direct | `side="top"`. Removes the focus and outside-click code |
 | `Toast` + `useToast` | `ReportActions` | `toast.add()` with the `Toaster` | direct | Both deleted. `TOAST_DURATION_MS` becomes the Toaster's `timeout` |
@@ -85,7 +85,6 @@ Status: **direct** = direct replacement (composing library parts counts) · **ex
 | Repeated section title + lead | 7 sections | none | missing | L4 |
 | Native `<meter>` styling | `IdCard`, `ProtectLadder` | none | missing | L3 |
 | Inline `style` | `FingerprintDrawing` only | none | app | Sets the delay of each ridge |
-| Literal colours | `flag-colors.constants.ts` | none | app | Flag colours |
 | Literal colours | `canvas-signal.service.ts` | none | app | **Never change:** they are measurement input and part of the ID |
 | Literal colours | `index.html`, `site.webmanifest` | value of Paper | app | These files cannot read tokens |
 | `@fontsource-variable/archivo`, `@fontsource/overpass-mono` | `app.component.tsx` | library fonts | direct | Uninstalled. They are the only third-party UI packages |

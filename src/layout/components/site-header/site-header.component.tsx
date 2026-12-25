@@ -35,10 +35,17 @@ function SectionLinks({ stacked = false }: SectionLinksProps) {
       aria-label={t("nav.label")}
       className={stacked ? "max-w-none flex-none" : undefined}
     >
-      <NavigationMenuList className={stacked ? "flex-col items-stretch" : "flex-nowrap"}>
+      <NavigationMenuList
+        className={stacked ? "flex-col items-stretch" : "flex-nowrap gap-0 xl:gap-1"}
+      >
         {NAVIGATION_ITEMS.map((item) => (
           <NavigationMenuItem key={item.sectionId}>
-            <NavigationMenuLink href={`#${item.sectionId}`}>{t(item.labelKey)}</NavigationMenuLink>
+            <NavigationMenuLink
+              href={`#${item.sectionId}`}
+              className={stacked ? undefined : "whitespace-nowrap px-2 xl:px-3"}
+            >
+              {t(item.labelKey)}
+            </NavigationMenuLink>
           </NavigationMenuItem>
         ))}
       </NavigationMenuList>

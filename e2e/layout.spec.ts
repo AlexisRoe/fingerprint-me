@@ -287,3 +287,41 @@ for (const viewport of VIEWPORTS) {
     });
   });
 }
+
+for (const locale of ["en-US", "de-DE", "es-ES"]) {
+  test.describe(`header navigation in ${locale}`, () => {
+    test.use({ locale });
+
+    test("fits every section link on one line at the narrowest width that shows them", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1024, height: 768 });
+      await page.goto("/");
+      const header = page.getByRole("banner");
+      const links = header.getByRole("navigation").getByRole("link");
+      await expect(links).toHaveCount(6);
+
+      const items = await boxes(links);
+      expectAllEqual(
+        items.map((item) => item.y),
+        "top edges",
+      );
+      expectAllEqual(
+        items.map((item) => item.height),
+        "heights",
+      );
+      const lines = await links.evaluateAll((elements) =>
+        elements.map((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          return range.getClientRects().length;
+        }),
+      );
+      expect(lines).toEqual([1, 1, 1, 1, 1, 1]);
+
+      const languageButton = await firstBox(header.locator('button[aria-haspopup="menu"]'));
+      const last = items[items.length - 1];
+      expect((last?.x ?? 0) + (last?.width ?? 0)).toBeLessThanOrEqual(languageButton.x);
+    });
+  });
+}

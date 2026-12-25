@@ -8,12 +8,11 @@ import {
 import { IconButton } from "minerva-ui-lib/components/icon-button";
 import { GlobeIcon } from "minerva-ui-lib/icons";
 import { useTranslation } from "react-i18next";
-import { FlagIcon } from "@/i18n/components/flag-icon/flag-icon.component";
 import { useLanguage } from "@/i18n/hooks/use-language.hook";
 
 /**
  * Lets the visitor pick the interface language (English, German, Spanish) on every screen size: a
- * globe button opens a menu listing each language with its country flag and native name. The choice
+ * globe button opens a menu listing each language by its native name. The choice
  * applies at once, closes the menu and is remembered on the device.
  */
 export function LanguageSwitcher() {
@@ -43,7 +42,6 @@ export function LanguageSwitcher() {
               lang={option.code}
               closeOnClick
             >
-              <FlagIcon flag={option.flag} />
               {option.nativeName}
             </DropdownMenuRadioItem>
           ))}
