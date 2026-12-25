@@ -41,12 +41,15 @@ techniques themselves, which the app demonstrates on purpose.
 
 ## How the app is secured
 
-- **Strict Content Security Policy** in production builds: `default-src 'self'`, no inline scripts,
-  `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`, and `require-trusted-types-for 'script'`
+- **Strict Content Security Policy** in production builds: `default-src 'none'` with only same-origin
+  sources allowed by name, no inline scripts, no workers, `object-src 'none'`,
+  `base-uri 'none'`, `form-action 'none'`, and `require-trusted-types-for 'script'`
   with a default Trusted Types policy that only admits the app's own built scripts.
 - **Security headers** on the deployment (https://fingerprint-me.mnrv.cc, `public/_headers`): the same CSP as a
   header plus `frame-ancestors 'none'`, HSTS, `X-Content-Type-Options: nosniff`,
-  `Referrer-Policy: no-referrer`, COOP/CORP and a restrictive `Permissions-Policy`.
+  `Referrer-Policy: no-referrer`, COOP/CORP, `X-Frame-Options: DENY` and a `Permissions-Policy` that blocks 45
+  browser features. What is deliberately not blocked, and why:
+  [ADR 0014](docs/decisions/0014-strict-security-headers.md).
 - **Stateless edge API** ([ADR 0006](docs/decisions/0006-stateless-edge-api.md)): GET only, no logs
   (Workers observability off), `no-store`, no CORS, credentials and access tokens never echoed, its own
   security headers (HSTS and `X-Frame-Options: DENY` included), and a reverse DNS lookup only for the

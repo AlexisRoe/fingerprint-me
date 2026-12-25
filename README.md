@@ -284,9 +284,9 @@ Security by design is non-negotiable here. It covers the architecture, the code 
 - **No data leaves the browser.** No accounts, no database, no cookies, no logs. The ID is computed in the page.
   Only the interface language is persisted, in localStorage, and validated against an allowlist on load
   ([ADR 0003](docs/decisions/0003-state-in-localstorage.md)).
-- **Strict Content Security Policy and Trusted Types.** No inline scripts, `default-src 'self'`,
-  `require-trusted-types-for 'script'`, plus HSTS, COOP/CORP and a restrictive `Permissions-Policy`
-  (`public/_headers`).
+- **Strict Content Security Policy and Trusted Types.** No inline scripts, `default-src 'none'`,
+  `require-trusted-types-for 'script'`, plus HSTS, COOP/CORP and a `Permissions-Policy` that blocks 45 browser features
+  (`public/_headers`, [ADR 0014](docs/decisions/0014-strict-security-headers.md)).
 - **A stateless edge API.** GET only, `no-store`, no CORS, credentials never echoed, observability off
   ([ADR 0006](docs/decisions/0006-stateless-edge-api.md)). Cross-site requests are rejected by a fetch-metadata
   gate, and each IP gets 300 requests per minute
@@ -330,6 +330,7 @@ add its JSON file, import it in `src/i18n/constants/locale-resources.constants.t
 - [0011 CSS probe hits as static files, read from Resource Timing](docs/decisions/0011-css-probe-hits-as-static-files.md)
 - [0012 minerva-ui-lib is exempt from the npm release-age cooldown](docs/decisions/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)
 - [0013 The design comes from minerva-ui-lib, with Tailwind for layout](docs/decisions/0013-minerva-ui-lib-design.md)
+- [0014 The strictest headers under which every signal still reads the same](docs/decisions/0014-strict-security-headers.md)
 
 Planned work is described in the [specs](docs/specs/README.md).
 

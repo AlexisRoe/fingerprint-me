@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  BLOCKED_BROWSER_FEATURES,
   CONTENT_SECURITY_POLICY_DIRECTIVES,
   PRODUCTION_DOMAIN,
 } from "@/app/config/deployment.config";
@@ -138,12 +139,64 @@ describe("Cloudflare deployment", () => {
     ["referrer-policy", "no-referrer"],
     ["cross-origin-opener-policy", "same-origin"],
     ["cross-origin-resource-policy", "same-origin"],
-    [
-      "permissions-policy",
-      "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
-    ],
+    ["x-frame-options", "DENY"],
+    ["origin-agent-cluster", "?1"],
+    ["x-permitted-cross-domain-policies", "none"],
   ])("sends the security header %s on every path", (name, value) => {
     expect(allPaths?.get(name)).toBe(value);
+  });
+
+  it.each([
+    ["default-src", "'none'"],
+    ["script-src", "'self'"],
+    ["style-src", "'self'"],
+    ["img-src", "'self'"],
+    ["font-src", "'self'"],
+    ["connect-src", "'self'"],
+    ["worker-src", "'none'"],
+    ["manifest-src", "'self'"],
+    ["object-src", "'none'"],
+    ["base-uri", "'none'"],
+    ["form-action", "'none'"],
+    ["frame-ancestors", "'none'"],
+    ["require-trusted-types-for", "'script'"],
+    ["trusted-types", "default"],
+  ])("allows in the Content Security Policy for %s only %s", (directive, value) => {
+    const directives = allPaths?.get("content-security-policy")?.split("; ") ?? [];
+
+    expect(directives).toHaveLength(14);
+    expect(directives.filter((entry) => entry.startsWith(`${directive} `))).toEqual([
+      `${directive} ${value}`,
+    ]);
+  });
+
+  it("blocks exactly the listed browser features on every path, for every origin", () => {
+    expect(allPaths?.get("permissions-policy")).toBe(
+      BLOCKED_BROWSER_FEATURES.map((feature) => `${feature}=()`).join(", "),
+    );
+  });
+
+  it("blocks 45 browser features, each named once", () => {
+    expect(BLOCKED_BROWSER_FEATURES).toHaveLength(45);
+    expect(new Set(BLOCKED_BROWSER_FEATURES).size).toBe(45);
+  });
+
+  it.each([
+    "encrypted-media",
+    "midi",
+    "local-fonts",
+    "clipboard-read",
+    "clipboard-write",
+    "screen-wake-lock",
+    "window-management",
+    "storage-access",
+  ])("does not block %s, which a signal or the report needs (ADR 0014)", (feature) => {
+    expect(allPaths?.get("permissions-policy")).not.toContain(`${feature}=`);
+  });
+
+  it("does not block client hints or isolate the page, which would change the reading (ADR 0014)", () => {
+    expect(allPaths?.get("permissions-policy")).not.toContain("ch-ua");
+    expect(allPaths?.has("cross-origin-embedder-policy")).toBe(false);
   });
 
   it("revalidates the index page on every request so a new release is picked up at once", () => {
