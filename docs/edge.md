@@ -1,7 +1,7 @@
 # The edge: Worker and Cloudflare settings
 
 What runs on Cloudflare for https://fingerprint-me.mnrv.cc, and which settings protect it. For people who change
-`edge/`, `wrangler.jsonc` or `public/_headers`, and for the owner of the Cloudflare account.
+`edge/`, `wrangler.jsonc` or the headers in `src/app/config/deployment.config.ts`, and for the owner of the Cloudflare account.
 
 The reasons are in the decision records: [0004](adr/0004-deploy-via-cloudflare-workers.md) (deployment),
 [0006](adr/0006-stateless-edge-api.md) (stateless API),
@@ -17,7 +17,7 @@ the built files.
 flowchart LR
   B["Visitor's browser"] --> CF["Cloudflare<br/>TLS, DDoS protection, dashboard rules"]
   CF -->|"/api/*"| W["Worker code<br/>edge/app/main.ts"]
-  CF -->|"everything else"| A["Static files<br/>dist/ with public/_headers"]
+  CF -->|"everything else"| A["Static files<br/>dist/ with dist/_headers"]
   W --> G["Gates: method, origin, rate limit"]
   G --> I["/api/info"]
   G --> P["/api/css/{token}/probe.css"]
@@ -82,7 +82,8 @@ tests run in Node.js.
 | `send_metrics` is off | `wrangler.jsonc` | Wrangler reports nothing about its use |
 | Rate limit `API_LIMITER`, 300 in 60 seconds | `wrangler.jsonc` | Limits floods. The counter is in memory only |
 | `env.local` has no routes | `wrangler.jsonc` | Its high limit can never reach the live domain |
-| Security headers of the files | `public/_headers` | Content Security Policy, blocked browser features, HSTS and others. What is left out, and why: [0014](adr/0014-strict-security-headers.md) |
+| Security headers of the files | `SECURITY_HEADER_OPTIONS` and `CLOUDFLARE_RULES` in `src/app/config/deployment.config.ts` | Content Security Policy, blocked browser features, HSTS and others. `minerva-ui-lib` has the values, and the build writes them to `dist/_headers` ([0016](adr/0016-headers-from-minerva-ui-lib.md)). What is left out, and why: [0014](adr/0014-strict-security-headers.md) |
+| Source maps are not published | `dist/.assetsignore`, written by the build | The build makes them for debugging only |
 | Security headers of the API | `edge/shared/constants/api-headers.constants.ts` | `_headers` does not apply to answers of the Worker |
 
 There are no secrets: the Worker has no variables, and GitHub holds no Cloudflare credentials.
@@ -138,6 +139,9 @@ Run the Worker locally with `npm run dev:edge` (port 8787). The end-to-end tests
 
 ## When you change something here
 
+- **A header** changes in `minerva-ui-lib`, or in the two constants above. Change
+  `src/app/config/fixtures/headers.fixture.txt` in the same pull request: it is what the owner decided on, and the tests
+  compare the build with it. Don't add a `public/_headers`, because the build stops when there is one.
 - **A new route** passes the same gates and stores nothing. It uses `jsonResponse`, which sets the headers.
 - **A new outside host** needs a decision record, and the page has to tell visitors about it.
 - **A dashboard setting** is also changed in the table above. Nothing else records it.

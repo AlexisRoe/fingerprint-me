@@ -4,10 +4,5 @@
   "$schema": "./node_modules/knip/schema.json",
   // Some exports are only used in their own file, mostly types that name a part of another exported type. They are not
   // dead code. What nobody uses is still reported.
-  "ignoreExportsUsedInFile": true,
-  "ignoreIssues": {
-    // AUTOMATION_REASONS is dead code. Deleting it changes `src/`, which needs a release although visitors would see no
-    // difference. Delete it, and this exception, with the next change to the app.
-    "src/behaviour/constants/behaviour.constants.ts": ["exports"]
-  }
+  "ignoreExportsUsedInFile": true
 }

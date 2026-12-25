@@ -45,7 +45,7 @@ The app reads a lot about its visitors on purpose, to show them. So the promise 
 | TM12 | A pull request takes over CI (A3, T4) | Workflows start without permissions, never use `pull_request_target`, and pass titles and descriptions as environment variables only. zizmor and CodeQL scan the workflows | `workflows.test.ts`, the check `Security` |
 | TM13 | A release that nobody intended (A3, T4) | Only the admin role creates `v*` tags, and nobody moves or deletes one. The tag must be on `main`. The job that publishes runs no code from the repository ([0015](../adr/0015-releases-from-a-tag.md)) | `check-release.test.ts`. The tag rules exist only on GitHub |
 | TM14 | A secret gets into the repository (A3, T6) | gitleaks in the commit hook, on every pull request, and every night over the full history. The Worker and GitHub hold no Cloudflare credentials | `pre-commit.test.ts`, the check `No secrets in the commits` |
-| TM15 | A control is weakened by accident (T6) | Tests compare the headers and `wrangler.jsonc` with the decisions. `CODEOWNERS` lists the critical paths. CodeQL findings stop a merge | `deployment.config.test.ts`. The merge rules exist only on GitHub |
+| TM15 | A control is weakened by accident (T6) | Tests compare the headers and `wrangler.jsonc` with the decisions, also after an update of `minerva-ui-lib` ([0016](../adr/0016-headers-from-minerva-ui-lib.md)). `CODEOWNERS` lists the critical paths. CodeQL findings stop a merge | `deployment.config.test.ts`, `e2e/build.spec.ts`. The merge rules exist only on GitHub |
 
 ## 4. Remaining risks
 

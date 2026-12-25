@@ -1,6 +1,8 @@
+import { securityHeaders, toCloudflare } from 'minerva-ui-lib/headers'
 import { describe, expect, it } from 'vitest'
-import { BLOCKED_BROWSER_FEATURES, CONTENT_SECURITY_POLICY_DIRECTIVES, PRODUCTION_DOMAIN } from '@/app/config/deployment.config'
-import headersFile from '../../../public/_headers?raw'
+import { BLOCKED_BROWSER_FEATURES, CLOUDFLARE_RULES, PRODUCTION_DOMAIN, SECURITY_HEADER_OPTIONS } from '@/app/config/deployment.config'
+import savedHeaders from '@/app/config/fixtures/headers.fixture.txt?raw'
+import { STRICT_TRANSPORT_SECURITY } from '../../../edge/shared/constants/api-headers.constants'
 import wranglerFile from '../../../wrangler.jsonc?raw'
 
 /** A `ratelimits` binding in `wrangler.jsonc`. */
@@ -40,7 +42,15 @@ function parseHeaders(text: string): Map<string, Map<string, string>> {
   return rules
 }
 
-const headers = parseHeaders(headersFile)
+/** The same rules without an order: headers by name, and the parts of the policy and of `Permissions-Policy` sorted. */
+function withoutOrder(rules: Map<string, Map<string, string>>) {
+  return Object.fromEntries(
+    [...rules].map(([path, rule]) => [path, Object.fromEntries([...rule].map(([name, value]) => [name, value.split(/[;,] /).toSorted()]))]),
+  )
+}
+
+// What the build writes to `dist/_headers`. `e2e/build.spec.ts` checks the file itself.
+const headers = parseHeaders(toCloudflare(securityHeaders(SECURITY_HEADER_OPTIONS), CLOUDFLARE_RULES))
 const allPaths = headers.get('/*')
 const wrangler = JSON.parse(wranglerFile) as {
   main: string
@@ -120,9 +130,12 @@ describe('Cloudflare deployment', () => {
     expect(wrangler.preview_urls).toBe(false)
   })
 
-  it("sends the build's Content Security Policy as a header, plus the frame protection a meta tag cannot set", () => {
-    const directives = allPaths?.get('content-security-policy')?.split('; ')
-    expect(directives).toEqual([...CONTENT_SECURITY_POLICY_DIRECTIVES, "frame-ancestors 'none'"])
+  it('sends exactly the headers the owner decided on, whatever the library changes (ADR 0016)', () => {
+    expect(withoutOrder(headers)).toEqual(withoutOrder(parseHeaders(savedHeaders)))
+  })
+
+  it('sends the same HSTS policy with the files and with the API', () => {
+    expect(allPaths?.get('strict-transport-security')).toBe(STRICT_TRANSPORT_SECURITY)
   })
 
   it.each([

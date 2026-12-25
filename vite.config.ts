@@ -1,24 +1,27 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import { defineConfig, type Plugin } from 'vite'
+import { contentSecurityPolicy } from 'minerva-ui-lib/headers'
+import { defineMinervaConfig } from 'minerva-ui-lib/vite'
+import type { Plugin } from 'vite'
 import { readGitCommit, resolveBuildInfo } from './scripts/build/build-info.ts'
 import { createEdgeProxyErrorHandler } from './scripts/dev/edge-proxy.ts'
-import { CONTENT_SECURITY_POLICY_DIRECTIVES } from './src/app/config/deployment.config.ts'
+import { CLOUDFLARE_RULES, SECURITY_HEADER_OPTIONS } from './src/app/config/deployment.config.ts'
 
-/** Content Security Policy of the production build; see `src/app/config/deployment.config.ts`. */
-const CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY_DIRECTIVES.join('; ')
+/** The policy of the header, without `frame-ancestors`, which a meta tag cannot carry. */
+const META_TAG_POLICY = contentSecurityPolicy(SECURITY_HEADER_OPTIONS)
+  .split('; ')
+  .filter((directive) => !directive.startsWith('frame-ancestors '))
+  .join('; ')
 
-/** Adds the CSP meta tag to `index.html` in production builds only. */
-function contentSecurityPolicy(): Plugin {
+/** Adds the policy as a meta tag to `index.html`, in builds only: the dev server's policy has a nonce for its own scripts. */
+function policyMetaTag(): Plugin {
   return {
     name: 'minerva-fingerprint-me:content-security-policy',
     apply: 'build',
     transformIndexHtml: () => [
       {
         tag: 'meta',
-        attrs: { 'http-equiv': 'Content-Security-Policy', content: CONTENT_SECURITY_POLICY },
+        attrs: { 'http-equiv': 'Content-Security-Policy', content: META_TAG_POLICY },
         injectTo: 'head-prepend',
       },
     ],
@@ -39,20 +42,24 @@ const BUILD_INFO = resolveBuildInfo({
   readGitCommit,
 })
 
-export default defineConfig({
-  define: { __BUILD_INFO__: JSON.stringify(BUILD_INFO) },
-  server: {
-    proxy: {
-      '/api': {
-        target: EDGE_DEV_ORIGIN,
-        configure: (proxy) => {
-          proxy.on('error', createEdgeProxyErrorHandler())
+export default defineMinervaConfig({
+  ...SECURITY_HEADER_OPTIONS,
+  cloudflare: { rules: CLOUDFLARE_RULES },
+  overrides: {
+    define: { __BUILD_INFO__: JSON.stringify(BUILD_INFO) },
+    server: {
+      proxy: {
+        '/api': {
+          target: EDGE_DEV_ORIGIN,
+          configure: (proxy) => {
+            proxy.on('error', createEdgeProxyErrorHandler())
+          },
         },
       },
     },
+    resolve: {
+      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    },
+    plugins: [policyMetaTag()],
   },
-  resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-  },
-  plugins: [react(), tailwindcss(), contentSecurityPolicy()],
 })

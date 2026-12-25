@@ -5,7 +5,8 @@
 # so a second reviewer can be added here without changing the default.
 /.github/            @AlexisRoe
 /edge/               @AlexisRoe
-/public/_headers     @AlexisRoe
+/vite.config.ts      @AlexisRoe
+/src/app/config/     @AlexisRoe
 /wrangler.jsonc      @AlexisRoe
 /.npmrc              @AlexisRoe
 /package.json        @AlexisRoe

@@ -34,6 +34,8 @@ jobs:
         with:
           name: dist
           path: dist/
+          # .assetsignore, which keeps source maps from being served.
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
 

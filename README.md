@@ -221,7 +221,8 @@ Security by design is non-negotiable here. It covers the architecture, the code 
   ([ADR 0003](docs/adr/0003-state-in-localstorage.md)).
 - **Strict Content Security Policy and Trusted Types.** No inline scripts, `default-src 'none'`,
   `require-trusted-types-for 'script'`, plus HSTS, COOP/CORP and a `Permissions-Policy` that blocks 45 browser features
-  (`public/_headers`, [ADR 0014](docs/adr/0014-strict-security-headers.md)).
+  ([ADR 0014](docs/adr/0014-strict-security-headers.md)). The values come from `minerva-ui-lib`, and a saved copy shows
+  every change ([ADR 0016](docs/adr/0016-headers-from-minerva-ui-lib.md)).
 - **A stateless edge API.** GET only, `no-store`, no CORS, credentials never echoed, observability off
   ([ADR 0006](docs/adr/0006-stateless-edge-api.md)). Cross-site requests are rejected by a fetch-metadata
   gate, and each IP gets 300 requests per minute
@@ -268,6 +269,7 @@ add its JSON file, import it in `src/i18n/constants/locale-resources.constants.t
 - [0013 The design comes from minerva-ui-lib, with Tailwind for layout](docs/adr/0013-minerva-ui-lib-design.md)
 - [0014 The strictest headers under which every signal still reads the same](docs/adr/0014-strict-security-headers.md)
 - [0015 A release for every change to the app, published from its tag](docs/adr/0015-releases-from-a-tag.md)
+- [0016 The security headers come from minerva-ui-lib](docs/adr/0016-headers-from-minerva-ui-lib.md)
 
 Planned work is described in the [specs](docs/specs/README.md).
 
