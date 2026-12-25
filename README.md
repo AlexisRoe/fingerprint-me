@@ -282,6 +282,8 @@ insecure context) the readings still show, but there is no ID.
 Security by design is non-negotiable here. It covers the architecture, the code and the tooling:
 
 - **No data leaves the browser.** No accounts, no database, no cookies, no logs. The ID is computed in the page.
+  One exception carries no reading: a browser that cannot reach the site may report the failed connection to Cloudflare
+  ([Network Error Logging](docs/edge.md#settings-in-the-cloudflare-dashboard)).
   Only the interface language is persisted, in localStorage, and validated against an allowlist on load
   ([ADR 0003](docs/decisions/0003-state-in-localstorage.md)).
 - **Strict Content Security Policy and Trusted Types.** No inline scripts, `default-src 'none'`,
