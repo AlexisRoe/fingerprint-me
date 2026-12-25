@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-25
+
+### Changed
+
+- **Your fingerprint opens the page:** a large drawing of it stands beside the headline, and the ID card below it
+  uses the full width. The ridges are smooth curves now, so the drawing looks different; the ID is the same.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
@@ -533,7 +540,8 @@ All new texts are available in English, German and Spanish.
 
 - The single `CI` workflow, replaced by the split workflows.
 
-[Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.4...v1.1.0
 [1.0.4]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/v1.0.2...v1.0.3

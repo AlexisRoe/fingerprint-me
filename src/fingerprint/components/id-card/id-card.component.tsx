@@ -14,12 +14,11 @@ import {
   StatCardValue,
 } from "minerva-ui-lib/minerva/stat-card";
 import { useTranslation } from "react-i18next";
-import { FingerprintDrawing } from "@/fingerprint/components/fingerprint-drawing/fingerprint-drawing.component";
 import { useFingerprint } from "@/fingerprint/hooks/use-fingerprint.hook";
 import { formatSummary } from "@/signals/utils/format-summary.utils";
 
 /**
- * The hero's ID card: the browser ID with its drawing, how many signals were read, the identifying
+ * The hero's ID card: the browser ID, how many signals were read, the identifying
  * power in bits (with a bar), the recognised browser and where the visitor
  * seems to be (the IP location, or the device's time zone when no location is known). Shows a reading state
  * until the browser has been read; screen readers hear the result once it is there.
@@ -60,14 +59,11 @@ export function IdCard() {
   ];
 
   return (
-    <StatCard className="w-full max-w-3xl" aria-busy={reading} data-testid="id-card">
+    <StatCard className="w-full" aria-busy={reading} data-testid="id-card">
       <StatCardHeader>
         <StatCardTitle>{t("card.idLabel")}</StatCardTitle>
       </StatCardHeader>
-      <StatCardContent className="grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8">
-        <div className="justify-self-center">
-          <FingerprintDrawing strokes={fingerprint.strokes} pending={reading} />
-        </div>
+      <StatCardContent className="grid gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="flex min-w-0 flex-col gap-4" aria-live="polite">
           <StatCardValue data-testid="browser-id">
             {reading ? t("card.reading") : (fingerprint.displayId ?? "–")}
@@ -81,7 +77,7 @@ export function IdCard() {
             ))}
           </DescriptionList>
         </div>
-        <div className="flex flex-col gap-3 sm:col-span-full">
+        <div className="flex flex-col justify-center gap-3">
           <Meter
             max={fingerprint.maxBits}
             value={bits}

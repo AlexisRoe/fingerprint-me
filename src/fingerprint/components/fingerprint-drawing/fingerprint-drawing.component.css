@@ -11,6 +11,12 @@
   transition: opacity 0.3s ease;
 }
 
+/* As wide as its column allows; the height follows from the drawing's own proportions. */
+.fpm-fingerprint-drawing--large {
+  inline-size: min(100%, clamp(14rem, 34vw, 27rem));
+  block-size: auto;
+}
+
 .fpm-fingerprint-drawing--pending {
   opacity: 0.35;
 }
@@ -24,6 +30,15 @@
 .fpm-fingerprint-drawing__ridge--accent {
   stroke: var(--foreground);
   stroke-width: 3.2;
+}
+
+/* Enlarged, the same widths would look like a marker pen. */
+.fpm-fingerprint-drawing--large .fpm-fingerprint-drawing__ridge {
+  stroke-width: 2;
+}
+
+.fpm-fingerprint-drawing--large .fpm-fingerprint-drawing__ridge--accent {
+  stroke-width: 2.8;
 }
 
 @media (prefers-reduced-motion: reduce) {

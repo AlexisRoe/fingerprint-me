@@ -34,6 +34,17 @@ describe("FingerprintDrawing", () => {
     expect(screen.getByRole("img")).toHaveClass("fpm-fingerprint-drawing--pending");
   });
 
+  it.each([
+    ["is small unless asked otherwise", undefined, false],
+    ["fills its column when large", "large", true],
+  ] as const)("%s", (_label, size, large) => {
+    renderWithProviders(<FingerprintDrawing strokes={STROKES} size={size} />);
+
+    expect(screen.getByRole("img").classList.contains("fpm-fingerprint-drawing--large")).toBe(
+      large,
+    );
+  });
+
   it("draws its ridges one after another when animated", () => {
     const { container } = renderWithProviders(<FingerprintDrawing strokes={STROKES} animated />);
     const paths = [...container.querySelectorAll("path")];

@@ -19,6 +19,11 @@ export interface FingerprintDrawingProps {
    * drawn at once when the visitor prefers reduced motion. Off by default.
    */
   animated?: boolean;
+  /**
+   * `large` fills the width it is given up to a poster size, for the hero; `regular` is a small, fixed
+   * size. `regular` by default.
+   */
+  size?: "regular" | "large";
 }
 
 /** The custom property an animated ridge carries for its CSS delay. */
@@ -38,6 +43,7 @@ export function FingerprintDrawing({
   strokes,
   pending = false,
   animated = false,
+  size = "regular",
 }: FingerprintDrawingProps) {
   const { t } = useTranslation();
   const clipId = useId();
@@ -48,6 +54,7 @@ export function FingerprintDrawing({
         "fpm-fingerprint-drawing",
         ["fpm-fingerprint-drawing--pending", pending],
         ["fpm-fingerprint-drawing--animated", animated],
+        ["fpm-fingerprint-drawing--large", size === "large"],
       )}
       viewBox={`0 0 ${DRAWING_VIEWBOX.width} ${DRAWING_VIEWBOX.height}`}
       fill="none"

@@ -22,10 +22,10 @@ describe("drawFingerprint", () => {
     expect(strokes.filter((stroke) => stroke.accent)).toHaveLength(DRAWING_ACCENT_RIDGES);
   });
 
-  it("produces only plain move and line commands with whole numbers", () => {
+  it("draws every ridge as one smooth curve of plain numbers, without straight pieces", () => {
     for (const { path } of drawFingerprint("ffffffffffff")) {
-      expect(path).toMatch(/^M -?\d+ -?\d+( L -?\d+ -?\d+)+$/);
-      expect(path.split(" L ")).toHaveLength(DRAWING_POINTS_PER_RIDGE);
+      expect(path).toMatch(/^M( -?\d+(\.\d)?){2}( Q( -?\d+(\.\d)?){4})+$/);
+      expect(path.split(" Q ")).toHaveLength(DRAWING_POINTS_PER_RIDGE - 1);
     }
   });
 });

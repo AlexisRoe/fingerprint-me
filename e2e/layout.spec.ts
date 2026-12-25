@@ -192,6 +192,24 @@ for (const viewport of VIEWPORTS) {
       expect(above.length % viewport.signalColumns).toBe(0);
     });
 
+    test("shows the fingerprint beside the headline, or below it without room", async ({
+      page,
+    }) => {
+      await openPage(page, viewport);
+      const title = await firstBox(page.getByRole("heading", { level: 1 }));
+      const drawing = await firstBox(page.getByTestId("hero-drawing").getByRole("img"));
+      const card = await firstBox(page.getByTestId("id-card"));
+
+      if (viewport.width >= 1024) {
+        expect(drawing.x).toBeGreaterThanOrEqual(title.x + title.width);
+        expect(drawing.width).toBeGreaterThan(viewport.width / 4 - 60);
+      } else {
+        expect(drawing.y).toBeGreaterThan(title.y + title.height);
+      }
+      expect(drawing.x + drawing.width).toBeLessThanOrEqual(viewport.width);
+      expect(card.y).toBeGreaterThanOrEqual(drawing.y + drawing.height);
+    });
+
     test("gives every 'what it means' card the same size", async ({ page }) => {
       await openPage(page, viewport);
       const cards = await boxes(page.getByTestId("meaning-card"));
