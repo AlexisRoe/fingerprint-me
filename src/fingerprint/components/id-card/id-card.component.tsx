@@ -4,8 +4,6 @@ import {
   DescriptionList,
   DescriptionTerm,
 } from "minerva-ui-lib/components/description-list";
-import { Meter } from "minerva-ui-lib/components/meter";
-import { Text } from "minerva-ui-lib/components/text";
 import {
   StatCard,
   StatCardContent,
@@ -14,14 +12,15 @@ import {
   StatCardValue,
 } from "minerva-ui-lib/minerva/stat-card";
 import { useTranslation } from "react-i18next";
+import { BitsScale } from "@/fingerprint/components/bits-scale/bits-scale.component";
 import { useFingerprint } from "@/fingerprint/hooks/use-fingerprint.hook";
 import { formatSummary } from "@/signals/utils/format-summary.utils";
 
 /**
- * The hero's ID card: the browser ID, how many signals were read, the identifying
- * power in bits (with a bar), the recognised browser and where the visitor
- * seems to be (the IP location, or the device's time zone when no location is known). Shows a reading state
- * until the browser has been read; screen readers hear the result once it is there.
+ * The hero's ID card: the browser ID, how many signals were read, the recognised browser, where the
+ * visitor seems to be (the IP location, or the device's time zone when no location is known), and the
+ * identifying power on a scale. Shows a reading state until the browser has been read; screen readers
+ * hear the result once it is there.
  */
 export function IdCard() {
   const { t } = useTranslation();
@@ -32,17 +31,11 @@ export function IdCard() {
   const browserName = browser?.browser
     ? [browser.browser, browser.version?.split(".")[0]].filter(Boolean).join(" ")
     : null;
-  const bits = reading ? 0 : Math.min(fingerprint.bits, fingerprint.maxBits);
   const facts = [
     {
       id: "signals",
       term: t("card.signalsRead"),
       details: `${fingerprint.signalsRead} / ${fingerprint.total}`,
-    },
-    {
-      id: "power",
-      term: t("card.power"),
-      details: t("card.powerValue", { count: fingerprint.bits }),
     },
     {
       id: "browser",
@@ -77,17 +70,7 @@ export function IdCard() {
             ))}
           </DescriptionList>
         </div>
-        <div className="flex flex-col justify-center gap-3">
-          <Meter
-            max={fingerprint.maxBits}
-            value={bits}
-            getAriaValueText={() => t("card.powerValue", { count: bits })}
-            aria-label={t("card.powerMeter", { bits: fingerprint.bits, max: fingerprint.maxBits })}
-          />
-          <Text size="label" className="text-muted-foreground">
-            {t("card.bitsNote", { count: fingerprint.bits })}
-          </Text>
-        </div>
+        <BitsScale />
       </StatCardContent>
     </StatCard>
   );

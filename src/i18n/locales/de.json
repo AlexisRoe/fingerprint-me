@@ -130,9 +130,18 @@
     "reading": "Dein Browser wird gelesen…",
     "unknownBrowser": "Unbekannter Browser",
     "browserValue": "{{browser}} auf {{os}}",
-    "bitsNote_one": "33 Bit reichen, um einen Menschen unter 8 Milliarden herauszufinden. Dein Browser verrät {{count}} Bit.",
-    "bitsNote_other": "33 Bit reichen, um einen Menschen unter 8 Milliarden herauszufinden. Dein Browser verrät {{count}} Bit.",
-    "powerMeter": "Erkennungskraft: {{bits}} von {{max}} Bit"
+    "powerMeter": "Erkennungskraft: {{bits}} von {{max}} Bit",
+    "you": "Du",
+    "landmarksTitle": "Genug, um einen Menschen herauszufinden in",
+    "landmarkBits_one": "{{count}} Bit",
+    "landmarkBits_other": "{{count}} Bit",
+    "landmarks": {
+      "village": "einem Dorf mit 1.000 Menschen",
+      "city": "einer Millionenstadt",
+      "world": "der ganzen Welt mit 8 Milliarden Menschen"
+    },
+    "reached": "Erreicht",
+    "notReached": "Nicht erreicht"
   },
   "signals": {
     "title_one": "{{count}} Signal und woher es stammt",

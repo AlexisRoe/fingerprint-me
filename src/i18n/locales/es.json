@@ -132,10 +132,19 @@
     "reading": "Leyendo tu navegador…",
     "unknownBrowser": "Navegador desconocido",
     "browserValue": "{{browser}} en {{os}}",
-    "bitsNote_one": "33 bits bastan para distinguir a una persona entre 8.000 millones. Tu navegador revela {{count}} bit.",
-    "bitsNote_many": "33 bits bastan para distinguir a una persona entre 8.000 millones. Tu navegador revela {{count}} bits.",
-    "bitsNote_other": "33 bits bastan para distinguir a una persona entre 8.000 millones. Tu navegador revela {{count}} bits.",
-    "powerMeter": "Poder de identificación: {{bits}} de {{max}} bits"
+    "powerMeter": "Poder de identificación: {{bits}} de {{max}} bits",
+    "you": "Tú",
+    "landmarksTitle": "Suficiente para distinguir a una persona en",
+    "landmarkBits_one": "{{count}} bit",
+    "landmarkBits_many": "{{count}} bits",
+    "landmarkBits_other": "{{count}} bits",
+    "landmarks": {
+      "village": "un pueblo de 1.000 habitantes",
+      "city": "una ciudad de 1 millón",
+      "world": "todo el mundo, 8.000 millones de personas"
+    },
+    "reached": "Alcanzado",
+    "notReached": "No alcanzado"
   },
   "signals": {
     "title_one": "{{count}} señal y de dónde viene",

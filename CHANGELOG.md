@@ -12,6 +12,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - **Your fingerprint opens the page:** a large drawing of it stands beside the headline, and the ID card below it
   uses the full width. The ridges are smooth curves now, so the drawing looks different; the ID is the same.
+- **Identifying power is a scale:** it shows where you stand, and which group your bits are enough to single out one
+  person in: a village (10 bits), a city (20) or the whole world (33). Before, the bar was full from 44 bits on.
 
 ## [1.1.0] - 2026-12-25
 

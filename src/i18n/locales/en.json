@@ -130,9 +130,18 @@
     "reading": "Reading your browser…",
     "unknownBrowser": "Unknown browser",
     "browserValue": "{{browser}} on {{os}}",
-    "bitsNote_one": "33 bits are enough to single out one person among 8 billion. Your browser gives away {{count}} bit.",
-    "bitsNote_other": "33 bits are enough to single out one person among 8 billion. Your browser gives away {{count}} bits.",
-    "powerMeter": "Identifying power: {{bits}} of {{max}} bits"
+    "powerMeter": "Identifying power: {{bits}} of {{max}} bits",
+    "you": "You",
+    "landmarksTitle": "Enough to single out one person in",
+    "landmarkBits_one": "{{count}} bit",
+    "landmarkBits_other": "{{count}} bits",
+    "landmarks": {
+      "village": "a village of 1,000 people",
+      "city": "a city of 1 million",
+      "world": "the whole world, 8 billion people"
+    },
+    "reached": "Reached",
+    "notReached": "Not reached"
   },
   "signals": {
     "title_one": "{{count}} signal, and where it comes from",

@@ -86,15 +86,14 @@ describe("IdCard", () => {
     expect(screen.getByText("Firefox 146 on Linux")).toBeInTheDocument();
     expect(screen.getByText("Location")).toBeInTheDocument();
     expect(screen.getByText("Unknown")).toBeInTheDocument();
-    expect(screen.getByText(/Your browser gives away 38 bits/)).toBeInTheDocument();
   });
 
-  it("fills the power bar up to its maximum", async () => {
+  it("shows the identifying power on its scale", async () => {
     renderCard([CPU, version(FIREFOX_UA)]);
 
-    const meter = await screen.findByRole("meter", { name: "Identifying power: 38 of 44 bits" });
+    const meter = await screen.findByRole("meter", { name: "Identifying power: 38 of 110 bits" });
     await waitFor(() => expect(meter).toHaveAttribute("aria-valuenow", "38"));
-    expect(meter).toHaveAttribute("aria-valuemax", "44");
+    expect(meter).toHaveAttribute("aria-valuemax", "110");
   });
 
   it("shows the location seen by the server", async () => {
