@@ -6,7 +6,7 @@ How a task becomes a merged change. For people and agents.
 2. **Branch** from the current `main`: `type/short-topic` ([commits](commits.md)). Never commit to `main`.
 3. **List the cases, then write the tests** ([testing](testing.md)).
 4. **Build, and commit often.** Each commit is one step that works and could be undone alone.
-5. **Prove it.** `npm run check` passes. Changes people can see get screenshots.
+5. **Prove it.** `npm run verify` passes. Changes people can see get screenshots.
 6. **Prepare the release** if one is due. `npm run check:release` tells you ([releases](../releases/README.md)).
 7. **Open the pull request,** assigned to the person who asked for the task ([assignee](#assignee)):
 

@@ -26,6 +26,7 @@ They fail first. Then build until they pass. A bug starts with a test that shows
 | The Worker | Test in Node.js | `edge/` | `npx vitest run --project edge` |
 | Scripts, git hooks and workflows | Test in Node.js | `scripts/` | `npx vitest run --project tooling` |
 | A user flow, the layout, the headers | End-to-end, against the built app | `e2e/` | `npm run e2e` |
+| What a screen reader or a weak eye needs | axe on the page in all languages, plus a test for keyboard and focus where they change | `e2e/accessibility.spec.ts` | `npm run e2e` |
 | How something looks | Screenshots in English and German, at 320px and 1280px, in the pull request | | |
 
 ## 3. Rules
@@ -44,4 +45,5 @@ They fail first. Then build until they pass. A bug starts with a test that shows
 - Vitest with Testing Library and jsdom. Import `describe`, `it` and `expect` from `vitest`.
 - `it.each` for tables of edge cases and invalid input.
 - Moving a file? Also change its path in `vi.mock('...')`. No tool does it for you.
+- `npm run check:unused` finds code that nobody uses. An exception in `knip.jsonc` needs its reason.
 - `npm run coverage` fails below the limits in `vitest.config.ts`.

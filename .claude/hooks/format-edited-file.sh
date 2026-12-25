@@ -1,6 +1,6 @@
 #!/bin/sh
 # Claude Code PostToolUse hook: formats the file that was just edited or written, so formatting problems never
-# reach a commit. It never blocks the edit and stays silent; `npm run check` still verifies.
+# reach a commit. It never blocks the edit and stays silent; `npm run verify` still verifies.
 # The tool input arrives as JSON on stdin; the path is only ever passed as a single quoted argument.
 
 file=$(python3 -c 'import json, sys; print(json.load(sys.stdin).get("tool_input", {}).get("file_path", ""))' 2>/dev/null) || exit 0
