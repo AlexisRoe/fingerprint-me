@@ -1,0 +1,64 @@
+name: Task or feature
+description: Something new, or a change to what exists
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The pull request will quote this issue and prove each requirement below, so write it for someone who was not part of the discussion.
+
+        **Large, risky, or about security or privacy?** Write a spec in `docs/specs/` and link it here.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who has it, and what happens today? Describe the problem, not the solution.
+      placeholder: Visitors on a phone cannot find the signals, because the page is long.
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+      description: What should be done? The pull request quotes this word for word.
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: Number them. Each one needs a clear yes or no answer, and a way to prove it.
+      value: |
+        - R1: 
+          Proof: 
+        - R2: 
+          Proof: 
+    validations:
+      required: true
+  - type: textarea
+    id: not
+    attributes:
+      label: Not part of this task
+      description: What could someone wrongly expect?
+  - type: textarea
+    id: risk
+    attributes:
+      label: Security and privacy
+      description: Does it read something new from the browser, send or store data, or touch headers, the edge, permissions or dependencies? Write "None" if not.
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Related
+      description: Spec, ADR, other issues
+  - type: checkboxes
+    id: fit
+    attributes:
+      label: Fit with this app
+      description: Leave a box empty if you are unsure, and we discuss it.
+      options:
+        - label: It helps visitors understand what a website can learn about their browser
+        - label: It can be understood without technical knowledge
+        - label: It stores nothing about visitors, and sends nothing to anyone else

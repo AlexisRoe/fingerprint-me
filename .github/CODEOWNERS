@@ -1,2 +1,11 @@
 # The maintainer owns every file and is requested as reviewer on every pull request.
-* @AlexisRoe
+*                    @AlexisRoe
+
+# Critical paths: what runs in CI and on the edge, what protects visitors, and what gets installed. Listed separately,
+# so a second reviewer can be added here without changing the default.
+/.github/            @AlexisRoe
+/edge/               @AlexisRoe
+/public/_headers     @AlexisRoe
+/wrangler.jsonc      @AlexisRoe
+/.npmrc              @AlexisRoe
+/package.json        @AlexisRoe
