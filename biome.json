@@ -1,5 +1,6 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["minerva-ui-lib/biome"],
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -9,37 +10,11 @@
     "ignoreUnknown": true,
     "includes": ["**", "!**/*.md", "!public/**/*.svg"]
   },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2,
-    "lineWidth": 160
-  },
   "linter": {
-    "enabled": true,
     "rules": {
-      "preset": "recommended",
-      "suspicious": {
-        "noExplicitAny": "error"
-      },
       "style": {
-        "useImportType": "error",
         "noEnum": "error"
-      },
-      "security": {
-        "noDangerouslySetInnerHtml": "error"
       }
-    }
-  },
-  "javascript": {
-    "formatter": {
-      "quoteStyle": "single",
-      "semicolons": "asNeeded"
-    }
-  },
-  "css": {
-    "formatter": {
-      "quoteStyle": "single"
     }
   },
   "assist": {

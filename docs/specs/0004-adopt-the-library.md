@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Draft |
+| **Status** | Implemented on 2026-12-25 with `minerva-ui-lib` 0.10.1. The optional icons are not done |
 | **Owner** | AlexisRoe |
 | **Created** | 2026-12-25 |
 | **Related** | [Overview](README.md), needs [0001](0001-quick-fixes-and-strict-headers.md), step 1 of [0002](0002-formatting-releases-workflows-docs.md), and the release of [0003](0003-library-header-profiles.md) |
@@ -38,11 +38,11 @@ headers and the same readings as after spec 0001.
 5. Rewrite `deployment.config.test.ts` to test the built file. No check may get weaker.
 6. The API's own headers in `edge/` stay. A test keeps its HSTS value equal to the library's.
 7. Add `dist-headers/` to `.gitignore`.
-8. ADR 0015: the library owns the headers. It replaces the point "The Content Security Policy does not change" of ADR
+8. ADR [0016](../adr/0016-headers-from-minerva-ui-lib.md): the library owns the headers. It replaces the point "The Content Security Policy does not change" of ADR
    0013.
 9. Update [docs/edge.md](../edge.md).
 
-**Check first:** the development server under Trusted Types. This has not been tried. The app's policy accepts only
+**Check first:** the development server under Trusted Types. Tried on 2026-12-25: hot reload works, see ADR 0016. The app's policy accepts only
 `/assets/*.js`, and Vite serves other paths. If hot reload fails, solve it in the library's development mode, not in the
 app.
 

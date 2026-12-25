@@ -63,7 +63,7 @@ A test sits next to its file: `foo.service.ts`, `foo.service.test.ts`. A test en
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | The Worker and the interface, locally |
-| `npm run verify` | Everything CI runs: versions, release, lint, unused code, types, tests, build, browser tests |
+| `npm run verify` | Everything CI runs: versions, release, lint, library setup, unused code, types, tests, build, browser tests |
 | `npm test`, `npm run typecheck`, `npm run lint` | One check. One file: `npx vitest run <file>` |
 | `npm run e2e` | The browser tests |
 | `npm run format` | Formats, and applies safe fixes |
