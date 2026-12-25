@@ -5,9 +5,9 @@
  */
 export interface SpecReference {
   /** The document's title, e.g. `Web Audio API`, optionally with the section, e.g. `HTML: canvas`. */
-  title: string;
+  title: string
   /** Who publishes it, e.g. `W3C`, `WHATWG`, `IETF`. */
-  publisher: string;
+  publisher: string
   /** Where it is published; always `https:` on a standards body's host. */
-  url: string;
+  url: string
 }

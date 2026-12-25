@@ -1,17 +1,17 @@
-import { SERVER_INFO_TIMEOUT_MS } from "@/app/config/fingerprint.config";
-import { INFO_ENDPOINT, MAX_INFO_BODY_LENGTH } from "@/server-info/constants/server-info.constants";
-import { parseInfoResponse } from "@/server-info/schema/info.schema";
-import type { InfoResponse } from "@/shared/types/api.types";
+import { SERVER_INFO_TIMEOUT_MS } from '@/app/config/fingerprint.config'
+import { INFO_ENDPOINT, MAX_INFO_BODY_LENGTH } from '@/server-info/constants/server-info.constants'
+import { parseInfoResponse } from '@/server-info/schema/info.schema'
+import type { InfoResponse } from '@/shared/types/api.types'
 
 /** The `fetch` the client uses; tests pass a fake. */
-export type FetchFunction = (input: string, init: RequestInit) => Promise<Response>;
+export type FetchFunction = (input: string, init: RequestInit) => Promise<Response>
 
 /** Options of {@link fetchServerInfo}. */
 export interface FetchServerInfoOptions {
   /** Defaults to the browser's `fetch`. */
-  fetchFunction?: FetchFunction;
+  fetchFunction?: FetchFunction
   /** Longest the request may take, in milliseconds; defaults to `SERVER_INFO_TIMEOUT_MS`. */
-  timeoutMs?: number;
+  timeoutMs?: number
 }
 
 /**
@@ -22,29 +22,27 @@ export interface FetchServerInfoOptions {
  * @example
  * const info = await fetchServerInfo(); // InfoResponse | null
  */
-export async function fetchServerInfo(
-  options: FetchServerInfoOptions = {},
-): Promise<InfoResponse | null> {
-  const fetchFunction = options.fetchFunction ?? ((input, init) => fetch(input, init));
+export async function fetchServerInfo(options: FetchServerInfoOptions = {}): Promise<InfoResponse | null> {
+  const fetchFunction = options.fetchFunction ?? ((input, init) => fetch(input, init))
 
   try {
     const response = await fetchFunction(INFO_ENDPOINT, {
-      method: "GET",
-      credentials: "omit",
-      cache: "no-store",
-      headers: { Accept: "application/json" },
+      method: 'GET',
+      credentials: 'omit',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(options.timeoutMs ?? SERVER_INFO_TIMEOUT_MS),
-    });
+    })
 
-    if (!response.ok) return null;
-    if (!response.headers.get("content-type")?.startsWith("application/json")) return null;
+    if (!response.ok) return null
+    if (!response.headers.get('content-type')?.startsWith('application/json')) return null
 
-    const body = await response.text();
-    if (body.length > MAX_INFO_BODY_LENGTH) return null;
+    const body = await response.text()
+    if (body.length > MAX_INFO_BODY_LENGTH) return null
 
-    return parseInfoResponse(JSON.parse(body));
+    return parseInfoResponse(JSON.parse(body))
   } catch {
-    return null;
+    return null
   }
 }
 
@@ -55,14 +53,12 @@ export async function fetchServerInfo(
  * @example
  * const context = { serverInfo: createServerInfoLoader() };
  */
-export function createServerInfoLoader(
-  options: FetchServerInfoOptions = {},
-): () => Promise<InfoResponse | null> {
-  let pending: Promise<InfoResponse | null> | null = null;
+export function createServerInfoLoader(options: FetchServerInfoOptions = {}): () => Promise<InfoResponse | null> {
+  let pending: Promise<InfoResponse | null> | null = null
 
   return () => {
-    pending ??= fetchServerInfo(options);
+    pending ??= fetchServerInfo(options)
 
-    return pending;
-  };
+    return pending
+  }
 }

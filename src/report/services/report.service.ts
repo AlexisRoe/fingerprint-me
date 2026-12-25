@@ -1,4 +1,4 @@
-import type { Report, ReportInput } from "@/report/types/report.types";
+import type { Report, ReportInput } from '@/report/types/report.types'
 
 /**
  * Puts the page's reading together as one report: the ID, every signal with its raw value and hash,
@@ -9,9 +9,9 @@ import type { Report, ReportInput } from "@/report/types/report.types";
  * const report = buildReport({ definitions, results, browserId, identifyingBits, checks, server, behaviour, now });
  */
 export function buildReport(input: ReportInput): Report {
-  const inId = new Set(input.definitions.filter((d) => d.partOfId).map((d) => d.id));
+  const inId = new Set(input.definitions.filter((d) => d.partOfId).map((d) => d.id))
   return {
-    generator: "minerva-fingerprint-me",
+    generator: 'minerva-fingerprint-me',
     generatedAt: input.now.toISOString(),
     browserId: input.browserId,
     identifyingBits: input.identifyingBits,
@@ -19,9 +19,9 @@ export function buildReport(input: ReportInput): Report {
       id,
       status: reading.status,
       partOfId: inId.has(id),
-      randomised: reading.status === "ok" && reading.randomised === true,
+      randomised: reading.status === 'ok' && reading.randomised === true,
       hash,
-      value: reading.status === "ok" ? reading.value : null,
+      value: reading.status === 'ok' ? reading.value : null,
     })),
     checks: input.checks.map(({ id, outcome, message, params }) => ({
       id,
@@ -31,7 +31,7 @@ export function buildReport(input: ReportInput): Report {
     })),
     server: input.server,
     ...(input.behaviour ? { behaviour: input.behaviour } : {}),
-  };
+  }
 }
 
 /**
@@ -41,5 +41,5 @@ export function buildReport(input: ReportInput): Report {
  * formatReport(report); // "{\n  \"generator\": \"minerva-fingerprint-me\", …"
  */
 export function formatReport(report: Report): string {
-  return JSON.stringify(report, null, 2);
+  return JSON.stringify(report, null, 2)
 }

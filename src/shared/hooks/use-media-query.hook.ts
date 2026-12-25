@@ -1,4 +1,4 @@
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from 'react'
 
 /**
  * Whether a CSS media query currently matches, updated live when it changes (window resized, device
@@ -13,13 +13,13 @@ import { useCallback, useSyncExternalStore } from "react";
 export function useMediaQuery(query: string): boolean {
   const subscribe = useCallback(
     (onChange: () => void) => {
-      const list = globalThis.matchMedia?.(query);
-      list?.addEventListener("change", onChange);
-      return () => list?.removeEventListener("change", onChange);
+      const list = globalThis.matchMedia?.(query)
+      list?.addEventListener('change', onChange)
+      return () => list?.removeEventListener('change', onChange)
     },
     [query],
-  );
-  const getSnapshot = () => globalThis.matchMedia?.(query).matches ?? false;
+  )
+  const getSnapshot = () => globalThis.matchMedia?.(query).matches ?? false
 
-  return useSyncExternalStore(subscribe, getSnapshot, () => false);
+  return useSyncExternalStore(subscribe, getSnapshot, () => false)
 }

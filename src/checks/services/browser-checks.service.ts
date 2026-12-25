@@ -1,33 +1,27 @@
-import {
-  GREASE_BRAND_PATTERN,
-  PRIVATE_WINDOW_QUOTA_GB,
-  SHOWN_PATCHED_APIS,
-} from "@/checks/constants/checks.constants";
-import type { CheckFinding, CheckInput } from "@/checks/types/check.types";
-import { shortenText } from "@/checks/utils/check-text.utils";
-import type { InfoResponse } from "@/shared/types/api.types";
-import { readingValue } from "@/signals/utils/reading-value.utils";
+import { GREASE_BRAND_PATTERN, PRIVATE_WINDOW_QUOTA_GB, SHOWN_PATCHED_APIS } from '@/checks/constants/checks.constants'
+import type { CheckFinding, CheckInput } from '@/checks/types/check.types'
+import { shortenText } from '@/checks/utils/check-text.utils'
+import type { InfoResponse } from '@/shared/types/api.types'
+import { readingValue } from '@/signals/utils/reading-value.utils'
 
 /** The finding when a check lacks the data it compares. */
-const NOT_ENOUGH_DATA: CheckFinding = { outcome: "unknown", message: "notEnoughData" };
+const NOT_ENOUGH_DATA: CheckFinding = { outcome: 'unknown', message: 'notEnoughData' }
 
 /** Pattern of the Chrome major version in a user agent string (`HeadlessChrome/` included). */
-const CHROME_VERSION = /(?:\b|Headless)Chrome\/(\d+)/;
+const CHROME_VERSION = /(?:\b|Headless)Chrome\/(\d+)/
 
 /** Pattern of a brand and its version in a `Sec-CH-UA` header. */
-const HINT_BRAND = /"([^"]*)";\s*v="(\d+)"/g;
+const HINT_BRAND = /"([^"]*)";\s*v="(\d+)"/g
 
 /** A request header as the server saw it, or `null`. */
 function header(serverInfo: InfoResponse | null, name: string): string | null {
-  return serverInfo?.headers.find(([key]) => key === name)?.[1] ?? null;
+  return serverInfo?.headers.find(([key]) => key === name)?.[1] ?? null
 }
 
 /** A field of the version signal's raw value, or `undefined`. */
-function versionField(input: CheckInput, field: "userAgent" | "webdriver"): unknown {
-  const value = readingValue(input.results, "version");
-  return typeof value === "object" && value !== null
-    ? (value as Record<string, unknown>)[field]
-    : undefined;
+function versionField(input: CheckInput, field: 'userAgent' | 'webdriver'): unknown {
+  const value = readingValue(input.results, 'version')
+  return typeof value === 'object' && value !== null ? (value as Record<string, unknown>)[field] : undefined
 }
 
 /**
@@ -38,17 +32,16 @@ function versionField(input: CheckInput, field: "userAgent" | "webdriver"): unkn
  * checkAcceptLanguage({ results, serverInfo, now: new Date() });
  */
 export function checkAcceptLanguage(input: CheckInput): CheckFinding {
-  const sent = header(input.serverInfo, "accept-language");
-  const languages = readingValue(input.results, "languages");
-  const reported =
-    Array.isArray(languages) && typeof languages[0] === "string" ? languages[0] : null;
-  const first = sent?.split(",")[0]?.split(";")[0]?.trim() ?? "";
-  if (!sent || !first || !reported) return NOT_ENOUGH_DATA;
+  const sent = header(input.serverInfo, 'accept-language')
+  const languages = readingValue(input.results, 'languages')
+  const reported = Array.isArray(languages) && typeof languages[0] === 'string' ? languages[0] : null
+  const first = sent?.split(',')[0]?.split(';')[0]?.trim() ?? ''
+  if (!sent || !first || !reported) return NOT_ENOUGH_DATA
 
-  const params = { header: shortenText(sent), language: reported };
+  const params = { header: shortenText(sent), language: reported }
   return first.toLowerCase() === reported.toLowerCase()
-    ? { outcome: "consistent", message: "languageSame", params }
-    : { outcome: "mismatch", message: "languageDifferent", params };
+    ? { outcome: 'consistent', message: 'languageSame', params }
+    : { outcome: 'mismatch', message: 'languageDifferent', params }
 }
 
 /**
@@ -58,12 +51,10 @@ export function checkAcceptLanguage(input: CheckInput): CheckFinding {
  * checkUserAgent({ results, serverInfo, now: new Date() });
  */
 export function checkUserAgent(input: CheckInput): CheckFinding {
-  const sent = header(input.serverInfo, "user-agent");
-  const reported = versionField(input, "userAgent");
-  if (!sent || typeof reported !== "string") return NOT_ENOUGH_DATA;
-  return sent === reported
-    ? { outcome: "consistent", message: "uaSame" }
-    : { outcome: "mismatch", message: "uaDifferent" };
+  const sent = header(input.serverInfo, 'user-agent')
+  const reported = versionField(input, 'userAgent')
+  if (!sent || typeof reported !== 'string') return NOT_ENOUGH_DATA
+  return sent === reported ? { outcome: 'consistent', message: 'uaSame' } : { outcome: 'mismatch', message: 'uaDifferent' }
 }
 
 /**
@@ -75,28 +66,24 @@ export function checkUserAgent(input: CheckInput): CheckFinding {
  * checkClientHints({ results, serverInfo, now: new Date() });
  */
 export function checkClientHints(input: CheckInput): CheckFinding {
-  const userAgent = versionField(input, "userAgent");
-  if (typeof userAgent !== "string" || !input.serverInfo) return NOT_ENOUGH_DATA;
-  const hints = input.serverInfo.clientHints.brands;
-  const chromeMajor = CHROME_VERSION.exec(userAgent)?.[1] ?? null;
+  const userAgent = versionField(input, 'userAgent')
+  if (typeof userAgent !== 'string' || !input.serverInfo) return NOT_ENOUGH_DATA
+  const hints = input.serverInfo.clientHints.brands
+  const chromeMajor = CHROME_VERSION.exec(userAgent)?.[1] ?? null
 
   if (!hints) {
-    return chromeMajor
-      ? { outcome: "info", message: "hintsMissing" }
-      : { outcome: "consistent", message: "hintsNone" };
+    return chromeMajor ? { outcome: 'info', message: 'hintsMissing' } : { outcome: 'consistent', message: 'hintsNone' }
   }
-  if (!chromeMajor) return { outcome: "mismatch", message: "hintsUnexpected" };
-  const versions = [...hints.matchAll(HINT_BRAND)]
-    .filter(([, brand = ""]) => !GREASE_BRAND_PATTERN.test(brand))
-    .map(([, , version = ""]) => version);
-  if (versions.length === 0) return NOT_ENOUGH_DATA;
+  if (!chromeMajor) return { outcome: 'mismatch', message: 'hintsUnexpected' }
+  const versions = [...hints.matchAll(HINT_BRAND)].filter(([, brand = '']) => !GREASE_BRAND_PATTERN.test(brand)).map(([, , version = '']) => version)
+  if (versions.length === 0) return NOT_ENOUGH_DATA
   return versions.includes(chromeMajor)
-    ? { outcome: "consistent", message: "hintsSame", params: { version: chromeMajor } }
+    ? { outcome: 'consistent', message: 'hintsSame', params: { version: chromeMajor } }
     : {
-        outcome: "mismatch",
-        message: "hintsDifferent",
-        params: { hints: versions[0] ?? "?", ua: chromeMajor },
-      };
+        outcome: 'mismatch',
+        message: 'hintsDifferent',
+        params: { hints: versions[0] ?? '?', ua: chromeMajor },
+      }
 }
 
 /**
@@ -107,11 +94,9 @@ export function checkClientHints(input: CheckInput): CheckFinding {
  * checkAutomation({ results, serverInfo, now: new Date() });
  */
 export function checkAutomation(input: CheckInput): CheckFinding {
-  const webdriver = versionField(input, "webdriver");
-  if (typeof webdriver !== "boolean") return NOT_ENOUGH_DATA;
-  return webdriver
-    ? { outcome: "mismatch", message: "automationYes" }
-    : { outcome: "consistent", message: "automationNo" };
+  const webdriver = versionField(input, 'webdriver')
+  if (typeof webdriver !== 'boolean') return NOT_ENOUGH_DATA
+  return webdriver ? { outcome: 'mismatch', message: 'automationYes' } : { outcome: 'consistent', message: 'automationNo' }
 }
 
 /**
@@ -121,15 +106,12 @@ export function checkAutomation(input: CheckInput): CheckFinding {
  * checkPrivateMode({ results, serverInfo, now: new Date() });
  */
 export function checkPrivateMode(input: CheckInput): CheckFinding {
-  const storage = readingValue(input.results, "storage");
-  const quota =
-    typeof storage === "object" && storage !== null
-      ? (storage as Record<string, unknown>).quotaGb
-      : undefined;
-  if (typeof quota !== "number") return NOT_ENOUGH_DATA;
+  const storage = readingValue(input.results, 'storage')
+  const quota = typeof storage === 'object' && storage !== null ? (storage as Record<string, unknown>).quotaGb : undefined
+  if (typeof quota !== 'number') return NOT_ENOUGH_DATA
   return quota < PRIVATE_WINDOW_QUOTA_GB
-    ? { outcome: "info", message: "privateLikely", params: { quota } }
-    : { outcome: "consistent", message: "privateUnlikely", params: { quota } };
+    ? { outcome: 'info', message: 'privateLikely', params: { quota } }
+    : { outcome: 'consistent', message: 'privateUnlikely', params: { quota } }
 }
 
 /**
@@ -141,27 +123,21 @@ export function checkPrivateMode(input: CheckInput): CheckFinding {
  * checkTampering({ results, serverInfo, now: new Date(), gpuTiming: null });
  */
 export function checkTampering(input: CheckInput): CheckFinding {
-  const value = readingValue(input.results, "tampering");
-  const { patched, checked } =
-    typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {};
-  if (
-    !Array.isArray(patched) ||
-    !patched.every((name) => typeof name === "string") ||
-    typeof checked !== "number" ||
-    checked === 0
-  ) {
-    return NOT_ENOUGH_DATA;
+  const value = readingValue(input.results, 'tampering')
+  const { patched, checked } = typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {}
+  if (!Array.isArray(patched) || !patched.every((name) => typeof name === 'string') || typeof checked !== 'number' || checked === 0) {
+    return NOT_ENOUGH_DATA
   }
   if (patched.length === 0) {
-    return { outcome: "consistent", message: "tamperingNo", params: { checked } };
+    return { outcome: 'consistent', message: 'tamperingNo', params: { checked } }
   }
-  const shown = patched.slice(0, SHOWN_PATCHED_APIS).join(", ");
+  const shown = patched.slice(0, SHOWN_PATCHED_APIS).join(', ')
   return {
-    outcome: "mismatch",
-    message: "tamperingYes",
+    outcome: 'mismatch',
+    message: 'tamperingYes',
     params: {
       count: patched.length,
       apis: patched.length > SHOWN_PATCHED_APIS ? `${shown} …` : shown,
     },
-  };
+  }
 }

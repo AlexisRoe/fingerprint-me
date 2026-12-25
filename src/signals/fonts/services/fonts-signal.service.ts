@@ -1,15 +1,10 @@
-import {
-  FONT_BASES,
-  FONT_CANDIDATES,
-  FONT_TEST_SIZE_PX,
-  FONT_TEST_TEXT,
-} from "@/signals/fonts/constants/fonts.constants";
-import type { SignalReading } from "@/signals/types/signal.types";
+import { FONT_BASES, FONT_CANDIDATES, FONT_TEST_SIZE_PX, FONT_TEST_TEXT } from '@/signals/fonts/constants/fonts.constants'
+import type { SignalReading } from '@/signals/types/signal.types'
 
 /** The browser globals the fonts signal uses. */
 export interface FontsSource {
   /** The page's `document`, to create an off-screen canvas for measuring. */
-  document?: Pick<Document, "createElement">;
+  document?: Pick<Document, 'createElement'>
 }
 
 /**
@@ -26,22 +21,20 @@ export async function collectFonts(
   source: FontsSource = globalThis as unknown as FontsSource,
   candidates: readonly string[] = FONT_CANDIDATES,
 ): Promise<SignalReading> {
-  const canvas = source.document?.createElement("canvas") as HTMLCanvasElement | undefined;
-  const context = canvas?.getContext("2d");
-  if (!context) return { status: "unsupported" };
+  const canvas = source.document?.createElement('canvas') as HTMLCanvasElement | undefined
+  const context = canvas?.getContext('2d')
+  if (!context) return { status: 'unsupported' }
 
   const widthIn = (family: string) => {
-    context.font = `${FONT_TEST_SIZE_PX}px ${family}`;
-    return context.measureText(FONT_TEST_TEXT).width;
-  };
-  const baseWidths = FONT_BASES.map((base) => [base, widthIn(base)] as const);
-  const found = candidates
-    .filter((font) => baseWidths.some(([base, width]) => widthIn(`"${font}", ${base}`) !== width))
-    .sort();
+    context.font = `${FONT_TEST_SIZE_PX}px ${family}`
+    return context.measureText(FONT_TEST_TEXT).width
+  }
+  const baseWidths = FONT_BASES.map((base) => [base, widthIn(base)] as const)
+  const found = candidates.filter((font) => baseWidths.some(([base, width]) => widthIn(`"${font}", ${base}`) !== width)).sort()
 
   return {
-    status: "ok",
+    status: 'ok',
     value: found,
-    summary: { key: "fonts", params: { found: found.length, tested: candidates.length } },
-  };
+    summary: { key: 'fonts', params: { found: found.length, tested: candidates.length } },
+  }
 }

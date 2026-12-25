@@ -1,4 +1,4 @@
-import type { SignalId, SignalResult } from "@/signals/types/signal.types";
+import type { SignalId, SignalResult } from '@/signals/types/signal.types'
 
 /**
  * The raw value of one signal when it was read (`ok`), or `undefined` when it was not read, could
@@ -8,6 +8,6 @@ import type { SignalId, SignalResult } from "@/signals/types/signal.types";
  * readingValue(results, "languages"); // ["de-DE", "en"] | undefined
  */
 export function readingValue(results: readonly SignalResult[], id: SignalId): unknown {
-  const reading = results.find((result) => result.id === id)?.reading;
-  return reading?.status === "ok" ? reading.value : undefined;
+  const reading = results.find((result) => result.id === id)?.reading
+  return reading?.status === 'ok' ? reading.value : undefined
 }

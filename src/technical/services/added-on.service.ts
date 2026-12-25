@@ -1,5 +1,5 @@
 /** An ISO 8601 calendar date, `YYYY-MM-DD`. */
-const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
 /**
  * The day a "Further reading" link was added, written out in the visitor's language. The date is read
@@ -13,13 +13,9 @@ const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
  * formatAddedOn("2026-12-06", "de"); // "6. Dezember 2026"
  */
 export function formatAddedOn(isoDate: string, locale: string): string {
-  const date = new Date(`${isoDate}T00:00:00Z`);
-  if (
-    !ISO_DATE_PATTERN.test(isoDate) ||
-    Number.isNaN(date.getTime()) ||
-    date.toISOString().slice(0, 10) !== isoDate
-  ) {
-    throw new RangeError(`Not an ISO calendar date: ${isoDate}`);
+  const date = new Date(`${isoDate}T00:00:00Z`)
+  if (!ISO_DATE_PATTERN.test(isoDate) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== isoDate) {
+    throw new RangeError(`Not an ISO calendar date: ${isoDate}`)
   }
-  return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(date);
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(date)
 }

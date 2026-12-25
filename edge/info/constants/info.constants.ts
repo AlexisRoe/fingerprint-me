@@ -2,20 +2,16 @@
  * Request headers never echoed back: credentials and Cloudflare Access tokens. Echoing them would let
  * a script on the page read an `HttpOnly` cookie or a token it otherwise cannot see.
  */
-export const HIDDEN_HEADER_NAMES: ReadonlySet<string> = new Set([
-  "cookie",
-  "authorization",
-  "proxy-authorization",
-]);
+export const HIDDEN_HEADER_NAMES: ReadonlySet<string> = new Set(['cookie', 'authorization', 'proxy-authorization'])
 
 /** Prefixes of further hidden headers (Cloudflare Access sends its tokens under `cf-access-*`). */
-export const HIDDEN_HEADER_PREFIXES: readonly string[] = ["cf-access-"];
+export const HIDDEN_HEADER_PREFIXES: readonly string[] = ['cf-access-']
 
 /** Most headers echoed; a real browser sends about 20, more would only bloat the response. */
-export const MAX_ECHOED_HEADERS = 100;
+export const MAX_ECHOED_HEADERS = 100
 
 /** Longest header value echoed, in characters; longer values are cut and end with `…`. */
-export const MAX_HEADER_VALUE_LENGTH = 2048;
+export const MAX_HEADER_VALUE_LENGTH = 2048
 
 /**
  * Autonomous systems of well-known hosting and cloud providers and of networks mostly used by VPN
@@ -45,4 +41,4 @@ export const HOSTING_ASNS: ReadonlySet<number> = new Set([
   212238, // Datacamp
   45102, // Alibaba Cloud
   132203, // Tencent Cloud
-]);
+])

@@ -1,59 +1,53 @@
-import { Badge } from "minerva-ui-lib/components/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "minerva-ui-lib/components/card";
-import { Container } from "minerva-ui-lib/components/container";
-import { Section } from "minerva-ui-lib/components/section";
-import { Text } from "minerva-ui-lib/components/text";
-import {
-  CheckIcon,
-  CircleQuestionMarkIcon,
-  ClockIcon,
-  InfoIcon,
-  TriangleAlertIcon,
-} from "minerva-ui-lib/icons";
-import { SectionHeader } from "minerva-ui-lib/minerva/section-header";
-import type { ComponentProps } from "react";
-import { useTranslation } from "react-i18next";
-import { useChecks } from "@/checks/hooks/use-checks.hook";
-import type { CheckOutcome } from "@/checks/types/check.types";
-import { SECTION_IDS } from "@/shared/constants/sections.constants";
+import { Badge } from 'minerva-ui-lib/components/badge'
+import { Card, CardContent, CardHeader, CardTitle } from 'minerva-ui-lib/components/card'
+import { Container } from 'minerva-ui-lib/components/container'
+import { Section } from 'minerva-ui-lib/components/section'
+import { Text } from 'minerva-ui-lib/components/text'
+import { CheckIcon, CircleQuestionMarkIcon, ClockIcon, InfoIcon, TriangleAlertIcon } from 'minerva-ui-lib/icons'
+import { SectionHeader } from 'minerva-ui-lib/minerva/section-header'
+import type { ComponentProps } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useChecks } from '@/checks/hooks/use-checks.hook'
+import type { CheckOutcome } from '@/checks/types/check.types'
+import { SECTION_IDS } from '@/shared/constants/sections.constants'
 
 /** What a check's badge says about it: its outcome, or that it waits for the reading. */
-type BadgeState = CheckOutcome | "pending";
+type BadgeState = CheckOutcome | 'pending'
 
 /** How a badge looks. */
 interface BadgeLook {
   /** How much it stands out. */
-  variant: ComponentProps<typeof Badge>["variant"];
+  variant: ComponentProps<typeof Badge>['variant']
   /** The decorative icon before the words. */
-  Icon: typeof CheckIcon;
+  Icon: typeof CheckIcon
 }
 
 /** How the badge of each state looks. A mismatch stands out most; the words carry the meaning. */
 const BADGES = {
-  mismatch: { variant: "default", Icon: TriangleAlertIcon },
-  consistent: { variant: "secondary", Icon: CheckIcon },
-  info: { variant: "outline", Icon: InfoIcon },
-  unknown: { variant: "outline", Icon: CircleQuestionMarkIcon },
-  pending: { variant: "outline", Icon: ClockIcon },
-} as const satisfies Record<BadgeState, BadgeLook>;
+  mismatch: { variant: 'default', Icon: TriangleAlertIcon },
+  consistent: { variant: 'secondary', Icon: CheckIcon },
+  info: { variant: 'outline', Icon: InfoIcon },
+  unknown: { variant: 'outline', Icon: CircleQuestionMarkIcon },
+  pending: { variant: 'outline', Icon: ClockIcon },
+} as const satisfies Record<BadgeState, BadgeLook>
 
 /** Props of {@link CheckCard}. */
 interface CheckCardProps {
   /** The question the check answers. */
-  title: string;
+  title: string
   /** Decides the badge's icon and how much it stands out. */
-  state: BadgeState;
+  state: BadgeState
   /** The outcome in words. */
-  label: string;
+  label: string
   /** What the check found; left out while it waits for the reading. */
-  message?: string;
+  message?: string
   /** Why the check matters. */
-  why: string;
+  why: string
 }
 
 /** One check as a list item: title, outcome, finding and reason. */
 function CheckCard({ title, state, label, message, why }: CheckCardProps) {
-  const { variant, Icon } = BADGES[state];
+  const { variant, Icon } = BADGES[state]
 
   return (
     <li className="flex" data-testid="check-item">
@@ -75,7 +69,7 @@ function CheckCard({ title, state, label, message, why }: CheckCardProps) {
         </CardContent>
       </Card>
     </li>
-  );
+  )
 }
 
 /**
@@ -85,21 +79,19 @@ function CheckCard({ title, state, label, message, why }: CheckCardProps) {
  * keeps its height; screen readers hear the summary once it is there.
  */
 export function CheckList() {
-  const { t } = useTranslation();
-  const { ready, checks, consistent, pending } = useChecks();
-  const titleId = `${SECTION_IDS.checks}-title`;
+  const { t } = useTranslation()
+  const { ready, checks, consistent, pending } = useChecks()
+  const titleId = `${SECTION_IDS.checks}-title`
 
   return (
     <Section id={SECTION_IDS.checks} aria-labelledby={titleId} aria-busy={!ready}>
       <Container className="flex flex-col gap-12">
         <div className="flex flex-col items-center gap-4 text-center">
-          <SectionHeader eyebrow={t("checks.eyebrow")} title={t("checks.title")} titleId={titleId}>
-            {t("checks.lead")}
+          <SectionHeader eyebrow={t('checks.eyebrow')} title={t('checks.title')} titleId={titleId}>
+            {t('checks.lead')}
           </SectionHeader>
           <Text className="font-medium" aria-live="polite">
-            {ready
-              ? t("checks.summary", { consistent, total: checks.length })
-              : t("checks.reading")}
+            {ready ? t('checks.summary', { consistent, total: checks.length }) : t('checks.reading')}
           </Text>
         </div>
         <ul className="grid list-none auto-rows-fr gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -115,16 +107,10 @@ export function CheckList() {
                 />
               ))
             : pending.map((id) => (
-                <CheckCard
-                  key={id}
-                  title={t(`checks.items.${id}.title`)}
-                  state="pending"
-                  label={t("checks.pending")}
-                  why={t(`checks.items.${id}.why`)}
-                />
+                <CheckCard key={id} title={t(`checks.items.${id}.title`)} state="pending" label={t('checks.pending')} why={t(`checks.items.${id}.why`)} />
               ))}
         </ul>
       </Container>
     </Section>
-  );
+  )
 }

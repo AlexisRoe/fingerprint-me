@@ -12,7 +12,7 @@
  * finiteOrNull(Number.NaN); // null
  */
 export function finiteOrNull(value: unknown): number | null {
-  return typeof value === "number" && Number.isFinite(value) ? value : null;
+  return typeof value === 'number' && Number.isFinite(value) ? value : null
 }
 
 /**
@@ -22,7 +22,7 @@ export function finiteOrNull(value: unknown): number | null {
  * booleanOrNull(true); // true
  */
 export function booleanOrNull(value: unknown): boolean | null {
-  return typeof value === "boolean" ? value : null;
+  return typeof value === 'boolean' ? value : null
 }
 
 /**
@@ -33,5 +33,5 @@ export function booleanOrNull(value: unknown): boolean | null {
  * textOrNull(""); // null
  */
 export function textOrNull(value: unknown): string | null {
-  return typeof value === "string" && value !== "" ? value : null;
+  return typeof value === 'string' && value !== '' ? value : null
 }

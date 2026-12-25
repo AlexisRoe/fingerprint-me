@@ -1,40 +1,31 @@
-import type {
-  CollectContext,
-  SignalDefinition,
-  SignalReading,
-  SignalResult,
-} from "@/signals/types/signal.types";
-import { hashValue } from "@/signals/utils/hash.utils";
+import type { CollectContext, SignalDefinition, SignalReading, SignalResult } from '@/signals/types/signal.types'
+import { hashValue } from '@/signals/utils/hash.utils'
 
 /** Settles with `promise`, or rejects once `timeoutMs` has passed. */
 function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined
   const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error("timeout")), timeoutMs);
-  });
-  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+    timer = setTimeout(() => reject(new Error('timeout')), timeoutMs)
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
 }
 
 /** Reads one signal; any throw, rejection or timeout becomes a `failed` reading. */
-async function collectOne(
-  definition: SignalDefinition,
-  timeoutMs: number,
-  context: CollectContext,
-): Promise<SignalResult> {
-  let reading: SignalReading;
+async function collectOne(definition: SignalDefinition, timeoutMs: number, context: CollectContext): Promise<SignalResult> {
+  let reading: SignalReading
   try {
-    reading = await withTimeout(definition.collect(context), timeoutMs);
+    reading = await withTimeout(definition.collect(context), timeoutMs)
   } catch {
-    reading = { status: "failed" };
+    reading = { status: 'failed' }
   }
-  let hash: string | null = null;
+  let hash: string | null = null
   try {
-    hash = reading.status === "ok" ? await hashValue(reading.value) : null;
+    hash = reading.status === 'ok' ? await hashValue(reading.value) : null
   } catch {
     // Web Crypto is missing in insecure contexts; the reading is still worth showing.
-    hash = null;
+    hash = null
   }
-  return { id: definition.id, reading, hash };
+  return { id: definition.id, reading, hash }
 }
 
 /**
@@ -49,19 +40,13 @@ async function collectOne(
  * @example
  * const results = await collectSignals(SIGNAL_DEFINITIONS, SIGNAL_TIMEOUT_MS, createCollectContext());
  */
-export async function collectSignals(
-  definitions: readonly SignalDefinition[],
-  timeoutMs: number,
-  context: CollectContext,
-): Promise<SignalResult[]> {
-  const parallel = definitions.filter((definition) => !definition.runLast);
-  const last = definitions.filter((definition) => definition.runLast);
+export async function collectSignals(definitions: readonly SignalDefinition[], timeoutMs: number, context: CollectContext): Promise<SignalResult[]> {
+  const parallel = definitions.filter((definition) => !definition.runLast)
+  const last = definitions.filter((definition) => definition.runLast)
 
-  const results = await Promise.all(
-    parallel.map((definition) => collectOne(definition, timeoutMs, context)),
-  );
-  for (const definition of last) results.push(await collectOne(definition, timeoutMs, context));
+  const results = await Promise.all(parallel.map((definition) => collectOne(definition, timeoutMs, context)))
+  for (const definition of last) results.push(await collectOne(definition, timeoutMs, context))
 
-  const byId = new Map(results.map((result) => [result.id, result]));
-  return definitions.flatMap((definition) => byId.get(definition.id) ?? []);
+  const byId = new Map(results.map((result) => [result.id, result]))
+  return definitions.flatMap((definition) => byId.get(definition.id) ?? [])
 }

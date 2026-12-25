@@ -1,22 +1,12 @@
-import { Button } from "minerva-ui-lib/components/button";
-import { IconButton } from "minerva-ui-lib/components/icon-button";
-import {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-} from "minerva-ui-lib/components/popover";
-import { Text } from "minerva-ui-lib/components/text";
-import { XIcon } from "minerva-ui-lib/icons";
-import { useTranslation } from "react-i18next";
+import { Button } from 'minerva-ui-lib/components/button'
+import { IconButton } from 'minerva-ui-lib/components/icon-button'
+import { Popover, PopoverClose, PopoverContent, PopoverTitle, PopoverTrigger } from 'minerva-ui-lib/components/popover'
+import { Text } from 'minerva-ui-lib/components/text'
+import { XIcon } from 'minerva-ui-lib/icons'
+import { useTranslation } from 'react-i18next'
 
 /** Translation keys of the disclaimer's paragraphs, in reading order. */
-const DISCLAIMER_PARAGRAPHS = [
-  "footer.disclaimer.note",
-  "footer.disclaimer.requests",
-  "footer.disclaimer.cssProbe",
-] as const;
+const DISCLAIMER_PARAGRAPHS = ['footer.disclaimer.note', 'footer.disclaimer.requests', 'footer.disclaimer.cssProbe'] as const
 
 /**
  * The "Disclaimer" button under the footer's build line. Pressing it opens a popover above it with what
@@ -25,17 +15,15 @@ const DISCLAIMER_PARAGRAPHS = [
  * (both return focus to the button), pressing the button again or a click anywhere else closes it.
  */
 export function Disclaimer() {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="ghost" />}>
-        {t("footer.disclaimer.label")}
-      </PopoverTrigger>
+      <PopoverTrigger render={<Button variant="ghost" />}>{t('footer.disclaimer.label')}</PopoverTrigger>
       <PopoverContent side="top" className="w-96 max-w-[calc(100vw-2rem)]">
         <div className="flex items-center justify-between gap-4">
-          <PopoverTitle>{t("footer.disclaimer.title")}</PopoverTitle>
-          <PopoverClose render={<IconButton aria-label={t("footer.disclaimer.close")} />}>
+          <PopoverTitle>{t('footer.disclaimer.title')}</PopoverTitle>
+          <PopoverClose render={<IconButton aria-label={t('footer.disclaimer.close')} />}>
             <XIcon />
           </PopoverClose>
         </div>
@@ -46,5 +34,5 @@ export function Disclaimer() {
         ))}
       </PopoverContent>
     </Popover>
-  );
+  )
 }

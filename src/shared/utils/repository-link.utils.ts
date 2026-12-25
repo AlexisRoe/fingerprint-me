@@ -1,4 +1,4 @@
-import { COMMIT_HASH_PATTERN, REPOSITORY_URL } from "@/shared/constants/repository.constants";
+import { COMMIT_HASH_PATTERN, REPOSITORY_URL } from '@/shared/constants/repository.constants'
 
 /**
  * The GitHub page of a commit of this app, for the footer's build line.
@@ -11,5 +11,5 @@ import { COMMIT_HASH_PATTERN, REPOSITORY_URL } from "@/shared/constants/reposito
  * commitUrl("unknown"); // null
  */
 export function commitUrl(commit: string): string | null {
-  return COMMIT_HASH_PATTERN.test(commit) ? `${REPOSITORY_URL}/commit/${commit}` : null;
+  return COMMIT_HASH_PATTERN.test(commit) ? `${REPOSITORY_URL}/commit/${commit}` : null
 }

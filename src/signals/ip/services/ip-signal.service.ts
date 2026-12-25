@@ -1,4 +1,4 @@
-import type { CollectContext, SignalReading } from "@/signals/types/signal.types";
+import type { CollectContext, SignalReading } from '@/signals/types/signal.types'
 
 /**
  * The visitor's IP address as the edge worker saw it, its IPv6 /64 network (the ISP line, stable while
@@ -10,20 +10,16 @@ import type { CollectContext, SignalReading } from "@/signals/types/signal.types
  * @example
  * await collectIp({ serverInfo: createServerInfoLoader() });
  */
-export async function collectIp(
-  context: Pick<CollectContext, "serverInfo">,
-): Promise<SignalReading> {
-  const info = await context.serverInfo();
-  if (!info) return { status: "failed" };
-  const { address, version, prefix64, reverseDns } = info.ip;
-  if (!address) return { status: "unsupported" };
-  const { asn, asOrganization, isHostingAsn } = info.network;
+export async function collectIp(context: Pick<CollectContext, 'serverInfo'>): Promise<SignalReading> {
+  const info = await context.serverInfo()
+  if (!info) return { status: 'failed' }
+  const { address, version, prefix64, reverseDns } = info.ip
+  if (!address) return { status: 'unsupported' }
+  const { asn, asOrganization, isHostingAsn } = info.network
 
   return {
-    status: "ok",
+    status: 'ok',
     value: { address, version, prefix64, reverseDns, asn, asOrganization, isHostingAsn },
-    summary: asOrganization
-      ? { key: "ip", params: { address, organisation: asOrganization } }
-      : { key: "ipAddressOnly", params: { address } },
-  };
+    summary: asOrganization ? { key: 'ip', params: { address, organisation: asOrganization } } : { key: 'ipAddressOnly', params: { address } },
+  }
 }

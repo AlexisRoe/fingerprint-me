@@ -1,11 +1,11 @@
-import type { SignalReading } from "@/signals/types/signal.types";
+import type { SignalReading } from '@/signals/types/signal.types'
 
 /** The battery state the Battery Status API reports. */
 export interface BatteryState {
   /** Charge level from 0 to 1. */
-  level: number;
+  level: number
   /** Whether the device is plugged in. */
-  charging: boolean;
+  charging: boolean
 }
 
 /** The browser globals the battery signal reads. */
@@ -13,8 +13,8 @@ export interface BatterySource {
   /** The browser's `navigator`. */
   navigator?: {
     /** Chromium only; Firefox and Safari removed it because it was used for tracking. */
-    getBattery?: () => Promise<BatteryState>;
-  };
+    getBattery?: () => Promise<BatteryState>
+  }
 }
 
 /**
@@ -25,24 +25,22 @@ export interface BatterySource {
  * @example
  * await collectBattery(); // summary "87 % · charging"
  */
-export async function collectBattery(
-  source: BatterySource = globalThis as unknown as BatterySource,
-): Promise<SignalReading> {
-  const getBattery = source.navigator?.getBattery;
-  if (!getBattery) return { status: "unsupported" };
+export async function collectBattery(source: BatterySource = globalThis as unknown as BatterySource): Promise<SignalReading> {
+  const getBattery = source.navigator?.getBattery
+  if (!getBattery) return { status: 'unsupported' }
 
-  let battery: BatteryState;
+  let battery: BatteryState
   try {
-    battery = await getBattery.call(source.navigator);
+    battery = await getBattery.call(source.navigator)
   } catch {
-    return { status: "blocked" };
+    return { status: 'blocked' }
   }
-  const level = Math.round(battery.level * 100);
-  const charging = Boolean(battery.charging);
+  const level = Math.round(battery.level * 100)
+  const charging = Boolean(battery.charging)
 
   return {
-    status: "ok",
+    status: 'ok',
     value: { level, charging },
-    summary: { key: charging ? "batteryCharging" : "batteryDischarging", params: { level } },
-  };
+    summary: { key: charging ? 'batteryCharging' : 'batteryDischarging', params: { level } },
+  }
 }

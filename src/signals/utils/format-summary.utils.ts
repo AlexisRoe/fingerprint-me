@@ -1,5 +1,5 @@
-import type { TFunction } from "i18next";
-import type { SignalSummary } from "@/signals/types/signal.types";
+import type { TFunction } from 'i18next'
+import type { SignalSummary } from '@/signals/types/signal.types'
 
 /**
  * Turns a reading's summary into the text the card shows, in the visitor's language. A `count`
@@ -15,13 +15,8 @@ export function formatSummary(summary: SignalSummary, translate: TFunction): str
   const params = Object.fromEntries(
     Object.entries(summary.params ?? {}).map(([name, value]) => [
       name,
-      typeof value === "object"
-        ? translate(
-            `values.${value.token}`,
-            value.count === undefined ? {} : { count: value.count },
-          )
-        : value,
+      typeof value === 'object' ? translate(`values.${value.token}`, value.count === undefined ? {} : { count: value.count }) : value,
     ]),
-  );
-  return translate(`values.${summary.key}`, params);
+  )
+  return translate(`values.${summary.key}`, params)
 }

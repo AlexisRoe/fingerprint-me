@@ -1,54 +1,47 @@
-import { useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { DEFAULT_OPEN_SIGNAL, SIGNAL_SORTS } from "@/signals/constants/signal-explorer.constants";
-import { SIGNAL_REFERENCES } from "@/signals/constants/signal-references.constants";
-import { describeRawValue } from "@/signals/services/raw-value.service";
-import { filterSignals, isFiltered } from "@/signals/services/signal-filter.service";
-import type { SignalDefinition, SignalId, SignalResult } from "@/signals/types/signal.types";
-import type {
-  CardStatus,
-  CategoryFilter,
-  ExplorerFilters,
-  SignalCardModel,
-  SignalSort,
-  SourceFilter,
-} from "@/signals/types/signal-explorer.types";
-import { formatSummary } from "@/signals/utils/format-summary.utils";
+import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { DEFAULT_OPEN_SIGNAL, SIGNAL_SORTS } from '@/signals/constants/signal-explorer.constants'
+import { SIGNAL_REFERENCES } from '@/signals/constants/signal-references.constants'
+import { describeRawValue } from '@/signals/services/raw-value.service'
+import { filterSignals, isFiltered } from '@/signals/services/signal-filter.service'
+import type { SignalDefinition, SignalId, SignalResult } from '@/signals/types/signal.types'
+import type { CardStatus, CategoryFilter, ExplorerFilters, SignalCardModel, SignalSort, SourceFilter } from '@/signals/types/signal-explorer.types'
+import { formatSummary } from '@/signals/utils/format-summary.utils'
 
 /** The explorer's filters before the visitor changes anything. */
 const INITIAL_FILTERS: ExplorerFilters = {
-  query: "",
-  category: "all",
-  source: "all",
-  sort: SIGNAL_SORTS[0] ?? "identifying",
-};
+  query: '',
+  category: 'all',
+  source: 'all',
+  sort: SIGNAL_SORTS[0] ?? 'identifying',
+}
 
 /** What {@link useSignalExplorer} returns. */
 export interface UseSignalExplorerReturn {
   /** Current search and filters. */
-  filters: ExplorerFilters;
+  filters: ExplorerFilters
   /** Sets the search text. */
-  setQuery: (query: string) => void;
+  setQuery: (query: string) => void
   /** Picks a category. */
-  setCategory: (category: CategoryFilter) => void;
+  setCategory: (category: CategoryFilter) => void
   /** Picks a source. */
-  setSource: (source: SourceFilter) => void;
+  setSource: (source: SourceFilter) => void
   /** Picks the order. */
-  setSort: (sort: SignalSort) => void;
+  setSort: (sort: SignalSort) => void
   /** Clears search, category and source (keeps the order). */
-  reset: () => void;
+  reset: () => void
   /** Whether search, category or source narrow the list. */
-  filtered: boolean;
+  filtered: boolean
   /** The visible cards in order. */
-  cards: SignalCardModel[];
+  cards: SignalCardModel[]
   /** Matches per category chip. */
-  categoryCounts: Readonly<Record<CategoryFilter, number>>;
+  categoryCounts: Readonly<Record<CategoryFilter, number>>
   /** Number of signals in total. */
-  total: number;
+  total: number
   /** Opens a card (closing the open one), or closes it if it is open; closes "All data received". */
-  toggle: (id: SignalId) => void;
+  toggle: (id: SignalId) => void
   /** Opens or closes the "All data received" panel of a card. */
-  toggleAllData: (id: SignalId) => void;
+  toggleAllData: (id: SignalId) => void
 }
 
 /**
@@ -64,29 +57,23 @@ export interface UseSignalExplorerReturn {
  * @example
  * const { cards, setQuery, toggle } = useSignalExplorer(definitions, results);
  */
-export function useSignalExplorer(
-  definitions: readonly SignalDefinition[],
-  results: readonly SignalResult[],
-): UseSignalExplorerReturn {
-  const { t, i18n } = useTranslation();
-  const [filters, setFilters] = useState<ExplorerFilters>(INITIAL_FILTERS);
-  const [openId, setOpenId] = useState<SignalId | null>(DEFAULT_OPEN_SIGNAL);
-  const [allDataId, setAllDataId] = useState<SignalId | null>(null);
-  const locale = i18n.resolvedLanguage ?? i18n.language;
+export function useSignalExplorer(definitions: readonly SignalDefinition[], results: readonly SignalResult[]): UseSignalExplorerReturn {
+  const { t, i18n } = useTranslation()
+  const [filters, setFilters] = useState<ExplorerFilters>(INITIAL_FILTERS)
+  const [openId, setOpenId] = useState<SignalId | null>(DEFAULT_OPEN_SIGNAL)
+  const [allDataId, setAllDataId] = useState<SignalId | null>(null)
+  const locale = i18n.resolvedLanguage ?? i18n.language
 
   const content = useMemo(() => {
-    const byId = new Map(results.map((result) => [result.id, result]));
+    const byId = new Map(results.map((result) => [result.id, result]))
     const details = new Map(
       definitions.map((definition) => {
-        const result = byId.get(definition.id);
-        const reading = result?.reading;
-        const status: CardStatus = reading?.status ?? "reading";
-        const valueText =
-          reading?.status === "ok"
-            ? formatSummary(reading.summary, t)
-            : t(`signals.status.${reading?.status ?? "reading"}`);
-        const ok = reading?.status === "ok" ? reading : null;
-        const randomised = ok?.randomised === true;
+        const result = byId.get(definition.id)
+        const reading = result?.reading
+        const status: CardStatus = reading?.status ?? 'reading'
+        const valueText = reading?.status === 'ok' ? formatSummary(reading.summary, t) : t(`signals.status.${reading?.status ?? 'reading'}`)
+        const ok = reading?.status === 'ok' ? reading : null
+        const randomised = ok?.randomised === true
         return [
           definition.id,
           {
@@ -97,9 +84,9 @@ export function useSignalExplorer(
             randomised,
             partOfId: definition.partOfId && !randomised,
           },
-        ] as const;
+        ] as const
       }),
-    );
+    )
     const explorerSignals = definitions.map((definition) => ({
       id: definition.id,
       category: definition.category,
@@ -108,16 +95,16 @@ export function useSignalExplorer(
       stability: definition.stability,
       name: t(`signals.items.${definition.id}.name`),
       where: t(`signals.items.${definition.id}.where`),
-      valueText: details.get(definition.id)?.valueText ?? "",
+      valueText: details.get(definition.id)?.valueText ?? '',
       categoryLabel: t(`signals.categories.${definition.category}`),
-      keywords: definition.keywords ?? "",
-    }));
-    return { details, explorerSignals };
-  }, [definitions, results, t]);
+      keywords: definition.keywords ?? '',
+    }))
+    return { details, explorerSignals }
+  }, [definitions, results, t])
 
-  const { visible, categoryCounts } = filterSignals(content.explorerSignals, filters, locale);
+  const { visible, categoryCounts } = filterSignals(content.explorerSignals, filters, locale)
   const cards = visible.map((signal): SignalCardModel => {
-    const detail = content.details.get(signal.id);
+    const detail = content.details.get(signal.id)
     return {
       id: signal.id,
       name: signal.name,
@@ -127,7 +114,7 @@ export function useSignalExplorer(
       sourceLabel: t(`signals.sources.${signal.source}`),
       identifies: signal.identifies,
       stability: signal.stability,
-      status: detail?.status ?? "reading",
+      status: detail?.status ?? 'reading',
       valueText: signal.valueText,
       where: signal.where,
       reliability: t(`signals.items.${signal.id}.reliability`),
@@ -141,8 +128,8 @@ export function useSignalExplorer(
       partOfId: detail?.partOfId ?? false,
       randomised: detail?.randomised ?? false,
       showAllData: openId === signal.id && allDataId === signal.id,
-    };
-  });
+    }
+  })
 
   return {
     filters,
@@ -156,9 +143,9 @@ export function useSignalExplorer(
     categoryCounts,
     total: definitions.length,
     toggle: (id) => {
-      setAllDataId(null);
-      setOpenId((current) => (current === id ? null : id));
+      setAllDataId(null)
+      setOpenId((current) => (current === id ? null : id))
     },
     toggleAllData: (id) => setAllDataId((current) => (current === id ? null : id)),
-  };
+  }
 }

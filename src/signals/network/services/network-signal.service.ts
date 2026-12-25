@@ -1,4 +1,4 @@
-import type { SignalReading } from "@/signals/types/signal.types";
+import type { SignalReading } from '@/signals/types/signal.types'
 
 /** The browser globals the network signal reads. */
 export interface NetworkSource {
@@ -7,15 +7,15 @@ export interface NetworkSource {
     /** The Network Information API (Chromium only). */
     connection?: {
       /** Speed class: `"slow-2g"`, `"2g"`, `"3g"` or `"4g"`. */
-      effectiveType?: string;
+      effectiveType?: string
       /** Estimated round trip in milliseconds, rounded to 25 ms. */
-      rtt?: number;
+      rtt?: number
       /** Estimated bandwidth in Mbit/s, rounded to 25 kbit/s. */
-      downlink?: number;
+      downlink?: number
       /** Whether the user asked for reduced data use. */
-      saveData?: boolean;
-    };
-  };
+      saveData?: boolean
+    }
+  }
 }
 
 /**
@@ -25,28 +25,26 @@ export interface NetworkSource {
  * @example
  * await collectNetwork(); // summary "4g · 50 ms · 10 Mbit/s"
  */
-export async function collectNetwork(
-  source: NetworkSource = globalThis as unknown as NetworkSource,
-): Promise<SignalReading> {
-  const connection = source.navigator?.connection;
-  if (!connection) return { status: "unsupported" };
+export async function collectNetwork(source: NetworkSource = globalThis as unknown as NetworkSource): Promise<SignalReading> {
+  const connection = source.navigator?.connection
+  if (!connection) return { status: 'unsupported' }
   const value = {
     effectiveType: connection.effectiveType ?? null,
     rtt: connection.rtt ?? null,
     downlink: connection.downlink ?? null,
     saveData: connection.saveData === true,
-  };
+  }
 
   return {
-    status: "ok",
+    status: 'ok',
     value,
     summary: {
-      key: "network",
+      key: 'network',
       params: {
-        type: value.effectiveType ?? "?",
-        rtt: value.rtt ?? "?",
-        downlink: value.downlink ?? "?",
+        type: value.effectiveType ?? '?',
+        rtt: value.rtt ?? '?',
+        downlink: value.downlink ?? '?',
       },
     },
-  };
+  }
 }

@@ -1,4 +1,4 @@
-import { ALLOWED_FETCH_SITES } from "@edge/app/constants/router.constants";
+import { ALLOWED_FETCH_SITES } from '@edge/app/constants/router.constants'
 
 /**
  * Whether a request's `Sec-Fetch-Site` header allows it to reach the API. It stops other websites
@@ -13,5 +13,5 @@ import { ALLOWED_FETCH_SITES } from "@edge/app/constants/router.constants";
  * if (!isAllowedFetchSite(request.headers.get("sec-fetch-site"))) return forbidden();
  */
 export function isAllowedFetchSite(value: string | null): boolean {
-  return value === null || ALLOWED_FETCH_SITES.has(value);
+  return value === null || ALLOWED_FETCH_SITES.has(value)
 }

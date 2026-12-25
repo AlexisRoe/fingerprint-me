@@ -1,112 +1,107 @@
-import type { RawValueView } from "@/signals/types/raw-value.types";
-import type {
-  SignalCategory,
-  SignalId,
-  SignalSource,
-  Strength,
-} from "@/signals/types/signal.types";
-import type { SpecReference } from "@/signals/types/signal-reference.types";
+import type { RawValueView } from '@/signals/types/raw-value.types'
+import type { SignalCategory, SignalId, SignalSource, Strength } from '@/signals/types/signal.types'
+import type { SpecReference } from '@/signals/types/signal-reference.types'
 
 /** Category filter: one category or all. */
-export type CategoryFilter = SignalCategory | "all";
+export type CategoryFilter = SignalCategory | 'all'
 
 /** Source filter: one source or all. */
-export type SourceFilter = SignalSource | "all";
+export type SourceFilter = SignalSource | 'all'
 
 /** Explorer order: most identifying, most stable, or by name. */
-export type SignalSort = "identifying" | "stable" | "name";
+export type SignalSort = 'identifying' | 'stable' | 'name'
 
 /** The explorer's search and filter choices. */
 export interface ExplorerFilters {
   /** Search text as typed; matched case-insensitively. */
-  query: string;
+  query: string
   /** Selected category. */
-  category: CategoryFilter;
+  category: CategoryFilter
   /** Selected source. */
-  source: SourceFilter;
+  source: SourceFilter
   /** Selected order. */
-  sort: SignalSort;
+  sort: SignalSort
 }
 
 /** One signal as the explorer filters and shows it, with its texts already translated. */
 export interface ExplorerSignal {
   /** Which signal. */
-  id: SignalId;
+  id: SignalId
   /** Topic. */
-  category: SignalCategory;
+  category: SignalCategory
   /** Who can see it. */
-  source: SignalSource;
+  source: SignalSource
   /** Identifying power rating. */
-  identifies: Strength;
+  identifies: Strength
   /** Stability rating. */
-  stability: Strength;
+  stability: Strength
   /** Translated name. */
-  name: string;
+  name: string
   /** Translated "where it comes from" text. */
-  where: string;
+  where: string
   /** The reading as shown, e.g. "12 cores"; searched too. */
-  valueText: string;
+  valueText: string
   /** Translated category name; searched too, so "device" finds all device signals. */
-  categoryLabel: string;
+  categoryLabel: string
   /** Extra search words, e.g. "gpu grafik". */
-  keywords: string;
+  keywords: string
 }
 
 /** What the explorer shows for the current filters. */
 export interface ExplorerResult {
   /** The matching signals in the chosen order. */
-  visible: ExplorerSignal[];
+  visible: ExplorerSignal[]
   /** Matches per category chip, counting search and source filter but not the category filter. */
-  categoryCounts: Readonly<Record<CategoryFilter, number>>;
+  categoryCounts: Readonly<Record<CategoryFilter, number>>
 }
 
 /** Where a card's reading stands: still being read, or the reading's status. */
-export type CardStatus = "reading" | "ok" | "unsupported" | "blocked" | "failed";
+export type CardStatus = 'reading' | 'ok' | 'unsupported' | 'blocked' | 'failed'
 
 /** Everything one signal card shows, translated. */
 export interface SignalCardModel {
   /** Which signal; also the card's key. */
-  id: SignalId;
+  id: SignalId
   /** Signal name. */
-  name: string;
+  name: string
   /** Topic; picks the icon. */
-  category: SignalCategory;
+  category: SignalCategory
   /** Translated category name, e.g. "Device"; what the icon says to screen readers. */
-  categoryLabel: string;
+  categoryLabel: string
   /** Who can see it; picks the badge colour. */
-  source: SignalSource;
+  source: SignalSource
   /** Badge text, e.g. "Script". */
-  sourceLabel: string;
+  sourceLabel: string
   /** Identifying power rating. */
-  identifies: Strength;
+  identifies: Strength
   /** Stability rating. */
-  stability: Strength;
+  stability: Strength
   /** Whether the reading succeeded, failed or is pending. */
-  status: CardStatus;
+  status: CardStatus
   /** The reading in words, or why there is none ("blocked"). */
-  valueText: string;
+  valueText: string
   /** Where the signal comes from. */
-  where: string;
+  where: string
   /** How reliable it is for tracking. */
-  reliability: string;
+  reliability: string
   /** Ways to block or avoid it. */
-  block: string[];
+  block: string[]
   /** Whether the card's details are open. */
-  open: boolean;
+  open: boolean
   /** How the signal is read, in technical terms (APIs, protocols). */
-  technicalHow: string;
+  technicalHow: string
   /** What the raw value consists of. */
-  technicalValue: string;
+  technicalValue: string
   /** Official specifications behind the signal; at least one. */
-  references: readonly SpecReference[];
+  references: readonly SpecReference[]
   /** The complete raw value of an `ok` reading, ready to show; `null` while reading or when not read. */
-  rawValue: RawValueView | null;
+  rawValue: RawValueView | null
   /** SHA-256 (hex) of the raw value, as hashed for the ID; `null` without an `ok` reading. */
-  hash: string | null;
+  hash: string | null
   /** Whether the signal counts towards the browser ID (stable and not randomised). */
-  partOfId: boolean;
+  partOfId: boolean
   /** Whether the browser visibly randomises this reading, which keeps it out of the ID. */
-  randomised: boolean;
+  randomised: boolean
   /** Whether the "All data received" panel is open. */
-  showAllData: boolean;
+  showAllData: boolean
 }

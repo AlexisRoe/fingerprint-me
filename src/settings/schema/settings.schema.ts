@@ -1,6 +1,6 @@
-import { isLanguage } from "@/i18n/services/language-detection.service";
-import { DEFAULT_SETTINGS } from "@/settings/constants/settings.constants";
-import type { Settings } from "@/settings/types/settings.types";
+import { isLanguage } from '@/i18n/services/language-detection.service'
+import { DEFAULT_SETTINGS } from '@/settings/constants/settings.constants'
+import type { Settings } from '@/settings/types/settings.types'
 
 /**
  * Validates settings read from storage, which anyone with access to the device (or a browser
@@ -12,10 +12,10 @@ import type { Settings } from "@/settings/types/settings.types";
  * parseSettings({ language: "fr" }); // null
  */
 export function parseSettings(input: unknown): Settings | null {
-  if (typeof input !== "object" || input === null || Array.isArray(input)) return null;
+  if (typeof input !== 'object' || input === null || Array.isArray(input)) return null
 
-  const { language = DEFAULT_SETTINGS.language } = input as Record<string, unknown>;
-  if (language !== null && !isLanguage(language)) return null;
+  const { language = DEFAULT_SETTINGS.language } = input as Record<string, unknown>
+  if (language !== null && !isLanguage(language)) return null
 
-  return { language };
+  return { language }
 }

@@ -1,30 +1,30 @@
-import type { i18n } from "i18next";
-import { MinervaProviders } from "minerva-ui-lib/app";
-import { GridRails } from "minerva-ui-lib/minerva/grid-rails";
-import { TOAST_DURATION_MS } from "@/app/config/ui.config";
-import type { BehaviourStore } from "@/behaviour/store/behaviour.store";
-import { BehaviourStoreContext } from "@/behaviour/store/behaviour-store.context";
-import { LoadingOverlay } from "@/fingerprint/components/loading-overlay/loading-overlay.component";
-import type { FingerprintStore } from "@/fingerprint/store/fingerprint.store";
-import { FingerprintStoreContext } from "@/fingerprint/store/fingerprint-store.context";
-import { HomeView } from "@/home/home.view";
-import { SiteFooter } from "@/layout/components/site-footer/site-footer.component";
-import { SiteHeader } from "@/layout/components/site-header/site-header.component";
-import type { SettingsStore } from "@/settings/store/settings.store";
-import { SettingsStoreContext } from "@/settings/store/settings-store.context";
-import { MAIN_CONTENT_ID } from "@/shared/constants/sections.constants";
-import "@/app/app.component.css";
+import type { i18n } from 'i18next'
+import { MinervaProviders } from 'minerva-ui-lib/app'
+import { GridRails } from 'minerva-ui-lib/minerva/grid-rails'
+import { TOAST_DURATION_MS } from '@/app/config/ui.config'
+import type { BehaviourStore } from '@/behaviour/store/behaviour.store'
+import { BehaviourStoreContext } from '@/behaviour/store/behaviour-store.context'
+import { LoadingOverlay } from '@/fingerprint/components/loading-overlay/loading-overlay.component'
+import type { FingerprintStore } from '@/fingerprint/store/fingerprint.store'
+import { FingerprintStoreContext } from '@/fingerprint/store/fingerprint-store.context'
+import { HomeView } from '@/home/home.view'
+import { SiteFooter } from '@/layout/components/site-footer/site-footer.component'
+import { SiteHeader } from '@/layout/components/site-header/site-header.component'
+import type { SettingsStore } from '@/settings/store/settings.store'
+import { SettingsStoreContext } from '@/settings/store/settings-store.context'
+import { MAIN_CONTENT_ID } from '@/shared/constants/sections.constants'
+import '@/app/app.component.css'
 
 /** Props accepted by {@link App}. */
 export interface AppProps {
   /** The visitor's settings, already loaded from storage. */
-  settingsStore: SettingsStore;
+  settingsStore: SettingsStore
   /** The page's reading of the browser, in memory only (see `createFingerprintStore`). */
-  fingerprintStore: FingerprintStore;
+  fingerprintStore: FingerprintStore
   /** The opt-in behaviour demo's input, in memory only (see `createBehaviourStore`). */
-  behaviourStore: BehaviourStore;
+  behaviourStore: BehaviourStore
   /** The translations, already set to the visitor's language (see `createI18n`). */
-  i18n: i18n;
+  i18n: i18n
 }
 
 /**
@@ -65,5 +65,5 @@ export function App({ settingsStore, fingerprintStore, behaviourStore, i18n }: A
         </FingerprintStoreContext>
       </SettingsStoreContext>
     </MinervaProviders>
-  );
+  )
 }

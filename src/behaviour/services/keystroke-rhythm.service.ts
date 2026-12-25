@@ -1,11 +1,11 @@
-import { MAX_DWELL_MS, MAX_FLIGHT_MS, MIN_KEYSTROKES } from "@/app/config/behaviour.config";
-import { MAX_EVENT_TIME_MS } from "@/behaviour/constants/behaviour.constants";
-import { spreadOf } from "@/behaviour/services/behaviour-stats.service";
-import type { KeystrokeRhythm, KeystrokeTiming } from "@/behaviour/types/behaviour.types";
+import { MAX_DWELL_MS, MAX_FLIGHT_MS, MIN_KEYSTROKES } from '@/app/config/behaviour.config'
+import { MAX_EVENT_TIME_MS } from '@/behaviour/constants/behaviour.constants'
+import { spreadOf } from '@/behaviour/services/behaviour-stats.service'
+import type { KeystrokeRhythm, KeystrokeTiming } from '@/behaviour/types/behaviour.types'
 
 /** Whether a timestamp is a plausible page-clock time. */
 function isTime(value: number): boolean {
-  return Number.isFinite(value) && value >= 0 && value <= MAX_EVENT_TIME_MS;
+  return Number.isFinite(value) && value >= 0 && value <= MAX_EVENT_TIME_MS
 }
 
 /**
@@ -18,29 +18,27 @@ function isTime(value: number): boolean {
  * keystrokeRhythm(strokes); // { keys: 24, dwell: { median: 96, spread: 18 }, flight: { … } }
  */
 export function keystrokeRhythm(strokes: readonly KeystrokeTiming[]): KeystrokeRhythm | null {
-  const valid = strokes
-    .filter(({ down, up }) => isTime(down) && isTime(up) && up >= down && up - down <= MAX_DWELL_MS)
-    .sort((a, b) => a.down - b.down);
-  if (valid.length < MIN_KEYSTROKES) return null;
+  const valid = strokes.filter(({ down, up }) => isTime(down) && isTime(up) && up >= down && up - down <= MAX_DWELL_MS).sort((a, b) => a.down - b.down)
+  if (valid.length < MIN_KEYSTROKES) return null
 
-  const flights: number[] = [];
+  const flights: number[] = []
   for (let index = 1; index < valid.length; index += 1) {
-    const previous = valid[index - 1];
-    const current = valid[index];
-    if (!previous || !current) continue;
-    const flight = current.down - previous.up;
-    if (Math.abs(flight) <= MAX_FLIGHT_MS) flights.push(flight);
+    const previous = valid[index - 1]
+    const current = valid[index]
+    if (!previous || !current) continue
+    const flight = current.down - previous.up
+    if (Math.abs(flight) <= MAX_FLIGHT_MS) flights.push(flight)
   }
   return {
     keys: valid.length,
     dwell: spreadOf(valid.map(({ down, up }) => up - down)),
     flight: spreadOf(flights),
-  };
+  }
 }
 
 /** How alike two numbers are, 0–1, relative to the larger (at least 1 ms, so tiny values compare sanely). */
 function closeness(a: number, b: number): number {
-  return 1 - Math.min(1, Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1));
+  return 1 - Math.min(1, Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1))
 }
 
 /**
@@ -57,6 +55,6 @@ export function compareRhythms(a: KeystrokeRhythm, b: KeystrokeRhythm): number {
     closeness(a.flight.median, b.flight.median),
     closeness(a.dwell.spread, b.dwell.spread),
     closeness(a.flight.spread, b.flight.spread),
-  ];
-  return Math.round((scores.reduce((sum, score) => sum + score, 0) / scores.length) * 100) / 100;
+  ]
+  return Math.round((scores.reduce((sum, score) => sum + score, 0) / scores.length) * 100) / 100
 }

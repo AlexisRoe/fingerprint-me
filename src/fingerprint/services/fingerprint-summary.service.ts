@@ -1,10 +1,10 @@
-import { WHEREABOUTS_ORDER } from "@/fingerprint/constants/whereabouts.constants";
-import { idComponents } from "@/fingerprint/services/fingerprint-id.service";
-import type { Whereabouts } from "@/fingerprint/types/fingerprint.types";
-import type { SignalDefinition, SignalResult } from "@/signals/types/signal.types";
-import { readingValue } from "@/signals/utils/reading-value.utils";
-import { describeBrowser } from "@/signals/version/services/describe-browser.service";
-import type { BrowserDescription, VersionValue } from "@/signals/version/types/version.types";
+import { WHEREABOUTS_ORDER } from '@/fingerprint/constants/whereabouts.constants'
+import { idComponents } from '@/fingerprint/services/fingerprint-id.service'
+import type { Whereabouts } from '@/fingerprint/types/fingerprint.types'
+import type { SignalDefinition, SignalResult } from '@/signals/types/signal.types'
+import { readingValue } from '@/signals/utils/reading-value.utils'
+import { describeBrowser } from '@/signals/version/services/describe-browser.service'
+import type { BrowserDescription, VersionValue } from '@/signals/version/types/version.types'
 
 /**
  * Rough identifying information of the browser in bits: the sum of the entropy of every signal that
@@ -13,16 +13,10 @@ import type { BrowserDescription, VersionValue } from "@/signals/version/types/v
  * @example
  * identifyingBits(SIGNAL_DEFINITIONS, results); // 38
  */
-export function identifyingBits(
-  definitions: readonly SignalDefinition[],
-  results: readonly SignalResult[],
-): number {
-  const bits = new Map(definitions.map((definition) => [definition.id, definition.entropyBits]));
-  const total = idComponents(definitions, results).reduce(
-    (sum, result) => sum + (bits.get(result.id) ?? 0),
-    0,
-  );
-  return Math.round(total);
+export function identifyingBits(definitions: readonly SignalDefinition[], results: readonly SignalResult[]): number {
+  const bits = new Map(definitions.map((definition) => [definition.id, definition.entropyBits]))
+  const total = idComponents(definitions, results).reduce((sum, result) => sum + (bits.get(result.id) ?? 0), 0)
+  return Math.round(total)
 }
 
 /**
@@ -32,10 +26,10 @@ export function identifyingBits(
  * browserOf(results); // { browser: "Chrome", version: "143.0.7499.40", os: "macOS 15.2" }
  */
 export function browserOf(results: readonly SignalResult[]): BrowserDescription | null {
-  const value = readingValue(results, "version");
-  if (typeof value !== "object" || value === null) return null;
-  if (typeof (value as Partial<VersionValue>).userAgent !== "string") return null;
-  return describeBrowser(value as VersionValue);
+  const value = readingValue(results, 'version')
+  if (typeof value !== 'object' || value === null) return null
+  if (typeof (value as Partial<VersionValue>).userAgent !== 'string') return null
+  return describeBrowser(value as VersionValue)
 }
 
 /**
@@ -48,8 +42,8 @@ export function browserOf(results: readonly SignalResult[]): BrowserDescription 
  */
 export function whereaboutsOf(results: readonly SignalResult[]): Whereabouts | null {
   for (const kind of WHEREABOUTS_ORDER) {
-    const reading = results.find((result) => result.id === kind)?.reading;
-    if (reading?.status === "ok") return { kind, summary: reading.summary };
+    const reading = results.find((result) => result.id === kind)?.reading
+    if (reading?.status === 'ok') return { kind, summary: reading.summary }
   }
-  return null;
+  return null
 }
