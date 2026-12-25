@@ -303,7 +303,7 @@ describe('routeRequest: security headers on every answer', () => {
     const response = await routeRequest(request, env)
 
     expect(response.status).toBe(status)
-    expect(response.headers.get('strict-transport-security')).toBe('max-age=63072000; includeSubDomains; preload')
+    expect(response.headers.get('strict-transport-security')).toBe('max-age=63072000; includeSubDomains')
     expect(response.headers.get('x-frame-options')).toBe('DENY')
     expect(response.headers.get('cache-control')).toBe('no-store')
     expect(response.headers.get('x-content-type-options')).toBe('nosniff')
