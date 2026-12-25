@@ -1,69 +1,70 @@
 # Releases
 
-Every change merged into `main` is a release: a version tag, a `CHANGELOG.md` entry, release notes in the repo
-and a GitHub release. Users read what changed in one place, and every version can be checked out by its tag.
+One file for each version, `docs/releases/vX.Y.Z.md`. When its tag arrives on GitHub, the
+[release workflow](../../.github/workflows/release.yml) publishes the file as the GitHub release. These files are the
+changelog; there is no second one ([ADR 0015](../decisions/0015-releases-from-a-tag.md)).
 
-The release is prepared **inside the task's pull request** ([pull-requests.md](pull-requests.md)): version
-bump, changelog, release notes and a draft GitHub release are reviewed together with the change. After the
-merge, only the tag is created and the draft is published.
+A release does not deploy anything: Cloudflare deploys every push to `main`.
 
-## In the pull request
+## When
 
-1. **Version** per [semver](https://semver.org/): `fix` -> patch, `feat` -> minor, breaking change (`!`) ->
-   major (before 1.0.0 a breaking change bumps the minor version); other types -> patch. Count from the latest
-   published release (`gh release list`).
-2. **`package.json`**: `npm version X.Y.Z --no-git-tag-version` (also updates `package-lock.json`).
-3. **`CHANGELOG.md`** per [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): move the `[Unreleased]`
-   entries under `## [X.Y.Z] - YYYY-MM-DD` (sections `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`,
-   `Security`; date = the day the PR is ready to merge) and update the links at the bottom:
+`npm run check:release` compares the branch with `main` and says whether a release is due. The pull request check
+`Release when the app changes` does the same.
 
-   ```markdown
-   [Unreleased]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/vX.Y.Z...HEAD
-   [X.Y.Z]: https://github.com/AlexisRoe/minerva-fingerprint-me/compare/vPREVIOUS...vX.Y.Z
-   ```
+| Changed | Release |
+| --- | --- |
+| `src/`, `edge/`, `public/`, `index.html`, `vite.config.ts`, `wrangler.jsonc`, or `dependencies` in `package.json` | Yes |
+| Only tests, fixtures or `src/test/` within these | No |
+| Anything else: `docs/`, `.github/`, `e2e/`, `scripts/`, tool settings, `devDependencies` | No |
+| The title starts with `style:` or `test:`, or with `docs:` because only comments changed | No |
+| Dependabot is the author | Not required. The next release names the update |
 
-4. **Release notes** in `docs/releases/vX.Y.Z.md` (template below).
-5. `npm run check`, commit, push.
-6. **Draft release** (creates no tag; only maintainers see it):
+The check trusts the title. The reviewer makes sure that a `style:`, `test:` or `docs:` title is true.
 
-   ```bash
-   gh release create vX.Y.Z --draft --target main --title "vX.Y.Z" --notes-file docs/releases/vX.Y.Z.md
-   ```
+## Which version
 
-   Keep it in sync with later commits: `gh release edit vX.Y.Z --notes-file docs/releases/vX.Y.Z.md`.
+| Change | Version |
+| --- | --- |
+| Someone who runs their own copy must change something (`!` in the title) | major |
+| Something new (`feat`) | minor |
+| Anything else that changes the app | patch |
 
-Dependabot PRs carry no release of their own; the next task PR includes their changes in its changelog entry,
-or a separate `docs/release-vX.Y.Z` PR releases them when asked.
+The highest one counts, from the version on `main`.
 
-## After the merge
+## Prepare, in the pull request of the task
 
-Tag the merge commit on an up-to-date `main`, push the tag, and publish the draft:
+1. `npm version X.Y.Z --no-git-tag-version` raises the version in `package.json` and `package-lock.json`.
+2. Copy [`TEMPLATE.md`](../releases/TEMPLATE.md) to `docs/releases/vX.Y.Z.md` and fill in every section.
+3. Run `npm run check:release`.
+
+## Release, after the merge
+
+The tag belongs on the commit on `main`, never on the branch.
 
 ```bash
-git switch main && git pull --ff-only
+git fetch origin main
+git switch --detach origin/main
+npm run check:release -- vX.Y.Z
 git tag -a vX.Y.Z -m "vX.Y.Z"
 git push origin vX.Y.Z
-gh release edit vX.Y.Z --verify-tag --draft=false --latest
 ```
 
-Then check `gh release view vX.Y.Z` (not a draft, tag points at the merge commit: `git rev-list -n 1 vX.Y.Z`).
+Then watch the workflow, and look at the result:
 
-Never move, delete or re-push an existing tag; a broken release is fixed by the next patch version.
-
-## Release notes template
-
-```markdown
-# Minerva: fingerprint me vX.Y.Z
-
-<one or two sentences: what this release brings and for whom>
-
-## Upgrade
-<commands to update, migrations, breaking changes; "Nothing to do" is a valid answer>
-
-## Highlights
-### <change>
-<what it does for the user, links to docs>
-
-## Verification
-<`npm run check` result and the manual checks done>
+```bash
+gh run list --workflow release.yml --branch vX.Y.Z   # repeat until the run for this tag appears
+gh run watch <id> --exit-status
+gh release view vX.Y.Z
 ```
+
+A version with a suffix, such as `1.3.0-beta.1`, becomes a pre-release.
+
+## Something is wrong
+
+| Problem | Do |
+| --- | --- |
+| The workflow failed before the GitHub release existed | Fix the cause. If the tagged commit is fine, run the workflow again. Otherwise release the next patch version |
+| The text has a mistake | Correct the file in a pull request, then `gh release edit vX.Y.Z --notes-file docs/releases/vX.Y.Z.md` |
+| The version is broken | Release the next patch version, and say so in both texts |
+
+**Never move, delete or push a tag again.** People and tools may already rely on it.

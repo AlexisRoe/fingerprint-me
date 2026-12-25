@@ -25,6 +25,7 @@ npm run coverage   # vitest run --coverage (fails below the thresholds)
 npm run e2e:install  # download the Playwright browser (once)
 npm run e2e        # playwright end-to-end tests
 npm run security   # npm audit + npm audit signatures
+npm run check:release  # does this branch need a new version, and is the release complete?
 npm run check      # lint + typecheck + coverage + build
 ```
 
@@ -41,7 +42,7 @@ operations (PRs, issues, checks).
 3. **Prove it.** Run `npm run check`; it must pass. Done means tests demonstrate that the task works. Files that
    exist or code that compiles prove nothing.
 4. **Prepare the release** in the same pull request, but only when the task changes the app: version bump, release
-   notes and a draft GitHub release (see the release rule under Git and pull requests).
+   notes in `docs/releases/` (see the release rule under Git and pull requests).
 5. **Commit, push, open a pull request** as described under Git and Pull requests.
 
 ## Security by design (non-negotiable)
@@ -177,13 +178,9 @@ with the package.
   same PR.
 - **Before opening or updating a PR, read [docs/agents/pull-requests.md](docs/agents/pull-requests.md)**: the
   description must quote the task and list what was implemented, the proof per requirement and how it was verified.
-- **Only a change to the app gets a release**: the version bump, release notes in `docs/releases/` and a draft
-  GitHub release are then part of the PR. After the merge, only `git tag` the merge commit, push the tag and publish
-  the draft (`gh release edit vX.Y.Z --draft=false`), as described in
-  [docs/agents/releases.md](docs/agents/releases.md). Documentation, workflows, tests, tool settings and formatting get
-  no release and leave the version alone; write "None" and why under Release in the PR.
-- **`CHANGELOG.md` gets no new entries**: the release notes replace it. Where `docs/agents/` still asks for an entry, or
-  for a release in every PR, these two rules win until [spec 0002](docs/specs/0002-formatting-releases-workflows-docs.md)
-  updates it.
+- **Only a change to the app gets a release**: the new version and `docs/releases/vX.Y.Z.md` are then part of the PR.
+  Documentation, workflows, tests, tool settings and formatting leave the version alone; write "None" and why under
+  Release in the PR. `npm run check:release` tells which one applies. After the merge, pushing the tag `vX.Y.Z`
+  publishes the notes. Read [docs/agents/releases.md](docs/agents/releases.md) first.
 - Git hooks and the PR checks enforce this; never bypass them with `--no-verify`.
 - Never force-push, rebase or amend pushed commits unless asked; never edit files under `.git/`.

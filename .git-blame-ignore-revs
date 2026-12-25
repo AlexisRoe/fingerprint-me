@@ -1,0 +1,5 @@
+# Commits that `git blame` skips, because they only changed the formatting. GitHub reads this file by itself;
+# on your computer, run once: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: apply the new code format to every file (#59)
+50144a951b8d10ae0539d9885ed66e9124424b99
