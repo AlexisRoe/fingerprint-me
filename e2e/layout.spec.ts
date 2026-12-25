@@ -115,6 +115,18 @@ async function firstBox(locator: Locator): Promise<Box> {
   return box
 }
 
+/**
+ * Waits until the web fonts are in use. Until then the browser shows a system font, whose width depends on the computer,
+ * so a measurement would say nothing about the layout.
+ */
+async function waitForFonts(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    // Fonts only start to load with the first layout, and `ready` does not wait for what has not started.
+    document.body.getBoundingClientRect()
+    await document.fonts.ready
+  })
+}
+
 /** Opens the page at the given size and waits until the browser has been read. */
 async function openPage(page: Page, viewport: LayoutViewport): Promise<void> {
   await page.setViewportSize({ width: viewport.width, height: viewport.height })
@@ -122,6 +134,7 @@ async function openPage(page: Page, viewport: LayoutViewport): Promise<void> {
   await expect(page.getByTestId('id-card')).toHaveAttribute('aria-busy', 'false', {
     timeout: 15_000,
   })
+  await waitForFonts(page)
 }
 
 /** The closed signal cards of the explorer. */
@@ -313,6 +326,7 @@ for (const locale of ['en-US', 'de-DE', 'es-ES']) {
       const header = page.getByRole('banner')
       const links = header.getByRole('navigation').getByRole('link')
       await expect(links).toHaveCount(6)
+      await waitForFonts(page)
 
       const items = await boxes(links)
       expectAllEqual(
