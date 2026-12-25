@@ -65,7 +65,7 @@ test.describe("the edge API, served by the local Cloudflare Worker", () => {
     });
 
     await page.goto("/");
-    await expect(page.locator(".fpm-id-card__id")).toHaveText(/^[0-9a-f]{4} /, {
+    await expect(page.getByTestId("browser-id")).toHaveText(/^[0-9a-f]{4} /, {
       timeout: 15_000,
     });
     await page.waitForLoadState("networkidle");

@@ -1,13 +1,2 @@
-.fpm-app {
-  display: flex;
-  flex-direction: column;
-  min-block-size: 100dvh;
-}
-
-.fpm-app__main {
-  flex: 1 0 auto;
-}
-
-.fpm-app__main:focus {
-  outline: none;
-}
+/* Tailwind plus the design tokens, base styles and fonts of minerva-ui-lib (ADR 0013). */
+@import "minerva-ui-lib/styles.css";

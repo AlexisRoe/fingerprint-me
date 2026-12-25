@@ -1,7 +1,15 @@
+import { Container } from "minerva-ui-lib/components/container";
+import { Section } from "minerva-ui-lib/components/section";
+import {
+  FeatureCard,
+  FeatureCardDescription,
+  FeatureCardHeader,
+  FeatureCardTitle,
+} from "minerva-ui-lib/minerva/feature-card";
+import { SectionHeader } from "minerva-ui-lib/minerva/section-header";
 import { useTranslation } from "react-i18next";
 import { MEANING_ITEMS } from "@/home/constants/home-content.constants";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
-import "@/home/components/meaning/meaning.component.css";
 
 /**
  * "What fingerprinting means for you": four cards on why a fingerprint differs from a cookie (it
@@ -12,23 +20,24 @@ export function Meaning() {
   const titleId = `${SECTION_IDS.meaning}-title`;
 
   return (
-    <section id={SECTION_IDS.meaning} className="fpm-meaning" aria-labelledby={titleId}>
-      <div className="fpm-meaning__inner">
-        <div className="fpm-meaning__intro">
-          <h2 id={titleId} className="fpm-meaning__title">
-            {t("meaning.title")}
-          </h2>
-          <p className="fpm-meaning__lead">{t("meaning.lead")}</p>
-        </div>
-        <div className="fpm-meaning__grid">
+    <Section id={SECTION_IDS.meaning} aria-labelledby={titleId}>
+      <Container className="flex flex-col gap-12">
+        <SectionHeader title={t("meaning.title")} titleId={titleId}>
+          {t("meaning.lead")}
+        </SectionHeader>
+        <div className="grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {MEANING_ITEMS.map((item) => (
-            <article key={item} className="fpm-meaning__card">
-              <h3 className="fpm-meaning__card-title">{t(`meaning.items.${item}.title`)}</h3>
-              <p className="fpm-meaning__card-text">{t(`meaning.items.${item}.text`)}</p>
-            </article>
+            <FeatureCard key={item} data-testid="meaning-card">
+              <FeatureCardHeader>
+                <FeatureCardTitle render={(props) => <h3 {...props} />}>
+                  {t(`meaning.items.${item}.title`)}
+                </FeatureCardTitle>
+                <FeatureCardDescription>{t(`meaning.items.${item}.text`)}</FeatureCardDescription>
+              </FeatureCardHeader>
+            </FeatureCard>
           ))}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

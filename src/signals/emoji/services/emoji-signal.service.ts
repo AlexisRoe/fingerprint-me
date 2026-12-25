@@ -36,6 +36,12 @@ export async function collectEmoji(
   box.style.fontSize = `${EMOJI_FONT_SIZE_PX}px`;
   box.style.fontFamily = EMOJI_FONT_FAMILY;
   box.style.lineHeight = "normal";
+  // Inherited from the page otherwise: a new page design would then give every visitor a new ID.
+  box.style.fontWeight = "400";
+  box.style.fontStyle = "normal";
+  box.style.fontStretch = "normal";
+  box.style.letterSpacing = "normal";
+  box.style.wordSpacing = "normal";
   box.style.whiteSpace = "nowrap";
   const spans = EMOJI_SAMPLES.map((emoji) => {
     const span = document.createElement("span");

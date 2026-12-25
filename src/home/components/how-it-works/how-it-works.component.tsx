@@ -1,7 +1,15 @@
+import { Container } from "minerva-ui-lib/components/container";
+import { Section } from "minerva-ui-lib/components/section";
+import {
+  FeatureCard,
+  FeatureCardDescription,
+  FeatureCardHeader,
+  FeatureCardTitle,
+} from "minerva-ui-lib/minerva/feature-card";
+import { SectionHeader } from "minerva-ui-lib/minerva/section-header";
 import { useTranslation } from "react-i18next";
 import { HOW_IT_WORKS_ITEMS } from "@/home/constants/home-content.constants";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
-import "@/home/components/how-it-works/how-it-works.component.css";
 
 /**
  * "How this page works": three short explanations of the page's honesty promises (built like a real
@@ -12,20 +20,22 @@ export function HowItWorks() {
   const titleId = `${SECTION_IDS.how}-title`;
 
   return (
-    <section id={SECTION_IDS.how} className="fpm-how-it-works" aria-labelledby={titleId}>
-      <div className="fpm-how-it-works__inner">
-        <h2 id={titleId} className="fpm-how-it-works__title">
-          {t("how.title")}
-        </h2>
-        <div className="fpm-how-it-works__grid">
+    <Section id={SECTION_IDS.how} aria-labelledby={titleId}>
+      <Container className="flex flex-col gap-12">
+        <SectionHeader title={t("how.title")} titleId={titleId} />
+        <div className="grid gap-6 lg:grid-cols-3">
           {HOW_IT_WORKS_ITEMS.map((item) => (
-            <article key={item} className="fpm-how-it-works__item">
-              <h3 className="fpm-how-it-works__item-title">{t(`how.items.${item}.title`)}</h3>
-              <p className="fpm-how-it-works__item-text">{t(`how.items.${item}.text`)}</p>
-            </article>
+            <FeatureCard key={item} data-testid="how-item">
+              <FeatureCardHeader>
+                <FeatureCardTitle render={(props) => <h3 {...props} />}>
+                  {t(`how.items.${item}.title`)}
+                </FeatureCardTitle>
+                <FeatureCardDescription>{t(`how.items.${item}.text`)}</FeatureCardDescription>
+              </FeatureCardHeader>
+            </FeatureCard>
           ))}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

@@ -206,14 +206,14 @@ hold UI state and data access; services hold the business rules and stay pure.
 
 ```
 src/
-  app/         entry, composition root, config, Trusted Types policy, design tokens
+  app/         entry, composition root, config, Trusted Types policy, style sheet entry
   behaviour/   the opt-in behaviour demo (typing and pointer dynamics)
   checks/      consistency checks: what the browser says vs. what the connection shows (VPN, spoofing, bots)
   css-probe/   client of the CSS-only probe: stylesheet, hidden elements, hits read from Resource Timing
   fingerprint/ the reading of the browser: ID, identifying bits, location, drawing, ID card, loading overlay
   home/        the page sections (hero, how it works, what it means, protection ladder)
   i18n/        translations (locales/*.json), language detection, language switcher
-  layout/      header (navigation, language switcher), footer with build line and disclaimer, toast
+  layout/      header (navigation, language switcher), footer with build line and disclaimer
   report/      "Copy my report" (JSON to the visitor's own clipboard) and "Read again"
   server-info/ client and validator for GET /api/info, one request per reading
   settings/    persisted visitor preferences (store, schema, hook)
@@ -229,7 +229,8 @@ docs/          decisions (ADRs), release notes, agent guides and screenshots
 ```
 
 **Stack:** React 19, zustand 5, i18next + react-i18next, TypeScript 7, Vite 8, Vitest 5 + Testing Library,
-Playwright, Biome, self-hosted Archivo and Overpass Mono fonts, Cloudflare Workers (static assets and API, run
+Playwright, Biome, [minerva-ui-lib](https://github.com/AlexisRoe/minerva-ui-lib) (components, design tokens and
+self-hosted fonts) with Tailwind CSS 4 for layout, Cloudflare Workers (static assets and API, run
 locally with wrangler).
 
 ## Code flow
@@ -290,7 +291,8 @@ Security by design is non-negotiable here. It covers the architecture, the code 
 - **All input is untrusted.** Server answers and persisted settings are validated against schemas, and the CSS
   probe's hits against its catalogue and the reading's token, before use. React escapes all text, and `dangerouslySetInnerHTML` and `eval` are lint errors.
 - **Supply chain.** Exact-pinned dependencies installed from the lockfile, `npm audit` with registry signature
-  checks, a 7-day release-age cooldown, dependency install scripts denied unless reviewed
+  checks, a 7-day release-age cooldown (only the owner's own `minerva-ui-lib` is exempt,
+  [ADR 0012](docs/decisions/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)), dependency install scripts denied unless reviewed
   ([ADR 0010](docs/decisions/0010-dependency-install-scripts-policy.md)), GitHub Actions pinned to commit SHAs, CodeQL, zizmor and a gitleaks
   secret scan before every commit and on every pull request
   ([ADR 0001](docs/decisions/0001-ci-and-supply-chain-pipelines.md)).
@@ -318,10 +320,12 @@ add its JSON file, import it in `src/i18n/constants/locale-resources.constants.t
 - [0005 Translations with react-i18next](docs/decisions/0005-i18n-with-react-i18next.md)
 - [0006 A stateless edge API](docs/decisions/0006-stateless-edge-api.md)
 - [0007 CSS-only probes with a memory-only Durable Object](docs/decisions/0007-css-probes-in-memory-durable-object.md) (superseded by 0011)
-- [0008 "Bold" design system with aligned, equal-size grids](docs/decisions/0008-bold-design-system.md)
+- [0008 "Bold" design system with aligned, equal-size grids](docs/decisions/0008-bold-design-system.md) (superseded by 0013)
 - [0009 A fetch-metadata gate and a per-IP rate limit for the edge API](docs/decisions/0009-api-fetch-metadata-gate-and-rate-limit.md)
 - [0010 Dependency install scripts are denied unless reviewed](docs/decisions/0010-dependency-install-scripts-policy.md)
 - [0011 CSS probe hits as static files, read from Resource Timing](docs/decisions/0011-css-probe-hits-as-static-files.md)
+- [0012 minerva-ui-lib is exempt from the npm release-age cooldown](docs/decisions/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)
+- [0013 The design comes from minerva-ui-lib, with Tailwind for layout](docs/decisions/0013-minerva-ui-lib-design.md)
 
 Every release is listed in [CHANGELOG.md](CHANGELOG.md), with notes in [docs/releases/](docs/releases/).
 

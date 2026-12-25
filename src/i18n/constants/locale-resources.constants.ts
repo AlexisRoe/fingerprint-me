@@ -9,8 +9,8 @@ import type { TranslationResource } from "@/i18n/types/translation.types";
  * strict `connect-src 'self'` CSP needs no exception). English is the reference: the other languages
  * must have exactly its keys and placeholders, which `locale-resources.constants.test.ts` enforces.
  */
-export const LOCALE_RESOURCES: Readonly<Record<Language, { translation: TranslationResource }>> = {
-  en: { translation: en },
-  de: { translation: de },
-  es: { translation: es },
+export const LOCALE_RESOURCES: Readonly<Record<Language, { app: TranslationResource }>> = {
+  en: { app: en },
+  de: { app: de },
+  es: { app: es },
 };

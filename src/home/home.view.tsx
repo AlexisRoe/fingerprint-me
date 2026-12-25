@@ -1,3 +1,4 @@
+import { SectionRule } from "minerva-ui-lib/minerva/grid-rails";
 import { BehaviourDemo } from "@/behaviour/components/behaviour-demo/behaviour-demo.component";
 import { CheckList } from "@/checks/components/check-list/check-list.component";
 import { Hero } from "@/home/components/hero/hero.component";
@@ -19,14 +20,23 @@ export function HomeView() {
   return (
     <>
       <Hero />
+      <SectionRule />
       <HowItWorks />
+      <SectionRule />
       <SignalExplorer />
+      <SectionRule />
       <GpuTimingCard />
+      <SectionRule />
       <BehaviourDemo />
+      <SectionRule />
       <CheckList />
+      <SectionRule />
       <Meaning />
+      <SectionRule />
       <ProtectLadder />
+      <SectionRule />
       <UnderTheHood />
+      <SectionRule />
       <FurtherReading />
     </>
   );

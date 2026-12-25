@@ -134,14 +134,20 @@ describe("useBehaviourDemo", () => {
   it("adds no listener to the page and sends nothing", () => {
     const onWindow = vi.spyOn(window, "addEventListener");
     const onDocument = vi.spyOn(document, "addEventListener");
+    // The providers around it (the toasts) add listeners of their own; the demo must add none to them.
+    renderHook(() => null, { wrapper: createTestProviders().wrapper }).unmount();
+    const providersOnWindow = onWindow.mock.calls.map(([type]) => type);
+    const providersOnDocument = onDocument.mock.calls.map(([type]) => type);
+    onWindow.mockClear();
+    onDocument.mockClear();
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     const { result } = renderDemo();
 
     typeKeys(result, 12);
     at(16, () => result.current.areaHandlers.onPointerMove(move(130, 70)));
 
-    expect(onWindow).not.toHaveBeenCalled();
-    expect(onDocument).not.toHaveBeenCalled();
+    expect(onWindow.mock.calls.map(([type]) => type)).toEqual(providersOnWindow);
+    expect(onDocument.mock.calls.map(([type]) => type)).toEqual(providersOnDocument);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 

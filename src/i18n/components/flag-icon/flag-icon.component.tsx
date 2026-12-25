@@ -2,13 +2,12 @@ import { useId } from "react";
 import { FLAG_COLORS } from "@/i18n/constants/flag-colors.constants";
 import type { FlagCode } from "@/i18n/types/language.types";
 import { cx } from "@/shared/utils/cx.utils";
-import "@/i18n/components/flag-icon/flag-icon.component.css";
 
 /** Props of {@link FlagIcon}. */
 export interface FlagIconProps {
   /** Which flag to draw. */
   flag: FlagCode;
-  /** Extra class for sizing or spacing by the parent. */
+  /** Extra layout classes, e.g. for spacing. */
   className?: string;
 }
 
@@ -22,7 +21,7 @@ export interface FlagIconProps {
  */
 export function FlagIcon({ flag, className }: FlagIconProps) {
   const clipId = useId();
-  const classes = cx("fpm-flag-icon", [className ?? "", Boolean(className)]);
+  const classes = cx("size-6 shrink-0", [className ?? "", Boolean(className)]);
 
   if (flag === "de") {
     const { black, red, gold } = FLAG_COLORS.de;

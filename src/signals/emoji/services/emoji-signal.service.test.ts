@@ -48,6 +48,32 @@ describe("collectEmoji", () => {
     expect(new Set(styles)).toEqual(new Set(["sans-serif|normal"]));
   });
 
+  it("sets every text style that changes sizes, so the page's design cannot change the ID", async () => {
+    document.body.style.cssText =
+      "font-weight: 300; font-style: italic; letter-spacing: 1px; word-spacing: 2px; font-stretch: 125%";
+    const styles: Record<string, string>[] = [];
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      const { fontWeight, fontStyle, fontStretch, letterSpacing, wordSpacing } =
+        this.parentElement?.style ?? document.body.style;
+      styles.push({ fontWeight, fontStyle, fontStretch, letterSpacing, wordSpacing });
+      return { width: 10, height: 10 } as DOMRect;
+    });
+
+    await collectEmoji({ document });
+    document.body.removeAttribute("style");
+
+    expect(styles).toHaveLength(EMOJI_SAMPLES.length);
+    expect(styles[0]).toEqual({
+      fontWeight: "400",
+      fontStyle: "normal",
+      fontStretch: "normal",
+      letterSpacing: "normal",
+      wordSpacing: "normal",
+    });
+  });
+
   it("removes the measuring box again", async () => {
     measure(() => [10, 10]);
 

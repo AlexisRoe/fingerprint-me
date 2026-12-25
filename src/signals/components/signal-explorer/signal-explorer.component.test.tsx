@@ -46,7 +46,7 @@ function renderExplorer(language: Language = "en") {
 const cardNames = () =>
   screen
     .queryAllByRole("heading", { level: 3 })
-    .map((heading) => heading.querySelector(".fpm-signal-card__name")?.textContent);
+    .map((heading) => within(heading).getByTestId("signal-name").textContent);
 
 describe("SignalExplorer", () => {
   it("is the 'signals' section titled with the number of signals", () => {
@@ -120,11 +120,25 @@ describe("SignalExplorer", () => {
     expect(cardNames()).toHaveLength(3);
   });
 
+  it("keeps a filter on when it is pressed again, so one is always active", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    const categories = screen.getByRole("group", { name: "Categories" });
+    const device = within(categories).getByRole("button", { name: "Device 1" });
+
+    await user.click(device);
+    await user.click(device);
+
+    expect(device).toHaveAttribute("aria-pressed", "true");
+    expect(cardNames()).toEqual(["Screen"]);
+  });
+
   it("sorts by name", async () => {
     const user = userEvent.setup();
     renderExplorer();
 
-    await user.selectOptions(screen.getByRole("combobox", { name: "Sort by" }), "Name A to Z");
+    await user.click(screen.getByRole("combobox", { name: "Sort by" }));
+    await user.click(await screen.findByRole("option", { name: "Name A to Z" }));
 
     expect(cardNames()).toEqual(["Screen", "Speech voices", "Time zone"]);
   });

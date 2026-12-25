@@ -8,7 +8,7 @@ describe("FlagIcon", () => {
     const svg = container.querySelector("svg");
 
     expect(svg).toHaveAttribute("aria-hidden", "true");
-    expect(svg).toHaveClass("fpm-flag-icon");
+    expect(svg).toHaveClass("size-6");
   });
 
   it("draws Germany in black, red and gold", () => {
@@ -31,8 +31,8 @@ describe("FlagIcon", () => {
   });
 
   it("adds the class passed by the parent", () => {
-    const { container } = render(<FlagIcon flag="es" className="fpm-test" />);
+    const { container } = render(<FlagIcon flag="es" className="ms-2" />);
 
-    expect(container.querySelector("svg")).toHaveClass("fpm-flag-icon", "fpm-test");
+    expect(container.querySelector("svg")).toHaveClass("size-6", "ms-2");
   });
 });

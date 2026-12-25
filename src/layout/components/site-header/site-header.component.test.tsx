@@ -1,4 +1,5 @@
 import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SiteHeader } from "@/layout/components/site-header/site-header.component";
 import { installMatchMedia } from "@/test/match-media.utils";
@@ -53,7 +54,24 @@ describe("SiteHeader", () => {
     expect(screen.getByRole("button", { name: "Idioma: Español" })).toBeInTheDocument();
   });
 
-  it("keeps the flag language menu on phones", () => {
+  it("opens the section links from a menu, for screens without room for them", async () => {
+    installMatchMedia(true);
+    renderWithProviders(<SiteHeader />, { language: "de" });
+
+    await userEvent.click(screen.getByRole("button", { name: "Menü" }));
+
+    const menu = await screen.findByRole("dialog", { name: "Menü" });
+    const links = within(menu).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "#fingerprint",
+      "#meaning",
+      "#protect",
+      "#how",
+      "#technical",
+    ]);
+  });
+
+  it("keeps the language menu on phones", () => {
     installMatchMedia(true);
     renderWithProviders(<SiteHeader />);
 

@@ -26,6 +26,20 @@ describe("the repository's install-script policy", () => {
   });
 });
 
+describe("the repository's release-age cooldown (ADR 0012)", () => {
+  const npmrc = readRootFile(".npmrc");
+
+  it("waits 7 days before a published version is installed", () => {
+    expect(parseNpmrc(npmrc).get("min-release-age")).toBe("7");
+  });
+
+  it("exempts only minerva-ui-lib, by its exact name", () => {
+    expect(npmrc.match(/^\s*min-release-age-exclude.*$/gm)).toEqual([
+      "min-release-age-exclude=minerva-ui-lib",
+    ]);
+  });
+});
+
 describe("findPolicyViolations", () => {
   it("accepts strict mode with exactly the reviewed decisions", () => {
     expect(findPolicyViolations(VALID_NPMRC, VALID_PACKAGE)).toEqual([]);

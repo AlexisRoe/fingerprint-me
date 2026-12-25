@@ -55,7 +55,7 @@ test("shows which build is served: build date, commit and version, centred in th
 }) => {
   await page.goto("/");
 
-  const build = page.getByRole("contentinfo").getByText(/^Built /);
+  const build = page.getByTestId("build-line");
   await expect(build).toHaveText(
     new RegExp(
       `^Built \\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} UTC \\([0-9a-f]{7}\\) · v${PACKAGE_VERSION.replaceAll(".", "\\.")}$`,
@@ -69,7 +69,7 @@ test("ends the page with centred report buttons, the build line and the disclaim
 }) => {
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
-  const build = footer.getByText(/^Built /);
+  const build = footer.getByTestId("build-line");
   const copy = footer.getByRole("button", { name: "Copy my report" });
   const again = footer.getByRole("button", { name: "Read again" });
 
@@ -110,9 +110,9 @@ test("serves both fonts from its own origin under the CSP", async ({ page }) => 
 
   // The mono font is only used for values that later sections show, so load it explicitly.
   const loadedFaces = await page.evaluate(async () => {
-    const families = ["Archivo Variable", "Overpass Mono"];
+    const families = ["Inter", "Roboto Mono"];
     const faces = await Promise.all(
-      families.map((family) => document.fonts.load(`16px "${family}"`)),
+      families.map((family) => document.fonts.load(`600 16px "${family}"`)),
     );
     return faces.map((list) => list.length);
   });
@@ -137,10 +137,17 @@ for (const viewport of VIEWPORTS) {
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test("hides the section links and switches language through the flag menu", async ({ page }) => {
+  test("reaches the sections through a menu and switches language", async ({ page }) => {
     await page.goto("/");
 
     await expect(page.getByRole("navigation", { name: "Sections" })).toBeHidden();
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    await page.getByRole("link", { name: "Protect yourself" }).click();
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(page).toHaveURL(/#protect$/);
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Ways to avoid it, from extreme to light" }),
+    ).toBeInViewport();
     await page.getByRole("button", { name: "Language: English" }).click();
     await page.getByRole("menuitemradio", { name: "Deutsch" }).click();
 
@@ -153,7 +160,9 @@ test.describe("on a phone", () => {
 test.describe("on a desktop", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("shows the section links and switches language through the flag menu", async ({ page }) => {
+  test("shows the section links and switches language through the language menu", async ({
+    page,
+  }) => {
     await page.goto("/");
 
     await expect(page.getByRole("navigation", { name: "Sections" })).toBeVisible();
@@ -209,9 +218,7 @@ test("covers the first load with the fingerprint being drawn, then shows the fin
   await expect(overlay.getByRole("img", { name: "drawn from your ID" })).toBeVisible();
 
   await expect(overlay).toBeHidden({ timeout: 10_000 });
-  await expect(page.locator(".fpm-id-card__id")).toHaveText(
-    /^[0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}$/,
-  );
+  await expect(page.getByTestId("browser-id")).toHaveText(/^[0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}$/);
   // The ridge animation sets its delay through inline style; the CSP must allow it.
   expect(errors).toEqual([]);
 });
@@ -237,7 +244,7 @@ test("opens the disclaimer above its link, fully on screen", async ({ page }) =>
 
   await trigger.click();
 
-  const popover = page.getByRole("region", { name: "Disclaimer" });
+  const popover = page.getByRole("dialog", { name: "Disclaimer" });
   await expect(popover).toBeVisible();
   await expect(popover).toContainText("Nothing about you is stored");
   await expect(popover).toContainText("stun.cloudflare.com");

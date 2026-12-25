@@ -12,7 +12,7 @@ function collectErrors(page: Page): string[] {
 
 /** The browser ID as the card shows it, once reading has finished. */
 async function readId(page: Page): Promise<string> {
-  const id = page.locator(".fpm-id-card__id");
+  const id = page.getByTestId("browser-id");
   await expect(id).toHaveText(/^[0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}$/, { timeout: 15_000 });
   return (await id.textContent()) ?? "";
 }
@@ -24,7 +24,7 @@ test("reads the browser and shows an ID, bits and the browser without errors", a
   await page.goto("/");
 
   await readId(page);
-  await expect(page.locator(".fpm-id-card")).toHaveAttribute("aria-busy", "false");
+  await expect(page.getByTestId("id-card")).toHaveAttribute("aria-busy", "false");
   await expect(page.getByText(/^≈ \d+ bits$/)).toBeVisible();
   await expect(page.getByText(/^Chrom(e|ium) \d+ on /)).toBeVisible();
   expect(errors).toEqual([]);
@@ -50,7 +50,7 @@ test("finishes every signal: read, unsupported, blocked or failed, never stuck",
   const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
 
   await expect(explorer.getByText("reading…")).toHaveCount(0);
-  const cards = explorer.locator(".fpm-signal-card");
+  const cards = explorer.getByTestId("signal-card");
   expect(await cards.count()).toBeGreaterThanOrEqual(31);
   await expect(explorer.getByText(/^\d+ cores/)).toBeVisible();
 });
@@ -96,7 +96,7 @@ test("asks its own server once and shows what it saw", async ({ page }) => {
   await expect(explorer.getByText("reading…")).toHaveCount(0);
   expect(infoRequests).toHaveLength(1);
   const ipCard = explorer
-    .locator(".fpm-signal-card")
+    .getByTestId("signal-card")
     .filter({ has: page.getByRole("heading", { name: /^Internet address and provider/ }) });
   await expect(ipCard).toContainText("Server");
 });
@@ -118,7 +118,7 @@ test("keeps working when its server fails, marking only the server signals", asy
     .getByRole("group", { name: "Seen by" })
     .getByRole("button", { name: "Server" })
     .click();
-  await expect(explorer.locator(".fpm-signal-card")).toHaveCount(4);
+  await expect(explorer.getByTestId("signal-card")).toHaveCount(4);
   await expect(explorer.getByText("could not be read")).toHaveCount(4);
   expect(errors).toEqual([]);
 });
@@ -129,13 +129,13 @@ test("draws with canvas, WebGL and audio in a real browser", async ({ page }) =>
   const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
 
   await expect(
-    explorer.locator(".fpm-signal-card").filter({ hasText: "Canvas drawing" }),
+    explorer.getByTestId("signal-card").filter({ hasText: "Canvas drawing" }),
   ).toContainText(/hash [0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}/);
   await expect(
-    explorer.locator(".fpm-signal-card").filter({ hasText: "Audio processing" }),
+    explorer.getByTestId("signal-card").filter({ hasText: "Audio processing" }),
   ).toContainText(/\d+\.\d+/);
   await expect(
-    explorer.locator(".fpm-signal-card").filter({ hasText: "Installed fonts" }),
+    explorer.getByTestId("signal-card").filter({ hasText: "Installed fonts" }),
   ).toContainText(/\d+ of \d+ tested found/);
 });
 
@@ -146,10 +146,10 @@ test("reads the WebGL 3D drawing and the browser window in a real browser", asyn
   const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
 
   await expect(
-    explorer.locator(".fpm-signal-card").filter({ hasText: "WebGL 3D drawing" }),
+    explorer.getByTestId("signal-card").filter({ hasText: "WebGL 3D drawing" }),
   ).toContainText(/hash [0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}/);
   await expect(
-    explorer.locator(".fpm-signal-card").filter({ hasText: "Browser window" }),
+    explorer.getByTestId("signal-card").filter({ hasText: "Browser window" }),
   ).toContainText("1024 × 700 page");
 });
 
@@ -169,12 +169,12 @@ test("reads display settings with CSS alone, matching what the browser reports",
   expect(matches).toEqual({ dark: true, reduce: true });
   await expect(
     explorer
-      .locator(".fpm-signal-card")
+      .getByTestId("signal-card")
       .filter({ has: page.getByRole("heading", { name: /^Dark mode and display/ }) }),
   ).toContainText("dark · reduced motion");
   await expect(
     explorer
-      .locator(".fpm-signal-card")
+      .getByTestId("signal-card")
       .filter({ has: page.getByRole("heading", { name: /^CSS feature support/ }) }),
   ).toContainText(/\d+ of \d+ new features/);
   await expect(page.locator(".fpm-css-probe")).toHaveCount(0);
@@ -191,6 +191,6 @@ test("marks only the CSS-only signals when the probe stylesheet cannot load", as
     .getByRole("group", { name: "Seen by" })
     .getByRole("button", { name: "CSS only" })
     .click();
-  await expect(explorer.locator(".fpm-signal-card")).toHaveCount(2);
+  await expect(explorer.getByTestId("signal-card")).toHaveCount(2);
   await expect(explorer.getByText("could not be read")).toHaveCount(2);
 });

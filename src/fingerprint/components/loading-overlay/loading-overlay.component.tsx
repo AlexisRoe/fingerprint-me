@@ -1,9 +1,9 @@
+import { Text } from "minerva-ui-lib/components/text";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { FingerprintDrawing } from "@/fingerprint/components/fingerprint-drawing/fingerprint-drawing.component";
 import { useInitialLoading } from "@/fingerprint/hooks/use-initial-loading.hook";
 import { cx } from "@/shared/utils/cx.utils";
-import "@/fingerprint/components/loading-overlay/loading-overlay.component.css";
 
 /** Props of {@link LoadingOverlay}. */
 export interface LoadingOverlayProps {
@@ -20,7 +20,7 @@ export interface LoadingOverlayProps {
  *
  * @example
  * <LoadingOverlay>
- *   <div className="fpm-app">…</div>
+ *   <div>…</div>
  * </LoadingOverlay>
  */
 export function LoadingOverlay({ children }: LoadingOverlayProps) {
@@ -29,17 +29,21 @@ export function LoadingOverlay({ children }: LoadingOverlayProps) {
 
   return (
     <>
-      <div className="fpm-loading-overlay__page" inert={covering}>
+      <div className="contents" inert={covering}>
         {children}
       </div>
       {phase !== "gone" && (
         <div
-          className={cx("fpm-loading-overlay", ["fpm-loading-overlay--leaving", !covering])}
+          data-state={covering ? "covering" : "leaving"}
+          className={cx(
+            "fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-background text-foreground transition-opacity duration-300",
+            ["pointer-events-none opacity-0", !covering],
+          )}
           role="status"
           aria-busy={covering}
         >
           <FingerprintDrawing strokes={strokes} animated />
-          <p className="fpm-loading-overlay__text">{t("loading.reading")}</p>
+          <Text>{t("loading.reading")}</Text>
         </div>
       )}
     </>

@@ -34,9 +34,11 @@ describe("ReportActions", () => {
 
     await user.click(copy);
 
-    expect(await screen.findByRole("status")).toHaveTextContent(
-      "Report copied: a JSON summary of every reading is on your clipboard.",
-    );
+    expect(
+      await screen.findByText(
+        "Report copied: a JSON summary of every reading is on your clipboard.",
+      ),
+    ).toBeInTheDocument();
     const copied = JSON.parse(await navigator.clipboard.readText());
     expect(copied.signals[0]).toMatchObject({ id: "cpu", value: 8 });
   });

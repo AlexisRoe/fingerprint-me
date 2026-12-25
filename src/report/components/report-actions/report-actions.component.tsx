@@ -1,9 +1,8 @@
+import { Button } from "minerva-ui-lib/components/button";
+import { toast } from "minerva-ui-lib/components/toast";
 import { useTranslation } from "react-i18next";
 import type { ReadAgainOutcome } from "@/fingerprint/types/fingerprint.types";
-import { Toast } from "@/layout/components/toast/toast.component";
 import { useReport } from "@/report/hooks/use-report.hook";
-import { useToast } from "@/shared/hooks/use-toast.hook";
-import "@/report/components/report-actions/report-actions.component.css";
 
 /** The toast text for each outcome of "Read again"; `null` shows nothing. */
 const READ_AGAIN_TOASTS = {
@@ -21,36 +20,24 @@ const READ_AGAIN_TOASTS = {
 export function ReportActions() {
   const { t } = useTranslation();
   const report = useReport();
-  const toast = useToast();
 
   const copy = async () => {
     const copied = await report.copyReport();
-    toast.show(t(copied ? "report.toastCopied" : "report.toastCopyFailed"));
+    toast.add({ title: t(copied ? "report.toastCopied" : "report.toastCopyFailed") });
   };
   const readAgain = async () => {
     const key = READ_AGAIN_TOASTS[await report.readAgain()];
-    if (key) toast.show(t(key));
+    if (key) toast.add({ title: t(key) });
   };
 
   return (
-    <div className="fpm-report-actions">
-      <button
-        type="button"
-        className="fpm-report-actions__button fpm-report-actions__button--primary"
-        onClick={copy}
-        disabled={report.busy}
-      >
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <Button variant="secondary" onClick={copy} disabled={report.busy}>
         {t("report.copy")}
-      </button>
-      <button
-        type="button"
-        className="fpm-report-actions__button"
-        onClick={readAgain}
-        disabled={report.busy}
-      >
+      </Button>
+      <Button variant="secondary" onClick={readAgain} disabled={report.busy}>
         {t("report.again")}
-      </button>
-      <Toast message={toast.message} />
+      </Button>
     </div>
   );
 }

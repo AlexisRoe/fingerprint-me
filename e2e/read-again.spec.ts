@@ -12,12 +12,12 @@ test("every reading in a page sees its own requests, however often it is read ag
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".fpm-id-card__id")).toHaveText(/^[0-9a-f]{4} /, { timeout: 15_000 });
+  await expect(page.getByTestId("browser-id")).toHaveText(/^[0-9a-f]{4} /, { timeout: 15_000 });
   await page.waitForLoadState("networkidle");
   const again = page.getByRole("contentinfo").getByRole("button", { name: "Read again" });
   const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
   const cssFeatures = explorer
-    .locator(".fpm-signal-card")
+    .getByTestId("signal-card")
     .filter({ has: page.getByRole("heading", { name: /^CSS feature support/ }) });
 
   for (let reading = 1; reading <= READINGS; reading += 1) {

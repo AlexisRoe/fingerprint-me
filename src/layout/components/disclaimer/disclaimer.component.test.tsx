@@ -10,7 +10,7 @@ describe("Disclaimer", () => {
     const trigger = screen.getByRole("button", { name: "Disclaimer" });
 
     expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(document.getElementById(trigger.getAttribute("aria-controls") ?? "")).not.toBeVisible();
+    expect(screen.queryByText(/Nothing about you is stored/)).not.toBeInTheDocument();
   });
 
   it("opens a titled popover with what is stored and which requests the page makes", async () => {
@@ -20,7 +20,7 @@ describe("Disclaimer", () => {
     await userEvent.click(trigger);
 
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    const popover = screen.getByRole("region", { name: "Disclaimer" });
+    const popover = screen.getByRole("dialog", { name: "Disclaimer" });
     expect(popover).toBeVisible();
     expect(popover).toHaveTextContent(
       "Nothing about you is stored: no database, no logs, no cookies. Based on public research by Mozilla, Apple, Brave, CISPA and UC San Diego.",
@@ -46,11 +46,11 @@ describe("Disclaimer", () => {
     const trigger = screen.getByRole("button", { name: "Disclaimer" });
 
     await userEvent.click(trigger);
-    const popover = screen.getByRole("region", { name: "Disclaimer" });
+    const popover = screen.getByRole("dialog", { name: "Disclaimer" });
     await userEvent.click(within(popover).getByRole("button", { name: "Close disclaimer" }));
 
     expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(popover).not.toBeVisible();
+    expect(popover).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
   });
 
@@ -85,7 +85,7 @@ describe("Disclaimer", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Hinweis" }));
 
-    expect(screen.getByRole("region", { name: "Hinweis" })).toHaveTextContent(
+    expect(screen.getByRole("dialog", { name: "Hinweis" })).toHaveTextContent(
       "Nichts über dich wird gespeichert",
     );
   });

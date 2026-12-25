@@ -4,7 +4,7 @@ test.use({ locale: "en-US", timezoneId: "Europe/Berlin" });
 
 /** Waits until the browser has been read and returns the shown ID. */
 async function readId(page: Page): Promise<string> {
-  const id = page.locator(".fpm-id-card__id");
+  const id = page.getByTestId("browser-id");
   await expect(id).toHaveText(/^[0-9a-f]{4} [0-9a-f]{4} [0-9a-f]{4}$/, { timeout: 15_000 });
   return (await id.textContent()) ?? "";
 }
@@ -78,7 +78,7 @@ test("spots a spoofing script that patches navigator.hardwareConcurrency", async
   await expect(tampering).toContainText("Navigator.hardwareConcurrency");
   const explorer = page.getByRole("region", { name: /signals, and where each one comes from/ });
   await expect(
-    explorer.locator(".fpm-signal-card").filter({ hasText: "Patched browser functions" }),
+    explorer.getByTestId("signal-card").filter({ hasText: "Patched browser functions" }),
   ).toContainText(/1 of \d+ checked functions looks patched/);
 });
 
@@ -89,7 +89,9 @@ test("copies the report to the clipboard as JSON, only on click", async ({ page,
 
   await page.getByRole("button", { name: "Copy my report" }).click();
 
-  await expect(page.getByRole("status").filter({ hasText: "Report copied" })).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Notifications" }).getByText(/^Report copied/),
+  ).toBeVisible();
   const report = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
   expect(report.browserId).toBe(id.replaceAll(" ", ""));
   expect(report.signals.length).toBeGreaterThanOrEqual(31);

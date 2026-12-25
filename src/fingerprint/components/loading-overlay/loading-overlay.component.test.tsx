@@ -70,7 +70,7 @@ describe("LoadingOverlay", () => {
     finish();
 
     act(() => vi.advanceTimersByTime(INITIAL_LOADING_MIN_MS));
-    expect(screen.getByRole("status")).toHaveClass("fpm-loading-overlay--leaving");
+    expect(screen.getByRole("status")).toHaveAttribute("data-state", "leaving");
     expect(pageContent()).not.toHaveAttribute("inert");
 
     act(() => vi.advanceTimersByTime(LOADING_OVERLAY_FADE_MS));

@@ -1,7 +1,11 @@
+import { Container } from "minerva-ui-lib/components/container";
+import { Link } from "minerva-ui-lib/components/link";
+import { Section } from "minerva-ui-lib/components/section";
+import { Text } from "minerva-ui-lib/components/text";
+import { SectionHeader } from "minerva-ui-lib/minerva/section-header";
 import { useTranslation } from "react-i18next";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
 import { useFurtherReading } from "@/technical/hooks/use-further-reading.hook";
-import "@/technical/components/further-reading/further-reading.component.css";
 
 /**
  * "Further reading", the page's last section: studies, standards and guides on fingerprinting, each
@@ -14,38 +18,28 @@ export function FurtherReading() {
   const titleId = `${SECTION_IDS.furtherReading}-title`;
 
   return (
-    <section
-      id={SECTION_IDS.furtherReading}
-      className="fpm-further-reading"
-      aria-labelledby={titleId}
-    >
-      <div className="fpm-further-reading__intro">
-        <h2 id={titleId} className="fpm-further-reading__title">
-          {t("technical.furtherReading.title")}
-        </h2>
-        <p className="fpm-further-reading__lead">{t("technical.furtherReading.lead")}</p>
-      </div>
-      <ul className="fpm-further-reading__list">
-        {items.map((item) => (
-          <li key={item.id} className="fpm-further-reading__item">
-            <a
-              className="fpm-further-reading__link"
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {item.title}
-            </a>
-            <p className="fpm-further-reading__publisher">{item.publisher}</p>
-            <p className="fpm-further-reading__description">{item.description}</p>
-            <p className="fpm-further-reading__added">
-              <time dateTime={item.addedOnIso}>
-                {t("technical.furtherReading.addedOn", { date: item.addedOn })}
-              </time>
-            </p>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Section id={SECTION_IDS.furtherReading} aria-labelledby={titleId}>
+      <Container className="flex flex-col gap-12">
+        <SectionHeader title={t("technical.furtherReading.title")} titleId={titleId}>
+          {t("technical.furtherReading.lead")}
+        </SectionHeader>
+        <ul className="grid list-none gap-x-12 md:grid-cols-2">
+          {items.map((item) => (
+            <li key={item.id} className="flex flex-col gap-1 border-t border-border py-6">
+              <Link href={item.url} target="_blank" className="self-start font-medium">
+                {item.title}
+              </Link>
+              <Text size="label">{item.publisher}</Text>
+              <Text className="text-muted-foreground">{item.description}</Text>
+              <Text size="caption" className="text-muted-foreground">
+                <time dateTime={item.addedOnIso}>
+                  {t("technical.furtherReading.addedOn", { date: item.addedOn })}
+                </time>
+              </Text>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </Section>
   );
 }

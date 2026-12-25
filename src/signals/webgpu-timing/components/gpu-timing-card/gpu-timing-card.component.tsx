@@ -1,7 +1,15 @@
+import { Alert, AlertTitle } from "minerva-ui-lib/components/alert";
+import { Button } from "minerva-ui-lib/components/button";
+import { Card, CardContent, CardFooter, CardHeader } from "minerva-ui-lib/components/card";
+import { Container } from "minerva-ui-lib/components/container";
+import { Heading } from "minerva-ui-lib/components/heading";
+import { Section } from "minerva-ui-lib/components/section";
+import { Spinner } from "minerva-ui-lib/components/spinner";
+import { Text } from "minerva-ui-lib/components/text";
+import { InfoFlag } from "minerva-ui-lib/minerva/info-flag";
 import { useTranslation } from "react-i18next";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
 import { useGpuTiming } from "@/signals/webgpu-timing/hooks/use-gpu-timing.hook";
-import "@/signals/webgpu-timing/components/gpu-timing-card/gpu-timing-card.component.css";
 
 /**
  * "Experimental: how your graphics chip keeps time": explains the research on WebGPU compute
@@ -15,90 +23,95 @@ export function GpuTimingCard() {
   const { available, readingDone, running, canRun, result, summary, size, run } = useGpuTiming();
   const titleId = `${SECTION_IDS.gpuTiming}-title`;
   const block = t("gpuTiming.block", { returnObjects: true });
+  const runLabel = result ? t("gpuTiming.runAgain") : t("gpuTiming.run");
 
   return (
-    <section id={SECTION_IDS.gpuTiming} className="fpm-gpu-timing" aria-labelledby={titleId}>
-      <div className="fpm-gpu-timing__card">
-        <div className="fpm-gpu-timing__head">
-          <h2 id={titleId} className="fpm-gpu-timing__title">
-            {t("gpuTiming.title")}
-          </h2>
-          <p className="fpm-gpu-timing__badge">{t("gpuTiming.badge")}</p>
-        </div>
-        <p className="fpm-gpu-timing__text">{t("gpuTiming.lead")}</p>
-        <p className="fpm-gpu-timing__text">
-          {t("gpuTiming.how", {
-            levels: t("gpuTiming.levels", { count: size.levels }),
-            runs: t("gpuTiming.runs", { count: size.runs }),
-            seconds: t("gpuTiming.seconds", { count: size.seconds }),
-          })}
-        </p>
-
-        <div className="fpm-gpu-timing__actions">
-          <button
-            type="button"
-            className="fpm-gpu-timing__button"
-            disabled={!canRun}
-            aria-busy={running}
-            onClick={() => void run()}
-          >
-            {running
-              ? t("gpuTiming.running")
-              : result
-                ? t("gpuTiming.runAgain")
-                : t("gpuTiming.run")}
-          </button>
-          {!available && <p className="fpm-gpu-timing__note">{t("gpuTiming.noWebGpu")}</p>}
-          {available && !readingDone && (
-            <p className="fpm-gpu-timing__note">{t("gpuTiming.waiting")}</p>
-          )}
-        </div>
-
-        <div className="fpm-gpu-timing__result" aria-live="polite">
-          {summary ? (
-            <>
-              <ul className="fpm-gpu-timing__signatures">
-                {summary.signatures.map((signature, index) => (
-                  // Runs are fixed in order and never reordered.
-                  // biome-ignore lint/suspicious/noArrayIndexKey: the run number is the identity
-                  <li key={index} className="fpm-gpu-timing__signature">
-                    {t("gpuTiming.signature", { run: index + 1, signature })}
-                  </li>
-                ))}
-              </ul>
-              <p className="fpm-gpu-timing__text">
-                {t("gpuTiming.similarity", { percent: summary.similarityPercent })}{" "}
-                {t("gpuTiming.median", { ms: summary.medianDispatchMs })}
-              </p>
-              <p className="fpm-gpu-timing__text">
-                {summary.allSame ? t("gpuTiming.same") : t("gpuTiming.different")}
-              </p>
-              <p className="fpm-gpu-timing__note">
-                {summary.adapter
-                  ? t("gpuTiming.adapter", { adapter: summary.adapter })
-                  : t("gpuTiming.adapterHidden")}
-              </p>
-              {summary.software && (
-                <p className="fpm-gpu-timing__note">{t("gpuTiming.software")}</p>
+    <Section id={SECTION_IDS.gpuTiming} aria-labelledby={titleId}>
+      <Container>
+        <Card className="mx-auto max-w-3xl">
+          <CardHeader>
+            <div>
+              <InfoFlag>{t("gpuTiming.badge")}</InfoFlag>
+            </div>
+            <Heading level={2} size="title" id={titleId}>
+              {t("gpuTiming.title")}
+            </Heading>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <Text>{t("gpuTiming.lead")}</Text>
+            <Text>
+              {t("gpuTiming.how", {
+                levels: t("gpuTiming.levels", { count: size.levels }),
+                runs: t("gpuTiming.runs", { count: size.runs }),
+                seconds: t("gpuTiming.seconds", { count: size.seconds }),
+              })}
+            </Text>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                variant="secondary"
+                disabled={!canRun}
+                aria-busy={running}
+                onClick={() => void run()}
+              >
+                {running && <Spinner aria-hidden="true" />}
+                {running ? t("gpuTiming.running") : runLabel}
+              </Button>
+              {!available && <Text size="label">{t("gpuTiming.noWebGpu")}</Text>}
+              {available && !readingDone && <Text size="label">{t("gpuTiming.waiting")}</Text>}
+            </div>
+            <div
+              className="flex flex-col gap-3 empty:hidden"
+              aria-live="polite"
+              data-testid="gpu-timing-result"
+            >
+              {summary && (
+                <>
+                  <ul className="flex list-none flex-col gap-1">
+                    {summary.signatures.map((signature, index) => (
+                      // Runs are fixed in order and never reordered.
+                      // biome-ignore lint/suspicious/noArrayIndexKey: the run number is the identity
+                      <li key={index} className="font-mono text-label wrap-anywhere">
+                        {t("gpuTiming.signature", { run: index + 1, signature })}
+                      </li>
+                    ))}
+                  </ul>
+                  <Text>
+                    {t("gpuTiming.similarity", { percent: summary.similarityPercent })}{" "}
+                    {t("gpuTiming.median", { ms: summary.medianDispatchMs })}
+                  </Text>
+                  <Text>{summary.allSame ? t("gpuTiming.same") : t("gpuTiming.different")}</Text>
+                  <Text size="label" className="text-muted-foreground">
+                    {summary.adapter
+                      ? t("gpuTiming.adapter", { adapter: summary.adapter })
+                      : t("gpuTiming.adapterHidden")}
+                  </Text>
+                  {summary.software && (
+                    <Text size="label" className="text-muted-foreground">
+                      {t("gpuTiming.software")}
+                    </Text>
+                  )}
+                </>
               )}
-            </>
-          ) : (
-            result &&
-            result.status !== "ok" && (
-              <p className="fpm-gpu-timing__text">
-                {t(`gpuTiming.status.${result.status}`, { count: size.seconds })}
-              </p>
-            )
-          )}
-        </div>
-
-        <h3 className="fpm-gpu-timing__subtitle">{t("gpuTiming.blockTitle")}</h3>
-        <ul className="fpm-gpu-timing__block">
-          {block.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </div>
-    </section>
+              {!summary && result && result.status !== "ok" && (
+                // The live region around it announces the message, so the alert itself stays quiet.
+                <Alert variant="error" role="note">
+                  <AlertTitle>
+                    {t(`gpuTiming.status.${result.status}`, { count: size.seconds })}
+                  </AlertTitle>
+                </Alert>
+              )}
+            </div>
+          </CardContent>
+          <CardFooter className="flex-col items-start">
+            <h3 className="font-medium">{t("gpuTiming.blockTitle")}</h3>
+            <ul className="list-disc ps-5 text-label">
+              {block.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </CardFooter>
+        </Card>
+      </Container>
+    </Section>
   );
 }

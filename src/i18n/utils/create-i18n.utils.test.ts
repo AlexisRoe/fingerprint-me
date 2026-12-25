@@ -21,6 +21,14 @@ describe("createI18n", () => {
     );
   });
 
+  it.each([
+    ["en", "Clear search"],
+    ["de", "Suche leeren"],
+    ["es", "Borrar la búsqueda"],
+  ] as const)("speaks the design library's own words in %s too", (language, expected) => {
+    expect(createI18n(language).getResource(language, "ui", "searchField.clear")).toBe(expected);
+  });
+
   it("returns independent instances", () => {
     const first = createI18n("en");
     const second = createI18n("en");

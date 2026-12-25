@@ -1,8 +1,13 @@
+import { buttonVariants } from "minerva-ui-lib/components/button";
+import { Container } from "minerva-ui-lib/components/container";
+import { Heading } from "minerva-ui-lib/components/heading";
+import { Link } from "minerva-ui-lib/components/link";
+import { Section } from "minerva-ui-lib/components/section";
+import { Text } from "minerva-ui-lib/components/text";
 import { useTranslation } from "react-i18next";
 import { IdCard } from "@/fingerprint/components/id-card/id-card.component";
 import { useFingerprint } from "@/fingerprint/hooks/use-fingerprint.hook";
 import { SECTION_IDS } from "@/shared/constants/sections.constants";
-import "@/home/components/hero/hero.component.css";
 
 /**
  * The opening section: what the page shows (the page's only `h1`), links to the signal explorer and
@@ -12,31 +17,30 @@ import "@/home/components/hero/hero.component.css";
 export function Hero() {
   const { t } = useTranslation();
   const { total } = useFingerprint();
+  const titleId = `${SECTION_IDS.fingerprint}-title`;
 
   return (
-    <section
-      id={SECTION_IDS.fingerprint}
-      className="fpm-hero"
-      aria-labelledby={`${SECTION_IDS.fingerprint}-title`}
-    >
-      <div className="fpm-hero__intro">
-        <h1 id={`${SECTION_IDS.fingerprint}-title`} className="fpm-hero__title">
-          {t("hero.title")}
-        </h1>
-        <p className="fpm-hero__lead">{t("hero.lead")}</p>
-        <div className="fpm-hero__actions">
-          <a
-            className="fpm-hero__action fpm-hero__action--primary"
-            href={`#${SECTION_IDS.signals}`}
-          >
-            {t("hero.inspect", { count: total })}
-          </a>
-          <a className="fpm-hero__action" href={`#${SECTION_IDS.protect}`}>
-            {t("hero.ctaAvoid")}
-          </a>
+    <Section id={SECTION_IDS.fingerprint} aria-labelledby={titleId}>
+      <Container className="flex flex-col items-center gap-12">
+        <div className="flex flex-col items-center gap-6 text-center">
+          <Heading level={1} size="display" stepDown id={titleId} className="max-w-4xl">
+            {t("hero.title")}
+          </Heading>
+          <Text className="max-w-2xl text-muted-foreground">{t("hero.lead")}</Text>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link href={`#${SECTION_IDS.signals}`} className={`${buttonVariants()} no-underline`}>
+              {t("hero.inspect", { count: total })}
+            </Link>
+            <Link
+              href={`#${SECTION_IDS.protect}`}
+              className={`${buttonVariants({ variant: "secondary" })} no-underline`}
+            >
+              {t("hero.ctaAvoid")}
+            </Link>
+          </div>
         </div>
-      </div>
-      <IdCard />
-    </section>
+        <IdCard />
+      </Container>
+    </Section>
   );
 }
