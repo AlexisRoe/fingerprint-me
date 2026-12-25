@@ -17,6 +17,8 @@ concurrency:
 jobs:
   description:
     name: Description has the required sections
+    # Dependabot writes its own description and commit messages; the secret scan below still runs for it.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,6 +37,8 @@ jobs:
 
   commits:
     name: Commits follow Conventional Commits
+    # Dependabot writes its own description and commit messages; the secret scan below still runs for it.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

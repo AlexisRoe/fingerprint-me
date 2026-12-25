@@ -41,8 +41,8 @@ operations (PRs, issues, checks).
 2. **Branch**, then write the tests that prove the acceptance criteria (they fail first), then implement.
 3. **Prove it.** Run `npm run check`; it must pass. Done means tests demonstrate that the task works. Files that
    exist or code that compiles prove nothing.
-4. **Prepare the release** in the same pull request: version bump, `CHANGELOG.md`, release notes and a draft
-   GitHub release ([docs/agents/releases.md](docs/agents/releases.md)).
+4. **Prepare the release** in the same pull request, but only when the task changes the app: version bump, release
+   notes and a draft GitHub release (see the release rule under Git and pull requests).
 5. **Commit, push, open a pull request** as described under Git and Pull requests.
 
 ## Security by design (non-negotiable)
@@ -95,7 +95,9 @@ edge/                           the Cloudflare Worker (`/api/*`), same domain/ki
 - Dependencies point inward (view/component -> hook -> service -> store); domains use each other only through
   exported functions and types; `shared/` never imports from a domain.
 - Direct imports, no `index.ts` barrels, `@/*` alias. Strict TypeScript: no `any`, `import type`, no enums
-  (`as const` objects + unions). Biome lints and formats (2 spaces, double quotes, semicolons, 100 columns).
+  (`as const` objects + unions).
+- **Formatting is Biome's job, never yours**: run `npm run format`, don't format by hand and don't change the format of
+  lines the task doesn't touch. The settings are in `biome.json`.
 
 ## Testing: proof that the task is done
 
@@ -144,8 +146,10 @@ the code does what it should without reading it. Examples: [docs/agents/document
 
 ## Design and CSS conventions
 
+For UI work, read node_modules/minerva-ui-lib/docs/agents.md first.
+
 The design comes from `minerva-ui-lib` ([ADR 0013](docs/decisions/0013-minerva-ui-lib-design.md)). Its docs ship
-with the package: start with `node_modules/minerva-ui-lib/docs/`.
+with the package.
 
 - **Use the library's component** for everything it offers, imported from its own path
   (`minerva-ui-lib/components/button`); icons only from `minerva-ui-lib/icons`. If something is missing, propose
@@ -174,9 +178,13 @@ with the package: start with `node_modules/minerva-ui-lib/docs/`.
   same PR.
 - **Before opening or updating a PR, read [docs/agents/pull-requests.md](docs/agents/pull-requests.md)**: the
   description must quote the task and list what was implemented, the proof per requirement and how it was verified.
-- **Every pull request ships its release**: the version bump, `CHANGELOG.md` entry, release notes and a draft
-  GitHub release are part of the PR. After the merge, only `git tag` the merge commit, push the tag and publish
+- **Only a change to the app gets a release**: the version bump, release notes in `docs/releases/` and a draft
+  GitHub release are then part of the PR. After the merge, only `git tag` the merge commit, push the tag and publish
   the draft (`gh release edit vX.Y.Z --draft=false`), as described in
-  [docs/agents/releases.md](docs/agents/releases.md).
+  [docs/agents/releases.md](docs/agents/releases.md). Documentation, workflows, tests, tool settings and formatting get
+  no release and leave the version alone; write "None" and why under Release in the PR.
+- **`CHANGELOG.md` gets no new entries**: the release notes replace it. Where `docs/agents/` still asks for an entry, or
+  for a release in every PR, these two rules win until [spec 0002](docs/specs/0002-formatting-releases-workflows-docs.md)
+  updates it.
 - Git hooks and the PR checks enforce this; never bypass them with `--no-verify`.
 - Never force-push, rebase or amend pushed commits unless asked; never edit files under `.git/`.

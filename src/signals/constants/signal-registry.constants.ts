@@ -41,10 +41,9 @@ import { collectWindow } from "@/signals/window/services/window-signal.service";
 
 /**
  * Every signal the page reads, with its ratings. `identifies` and `stability` follow the prototype's
- * ratings (new signals rated the same way); `entropyBits` are rough figures from the studies cited in
- * `concept/Browser Fingerprinting 2026 – Research & Concept.md`; `partOfId` follows the ✅/⚠️/❌
- * column of `concept/CONCEPT.md`; server signals stay out of the ID, which describes the browser,
- * not the network. The order is the default reading order.
+ * ratings (new signals rated the same way); `entropyBits` are rough figures from published
+ * studies; `partOfId` is set for signals steady enough to recognise a browser by; server signals stay
+ * out of the ID, which describes the browser, not the network. The order is the default reading order.
  */
 export const SIGNAL_DEFINITIONS: readonly SignalDefinition[] = [
   {

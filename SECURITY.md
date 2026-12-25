@@ -53,8 +53,8 @@ techniques themselves, which the app demonstrates on purpose.
   validated connecting IP, to a fixed host.
 - **API abuse limits** ([ADR 0009](docs/decisions/0009-api-fetch-metadata-gate-and-rate-limit.md)): requests
   another website makes the browser send (`Sec-Fetch-Site` other than `same-origin`/`none`) get 403, and each
-  IP gets 300 API requests per minute (429 with `Retry-After` above), checked before any lookup or Durable
-  Object access. The counter lives in Cloudflare's memory for the period only and is never stored.
+  IP gets 300 API requests per minute (429 with `Retry-After` above), checked before any lookup.
+  The counter lives in Cloudflare's memory for the period only and is never stored.
 - **No HTML or code injection sinks**: React renders all text escaped; `dangerouslySetInnerHTML` and `eval`
   are lint errors.
 - **Persisted data is untrusted**: it is validated against an allowlist on load; anything invalid falls back
