@@ -36,7 +36,7 @@
       },
       "nothingStored": {
         "title": "Nichts wird protokolliert oder gespeichert",
-        "text": "Deine Ergebnisse existieren nur in diesem Browser-Tab. Wir haben keine Datenbank, keine Logs und keine Cookies und geben nichts weiter. Schließt du den Tab, ist alles weg. Deine ID wird bei jedem Besuch neu berechnet."
+        "text": "Deine Ergebnisse existieren nur in diesem Browser-Tab. Wir haben keine Datenbank, keine Logs und keine Cookies und geben nichts weiter. Wenn dein Browser diese Seite nicht erreicht, meldet er die fehlgeschlagene Verbindung möglicherweise an Cloudflare, wo sie gehostet wird. Schließt du den Tab, ist alles weg. Deine ID wird bei jedem Besuch neu berechnet."
       },
       "server": {
         "title": "Der kleine Server-Teil",
