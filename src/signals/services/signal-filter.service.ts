@@ -22,7 +22,7 @@ function comparator(sort: SignalSort, locale: string) {
 /**
  * Applies the explorer's search, source filter, category filter and sort, as the prototype does: the
  * search is case-insensitive and also finds category names and keywords ("GPU", "Ort"), and the
- * category chips count the matches of the search and source filter so visitors see where results are.
+ * options of the category filter count the matches of the search and source filter so visitors see where results are.
  * Never changes `signals`.
  *
  * @param locale Language for case folding and the name sort, e.g. `"de"`.

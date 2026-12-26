@@ -87,7 +87,7 @@ test('finds varied, human-like typing human and compares two attempts', async ({
   await expect(section.getByText(/Your two attempts are \d+ % alike/)).toBeVisible()
 })
 
-test('keeps the demo out of the copied report until the visitor ticks the box', async ({ page, context }) => {
+test('keeps the demo out of the report until the visitor ticks the box', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await open(page)
   const copy = async () => {
@@ -99,7 +99,7 @@ test('keeps the demo out of the copied report until the visitor ticks the box', 
 
   expect(await copy()).not.toHaveProperty('behaviour')
 
-  await demo(page).getByRole('checkbox', { name: 'Include in my copied report' }).check()
+  await demo(page).getByRole('checkbox', { name: 'Include in my report' }).check()
   const report = await copy()
 
   expect(report.behaviour).toMatchObject({ typing: { keys: 15 } })

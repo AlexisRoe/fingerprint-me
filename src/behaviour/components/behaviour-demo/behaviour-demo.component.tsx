@@ -46,7 +46,7 @@ function Figures({ figures }: FiguresProps) {
  * pointer in, each listened to only there; below them the typing rhythm (key holds and gaps), the
  * pointer movement (speed, straightness, timeless jumps) and an explained guess whether a person or
  * a script made them. "Type it again" compares two attempts; a checkbox puts the result into the
- * copied report (off by default); "Forget my input" clears everything.
+ * report (off by default); "Forget my input" clears everything.
  */
 export function BehaviourDemo() {
   const { t } = useTranslation()
@@ -58,7 +58,7 @@ export function BehaviourDemo() {
   return (
     <Section id={SECTION_IDS.behaviour} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
-        <div className="flex flex-col items-center gap-4 text-center">
+        <div className="flex flex-col gap-4">
           <SectionHeader eyebrow={t('behaviour.eyebrow')} title={t('behaviour.title')} titleId={titleId}>
             {t('behaviour.lead')}
           </SectionHeader>
@@ -72,7 +72,7 @@ export function BehaviourDemo() {
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               <Field>
-                <Text size="label">{t('behaviour.sentenceLabel')}</Text>
+                <Text size="name">{t('behaviour.sentenceLabel')}</Text>
                 <FieldDescription translate="no">{t('behaviour.sentence')}</FieldDescription>
                 <FieldLabel>{t('behaviour.fieldLabel')}</FieldLabel>
                 <Input key={demo.attempt} type="text" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} {...demo.fieldHandlers} />
@@ -107,7 +107,7 @@ export function BehaviourDemo() {
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               <div
-                className="grid h-56 touch-none place-items-center rounded-lg border border-dashed border-input p-4 select-none"
+                className="grid h-56 touch-none place-items-center border border-dashed border-input p-4 select-none"
                 aria-describedby={areaHintId}
                 {...demo.areaHandlers}
               >

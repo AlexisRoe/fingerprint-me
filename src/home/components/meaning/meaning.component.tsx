@@ -26,19 +26,19 @@ function CookieComparison() {
     <Table aria-label={t('meaning.comparison.label')}>
       <TableHeader>
         <TableRow>
-          <TableHead className="ps-0">{t('meaning.comparison.action')}</TableHead>
-          <TableHead>{t('meaning.comparison.cookie')}</TableHead>
-          <TableHead>{t('meaning.comparison.fingerprint')}</TableHead>
+          <TableHead className="max-sm:px-2">{t('meaning.comparison.action')}</TableHead>
+          <TableHead className="max-sm:px-2">{t('meaning.comparison.cookie')}</TableHead>
+          <TableHead className="max-sm:px-2">{t('meaning.comparison.fingerprint')}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {COOKIE_COMPARISON_ROWS.map((row) => (
           <TableRow key={row}>
-            <TableHead scope="row" className="whitespace-normal ps-0">
+            <TableHead scope="row" className="whitespace-normal py-2.5 max-sm:px-2">
               {t(`meaning.comparison.rows.${row}.action`)}
             </TableHead>
-            <TableCell className="whitespace-normal">{t(`meaning.comparison.rows.${row}.cookie`)}</TableCell>
-            <TableCell className="whitespace-normal">{t(`meaning.comparison.rows.${row}.fingerprint`)}</TableCell>
+            <TableCell className="max-sm:px-2">{t(`meaning.comparison.rows.${row}.cookie`)}</TableCell>
+            <TableCell className="max-sm:px-2">{t(`meaning.comparison.rows.${row}.fingerprint`)}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -79,7 +79,7 @@ export function Meaning() {
                   <FeatureCardDescription>{t(`meaning.items.${item}.text`)}</FeatureCardDescription>
                 </FeatureCardHeader>
                 {item === largest && (
-                  <FeatureCardView>
+                  <FeatureCardView className="max-sm:-mx-6">
                     <CookieComparison />
                   </FeatureCardView>
                 )}

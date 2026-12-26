@@ -48,64 +48,27 @@ test('loads under the production Content Security Policy without errors', async 
   expect(errors).toEqual([])
 })
 
-test('shows which build is served: build date, commit and version, centred in the footer', async ({ page }) => {
+test('shows which build is served: build date, commit and version', async ({ page }) => {
   await page.goto('/')
 
-  const build = page.getByTestId('build-line')
-  await expect(build).toHaveText(new RegExp(`^Built \\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} UTC \\([0-9a-f]{7}\\) · v${PACKAGE_VERSION.replaceAll('.', '\\.')}$`))
-  await expect(build).toHaveCSS('text-align', 'center')
+  await expect(page.getByTestId('build-line')).toHaveText(
+    new RegExp(`^Built \\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} UTC \\([0-9a-f]{7}\\) · v${PACKAGE_VERSION.replaceAll('.', '\\.')}$`),
+  )
 })
 
-test('ends the page with centred report buttons, the build line and the disclaimer 1rem above the bottom', async ({ page }) => {
-  await page.goto('/')
-  const footer = page.getByRole('contentinfo')
-  const build = footer.getByTestId('build-line')
-  const copy = footer.getByRole('button', { name: 'Copy my report' })
-  const again = footer.getByRole('button', { name: 'Read again' })
-
-  // The page still grows while readings arrive, so it is measured once they are all there.
-  await expect(page.getByTestId('id-card')).toHaveAttribute('aria-busy', 'false', {
-    timeout: 15_000,
-  })
-  // The notes live in the closed disclaimer, not on the page.
-  await expect(footer.getByText(/Nothing about you is stored/)).toBeHidden()
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-
-  const footerBox = await footer.boundingBox()
-  const buildBox = await build.boundingBox()
-  const copyBox = await copy.boundingBox()
-  const againBox = await again.boundingBox()
-  const disclaimerBox = await footer.getByRole('button', { name: 'Disclaimer', exact: true }).boundingBox()
-  if (!footerBox || !buildBox || !copyBox || !againBox || !disclaimerBox) {
-    throw new Error('footer not laid out')
-  }
-
-  // The footer is the end of the page.
-  const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight)
-  const scrollY = await page.evaluate(() => window.scrollY)
-  expect(Math.round(scrollY + footerBox.y + footerBox.height)).toBe(pageHeight)
-  // The disclaimer is the line right under the build line, the last one, 1rem (16px) above the bottom.
-  expect(disclaimerBox.y).toBeGreaterThanOrEqual(buildBox.y + buildBox.height)
-  expect(Math.round(footerBox.y + footerBox.height - (disclaimerBox.y + disclaimerBox.height))).toBe(16)
-  // Well apart from the buttons above it.
-  expect(buildBox.y - (copyBox.y + copyBox.height)).toBeGreaterThanOrEqual(48)
-  // The two buttons are centred in the footer.
-  const buttonsCentre = (copyBox.x + againBox.x + againBox.width) / 2
-  expect(Math.abs(buttonsCentre - (footerBox.x + footerBox.width / 2))).toBeLessThan(2)
-})
-
-test('serves both fonts from its own origin under the CSP', async ({ page }) => {
+test('serves its font from its own origin under the CSP, and no longer the one of the old look', async ({ page }) => {
   const errors = collectErrors(page)
   await page.goto('/')
 
-  // The mono font is only used for values that later sections show, so load it explicitly.
+  // Headlines and text use fonts of the device. The mono font is only used for values, so load it explicitly.
   const loadedFaces = await page.evaluate(async () => {
-    const families = ['Inter', 'Roboto Mono']
-    const faces = await Promise.all(families.map((family) => document.fonts.load(`600 16px "${family}"`)))
+    const families = ['Roboto Mono', 'Inter']
+    const faces = await Promise.all(families.map((family) => document.fonts.load(`400 16px "${family}"`)))
     return faces.map((list) => list.length)
   })
 
-  expect(loadedFaces.every((count) => count > 0)).toBe(true)
+  expect(loadedFaces[0]).toBeGreaterThan(0)
+  expect(loadedFaces[1]).toBe(0)
   expect(errors).toEqual([])
 })
 
@@ -126,9 +89,9 @@ test.describe('on a phone', () => {
   test('reaches the sections through a menu and switches language', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('navigation', { name: 'Sections' })).toBeHidden()
+    await expect(page.getByRole('navigation', { name: 'Sections', exact: true })).toBeHidden()
     await page.getByRole('button', { name: 'Menu', exact: true }).click()
-    await page.getByRole('link', { name: 'Protect yourself' }).click()
+    await page.getByRole('dialog').getByRole('link', { name: 'Protect yourself' }).click()
     await expect(page.getByRole('dialog')).toBeHidden()
     await expect(page).toHaveURL(/#protect$/)
     await expect(page.getByRole('heading', { level: 2, name: 'Ways to avoid it, from extreme to light' })).toBeInViewport()
@@ -147,7 +110,7 @@ test.describe('on a desktop', () => {
   test('shows the section links and switches language through the language menu', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('navigation', { name: 'Sections' })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Sections', exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'ES', exact: true })).toHaveCount(0)
     await page.getByRole('button', { name: 'Language: English' }).click()
     await page.getByRole('menuitemradio', { name: 'Español' }).click()
@@ -159,7 +122,7 @@ test.describe('on a desktop', () => {
   test('jumps to a section from the navigation', async ({ page }) => {
     await page.goto('/')
 
-    await page.getByRole('link', { name: 'Protect yourself' }).click()
+    await page.getByRole('banner').getByRole('link', { name: 'Protect yourself' }).click()
 
     await expect(page).toHaveURL(/#protect$/)
     await expect(page.getByRole('heading', { level: 2, name: 'Ways to avoid it, from extreme to light' })).toBeInViewport()

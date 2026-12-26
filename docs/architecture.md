@@ -15,17 +15,17 @@ src/
   fingerprint/ the reading of the browser: ID, identifying bits, location, drawing, ID card, loading overlay
   home/        the page sections (hero, how it works, what it means, protection ladder)
   i18n/        translations (locales/*.json), language detection, language switcher
-  layout/      header (navigation, language switcher), footer with build line and disclaimer
-  report/      "Copy my report" (JSON to the visitor's own clipboard) and "Read again"
+  layout/      header (navigation, language switcher), footer with links to every section, build line and disclaimer
+  report/      "Download report" and "Copy my report" (JSON for the visitor only), and "Read again"
   server-info/ client and validator for GET /api/info, one request per reading
   settings/    persisted visitor preferences (store, schema, hook)
-  shared/      cross-domain hooks, constants, types and utilities (never imports a domain)
+  shared/      cross-domain constants, types and utilities (never imports a domain)
   signals/     signal contract, registry, runner, explorer, spec references; one folder per signal
   technical/   the technical view: "Under the hood" and "Further reading"
   test/        test setup and the code-conventions guard
 edge/          the Cloudflare Worker: router, GET /api/info with reverse DNS, and the CSS probe stylesheet
 e2e/           Playwright end-to-end tests
-scripts/       tooling: `npm run dev`, the build details, and the checks for releases, pull requests, links,
+scripts/       tooling: `npm run dev` and the checks for releases, pull requests, links,
                fixed versions, install scripts, git hooks and workflows
 docs/          this document, the edge, guides, decisions (adr/), specs, release notes and the threat model
 ```

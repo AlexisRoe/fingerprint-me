@@ -4,7 +4,6 @@
     "skipToContent": "Saltar al contenido"
   },
   "language": {
-    "label": "Idioma",
     "choose": "Elegir idioma",
     "current": "Idioma: {{language}}"
   },
@@ -16,7 +15,10 @@
     "protect": "Protégete",
     "how": "Cómo funciona",
     "technical": "Bajo el capó",
-    "furtherReading": "Para saber más"
+    "furtherReading": "Para saber más",
+    "gpuTiming": "Prueba experimental de GPU",
+    "behaviour": "Cómo escribes",
+    "checks": "Coherencia"
   },
   "hero": {
     "title": "Esto es lo que tu navegador cuenta a cada web que visitas",
@@ -144,7 +146,15 @@
       "note": "No se guarda nada sobre ti: ni base de datos, ni registros, ni cookies. Basado en investigación pública de Mozilla, Apple, Brave, CISPA y UC San Diego.",
       "requests": "Para probar la dirección WebRTC, tu navegador pregunta al servidor STUN público de Cloudflare (stun.cloudflare.com) qué dirección ve, y esta página consulta una vez su propio servidor. No se guarda ninguna respuesta.",
       "cssProbe": "Las dos señales «solo CSS» cargan una hoja de estilos del propio servidor de esta página; solo el estilo de tu navegador decide qué imágenes diminutas pide después. Esas imágenes son archivos simples: Cloudflare las entrega, la página lee en tu navegador cuáles se cargaron y no se guarda nada."
-    }
+    },
+    "label": "Todas las secciones",
+    "columns": {
+      "browser": "Tu navegador",
+      "meaning": "Qué significa",
+      "background": "Contexto"
+    },
+    "github": "Código fuente en GitHub",
+    "backToTop": "Volver arriba"
   },
   "loading": {
     "reading": "Leyendo tu navegador…"
@@ -164,19 +174,22 @@
     "reading": "Leyendo tu navegador…",
     "unknownBrowser": "Navegador desconocido",
     "browserValue": "{{browser}} en {{os}}",
-    "powerMeter": "Poder de identificación: {{bits}} de {{max}} bits",
     "you": "Tú",
-    "landmarksTitle": "Suficiente para distinguir a una persona en",
-    "landmarkBits_one": "{{count}} bit",
-    "landmarkBits_many": "{{count}} bits",
-    "landmarkBits_other": "{{count}} bits",
     "landmarks": {
-      "village": "un pueblo de 1.000 habitantes",
-      "city": "una ciudad de 1 millón",
-      "world": "todo el mundo, 8.000 millones de personas"
+      "village": {
+        "name": "Un pueblo de 1.000 habitantes",
+        "short": "Pueblo"
+      },
+      "city": {
+        "name": "Una ciudad de 1 millón",
+        "short": "Ciudad"
+      },
+      "world": {
+        "name": "Todo el mundo, 8.000 millones de personas",
+        "short": "Mundo"
+      }
     },
-    "reached": "Alcanzado",
-    "notReached": "No alcanzado"
+    "landmarksNote": "Una fila por encima de la tuya es un grupo en el que tu navegador basta para distinguirte."
   },
   "signals": {
     "eyebrow": "Señales",
@@ -186,9 +199,8 @@
     "lead": "Busca, filtra u ordena las señales. Abre una para ver de dónde viene, qué tan fiable es para rastrear y cómo bloquearla.",
     "searchPlaceholder": "Prueba «fuentes», «GPU» o «ubicación»",
     "searchLabel": "Buscar señales",
-    "clear": "Borrar búsqueda",
     "sourceLabel": "Visto por",
-    "categoryLabel": "Categorías",
+    "categoryLabel": "Categoría",
     "sortLabel": "Ordenar por",
     "identifies": "Identifica",
     "stable": "Estable",
@@ -232,7 +244,7 @@
     "technicalHow": "Cómo se lee",
     "technicalValue": "Qué contiene el valor",
     "specs": "Especificaciones",
-    "allData": "Todos los datos recibidos",
+    "allData": "Datos recibidos",
     "noData": "No se recibieron datos de esta señal.",
     "itemCount_one": "{{count}} elemento",
     "itemCount_many": "{{count}} elementos",
@@ -665,9 +677,11 @@
     }
   },
   "gpuTiming": {
-    "title": "Experimental: cómo marca el tiempo tu chip gráfico",
-    "badge": "Experimental",
-    "lead": "Los investigadores cronometran pequeños programas en el chip gráfico (DrawnApart, LockedApart, AtomicIncrement). Cómo se las arregla un chip cuando miles de programas diminutos se disputan la misma memoria distingue incluso dos chips del mismo modelo.",
+    "eyebrow": "Experimental",
+    "title": "Cómo marca el tiempo tu chip gráfico",
+    "lead": "La velocidad de tu chip gráfico también puede ser una huella. Aquí puedes medirla.",
+    "cardTitle": "Mide tu chip gráfico",
+    "research": "Los investigadores cronometran pequeños programas en el chip gráfico (DrawnApart, LockedApart, AtomicIncrement). Cómo se las arregla un chip cuando miles de programas diminutos se disputan la misma memoria distingue incluso dos chips del mismo modelo.",
     "how": "La prueba ejecuta un pequeño programa WebGPU en {{levels}}, {{runs}}, durante {{seconds}} como máximo. Solo empieza cuando pulsas el botón. No se envía nada, y el resultado no forma parte de tu ID ni de tus bits.",
     "run": "Iniciar prueba de GPU",
     "runAgain": "Repetir la prueba de GPU",
@@ -749,8 +763,8 @@
       "curvedStrokes": "Tus trazos se curvan, como los de una mano."
     },
     "heuristic": "Una regla sencilla para esta demo, no una prueba. La detección real de bots combina muchas más señales.",
-    "include": "Incluir en mi informe copiado",
-    "clear": "Olvidar lo que he introducido"
+    "include": "Incluir en mi informe",
+    "clear": "Olvidar mis entradas"
   },
   "values": {
     "screen": "{{width}} × {{height}} a {{ratio}}×, color de {{depth}} bits",
@@ -952,7 +966,9 @@
     "toastCopyFailed": "No se pudo copiar: tu navegador no permitió acceder al portapapeles.",
     "toastSame": "Leído de nuevo: tu ID no ha cambiado.",
     "toastChanged": "Leído de nuevo: tu ID ha cambiado, así que algo altera tus señales al azar.",
-    "toastNoId": "Leído de nuevo, pero no se pudo calcular ningún ID."
+    "toastNoId": "Leído de nuevo, pero no se pudo calcular ningún ID.",
+    "download": "Descargar informe",
+    "downloadNote": "El archivo contiene todo lo que esta página ha leído, también tu dirección IP. Se queda en este dispositivo: compártelo con cuidado."
   },
   "technical": {
     "underTheHood": {

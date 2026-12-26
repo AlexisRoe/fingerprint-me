@@ -55,10 +55,10 @@ test('links each opened signal to its specification, safely', async ({ page }) =
 test("ends with 'Under the hood' and 'Further reading', reachable from the header", async ({ page }) => {
   await page.goto('/')
 
-  const headings = await page.getByRole('heading', { level: 2 }).allTextContents()
+  const headings = await page.getByRole('main').getByRole('heading', { level: 2 }).allTextContents()
   expect(headings.slice(-2)).toEqual(['Under the hood', 'Further reading'])
 
-  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Under the hood' }).click()
+  await page.getByRole('navigation', { name: 'Sections', exact: true }).getByRole('link', { name: 'Under the hood' }).click()
   await expect(page).toHaveURL(/#technical$/)
   const underTheHood = page.getByRole('region', { name: 'Under the hood' })
   await expect(underTheHood).toBeInViewport()

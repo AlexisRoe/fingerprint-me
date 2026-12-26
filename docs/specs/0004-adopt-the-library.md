@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Implemented on 2026-12-25 with `minerva-ui-lib` 0.10.1. The optional icons are not done |
+| **Status** | Implemented on 2026-12-25 with `minerva-ui-lib` 0.10.1. The optional icons followed on 2026-12-26 with 1.0.0: redrawn from the library's app tile, not with its command |
 | **Owner** | AlexisRoe |
 | **Created** | 2026-12-25 |
 | **Related** | [Overview](README.md), needs [0001](0001-quick-fixes-and-strict-headers.md), step 1 of [0002](0002-formatting-releases-workflows-docs.md), and the release of [0003](0003-library-header-profiles.md) |

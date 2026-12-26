@@ -14,7 +14,7 @@ By hand: `npm install --save-exact <name>@<version>`. Add `--save-dev` for a too
 
 - **`ESTRICTALLOWSCRIPTS`:** a package wants to run code while it is installed. Read the script first, then decide as described in [ADR 0010](adr/0010-dependency-install-scripts-policy.md).
 - **A version younger than seven days** is refused. Only the owner can approve an exception, for one installation and named packages ([ADR 0012](adr/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)).
-- **A new version of `minerva-ui-lib`** can change how the page looks. Add screenshots, and compare the browser ID before and after ([ADR 0013](adr/0013-minerva-ui-lib-design.md)).
+- **A new version of `minerva-ui-lib`** can change how the page looks. Add screenshots, light and dark, and compare the browser ID before and after ([ADR 0013](adr/0013-minerva-ui-lib-design.md), [ADR 0017](adr/0017-black-and-white-design-with-a-dark-mode.md)).
 
 ## Update Node.js or npm
 

@@ -11,7 +11,7 @@ export interface BehaviourState {
   previous: KeystrokeRhythm | null
   /** Pointer samples over the demo area. */
   samples: readonly PointerSample[]
-  /** Whether the visitor ticked "include in my copied report"; off by default. */
+  /** Whether the visitor ticked "include in my report"; off by default. */
   includeInReport: boolean
   /** Records a keystroke; keeps the newest `MAX_BEHAVIOUR_EVENTS`. */
   addKeystroke: (stroke: KeystrokeTiming) => void
@@ -24,7 +24,7 @@ export interface BehaviourState {
   nextAttempt: () => void
   /** Forgets every keystroke, pointer sample and earlier attempt. */
   clear: () => void
-  /** Ticks or unticks "include in my copied report". */
+  /** Ticks or unticks "include in my report". */
   setIncludeInReport: (include: boolean) => void
 }
 

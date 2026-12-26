@@ -87,13 +87,21 @@ describe('ReportActions', () => {
 
     renderWithProviders(<ReportActions />, { fingerprintStore: store })
 
+    expect(screen.getByRole('button', { name: 'Download report' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Copy my report' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Read again' })).toBeDisabled()
+  })
+
+  it('says beside the download what the file holds', () => {
+    renderWithProviders(<ReportActions />)
+
+    expect(screen.getByRole('button', { name: 'Download report' })).toHaveAccessibleDescription(/your IP address included/)
   })
 
   it('is translated', () => {
     renderWithProviders(<ReportActions />, { language: 'es' })
 
+    expect(screen.getByRole('button', { name: 'Descargar informe' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Copiar mi informe' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Leer de nuevo' })).toBeInTheDocument()
   })

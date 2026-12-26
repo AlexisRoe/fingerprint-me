@@ -6,8 +6,8 @@ import { useBehaviourStore } from '@/behaviour/store/behaviour-store.context'
 import type { BehaviourReport } from '@/behaviour/types/behaviour.types'
 
 /**
- * The behaviour demo's result for the copied report, or `null` unless the visitor ticked "include in
- * my copied report" (off by default). Only derived numbers: no keystroke or pointer events, and
+ * The behaviour demo's result for the report, or `null` unless the visitor ticked "include in
+ * my report" (off by default). Only derived numbers: no keystroke or pointer events, and
  * never which keys.
  *
  * @example

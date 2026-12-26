@@ -13,7 +13,7 @@ import type { Language } from '@/i18n/types/language.types'
  *
  * Each call returns an independent instance; `main.tsx` creates one per page load, tests their own.
  *
- * @see https://github.com/AlexisRoe/minerva-ui-lib/blob/v0.9.0/packages/ui/docs/guides/i18n.md
+ * @see https://github.com/AlexisRoe/minerva-ui-lib/blob/v1.0.0/packages/ui/docs/guides/i18n.md
  * @example
  * const i18n = createI18n("de");
  * i18n.t("nav.signals"); // "Signale"

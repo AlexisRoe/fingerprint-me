@@ -1,6 +1,6 @@
 {
   "name": "minerva-fingerprint-me",
-  "version": "1.2.4",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "description": "A small application to demonstrate fingerprinting technologies",
@@ -49,7 +49,7 @@
   },
   "dependencies": {
     "i18next": "27.2.10",
-    "minerva-ui-lib": "0.10.1",
+    "minerva-ui-lib": "1.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-i18next": "18.0.3",

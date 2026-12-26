@@ -1,11 +1,10 @@
-import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import { contentSecurityPolicy } from 'minerva-ui-lib/headers'
 import { defineMinervaConfig } from 'minerva-ui-lib/vite'
 import type { Plugin } from 'vite'
-import { readGitCommit, resolveBuildInfo } from './scripts/build/build-info.ts'
 import { createEdgeProxyErrorHandler } from './scripts/dev/edge-proxy.ts'
 import { CLOUDFLARE_RULES, SECURITY_HEADER_OPTIONS } from './src/app/config/deployment.config.ts'
+import { REPOSITORY_URL } from './src/shared/constants/repository.constants.ts'
 
 /** The policy of the header, without `frame-ancestors`, which a meta tag cannot carry. */
 const META_TAG_POLICY = contentSecurityPolicy(SECURITY_HEADER_OPTIONS)
@@ -34,19 +33,12 @@ function policyMetaTag(): Plugin {
  */
 const EDGE_DEV_ORIGIN = 'http://localhost:8787'
 
-/** Which build this is (version, commit, time), shown in the footer; see `scripts/build/build-info.ts`. */
-const BUILD_INFO = resolveBuildInfo({
-  environment: process.env,
-  packageJson: readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
-  now: new Date(),
-  readGitCommit,
-})
-
 export default defineMinervaConfig({
   ...SECURITY_HEADER_OPTIONS,
   cloudflare: { rules: CLOUDFLARE_RULES },
+  // Version, commit and time of the build, which the footer shows on purpose.
+  buildInfo: { repository: REPOSITORY_URL },
   overrides: {
-    define: { __BUILD_INFO__: JSON.stringify(BUILD_INFO) },
     server: {
       proxy: {
         '/api': {

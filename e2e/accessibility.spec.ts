@@ -12,10 +12,12 @@ const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 const LOCALES = ['en-US', 'de-DE', 'es-ES'] as const
 
 /** Opens the page and waits until the reading is shown and nothing covers or fades it any more. */
-async function openPage(page: Page): Promise<void> {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
+async function openPage(page: Page, colorScheme: 'light' | 'dark' = 'light'): Promise<void> {
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme })
   await page.goto('/')
   await expect(page.getByTestId('id-card')).toHaveAttribute('aria-busy', 'false', { timeout: 15_000 })
+  // The page stays inert below the overlay for a moment longer, and axe skips what is inert.
+  await expect(page.locator('[inert]')).toHaveCount(0)
   await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)))
 }
 
@@ -32,6 +34,13 @@ for (const locale of LOCALES) {
     test('axe finds no problem on the page', async ({ page }) => {
       await openPage(page)
       await expect(page.locator('html')).toHaveAttribute('lang', locale.slice(0, 2))
+
+      expect(await findProblems(page)).toEqual([])
+    })
+
+    test('axe finds no problem on the dark page', async ({ page }) => {
+      await openPage(page, 'dark')
+      await expect(page.locator('html')).toHaveAttribute('data-ground', 'dark')
 
       expect(await findProblems(page)).toEqual([])
     })

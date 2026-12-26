@@ -4,7 +4,6 @@
     "skipToContent": "Skip to content"
   },
   "language": {
-    "label": "Language",
     "choose": "Choose language",
     "current": "Language: {{language}}"
   },
@@ -16,7 +15,10 @@
     "protect": "Protect yourself",
     "how": "How this works",
     "technical": "Under the hood",
-    "furtherReading": "Further reading"
+    "furtherReading": "Further reading",
+    "gpuTiming": "Experimental GPU test",
+    "behaviour": "How you type",
+    "checks": "Consistency checks"
   },
   "hero": {
     "title": "This is what your browser tells every website you visit",
@@ -143,7 +145,15 @@
       "note": "Nothing about you is stored: no database, no logs, no cookies. Based on public research by Mozilla, Apple, Brave, CISPA and UC San Diego.",
       "requests": "To test the WebRTC address, your browser asks Cloudflare's public STUN server (stun.cloudflare.com) which address it sees, and this page asks its own server once. Neither answer is stored.",
       "cssProbe": "The two “CSS only” signals load a style sheet from this page's own server; your browser's styling alone decides which tiny images it then requests. Those images are plain files: Cloudflare delivers them, this page reads which ones loaded in your browser, and nothing is recorded."
-    }
+    },
+    "label": "All sections",
+    "columns": {
+      "browser": "Your browser",
+      "meaning": "What it means",
+      "background": "Background"
+    },
+    "github": "Source code on GitHub",
+    "backToTop": "Back to top"
   },
   "loading": {
     "reading": "Reading your browser…"
@@ -162,18 +172,22 @@
     "reading": "Reading your browser…",
     "unknownBrowser": "Unknown browser",
     "browserValue": "{{browser}} on {{os}}",
-    "powerMeter": "Identifying power: {{bits}} of {{max}} bits",
     "you": "You",
-    "landmarksTitle": "Enough to single out one person in",
-    "landmarkBits_one": "{{count}} bit",
-    "landmarkBits_other": "{{count}} bits",
     "landmarks": {
-      "village": "a village of 1,000 people",
-      "city": "a city of 1 million",
-      "world": "the whole world, 8 billion people"
+      "village": {
+        "name": "A village of 1,000 people",
+        "short": "Village"
+      },
+      "city": {
+        "name": "A city of 1 million",
+        "short": "City"
+      },
+      "world": {
+        "name": "The whole world, 8 billion people",
+        "short": "World"
+      }
     },
-    "reached": "Reached",
-    "notReached": "Not reached"
+    "landmarksNote": "A row above yours is a group your browser is enough to single you out in."
   },
   "signals": {
     "eyebrow": "Signals",
@@ -182,9 +196,8 @@
     "lead": "Search, filter or sort the signals. Open one to see where it comes from, how reliable it is for tracking, and how to block it.",
     "searchPlaceholder": "Try “fonts”, “GPU” or “location”",
     "searchLabel": "Search signals",
-    "clear": "Clear search",
     "sourceLabel": "Seen by",
-    "categoryLabel": "Categories",
+    "categoryLabel": "Category",
     "sortLabel": "Sort by",
     "identifies": "Identifies",
     "stable": "Stable",
@@ -658,9 +671,11 @@
     }
   },
   "gpuTiming": {
-    "title": "Experimental: how your graphics chip keeps time",
-    "badge": "Experimental",
-    "lead": "Researchers time small programs on the graphics chip (DrawnApart, LockedApart, AtomicIncrement). How a chip copes when thousands of tiny programs fight over the same memory can tell apart even two chips of the same model.",
+    "eyebrow": "Experimental",
+    "title": "How your graphics chip keeps time",
+    "lead": "The speed of your graphics chip can be a fingerprint too. Here you can measure it yourself.",
+    "cardTitle": "Measure your graphics chip",
+    "research": "Researchers time small programs on the graphics chip (DrawnApart, LockedApart, AtomicIncrement). How a chip copes when thousands of tiny programs fight over the same memory can tell apart even two chips of the same model.",
     "how": "The test runs a small WebGPU program at {{levels}} of contention, {{runs}}, for at most {{seconds}}. It only starts when you press the button. Nothing is sent, and the result is not part of your ID or your bits.",
     "run": "Run GPU test",
     "runAgain": "Run the GPU test again",
@@ -738,7 +753,7 @@
       "curvedStrokes": "Your strokes curve, as hands do."
     },
     "heuristic": "A simple heuristic for this demo, not proof. Real bot detection combines many more signals.",
-    "include": "Include in my copied report",
+    "include": "Include in my report",
     "clear": "Forget my input"
   },
   "values": {
@@ -930,7 +945,9 @@
     "toastCopyFailed": "Could not copy: your browser did not allow access to the clipboard.",
     "toastSame": "Read again: your ID did not change.",
     "toastChanged": "Read again: your ID changed, so something randomises your signals.",
-    "toastNoId": "Read again, but no ID could be computed."
+    "toastNoId": "Read again, but no ID could be computed.",
+    "download": "Download report",
+    "downloadNote": "The file holds everything this page read, your IP address included. It stays on this device, so share it with care."
   },
   "technical": {
     "underTheHood": {

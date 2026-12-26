@@ -6,12 +6,6 @@ import type { GpuTimingResult } from '@/signals/webgpu-timing/types/gpu-timing.t
 export type ReadStatus = 'idle' | 'reading' | 'done'
 
 /**
- * Where the first-load overlay is: `covering` the page while the first reading runs (at least
- * `INITIAL_LOADING_MIN_MS`), `leaving` while it fades out, `gone` for the rest of the visit.
- */
-export type InitialLoadingPhase = 'covering' | 'leaving' | 'gone'
-
-/**
  * Where the visitor seems to be, as the ID card shows it: the location the server derived from the
  * IP address, or the time zone the device is set to when no location is known.
  */
@@ -26,7 +20,7 @@ export interface Whereabouts {
 export interface DrawingStroke {
   /** SVG path data in the drawing's 260 × 300 coordinate space, e.g. `"M 12 30 L 14 31 …"`. */
   path: string
-  /** Drawn thicker in the accent colour; a few lines per drawing are. */
+  /** Drawn darker and thicker; a few lines per drawing are. */
   accent: boolean
 }
 

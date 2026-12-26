@@ -68,7 +68,7 @@ export interface HumanLikelihood {
   reasons: BehaviourReason[]
 }
 
-/** What the copied report contains of the demo, only when the visitor asks for it. */
+/** What the report contains of the demo, only when the visitor asks for it. */
 export interface BehaviourReport {
   /** The last typing attempt's rhythm, or `null`. */
   typing: KeystrokeRhythm | null

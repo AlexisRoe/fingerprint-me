@@ -2,6 +2,7 @@ import { Badge } from 'minerva-ui-lib/components/badge'
 import { Button } from 'minerva-ui-lib/components/button'
 import { Collapsible, CollapsibleArrow, CollapsibleContent, CollapsibleTrigger } from 'minerva-ui-lib/components/collapsible'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from 'minerva-ui-lib/components/description-list'
+import { Heading } from 'minerva-ui-lib/components/heading'
 import { Link } from 'minerva-ui-lib/components/link'
 import { Meter } from 'minerva-ui-lib/components/meter'
 import { ScrollArea } from 'minerva-ui-lib/components/scroll-area'
@@ -88,7 +89,9 @@ interface DetailProps {
 function Detail({ title, children }: DetailProps) {
   return (
     <section className="flex flex-col gap-2">
-      <h4 className="font-medium">{title}</h4>
+      <Heading level={4} size="lead">
+        {title}
+      </Heading>
       {children}
     </section>
   )
@@ -166,14 +169,14 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
       <h3 className="row-span-3 grid grid-rows-subgrid gap-y-0">
         <CollapsibleTrigger className="row-span-3 grid grid-cols-1 grid-rows-subgrid gap-y-3">
           <span className="flex items-start justify-between gap-3">
-            <span data-testid="signal-name" className={cx('min-w-0 grow text-lead font-medium hyphens-auto', ['min-h-[2lh]', !card.open])}>
+            <span data-testid="signal-name" className={cx('min-w-0 grow text-lead font-bold hyphens-auto', ['min-h-[2lh]', !card.open])}>
               {card.name}
             </span>
             {/* Shown before the name, but read after it: the name comes first in the button's name. */}
             <span className="order-first flex h-lh shrink-0 items-center text-lead">
               <CategoryIcon label={card.categoryLabel} />
             </span>
-            <span className="flex shrink-0 items-center gap-2">
+            <span className="flex h-lh shrink-0 items-center gap-2 text-lead">
               <Badge variant={SOURCE_BADGES[card.source]}>{card.sourceLabel}</Badge>
               <CollapsibleArrow />
             </span>
@@ -217,9 +220,9 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
             </Detail>
           </div>
           <section aria-labelledby={technicalTitleId} className="flex flex-col gap-4 border-t border-border pt-6">
-            <h4 id={technicalTitleId} className="font-medium">
+            <Heading level={4} size="lead" id={technicalTitleId}>
               {t('signals.technical')}
-            </h4>
+            </Heading>
             <DescriptionList>
               <DescriptionItem>
                 <DescriptionTerm>{t('signals.technicalHow')}</DescriptionTerm>
@@ -251,7 +254,7 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
                 <CollapsibleArrow />
               </CollapsibleTrigger>
               <CollapsibleContent className="pt-4">
-                <ScrollArea aria-label={t('signals.allData')} className="flex max-h-96 flex-col rounded-lg border border-border">
+                <ScrollArea aria-label={t('signals.allData')} className="flex max-h-96 flex-col border border-border">
                   <div className="flex flex-col gap-3 p-4">
                     {card.rawValue === null ? (
                       <Text size="label">{t('signals.noData')}</Text>

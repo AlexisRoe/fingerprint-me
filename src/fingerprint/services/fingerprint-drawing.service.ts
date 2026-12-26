@@ -50,7 +50,7 @@ function smoothPath(points: readonly RidgePoint[]): string {
 
 /**
  * Draws a fingerprint that belongs to one ID: ridge lines as open, smooth, slightly wobbly arcs
- * around the fingertip's centre, a few in the accent colour. The same ID always gives the same
+ * around the fingertip's centre, a few darker and thicker. The same ID always gives the same
  * drawing, and different IDs give visibly different ones, so visitors can recognise "their" print.
  * Coordinates have one decimal at most and lie in the 260 × 300 drawing space; lines may run past the
  * fingertip outline, which the component clips.

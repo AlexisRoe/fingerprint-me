@@ -24,36 +24,46 @@ function renderScale(entropyBits: number, language: Language = 'en') {
   })
 }
 
-/** Each landmark's text with the name of its icon. */
-const landmarks = () => screen.getAllByRole('listitem').map((item) => [within(item).getByRole('img').getAttribute('aria-label'), item.textContent])
+/** The rows of the list, from the smallest to the largest figure. */
+const rows = () =>
+  within(screen.getByRole('list'))
+    .getAllByRole('listitem')
+    .map((item) => item.textContent)
 
 describe('BitsScale', () => {
-  it('shows where the visitor stands and which groups that is enough for', async () => {
+  it('shows where the visitor stands between groups people can picture', async () => {
     renderScale(25)
 
     expect(await screen.findByText('≈ 25 bits')).toBeInTheDocument()
-    expect(screen.getByRole('meter', { name: 'Identifying power: 25 of 110 bits' })).toHaveAttribute('aria-valuenow', '25')
-    expect(landmarks()).toEqual([
-      ['Reached', '10 bitsa village of 1,000 people'],
-      ['Reached', '20 bitsa city of 1 million'],
-      ['Not reached', '33 bitsthe whole world, 8 billion people'],
-    ])
+    expect(rows()).toEqual(['A village of 1,000 people10 bits', 'A city of 1 million20 bits', 'You25 bits', 'The whole world, 8 billion people33 bits'])
   })
 
-  it('stands at 0 and reaches nothing until the browser has been read', async () => {
+  it('puts the visitor below a group whose bits are exactly theirs, because that is enough', async () => {
+    renderScale(33)
+
+    await screen.findByText('≈ 33 bits')
+    expect(rows().at(-1)).toBe('You33 bits')
+  })
+
+  it('stands at 0 until the browser has been read', async () => {
     renderScale(110)
 
     expect(screen.getByText('…')).toBeInTheDocument()
-    expect(landmarks().map(([state]) => state)).toEqual(['Not reached', 'Not reached', 'Not reached'])
-    await waitFor(() => expect(landmarks().map(([state]) => state)).not.toContain('Not reached'))
-    expect(screen.getByTestId('bits-you')).toHaveStyle({ inlineSize: '100%' })
+    expect(rows()[0]).toBe('You0 bits')
+    await waitFor(() => expect(rows().at(-1)).toBe('You110 bits'))
+  })
+
+  it('needs no style attribute, which a stricter policy would block', async () => {
+    const { container } = renderScale(25)
+
+    await screen.findByText('≈ 25 bits')
+    expect(container.querySelector('[style]')).toBeNull()
   })
 
   it('is translated', async () => {
     renderScale(40, 'de')
 
     expect(await screen.findByText('≈ 40 Bit')).toBeInTheDocument()
-    expect(screen.getByText('Du')).toBeInTheDocument()
-    expect(landmarks()[1]).toEqual(['Erreicht', '20 Biteiner Millionenstadt'])
+    expect(rows()).toEqual(['Ein Dorf mit 1.000 Menschen10 Bit', 'Eine Millionenstadt20 Bit', 'Die ganze Welt, 8 Milliarden Menschen33 Bit', 'Du40 Bit'])
   })
 })

@@ -27,7 +27,7 @@ They fail first. Then build until they pass. A bug starts with a test that shows
 | Scripts, git hooks and workflows | Test in Node.js | `scripts/` | `npx vitest run --project tooling` |
 | A user flow, the layout, the headers | End-to-end, against the built app | `e2e/` | `npm run e2e` |
 | What a screen reader or a weak eye needs | axe on the page in all languages, plus a test for keyboard and focus where they change | `e2e/accessibility.spec.ts` | `npm run e2e` |
-| How something looks | Screenshots in English and German, at 320px and 1280px, in the pull request | | |
+| How something looks | Screenshots in English and German, light and dark, at 320px and 1280px, in the pull request | | |
 
 ## 3. Rules
 

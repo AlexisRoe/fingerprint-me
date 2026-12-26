@@ -32,7 +32,7 @@ export interface ReportCheck {
 }
 
 /**
- * "Copy my report": everything the page read, as JSON for the visitor's clipboard. Built in the
+ * "Download report" and "Copy my report": everything the page read, as JSON for the visitor only. Built in the
  * browser and never sent anywhere.
  */
 export interface Report {
@@ -50,7 +50,7 @@ export interface Report {
   checks: ReportCheck[]
   /** What the server saw (including the visitor's IP address and headers), or `null`. */
   server: InfoResponse | null
-  /** The behaviour demo's result; present only when the visitor ticked "include in my copied report". */
+  /** The behaviour demo's result; present only when the visitor ticked "include in my report". */
   behaviour?: BehaviourReport
 }
 

@@ -7,6 +7,7 @@ describe('HomeView', () => {
   it.each([
     ['How this page works', 'Method'],
     ['What fingerprinting means for you', 'Meaning'],
+    ['How your graphics chip keeps time', 'Experimental'],
     ['Does your browser tell a consistent story?', 'Checks'],
     ['Under the hood', 'Technology'],
     ['Further reading', 'Sources'],
@@ -24,8 +25,8 @@ describe('HomeView', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
       'How this page works',
       '0 signals, and where each one comes from',
-      'Experimental: how your graphics chip keeps time',
       'How you type and move',
+      'How your graphics chip keeps time',
       'Does your browser tell a consistent story?',
       'What fingerprinting means for you',
       'Ways to avoid it, from extreme to light',

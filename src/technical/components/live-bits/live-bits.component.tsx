@@ -22,14 +22,16 @@ export function LiveBits() {
               return (
                 <Meter key={signal.id} value={signal.bits} max={longest} getAriaValueText={() => value}>
                   <MeterLabel>{signal.name}</MeterLabel>
-                  <MeterValue className="ms-auto">{() => value}</MeterValue>
+                  <MeterValue>{() => value}</MeterValue>
                 </Meter>
               )
             })}
           </div>
-          <p className="flex flex-wrap justify-between gap-x-4 text-label">
+          <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-label">
             <span className="text-muted-foreground">{more > 0 && t('technical.underTheHood.live.more', { count: more })}</span>
-            <span className="font-medium">{t('technical.underTheHood.live.total', { count: bits })}</span>
+            <Text size="data" render={<span />}>
+              {t('technical.underTheHood.live.total', { count: bits })}
+            </Text>
           </p>
         </>
       )}

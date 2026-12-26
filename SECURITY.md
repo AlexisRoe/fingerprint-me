@@ -2,7 +2,7 @@
 
 Minerva: fingerprint me is an educational website that shows visitors what a website can learn about their
 browser. It has no accounts and no database. Collected values are shown to the visitor only; the only thing kept is the
-visitor's own display preferences, in their browser's localStorage. A small stateless API on the edge
+language the visitor chose, in their browser's localStorage. A small stateless API on the edge
 (`GET /api/info`) reflects what the server sees about a request back to the visitor and stores nothing.
 If a connection to the site fails, the browser may report that to Cloudflare, which hosts it
 ([Network Error Logging](docs/edge.md#settings-in-the-cloudflare-dashboard)); no collected value is part of it.

@@ -51,9 +51,9 @@ export interface UseBehaviourDemoReturn {
   pointerFigures: PointerFigures | null
   /** Person or script, with reasons. */
   likelihood: HumanLikelihood
-  /** Whether the demo's result goes into the copied report. */
+  /** Whether the demo's result goes into the report. */
   includeInReport: boolean
-  /** Ticks or unticks "include in my copied report". */
+  /** Ticks or unticks "include in my report". */
   setIncludeInReport: (include: boolean) => void
   /** Starts another typing attempt to compare with this one. */
   nextAttempt: () => void
@@ -67,7 +67,7 @@ export interface UseBehaviourDemoReturn {
  * key timings but never which keys, and describes the typing rhythm, the pointer movement and whether
  * they look human. Times come from `performance.now()` as each event arrives (the same clock in every
  * browser). Repeated attempts are compared: similar, never identical. In memory only; nothing
- * is sent, and the copied report includes it only when the visitor ticks the box.
+ * is sent, and the report includes it only when the visitor ticks the box.
  *
  * @example
  * const demo = useBehaviourDemo();

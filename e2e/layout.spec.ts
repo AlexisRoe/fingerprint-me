@@ -365,3 +365,109 @@ test('lists the section links in the order of the sections on the page', async (
 
   expect(tops).toEqual([...tops].sort((a, b) => a - b))
 })
+
+for (const width of [320, 1280]) {
+  test(`keeps the bar at the top and at both sides at ${width}px, also after scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    const bar = page.getByRole('banner')
+    await expect(bar).toBeVisible()
+
+    for (const top of [0, 1500]) {
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top)
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(top)
+      const box = await bar.boundingBox()
+      expect(box).toMatchObject({ x: 0, y: 0 })
+      // Without a scrollbar that takes room, the page is as wide as the window.
+      expect(box?.width).toBe(await page.evaluate(() => document.documentElement.clientWidth))
+    }
+  })
+}
+
+for (const width of [320, 1280]) {
+  test(`keeps the words of the cookie table away from its frame at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    const table = page.locator('#meaning').getByRole('table')
+    await expect(table).toBeVisible()
+
+    const insets = await table.locator('tr > :first-child').evaluateAll((cells) =>
+      cells.map((cell) => {
+        const words = document.createRange()
+        words.selectNodeContents(cell)
+        return words.getBoundingClientRect().left - (cell.closest('table') as Element).getBoundingClientRect().left
+      }),
+    )
+    expect(insets).toHaveLength(5)
+    expect(Math.min(...insets)).toBeGreaterThanOrEqual(8)
+  })
+}
+
+for (const locale of ['en-US', 'de-DE', 'es-ES']) {
+  test.describe(`on the smallest phone in ${locale}`, () => {
+    test.use({ locale, viewport: { width: 320, height: 568 } })
+
+    test('shows all columns of the cookie table without scrolling sideways', async ({ page }) => {
+      await page.goto('/')
+      const box = page.locator('#meaning [data-slot="table-container"]')
+      await expect(box).toBeVisible()
+
+      expect(await box.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
+    })
+
+    test('opens the disclaimer below the header, without moving the page', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/')
+      await expect(page.getByTestId('id-card')).toHaveAttribute('aria-busy', 'false', { timeout: 15_000 })
+      await expect(page.locator('[inert]')).toHaveCount(0)
+      const button = page.getByRole('contentinfo').locator('[data-slot="popover-trigger"]')
+      await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+      await expect(button).toBeInViewport()
+      const before = await page.evaluate(() => window.scrollY)
+
+      await button.click()
+      const panel = page.locator('[data-slot="popover-content"]')
+      await expect(panel.getByRole('button')).toBeFocused()
+
+      expect(await page.evaluate(() => window.scrollY)).toBe(before)
+      const header = await page.getByRole('banner').boundingBox()
+      expect((await panel.boundingBox())?.y).toBeGreaterThanOrEqual(header?.height ?? Number.POSITIVE_INFINITY)
+    })
+  })
+}
+
+for (const locale of ['en-US', 'de-DE', 'es-ES']) {
+  test.describe(`filters of the signals in ${locale}`, () => {
+    test.use({ locale })
+
+    for (const width of [768, 1280]) {
+      test(`stand in one row below the search, with no words cut off, at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 })
+        await page.goto('/')
+        const lists = page.locator('#signals').getByRole('combobox')
+        await expect(lists).toHaveCount(3)
+        const search = await page.locator('#signals').getByRole('searchbox').boundingBox()
+        const boxes = await Promise.all((await lists.all()).map((list) => list.boundingBox()))
+
+        expect(new Set(boxes.map((box) => box?.y)).size).toBe(1)
+        expect(boxes[0]?.y).toBeGreaterThan((search?.y ?? 0) + (search?.height ?? 0))
+        const cut = await lists.evaluateAll((triggers) =>
+          triggers.map((trigger) => Math.max(...[...trigger.querySelectorAll('.truncate')].map((words) => words.scrollWidth - words.clientWidth))),
+        )
+        expect(cut).toEqual([0, 0, 0])
+      })
+    }
+  })
+}
+
+for (const width of [320, 1280]) {
+  test(`makes the GPU timing card as wide as the ID card at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    const gpu = await page.locator('#gpu-timing [data-slot="card"]').boundingBox()
+    const id = await page.getByTestId('id-card').boundingBox()
+
+    expect(gpu?.x).toBe(id?.x)
+    expect(gpu?.width).toBe(id?.width)
+  })
+}

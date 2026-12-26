@@ -64,6 +64,8 @@ stateless API that reflects back what the server sees about the request.
 
 ![Under the hood: how the page works technically](docs/screenshots/under-the-hood.png)
 
+![The same page in dark mode, which follows the system](docs/screenshots/dark.png)
+
 <sub>The screenshots were taken on a local build with a sample location (Amsterdam) and network
 ("Example Telecom").</sub>
 
@@ -91,7 +93,9 @@ stateless API that reflects back what the server sees about the request.
   guess whether a person or a script made the input. It records only on its own field, never which keys.
 - **What it means and how to protect yourself.** An explanation of the risks and a ladder of protections,
   from browser settings to the Tor Browser.
-- **Copy my report.** The full reading as JSON, copied to the visitor's own clipboard.
+- **Download or copy the report.** The full reading as JSON, as a file or on the visitor's own clipboard. It is made in
+  the browser and sent nowhere.
+- **Light and dark**, as the system is set. Nothing is stored for it.
 - **Under the hood and Further reading.** How the page works technically, plus dated links to studies,
   standards and guides.
 - **English, German and Spanish**, on phones, tablets and desktops.
@@ -271,6 +275,7 @@ add its JSON file, import it in `src/i18n/constants/locale-resources.constants.t
 - [0014 The strictest headers under which every signal still reads the same](docs/adr/0014-strict-security-headers.md)
 - [0015 A release for every change to the app, published from its tag](docs/adr/0015-releases-from-a-tag.md)
 - [0016 The security headers come from minerva-ui-lib](docs/adr/0016-headers-from-minerva-ui-lib.md)
+- [0017 The black and white design of minerva-ui-lib 1.0.0, with a dark mode that follows the system](docs/adr/0017-black-and-white-design-with-a-dark-mode.md)
 
 Planned work is described in the [specs](docs/specs/README.md).
 

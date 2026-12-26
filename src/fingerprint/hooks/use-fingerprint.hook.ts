@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo } from 'react'
-import { MAX_IDENTIFYING_BITS, SIGNAL_TIMEOUT_MS } from '@/app/config/fingerprint.config'
+import { SIGNAL_TIMEOUT_MS } from '@/app/config/fingerprint.config'
 import { createCssProbeLoader } from '@/css-probe/clients/css-probe.client'
 import { PLACEHOLDER_DRAWING_SEED } from '@/fingerprint/constants/fingerprint-drawing.constants'
 import { drawFingerprint } from '@/fingerprint/services/fingerprint-drawing.service'
@@ -24,8 +24,6 @@ export interface UseFingerprintReturn {
   strokes: DrawingStroke[]
   /** Identifying information in bits. */
   bits: number
-  /** Bits at the end of the "identifying power" scale. */
-  maxBits: number
   /** Number of signals that could be read. */
   signalsRead: number
   /** Number of signals the page tries to read. */
@@ -120,7 +118,6 @@ export function useFingerprint(): UseFingerprintReturn {
     status,
     displayId: status === 'done' && fingerprintId ? formatFingerprintId(fingerprintId) : null,
     strokes,
-    maxBits: MAX_IDENTIFYING_BITS,
     total: definitions.length,
     definitions,
     results,

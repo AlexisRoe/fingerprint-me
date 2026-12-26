@@ -1,5 +1,6 @@
 import type { i18n } from 'i18next'
 import { MinervaProviders } from 'minerva-ui-lib/app'
+import { useSystemGround } from 'minerva-ui-lib/hooks/use-system-ground'
 import { GridRails } from 'minerva-ui-lib/minerva/grid-rails'
 import { TOAST_DURATION_MS } from '@/app/config/ui.config'
 import type { BehaviourStore } from '@/behaviour/store/behaviour.store'
@@ -29,7 +30,8 @@ export interface AppProps {
 
 /**
  * The app: provides translations, toasts, an error page and the stores to every screen and lays out header, page and footer,
- * covered by the loading overlay until the first reading of the browser is shown.
+ * covered by the loading overlay until the first reading of the browser is shown. It is dark while the system is, also
+ * when that changes, and stores nothing about it.
  *
  * @example
  * const settingsStore = createSettingsStore();
@@ -46,6 +48,8 @@ export interface AppProps {
  * );
  */
 export function App({ settingsStore, fingerprintStore, behaviourStore, i18n }: AppProps) {
+  useSystemGround()
+
   return (
     <MinervaProviders i18n={i18n} toast={{ timeout: TOAST_DURATION_MS }}>
       <SettingsStoreContext value={settingsStore}>

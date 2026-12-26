@@ -21,7 +21,7 @@ export function LiveHashes() {
         {more > 0 && <li className="text-muted-foreground">{t('technical.underTheHood.live.more', { count: more })}</li>}
       </ul>
       <p className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-border pt-4">
-        <Text size="label" render={<span />} className="font-medium">
+        <Text size="name" render={<span />}>
           {t('technical.underTheHood.live.yourId')}
         </Text>
         <span className="font-mono" data-testid="live-id">

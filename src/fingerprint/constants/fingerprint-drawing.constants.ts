@@ -7,7 +7,7 @@ export const DRAWING_TIP = { cx: 130, cy: 150, rx: 118, ry: 140 } as const
 /** Number of ridge lines per drawing. */
 export const DRAWING_RIDGES = 22
 
-/** Number of ridge lines drawn in the accent colour. */
+/** Number of ridge lines drawn darker and thicker. */
 export const DRAWING_ACCENT_RIDGES = 3
 
 /** Points per ridge line. */

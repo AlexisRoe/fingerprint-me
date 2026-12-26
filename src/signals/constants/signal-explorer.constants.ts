@@ -1,7 +1,7 @@
 import type { SignalId } from '@/signals/types/signal.types'
 import type { CategoryFilter, SignalSort, SourceFilter } from '@/signals/types/signal-explorer.types'
 
-/** Category filter chips, in display order. */
+/** Options of the category filter, in display order. */
 export const CATEGORY_FILTERS: readonly CategoryFilter[] = ['all', 'device', 'graphics', 'browser', 'place', 'settings', 'network']
 
 /** Source filter buttons, in display order. */

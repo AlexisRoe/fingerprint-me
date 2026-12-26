@@ -22,9 +22,12 @@ interface BadgeLook {
   Icon: typeof CheckIcon
 }
 
-/** How the badge of each state looks. A mismatch stands out most; the words carry the meaning. */
+/**
+ * How the badge of each state looks. Only a mismatch has a colour, the one for "look closer": red would call a hint a proof,
+ * and green would sound like "you are safe" (ADR 0017). The words carry the meaning.
+ */
 const BADGES = {
-  mismatch: { variant: 'default', Icon: TriangleAlertIcon },
+  mismatch: { variant: 'warning', Icon: TriangleAlertIcon },
   consistent: { variant: 'secondary', Icon: CheckIcon },
   info: { variant: 'outline', Icon: InfoIcon },
   unknown: { variant: 'outline', Icon: CircleQuestionMarkIcon },
@@ -86,11 +89,11 @@ export function CheckList() {
   return (
     <Section id={SECTION_IDS.checks} aria-labelledby={titleId} aria-busy={!ready}>
       <Container className="flex flex-col gap-12">
-        <div className="flex flex-col items-center gap-4 text-center">
+        <div className="flex flex-col gap-4">
           <SectionHeader eyebrow={t('checks.eyebrow')} title={t('checks.title')} titleId={titleId}>
             {t('checks.lead')}
           </SectionHeader>
-          <Text className="font-medium" aria-live="polite">
+          <Text size="data" aria-live="polite">
             {ready ? t('checks.summary', { consistent, total: checks.length }) : t('checks.reading')}
           </Text>
         </div>

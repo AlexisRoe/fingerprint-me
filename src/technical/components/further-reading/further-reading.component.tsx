@@ -20,13 +20,13 @@ export function FurtherReading() {
   return (
     <Section id={SECTION_IDS.furtherReading} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
-        <SectionHeader eyebrow={t('technical.furtherReading.eyebrow')} title={t('technical.furtherReading.title')} titleId={titleId} align="start">
+        <SectionHeader eyebrow={t('technical.furtherReading.eyebrow')} title={t('technical.furtherReading.title')} titleId={titleId}>
           {t('technical.furtherReading.lead')}
         </SectionHeader>
         <ul className="grid list-none gap-x-12 md:grid-cols-2">
           {items.map((item) => (
             <li key={item.id} className="flex flex-col gap-1 border-t border-border py-6">
-              <Link href={item.url} target="_blank" className="self-start font-medium">
+              <Link href={item.url} target="_blank" className="self-start">
                 {item.title}
               </Link>
               <Text size="label">{item.publisher}</Text>

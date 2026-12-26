@@ -1,7 +1,7 @@
 # Threat model
 
 - **Scope:** the site https://fingerprint-me.mnrv.cc, its Worker (`edge/`), and the way code gets there
-- **Date:** 2026-12-25
+- **Date:** 2026-12-26
 - **Update this file** when a change adds input, a header, an outside host, a dependency, a permission or a workflow, or anything that stores or sends data. How to report a vulnerability is in [SECURITY.md](../../SECURITY.md).
 
 The app reads a lot about its visitors on purpose, to show them. So the promise that this stays with them is the first thing to protect.
@@ -52,6 +52,7 @@ The app reads a lot about its visitors on purpose, to show them. So the promise 
 - **WebRTC is not covered by the Content Security Policy.** The app needs it for one signal, and an injected script could use it to send data.
 - **Clients that are not browsers** can leave out `Sec-Fetch-Site`. Only the rate limit stops them.
 - **`minerva-ui-lib` does not wait 7 days** ([0012](../adr/0012-npm-cooldown-exemption-for-minerva-ui-lib.md)). If the owner's npm account is taken over, only the review of the update protects the app.
+- **A saved report is out of our hands.** "Download report" writes the reading, IP address included, to a file on the visitor's device, and other programs there can read it. It is made in the page on a click only and sent nowhere. The page says what is in it, and the file name has no browser ID ([0017](../adr/0017-black-and-white-design-with-a-dark-mode.md)). Proof: `e2e/footer.spec.ts`.
 - **Cloudflare sees every request.** Browsers may also report failed connections to it. The page says so.
 - **Settings outside the repository,** on GitHub and Cloudflare, can change without a test noticing. Those of Cloudflare are listed in [the edge](../edge.md#settings-in-the-cloudflare-dashboard).
 - **Dependencies are not isolated while the app is built.** A malicious one that passes all checks could change the result.

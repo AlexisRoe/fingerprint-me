@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createBehaviourStore } from '@/behaviour/store/behaviour.store'
 import { createFingerprintStore } from '@/fingerprint/store/fingerprint.store'
-import { type ReportClipboard, useReport } from '@/report/hooks/use-report.hook'
+import { useReport } from '@/report/hooks/use-report.hook'
 import type { SignalDefinition } from '@/signals/types/signal.types'
 import { createTestProviders } from '@/test/render.utils'
 
@@ -18,16 +18,17 @@ const CPU: SignalDefinition = {
 }
 
 /** Renders the hook over a store reading the CPU signal. */
-function renderReport(clipboard?: ReportClipboard, behaviourStore = createBehaviourStore()) {
+function renderReport(writeText?: (text: string) => Promise<void>, behaviourStore = createBehaviourStore()) {
+  if (writeText) vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })
   const fingerprintStore = createFingerprintStore([CPU])
   const { wrapper } = createTestProviders({ fingerprintStore, behaviourStore })
-  return { ...renderHook(() => useReport(clipboard), { wrapper }), fingerprintStore }
+  return { ...renderHook(() => useReport(), { wrapper }), fingerprintStore }
 }
 
 /** Copies the report once reading is done and returns it parsed. */
 async function copiedReport(behaviourStore = createBehaviourStore()) {
   const writeText = vi.fn(async (_text: string) => {})
-  const { result } = renderReport({ writeText }, behaviourStore)
+  const { result } = renderReport(writeText, behaviourStore)
   await waitFor(() => expect(result.current.busy).toBe(false))
   await act(async () => {
     await result.current.copyReport()
@@ -42,7 +43,7 @@ afterEach(() => {
 describe('useReport', () => {
   it('copies the reading as JSON to the clipboard, with the ID and every check', async () => {
     const writeText = vi.fn(async (_text: string) => {})
-    const { result, fingerprintStore } = renderReport({ writeText })
+    const { result, fingerprintStore } = renderReport(writeText)
     await waitFor(() => expect(result.current.busy).toBe(false))
 
     let copied: boolean | undefined
@@ -74,7 +75,7 @@ describe('useReport', () => {
 
   it('reports failure when the browser refuses the clipboard', async () => {
     const writeText = vi.fn(async () => Promise.reject(new DOMException('denied', 'NotAllowedError')))
-    const { result } = renderReport({ writeText })
+    const { result } = renderReport(writeText)
     await waitFor(() => expect(result.current.busy).toBe(false))
 
     await expect(result.current.copyReport()).resolves.toBe(false)
@@ -89,7 +90,7 @@ describe('useReport', () => {
   })
 
   it('is busy while reading and reads again on request', async () => {
-    const { result } = renderReport({ writeText: async () => {} })
+    const { result } = renderReport(async () => {})
     expect(result.current.busy).toBe(true)
     await waitFor(() => expect(result.current.busy).toBe(false))
 
@@ -101,10 +102,46 @@ describe('useReport', () => {
     expect(outcome).toBe('same')
   })
 
+  it('saves the same report as a JSON file, named after the day and without the ID', async () => {
+    const writeText = vi.fn(async (_text: string) => {})
+    const { result, fingerprintStore } = renderReport(writeText)
+    const saved: { name: string; type: string; blob: Blob }[] = []
+    let blob = new Blob()
+    vi.stubGlobal(
+      'URL',
+      Object.assign(class extends URL {}, {
+        createObjectURL: (made: Blob) => {
+          blob = made
+          return 'blob:report'
+        },
+        revokeObjectURL: () => {},
+      }),
+    )
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      saved.push({ name: this.download, type: blob.type, blob })
+    })
+    await waitFor(() => expect(result.current.busy).toBe(false))
+
+    act(() => result.current.downloadReport())
+    await act(async () => {
+      await result.current.copyReport()
+    })
+
+    expect(saved).toHaveLength(1)
+    const [file] = saved
+    expect(file?.name).toMatch(/^fingerprint-report-\d{4}-\d{2}-\d{2}\.json$/)
+    expect(file?.name).not.toContain(fingerprintStore.getState().fingerprintId)
+    expect(file?.type).toBe('application/json')
+    const text = (await file?.blob.text()) ?? '{}'
+    const { generatedAt: _saved, ...download } = JSON.parse(text)
+    const { generatedAt: _copied, ...copy } = JSON.parse(writeText.mock.calls[0]?.[0] ?? '{}')
+    expect(download).toEqual(copy)
+  })
+
   it('never sends the report anywhere', async () => {
     const fetchSpy = vi.fn()
     vi.stubGlobal('fetch', fetchSpy)
-    const { result } = renderReport({ writeText: async () => {} })
+    const { result } = renderReport(async () => {})
     await waitFor(() => expect(result.current.busy).toBe(false))
 
     await act(async () => {
