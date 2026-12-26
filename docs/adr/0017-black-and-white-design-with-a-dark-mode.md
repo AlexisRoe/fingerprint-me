@@ -26,7 +26,7 @@ We will take D, because it adds no control and no stored value.
 - **The browser ID never depends on the mode.** `display` and `systemColors` follow it and are not part of the ID.
 - **The two test pictures of the canvas signal always stand on the light ground.** Their colours are measurement input, are made for white and must not change.
 - **One colour for a verdict: "Mismatch" is amber** (`warning`). It is the one result that asks people to look closer. Not red, because a mismatch proves nothing on its own. "Consistent" is not green, because that could sound like "you are safe". Words and icons stay on every badge.
-- **The library's hooks replace ours** for the language, media queries, the first loading, the build, copying and saving a file. The app keeps two thin hooks: one remembers the language, one knows when the reading is done.
+- **The library's hooks replace ours** for the language, the first loading, the build, copying and saving a file. Our hook for media queries is gone, because nothing in the app needs one any more. The app keeps two thin hooks: one remembers the language, one knows when the reading is done.
 - **`MetricsComparison` shows the identifying bits.** It needs no `style` attribute. The scale now ends at the visitor's bits or at the largest group, not at a fixed 110 bits.
 - **The footer links to every section,** and a test fails for a new section without a link. Its one primary button saves the report as a file.
 
