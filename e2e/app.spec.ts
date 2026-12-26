@@ -89,9 +89,9 @@ test.describe('on a phone', () => {
   test('reaches the sections through a menu and switches language', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('navigation', { name: 'Sections' })).toBeHidden()
+    await expect(page.getByRole('navigation', { name: 'Sections', exact: true })).toBeHidden()
     await page.getByRole('button', { name: 'Menu', exact: true }).click()
-    await page.getByRole('link', { name: 'Protect yourself' }).click()
+    await page.getByRole('dialog').getByRole('link', { name: 'Protect yourself' }).click()
     await expect(page.getByRole('dialog')).toBeHidden()
     await expect(page).toHaveURL(/#protect$/)
     await expect(page.getByRole('heading', { level: 2, name: 'Ways to avoid it, from extreme to light' })).toBeInViewport()
@@ -110,7 +110,7 @@ test.describe('on a desktop', () => {
   test('shows the section links and switches language through the language menu', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('navigation', { name: 'Sections' })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Sections', exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'ES', exact: true })).toHaveCount(0)
     await page.getByRole('button', { name: 'Language: English' }).click()
     await page.getByRole('menuitemradio', { name: 'Español' }).click()
@@ -122,7 +122,7 @@ test.describe('on a desktop', () => {
   test('jumps to a section from the navigation', async ({ page }) => {
     await page.goto('/')
 
-    await page.getByRole('link', { name: 'Protect yourself' }).click()
+    await page.getByRole('banner').getByRole('link', { name: 'Protect yourself' }).click()
 
     await expect(page).toHaveURL(/#protect$/)
     await expect(page.getByRole('heading', { level: 2, name: 'Ways to avoid it, from extreme to light' })).toBeInViewport()

@@ -21,11 +21,11 @@ test('follows the system while it is open, keeps the ID and stores nothing', asy
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/')
   const lightId = await readId(page)
-  await expect(page.locator('body')).toHaveCSS('background-color', BACKGROUNDS.light)
+  await expect(page.locator('html')).toHaveCSS('background-color', BACKGROUNDS.light)
 
   await page.emulateMedia({ colorScheme: 'dark' })
   await expect(page.locator('html')).toHaveAttribute('data-ground', 'dark')
-  await expect(page.locator('body')).toHaveCSS('background-color', BACKGROUNDS.dark)
+  await expect(page.locator('html')).toHaveCSS('background-color', BACKGROUNDS.dark)
   await page.getByRole('contentinfo').getByRole('button', { name: 'Read again' }).click()
   await expect(page.getByText('Read again: your ID did not change.')).toBeVisible({ timeout: 15_000 })
   expect(await readId(page)).toBe(lightId)
@@ -42,7 +42,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.goto('/')
 
     await expect(page.locator('html')).toHaveAttribute('data-ground', 'system')
-    await expect(page.locator('body')).toHaveCSS('background-color', BACKGROUNDS[colorScheme])
+    await expect(page.locator('html')).toHaveCSS('background-color', BACKGROUNDS[colorScheme])
   })
 }
 

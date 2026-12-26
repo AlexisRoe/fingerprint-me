@@ -64,6 +64,8 @@ stateless API that reflects back what the server sees about the request.
 
 ![Under the hood: how the page works technically](docs/screenshots/under-the-hood.png)
 
+![The same page in dark mode, which follows the system](docs/screenshots/dark.png)
+
 <sub>The screenshots were taken on a local build with a sample location (Amsterdam) and network
 ("Example Telecom").</sub>
 

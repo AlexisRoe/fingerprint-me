@@ -81,6 +81,7 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
     await open(page)
     const button = page.getByRole('button', { name: 'Back to top' })
     await button.focus()
+    await expect(button).toBeInViewport()
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1000)
 
     const jumped = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)
