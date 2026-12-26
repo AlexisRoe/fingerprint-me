@@ -1,10 +1,8 @@
 import { Logo } from 'minerva-ui-lib/brand'
 import { Container } from 'minerva-ui-lib/components/container'
-import { IconButton } from 'minerva-ui-lib/components/icon-button'
 import { Link } from 'minerva-ui-lib/components/link'
 import { Text } from 'minerva-ui-lib/components/text'
 import { useBuildInfo } from 'minerva-ui-lib/hooks/use-build-info'
-import { ArrowUpIcon } from 'minerva-ui-lib/icons'
 import { SectionRule } from 'minerva-ui-lib/minerva/grid-rails'
 import {
   SiteFooter as LibraryFooter,
@@ -16,10 +14,10 @@ import {
   SiteFooterTitle,
 } from 'minerva-ui-lib/minerva/site-footer'
 import { useTranslation } from 'react-i18next'
+import { BackToTop } from '@/layout/components/back-to-top/back-to-top.component'
 import { Disclaimer } from '@/layout/components/disclaimer/disclaimer.component'
 import { GithubIcon } from '@/layout/components/github-icon/github-icon.component'
 import { FOOTER_COLUMNS } from '@/layout/constants/navigation.constants'
-import { useBackToTop } from '@/layout/hooks/use-back-to-top.hook'
 import { ReportActions } from '@/report/components/report-actions/report-actions.component'
 import { REPOSITORY_URL } from '@/shared/constants/repository.constants'
 
@@ -31,7 +29,6 @@ import { REPOSITORY_URL } from '@/shared/constants/repository.constants'
 export function SiteFooter() {
   const { t } = useTranslation()
   const build = useBuildInfo()
-  const backToTop = useBackToTop()
 
   return (
     <>
@@ -76,9 +73,7 @@ export function SiteFooter() {
               )}
               ) · {t('footer.version', { version: build.version })}
             </Text>
-            <IconButton variant="secondary" className="ms-auto" aria-label={t('footer.backToTop')} onClick={backToTop}>
-              <ArrowUpIcon />
-            </IconButton>
+            <BackToTop />
           </div>
         </LibraryFooter>
       </Container>

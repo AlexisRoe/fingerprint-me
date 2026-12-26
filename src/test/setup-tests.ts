@@ -17,6 +17,30 @@ class ResizeObserverStub implements ResizeObserver {
 
 globalThis.ResizeObserver ??= ResizeObserverStub
 
+/** Stands in for the browser's `IntersectionObserver`, which jsdom does not have. It never reports anything. */
+class IntersectionObserverStub implements IntersectionObserver {
+  /** The window. */
+  readonly root = null
+  /** No margin. */
+  readonly rootMargin = '0px'
+  /** No margin. */
+  readonly scrollMargin = '0px'
+  /** Any part. */
+  readonly thresholds = [0]
+  /** Does nothing. */
+  observe(): void {}
+  /** Does nothing. */
+  unobserve(): void {}
+  /** Does nothing. */
+  disconnect(): void {}
+  /** Has seen nothing. */
+  takeRecords(): IntersectionObserverEntry[] {
+    return []
+  }
+}
+
+globalThis.IntersectionObserver ??= IntersectionObserverStub
+
 // What `defineMinervaConfig` builds into the page, with fixed values, so tests of the build line always read the same.
 Object.assign(globalThis, {
   __MINERVA_BUILD_INFO__: {

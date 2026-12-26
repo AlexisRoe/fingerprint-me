@@ -86,7 +86,7 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
     const button = page.getByRole('button', { name: 'Back to top' })
     await button.focus()
     await expect(button).toBeInViewport()
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1000)
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000)
 
     const jumped = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)
     expect(jumped).toBe(reducedMotion === 'reduce' ? 'auto' : 'smooth')
@@ -117,3 +117,62 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect(ink[1]).toBe(ink[0])
   })
 }
+
+for (const width of [320, 1280, 1800]) {
+  test(`lets "Back to top" follow down the page and rest in the footer at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await open(page)
+    const button = page.getByRole('button', { name: 'Back to top' })
+    const scrollTo = (top: number) => page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top)
+    await expect(button).not.toBeInViewport()
+
+    await page.locator('#signals').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
+    await expect(button).toHaveCSS('position', 'fixed')
+    await expect(button).toBeInViewport({ ratio: 1 })
+    const floating = await button.boundingBox()
+    expect((floating?.y ?? 0) + (floating?.height ?? 0)).toBe(800 - 16)
+
+    await scrollTo(await page.evaluate(() => document.documentElement.scrollHeight))
+    await expect(button).toHaveCSS('position', 'static')
+    const resting = await button.boundingBox()
+    // Stands on the same edge in both places, inside the last row of the footer.
+    expect(resting?.x).toBe(floating?.x)
+    const row = await page.getByTestId('footer-bottom').boundingBox()
+    expect((resting?.x ?? 0) + (resting?.width ?? 0)).toBe((row?.x ?? 0) + (row?.width ?? 0))
+
+    await page.locator('#checks').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
+    await expect(button).toHaveCSS('position', 'fixed')
+    await button.click()
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+    await expect(button).not.toBeInViewport()
+  })
+}
+
+test('changes the place of "Back to top" without a jump', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page)
+  const button = page.getByRole('button', { name: 'Back to top' })
+  // Where the lower edge of its place in the footer meets the lower edge of the floating button.
+  const meeting = await button.evaluate((element) => element.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 16)
+
+  for (const [offset, position] of [
+    [-4, 'fixed'],
+    [4, 'static'],
+  ] as const) {
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), meeting + offset)
+    await expect(button).toHaveCSS('position', position)
+    const bottom = await button.evaluate((element) => window.innerHeight - element.getBoundingClientRect().bottom)
+    expect(Math.abs(bottom - 16)).toBeLessThanOrEqual(5)
+  }
+})
+
+test('keeps "Back to top" in the footer on paper', async ({ page }) => {
+  await open(page)
+  await page.locator('#signals').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
+  const button = page.getByRole('button', { name: 'Back to top' })
+  await expect(button).toHaveCSS('position', 'fixed')
+
+  await page.emulateMedia({ media: 'print' })
+  await expect(button).toHaveCSS('position', 'static')
+})
