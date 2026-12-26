@@ -22,7 +22,7 @@ export function LiveBits() {
               return (
                 <Meter key={signal.id} value={signal.bits} max={longest} getAriaValueText={() => value}>
                   <MeterLabel>{signal.name}</MeterLabel>
-                  <MeterValue className="ms-auto">{() => value}</MeterValue>
+                  <MeterValue>{() => value}</MeterValue>
                 </Meter>
               )
             })}

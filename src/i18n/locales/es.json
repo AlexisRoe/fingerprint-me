@@ -4,7 +4,6 @@
     "skipToContent": "Saltar al contenido"
   },
   "language": {
-    "label": "Idioma",
     "choose": "Elegir idioma",
     "current": "Idioma: {{language}}"
   },
@@ -200,7 +199,6 @@
     "lead": "Busca, filtra u ordena las señales. Abre una para ver de dónde viene, qué tan fiable es para rastrear y cómo bloquearla.",
     "searchPlaceholder": "Prueba «fuentes», «GPU» o «ubicación»",
     "searchLabel": "Buscar señales",
-    "clear": "Borrar búsqueda",
     "sourceLabel": "Visto por",
     "categoryLabel": "Categorías",
     "sortLabel": "Ordenar por",
@@ -246,7 +244,7 @@
     "technicalHow": "Cómo se lee",
     "technicalValue": "Qué contiene el valor",
     "specs": "Especificaciones",
-    "allData": "Todos los datos recibidos",
+    "allData": "Datos recibidos",
     "noData": "No se recibieron datos de esta señal.",
     "itemCount_one": "{{count}} elemento",
     "itemCount_many": "{{count}} elementos",
@@ -764,7 +762,7 @@
     },
     "heuristic": "Una regla sencilla para esta demo, no una prueba. La detección real de bots combina muchas más señales.",
     "include": "Incluir en mi informe",
-    "clear": "Olvidar lo que he introducido"
+    "clear": "Olvidar mis entradas"
   },
   "values": {
     "screen": "{{width}} × {{height}} a {{ratio}}×, color de {{depth}} bits",

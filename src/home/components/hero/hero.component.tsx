@@ -31,10 +31,10 @@ export function Hero() {
             </Heading>
             <Text className="max-w-2xl text-muted-foreground">{t('hero.lead')}</Text>
             <div className="flex flex-wrap items-center gap-3">
-              <Link href={`#${SECTION_IDS.signals}`} className={`${buttonVariants()} no-underline`}>
+              <Link href={`#${SECTION_IDS.signals}`} className={buttonVariants()}>
                 {t('hero.inspect', { count: total })}
               </Link>
-              <Link href={`#${SECTION_IDS.protect}`} className={`${buttonVariants({ variant: 'secondary' })} no-underline`}>
+              <Link href={`#${SECTION_IDS.protect}`} className={buttonVariants({ variant: 'secondary' })}>
                 {t('hero.ctaAvoid')}
               </Link>
             </div>

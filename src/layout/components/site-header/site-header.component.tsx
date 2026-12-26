@@ -19,7 +19,7 @@ function SectionLinks({ stacked = false }: SectionLinksProps) {
   const { t } = useTranslation()
 
   return (
-    <NavigationMenu aria-label={t('nav.label')} className={stacked ? 'max-w-none flex-none' : undefined}>
+    <NavigationMenu aria-label={t('nav.label')} className={stacked ? '-mx-3 max-w-none flex-none' : undefined}>
       <NavigationMenuList className={stacked ? 'flex-col items-stretch' : 'flex-nowrap gap-0 xl:gap-1'}>
         {NAVIGATION_ITEMS.map((item) => (
           <NavigationMenuItem key={item.sectionId}>

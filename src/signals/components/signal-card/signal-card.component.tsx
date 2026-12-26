@@ -176,7 +176,7 @@ export function SignalCard({ card, onToggle, onToggleAllData }: SignalCardProps)
             <span className="order-first flex h-lh shrink-0 items-center text-lead">
               <CategoryIcon label={card.categoryLabel} />
             </span>
-            <span className="flex shrink-0 items-center gap-2">
+            <span className="flex h-lh shrink-0 items-center gap-2 text-lead">
               <Badge variant={SOURCE_BADGES[card.source]}>{card.sourceLabel}</Badge>
               <CollapsibleArrow />
             </span>

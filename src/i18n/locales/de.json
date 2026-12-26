@@ -4,7 +4,6 @@
     "skipToContent": "Zum Inhalt springen"
   },
   "language": {
-    "label": "Sprache",
     "choose": "Sprache wählen",
     "current": "Sprache: {{language}}"
   },
@@ -197,7 +196,6 @@
     "lead": "Suche, filtere oder sortiere die Signale. Öffne eines, um zu sehen, woher es kommt, wie zuverlässig es für Tracking ist und wie du es blockierst.",
     "searchPlaceholder": "Zum Beispiel „Schriften“, „GPU“ oder „Ort“",
     "searchLabel": "Signale durchsuchen",
-    "clear": "Suche löschen",
     "sourceLabel": "Gesehen von",
     "categoryLabel": "Kategorien",
     "sortLabel": "Sortieren nach",

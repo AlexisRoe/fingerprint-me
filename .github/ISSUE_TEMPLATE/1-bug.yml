@@ -8,7 +8,7 @@ body:
       value: |
         **Is it a security problem? Do not report it here.** Issues are public. Use the private form described in `SECURITY.md`.
 
-        Please do not paste names, IP addresses or your browser ID, and check your screenshots. A copied report contains them.
+        Please do not paste names, IP addresses or your browser ID, and check your screenshots. A copied or downloaded report contains them.
   - type: textarea
     id: what
     attributes:

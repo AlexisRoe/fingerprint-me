@@ -40,7 +40,7 @@ Write "before" or "after the merge" for each. "None" if merging is all.
 One row per requirement. Proof is something a reviewer can check: a test name, command output,
 a screenshot, a link to a CI run. "Tested locally" or "looks good" is not proof.
 Mark anything you could not check as "Not verified" and say why.
-Something looks different? Add screenshots, before and after, in English and German, at 320px and 1280px.
+Something looks different? Add screenshots, before and after, in English and German, light and dark, at 320px and 1280px.
 -->
 
 | Requirement | Proof | Result |

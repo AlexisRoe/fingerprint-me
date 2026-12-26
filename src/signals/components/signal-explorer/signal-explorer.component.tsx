@@ -59,9 +59,9 @@ export function SignalExplorer() {
               />
             </Field>
             <div className="flex flex-col gap-2">
-              <span id={sourceId} className="text-label">
+              <Text size="name" id={sourceId} render={<span />}>
                 {t('signals.sourceLabel')}
-              </span>
+              </Text>
               <ToggleGroup
                 variant="outline"
                 aria-labelledby={sourceId}
@@ -128,7 +128,7 @@ export function SignalExplorer() {
               {t('signals.showing', { shown: explorer.cards.length, count: explorer.total })}
             </Text>
             {explorer.filtered && (
-              <Button variant="ghost" onClick={explorer.reset}>
+              <Button variant="ghost" className="max-sm:-ms-4" onClick={explorer.reset}>
                 {t('signals.reset')}
               </Button>
             )}

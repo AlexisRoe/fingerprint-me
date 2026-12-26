@@ -19,8 +19,9 @@ export function Disclaimer() {
 
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="ghost" />}>{t('footer.disclaimer.label')}</PopoverTrigger>
-      <PopoverContent side="top" className="w-96 max-w-[calc(100vw-2rem)]">
+      <PopoverTrigger render={<Button variant="ghost" className="-ms-4" />}>{t('footer.disclaimer.label')}</PopoverTrigger>
+      {/* Stays below the header: focus on something under it would make the page jump. */}
+      <PopoverContent side="top" className="max-h-[calc(var(--available-height)-6rem)] w-96 p-4">
         <div className="flex items-center justify-between gap-4">
           <PopoverTitle>{t('footer.disclaimer.title')}</PopoverTitle>
           <PopoverClose render={<IconButton aria-label={t('footer.disclaimer.close')} />}>

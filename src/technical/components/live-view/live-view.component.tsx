@@ -13,14 +13,14 @@ export interface LiveViewProps {
 }
 
 /**
- * The frame of a live view in a card of "Under the hood": says that what it shows is the
+ * The live view below a line in a card of "Under the hood": says that what it shows is the
  * visitor's own reading.
  */
 export function LiveView({ ready, children }: LiveViewProps) {
   const { t } = useTranslation()
 
   return (
-    <FeatureCardView className="flex flex-col gap-4 border border-border p-4" data-testid="live-view">
+    <FeatureCardView className="flex flex-col gap-4 border-t border-border pt-4" data-testid="live-view">
       <Text size="caption" className="text-muted-foreground">
         {t('technical.underTheHood.live.label')}
       </Text>

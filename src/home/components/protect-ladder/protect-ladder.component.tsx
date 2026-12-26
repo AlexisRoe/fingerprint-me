@@ -27,10 +27,10 @@ export function ProtectLadder() {
         <ol className="grid list-none grid-cols-[auto_minmax(0,1fr)] border-t border-border lg:grid-cols-[auto_minmax(0,1.4fr)_minmax(0,1fr)_16rem]">
           {PROTECTION_LADDER.map((rung, index) => (
             <li key={rung.id} className="col-span-full grid grid-cols-subgrid items-start gap-x-6 gap-y-2 border-b border-border py-6">
-              <StepNumeral aria-hidden="true" data-testid="rung-rank" className="col-start-1 row-start-1 self-center">
+              <StepNumeral aria-hidden="true" data-testid="rung-rank" className="col-start-1 row-start-1 self-baseline">
                 {PROTECTION_LADDER.length - index}
               </StepNumeral>
-              <Heading level={3} data-testid="rung-name" className="col-start-2 row-start-1">
+              <Heading level={3} data-testid="rung-name" className="col-start-2 row-start-1 self-baseline">
                 {t(`protect.rungs.${rung.id}.name`)}
               </Heading>
               <Text data-testid="rung-description" className="col-start-2">

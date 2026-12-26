@@ -383,3 +383,55 @@ for (const width of [320, 1280]) {
     }
   })
 }
+
+for (const width of [320, 1280]) {
+  test(`keeps the words of the cookie table away from its frame at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    const table = page.locator('#meaning').getByRole('table')
+    await expect(table).toBeVisible()
+
+    const insets = await table.locator('tr > :first-child').evaluateAll((cells) =>
+      cells.map((cell) => {
+        const words = document.createRange()
+        words.selectNodeContents(cell)
+        return words.getBoundingClientRect().left - (cell.closest('table') as Element).getBoundingClientRect().left
+      }),
+    )
+    expect(insets).toHaveLength(5)
+    expect(Math.min(...insets)).toBeGreaterThanOrEqual(8)
+  })
+}
+
+for (const locale of ['en-US', 'de-DE', 'es-ES']) {
+  test.describe(`on the smallest phone in ${locale}`, () => {
+    test.use({ locale, viewport: { width: 320, height: 568 } })
+
+    test('shows all columns of the cookie table without scrolling sideways', async ({ page }) => {
+      await page.goto('/')
+      const box = page.locator('#meaning [data-slot="table-container"]')
+      await expect(box).toBeVisible()
+
+      expect(await box.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
+    })
+
+    test('opens the disclaimer below the header, without moving the page', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/')
+      await expect(page.getByTestId('id-card')).toHaveAttribute('aria-busy', 'false', { timeout: 15_000 })
+      await expect(page.locator('[inert]')).toHaveCount(0)
+      const button = page.getByRole('contentinfo').locator('[data-slot="popover-trigger"]')
+      await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+      await expect(button).toBeInViewport()
+      const before = await page.evaluate(() => window.scrollY)
+
+      await button.click()
+      const panel = page.locator('[data-slot="popover-content"]')
+      await expect(panel.getByRole('button')).toBeFocused()
+
+      expect(await page.evaluate(() => window.scrollY)).toBe(before)
+      const header = await page.getByRole('banner').boundingBox()
+      expect((await panel.boundingBox())?.y).toBeGreaterThanOrEqual(header?.height ?? Number.POSITIVE_INFINITY)
+    })
+  })
+}

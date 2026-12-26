@@ -61,7 +61,9 @@ export function UnderTheHood() {
                   <IconTile className="mb-2">
                     <Icon />
                   </IconTile>
-                  <FeatureCardTitle render={(props) => <h3 {...props} />}>{item.title}</FeatureCardTitle>
+                  <FeatureCardTitle className="hyphens-auto" render={(props) => <h3 {...props} />}>
+                    {item.title}
+                  </FeatureCardTitle>
                   <FeatureCardDescription>{item.text}</FeatureCardDescription>
                 </FeatureCardHeader>
                 {Live && <Live />}

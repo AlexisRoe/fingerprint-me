@@ -17,7 +17,7 @@ export function LiveCanvas() {
 
   return (
     <LiveView ready={ready}>
-      <div data-ground="light" className="flex flex-wrap items-center gap-6 bg-background p-4">
+      <div data-ground="light" className="flex flex-wrap items-center gap-6 bg-background in-data-[ground=dark]:p-4">
         <canvas ref={textRef} role="img" aria-label={t('technical.underTheHood.live.canvasText')} className="max-w-full" />
         <canvas ref={shapesRef} role="img" aria-label={t('technical.underTheHood.live.canvasShapes')} className="max-w-full" />
       </div>

@@ -4,7 +4,6 @@
     "skipToContent": "Skip to content"
   },
   "language": {
-    "label": "Language",
     "choose": "Choose language",
     "current": "Language: {{language}}"
   },
@@ -197,7 +196,6 @@
     "lead": "Search, filter or sort the signals. Open one to see where it comes from, how reliable it is for tracking, and how to block it.",
     "searchPlaceholder": "Try “fonts”, “GPU” or “location”",
     "searchLabel": "Search signals",
-    "clear": "Clear search",
     "sourceLabel": "Seen by",
     "categoryLabel": "Categories",
     "sortLabel": "Sort by",
