@@ -38,7 +38,7 @@ export function IdCard() {
 
   return (
     <StatCard className="w-full" aria-busy={reading} data-testid="id-card">
-      <StatCardHeader>
+      <StatCardHeader className="bg-primary text-primary-foreground">
         <StatCardTitle>{t('card.idLabel')}</StatCardTitle>
       </StatCardHeader>
       <StatCardContent className="grid gap-8 lg:grid-cols-2 lg:gap-12">

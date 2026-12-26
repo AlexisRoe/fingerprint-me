@@ -16,7 +16,7 @@
     "how": "Cómo funciona",
     "technical": "Bajo el capó",
     "furtherReading": "Para saber más",
-    "gpuTiming": "Tiempo de la GPU",
+    "gpuTiming": "Prueba experimental de GPU",
     "behaviour": "Cómo escribes",
     "checks": "Coherencia"
   },
@@ -200,7 +200,7 @@
     "searchPlaceholder": "Prueba «fuentes», «GPU» o «ubicación»",
     "searchLabel": "Buscar señales",
     "sourceLabel": "Visto por",
-    "categoryLabel": "Categorías",
+    "categoryLabel": "Categoría",
     "sortLabel": "Ordenar por",
     "identifies": "Identifica",
     "stable": "Estable",
@@ -677,9 +677,11 @@
     }
   },
   "gpuTiming": {
-    "title": "Experimental: cómo marca el tiempo tu chip gráfico",
-    "badge": "Experimental",
-    "lead": "Los investigadores cronometran pequeños programas en el chip gráfico (DrawnApart, LockedApart, AtomicIncrement). Cómo se las arregla un chip cuando miles de programas diminutos se disputan la misma memoria distingue incluso dos chips del mismo modelo.",
+    "eyebrow": "Experimental",
+    "title": "Cómo marca el tiempo tu chip gráfico",
+    "lead": "La velocidad de tu chip gráfico también puede ser una huella. Aquí puedes medirla.",
+    "cardTitle": "Mide tu chip gráfico",
+    "research": "Los investigadores cronometran pequeños programas en el chip gráfico (DrawnApart, LockedApart, AtomicIncrement). Cómo se las arregla un chip cuando miles de programas diminutos se disputan la misma memoria distingue incluso dos chips del mismo modelo.",
     "how": "La prueba ejecuta un pequeño programa WebGPU en {{levels}}, {{runs}}, durante {{seconds}} como máximo. Solo empieza cuando pulsas el botón. No se envía nada, y el resultado no forma parte de tu ID ni de tus bits.",
     "run": "Iniciar prueba de GPU",
     "runAgain": "Repetir la prueba de GPU",

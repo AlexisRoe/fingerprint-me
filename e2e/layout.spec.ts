@@ -435,3 +435,39 @@ for (const locale of ['en-US', 'de-DE', 'es-ES']) {
     })
   })
 }
+
+for (const locale of ['en-US', 'de-DE', 'es-ES']) {
+  test.describe(`filters of the signals in ${locale}`, () => {
+    test.use({ locale })
+
+    for (const width of [768, 1280]) {
+      test(`stand in one row below the search, with no words cut off, at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 })
+        await page.goto('/')
+        const lists = page.locator('#signals').getByRole('combobox')
+        await expect(lists).toHaveCount(3)
+        const search = await page.locator('#signals').getByRole('searchbox').boundingBox()
+        const boxes = await Promise.all((await lists.all()).map((list) => list.boundingBox()))
+
+        expect(new Set(boxes.map((box) => box?.y)).size).toBe(1)
+        expect(boxes[0]?.y).toBeGreaterThan((search?.y ?? 0) + (search?.height ?? 0))
+        const cut = await lists.evaluateAll((triggers) =>
+          triggers.map((trigger) => Math.max(...[...trigger.querySelectorAll('.truncate')].map((words) => words.scrollWidth - words.clientWidth))),
+        )
+        expect(cut).toEqual([0, 0, 0])
+      })
+    }
+  })
+}
+
+for (const width of [320, 1280]) {
+  test(`makes the GPU timing card as wide as the ID card at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    const gpu = await page.locator('#gpu-timing [data-slot="card"]').boundingBox()
+    const id = await page.getByTestId('id-card').boundingBox()
+
+    expect(gpu?.x).toBe(id?.x)
+    expect(gpu?.width).toBe(id?.width)
+  })
+}

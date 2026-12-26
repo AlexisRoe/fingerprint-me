@@ -65,3 +65,18 @@ test('shows the test pictures on white in the dark mode too, because their colou
 
   await expect(page.locator('#technical canvas').first().locator('..')).toHaveCSS('background-color', BACKGROUNDS.light)
 })
+
+for (const [colorScheme, ground, words] of [
+  ['light', 'rgb(0, 0, 0)', 'rgb(255, 255, 255)'],
+  ['dark', 'rgb(255, 255, 255)', 'rgb(10, 10, 10)'],
+] as const) {
+  test(`turns the colours of the ID card's title around on the ${colorScheme} page`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme })
+    await page.goto('/')
+    await readId(page)
+    const title = page.getByTestId('id-card').getByText('Your browser ID')
+
+    await expect(title).toHaveCSS('color', words)
+    await expect(page.getByTestId('id-card').locator('[data-slot="stat-card-header"]')).toHaveCSS('background-color', ground)
+  })
+}

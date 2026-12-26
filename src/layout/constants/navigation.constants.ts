@@ -33,8 +33,8 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     items: [
       { sectionId: SECTION_IDS.fingerprint, labelKey: 'nav.fingerprint' },
       { sectionId: SECTION_IDS.signals, labelKey: 'nav.signals' },
-      { sectionId: SECTION_IDS.gpuTiming, labelKey: 'nav.gpuTiming' },
       { sectionId: SECTION_IDS.behaviour, labelKey: 'nav.behaviour' },
+      { sectionId: SECTION_IDS.gpuTiming, labelKey: 'nav.gpuTiming' },
       { sectionId: SECTION_IDS.checks, labelKey: 'nav.checks' },
     ],
   },

@@ -16,7 +16,7 @@
     "how": "So funktioniert es",
     "technical": "Unter der Haube",
     "furtherReading": "Weiterlesen",
-    "gpuTiming": "GPU-Zeitmessung",
+    "gpuTiming": "Experimenteller GPU-Test",
     "behaviour": "Wie du tippst",
     "checks": "Stimmigkeit"
   },
@@ -197,7 +197,7 @@
     "searchPlaceholder": "Zum Beispiel „Schriften“, „GPU“ oder „Ort“",
     "searchLabel": "Signale durchsuchen",
     "sourceLabel": "Gesehen von",
-    "categoryLabel": "Kategorien",
+    "categoryLabel": "Kategorie",
     "sortLabel": "Sortieren nach",
     "identifies": "Erkennt",
     "stable": "Stabil",
@@ -671,9 +671,11 @@
     }
   },
   "gpuTiming": {
-    "title": "Experimentell: wie dein Grafikchip die Zeit hält",
-    "badge": "Experimentell",
-    "lead": "Forschende messen, wie lange kleine Programme auf dem Grafikchip brauchen (DrawnApart, LockedApart, AtomicIncrement). Wie ein Chip damit umgeht, wenn Tausende winzige Programme um denselben Speicher streiten, unterscheidet sogar zwei Chips desselben Modells.",
+    "eyebrow": "Experimentell",
+    "title": "Wie dein Grafikchip die Zeit hält",
+    "lead": "Auch das Tempo deines Grafikchips kann ein Fingerabdruck sein. Hier kannst du es selbst messen.",
+    "cardTitle": "Miss deinen Grafikchip",
+    "research": "Forschende messen, wie lange kleine Programme auf dem Grafikchip brauchen (DrawnApart, LockedApart, AtomicIncrement). Wie ein Chip damit umgeht, wenn Tausende winzige Programme um denselben Speicher streiten, unterscheidet sogar zwei Chips desselben Modells.",
     "how": "Der Test lässt ein kleines WebGPU-Programm auf {{levels}} laufen, {{runs}}, höchstens {{seconds}} lang. Er startet erst, wenn du den Knopf drückst. Nichts wird gesendet, und das Ergebnis zählt weder zu deiner ID noch zu deinen Bits.",
     "run": "GPU-Test starten",
     "runAgain": "GPU-Test noch einmal",

@@ -30,6 +30,10 @@ test('leads to every section of the page', async ({ page }) => {
   const links = page.getByRole('navigation', { name: 'All sections' }).getByRole('link')
 
   await expect(links).toHaveCount(Object.keys(SECTION_IDS).length)
+  // Compared with the page itself, so that a section without an entry in the list is found too.
+  const sections = await page.locator('main section[data-slot="section"]').evaluateAll((all) => all.map((section) => `#${section.id}`))
+  const targets = await links.evaluateAll((all) => all.map((link) => link.getAttribute('href')))
+  expect(targets.toSorted()).toEqual(sections.toSorted())
   for (const link of await links.all()) {
     await link.click()
     const target = (await link.getAttribute('href')) ?? ''

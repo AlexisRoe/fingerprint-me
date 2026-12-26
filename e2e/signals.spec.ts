@@ -65,10 +65,8 @@ test('finds, filters and opens signals', async ({ page }) => {
   await expect(explorer.getByRole('heading', { name: 'How to block or avoid it' })).toBeVisible()
 
   await explorer.getByRole('button', { name: 'Reset filters' }).first().click()
-  await explorer
-    .getByRole('group', { name: 'Categories' })
-    .getByRole('button', { name: /^Device/ })
-    .click()
+  await explorer.getByRole('combobox', { name: 'Category' }).click()
+  await page.getByRole('option', { name: /^Device/ }).click()
   await expect(explorer.getByRole('button', { name: /^Screen/ })).toBeVisible()
   await expect(explorer.getByRole('button', { name: /^Speech voices/ })).toHaveCount(0)
 })
@@ -110,7 +108,8 @@ test('keeps working when its server fails, marking only the server signals', asy
   await readId(page)
   const explorer = page.getByRole('region', { name: /signals, and where each one comes from/ })
 
-  await explorer.getByRole('group', { name: 'Seen by' }).getByRole('button', { name: 'Server' }).click()
+  await explorer.getByRole('combobox', { name: 'Seen by' }).click()
+  await page.getByRole('option', { name: 'Server' }).click()
   await expect(explorer.getByTestId('signal-card')).toHaveCount(4)
   await expect(explorer.getByText('could not be read')).toHaveCount(4)
   expect(errors).toEqual([])
@@ -164,7 +163,8 @@ test('marks only the CSS-only signals when the probe stylesheet cannot load', as
   await readId(page)
   const explorer = page.getByRole('region', { name: /signals, and where each one comes from/ })
 
-  await explorer.getByRole('group', { name: 'Seen by' }).getByRole('button', { name: 'CSS only' }).click()
+  await explorer.getByRole('combobox', { name: 'Seen by' }).click()
+  await page.getByRole('option', { name: 'CSS only' }).click()
   await expect(explorer.getByTestId('signal-card')).toHaveCount(2)
   await expect(explorer.getByText('could not be read')).toHaveCount(2)
 })

@@ -32,7 +32,7 @@ describe('GpuTimingCard', () => {
     renderWithProviders(<GpuTimingCard />, { fingerprintStore: readStore() })
 
     const section = screen.getByRole('region', {
-      name: 'Experimental: how your graphics chip keeps time',
+      name: 'How your graphics chip keeps time',
     })
     expect(section).toHaveTextContent('Experimental')
     expect(section).toHaveTextContent('at 8 levels of contention, 2 times, for at most 2 seconds')

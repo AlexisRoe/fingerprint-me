@@ -1,18 +1,18 @@
 import { Alert, AlertTitle } from 'minerva-ui-lib/components/alert'
 import { Button } from 'minerva-ui-lib/components/button'
-import { Card, CardContent, CardFooter, CardHeader } from 'minerva-ui-lib/components/card'
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from 'minerva-ui-lib/components/card'
 import { Container } from 'minerva-ui-lib/components/container'
 import { Heading } from 'minerva-ui-lib/components/heading'
 import { Section } from 'minerva-ui-lib/components/section'
 import { Spinner } from 'minerva-ui-lib/components/spinner'
 import { Text } from 'minerva-ui-lib/components/text'
-import { InfoFlag } from 'minerva-ui-lib/minerva/info-flag'
+import { SectionHeader } from 'minerva-ui-lib/minerva/section-header'
 import { useTranslation } from 'react-i18next'
 import { SECTION_IDS } from '@/shared/constants/sections.constants'
 import { useGpuTiming } from '@/signals/webgpu-timing/hooks/use-gpu-timing.hook'
 
 /**
- * "Experimental: how your graphics chip keeps time": explains the research on WebGPU compute
+ * "How your graphics chip keeps time": explains the research on WebGPU compute
  * timing and offers the opt-in test behind a button. Nothing runs before the click; the button waits
  * for the browser to be read and is disabled while the test runs or without WebGPU (with the reason
  * written next to it). Shows each run's signature, how alike the runs are, the median time and the
@@ -27,19 +27,17 @@ export function GpuTimingCard() {
 
   return (
     <Section id={SECTION_IDS.gpuTiming} aria-labelledby={titleId}>
-      <Container>
-        <Card className="max-w-3xl">
+      <Container className="flex flex-col gap-12">
+        <SectionHeader eyebrow={t('gpuTiming.eyebrow')} title={t('gpuTiming.title')} titleId={titleId}>
+          {t('gpuTiming.lead')}
+        </SectionHeader>
+        <Card>
           <CardHeader>
-            <div>
-              <InfoFlag>{t('gpuTiming.badge')}</InfoFlag>
-            </div>
-            <Heading level={2} size="title" id={titleId}>
-              {t('gpuTiming.title')}
-            </Heading>
+            <CardTitle render={(props) => <h3 {...props} />}>{t('gpuTiming.cardTitle')}</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
-            <Text>{t('gpuTiming.lead')}</Text>
-            <Text>
+            <Text className="max-w-3xl">{t('gpuTiming.research')}</Text>
+            <Text className="max-w-3xl">
               {t('gpuTiming.how', {
                 levels: t('gpuTiming.levels', { count: size.levels }),
                 runs: t('gpuTiming.runs', { count: size.runs }),

@@ -77,41 +77,48 @@ describe('SignalExplorer', () => {
     expect(cardNames()).toHaveLength(3)
   })
 
-  it('filters by category with match counts on the chips', async () => {
+  it('filters by category, which starts at all, with an icon and a match count for each', async () => {
     const user = userEvent.setup()
     renderExplorer()
-    const categories = screen.getByRole('group', { name: 'Categories' })
+    const categories = screen.getByRole('combobox', { name: 'Category' })
+    expect(categories).toHaveTextContent('All 3')
 
-    expect(within(categories).getByRole('button', { name: 'Device 1' })).toBeInTheDocument()
-    await user.click(within(categories).getByRole('button', { name: 'Language and place 1' }))
+    await user.click(categories)
+    const device = await screen.findByRole('option', { name: 'Device 1' })
+    expect(device.querySelector('svg')).toBeInTheDocument()
+    await user.click(screen.getByRole('option', { name: 'Language and place 1' }))
 
-    expect(within(categories).getByRole('button', { name: 'Language and place 1' })).toHaveAttribute('aria-pressed', 'true')
+    expect(categories).toHaveTextContent('Language and place 1')
+    expect(categories.querySelector('svg')).toBeInTheDocument()
     expect(cardNames()).toEqual(['Time zone'])
   })
 
-  it('filters by source and resets the filters', async () => {
+  it('filters by source, which starts at all, and resets the filters', async () => {
     const user = userEvent.setup()
     renderExplorer()
-    const sources = screen.getByRole('group', { name: 'Seen by' })
+    const sources = screen.getByRole('combobox', { name: 'Seen by' })
+    expect(sources).toHaveTextContent('All')
 
-    await user.click(within(sources).getByRole('button', { name: 'Server' }))
+    await user.click(sources)
+    await user.click(await screen.findByRole('option', { name: 'Server' }))
     expect(cardNames()).toEqual([])
 
     await user.click(screen.getAllByRole('button', { name: 'Reset filters' })[0] as HTMLElement)
-    expect(within(sources).getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true')
+    expect(sources).toHaveTextContent('All')
     expect(cardNames()).toHaveLength(3)
   })
 
-  it('keeps a filter on when it is pressed again, so one is always active', async () => {
+  it('keeps a filter on when it is chosen again, so one is always active', async () => {
     const user = userEvent.setup()
     renderExplorer()
-    const categories = screen.getByRole('group', { name: 'Categories' })
-    const device = within(categories).getByRole('button', { name: 'Device 1' })
+    const categories = screen.getByRole('combobox', { name: 'Category' })
 
-    await user.click(device)
-    await user.click(device)
+    for (let round = 0; round < 2; round += 1) {
+      await user.click(categories)
+      await user.click(await screen.findByRole('option', { name: 'Device 1' }))
+    }
 
-    expect(device).toHaveAttribute('aria-pressed', 'true')
+    expect(categories).toHaveTextContent('Device 1')
     expect(cardNames()).toEqual(['Screen'])
   })
 

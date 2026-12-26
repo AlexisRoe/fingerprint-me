@@ -16,7 +16,7 @@
     "how": "How this works",
     "technical": "Under the hood",
     "furtherReading": "Further reading",
-    "gpuTiming": "GPU timing",
+    "gpuTiming": "Experimental GPU test",
     "behaviour": "How you type",
     "checks": "Consistency checks"
   },
@@ -197,7 +197,7 @@
     "searchPlaceholder": "Try “fonts”, “GPU” or “location”",
     "searchLabel": "Search signals",
     "sourceLabel": "Seen by",
-    "categoryLabel": "Categories",
+    "categoryLabel": "Category",
     "sortLabel": "Sort by",
     "identifies": "Identifies",
     "stable": "Stable",
@@ -671,9 +671,11 @@
     }
   },
   "gpuTiming": {
-    "title": "Experimental: how your graphics chip keeps time",
-    "badge": "Experimental",
-    "lead": "Researchers time small programs on the graphics chip (DrawnApart, LockedApart, AtomicIncrement). How a chip copes when thousands of tiny programs fight over the same memory can tell apart even two chips of the same model.",
+    "eyebrow": "Experimental",
+    "title": "How your graphics chip keeps time",
+    "lead": "The speed of your graphics chip can be a fingerprint too. Here you can measure it yourself.",
+    "cardTitle": "Measure your graphics chip",
+    "research": "Researchers time small programs on the graphics chip (DrawnApart, LockedApart, AtomicIncrement). How a chip copes when thousands of tiny programs fight over the same memory can tell apart even two chips of the same model.",
     "how": "The test runs a small WebGPU program at {{levels}} of contention, {{runs}}, for at most {{seconds}}. It only starts when you press the button. Nothing is sent, and the result is not part of your ID or your bits.",
     "run": "Run GPU test",
     "runAgain": "Run the GPU test again",

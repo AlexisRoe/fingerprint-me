@@ -12,7 +12,7 @@ import { UnderTheHood } from '@/technical/components/under-the-hood/under-the-ho
 
 /**
  * The start screen and only page: what a browser reveals, how this page works, every signal in
- * detail, the opt-in GPU timing test and behaviour demo, whether the browser's story is consistent, what fingerprinting
+ * detail, the opt-in behaviour demo and GPU timing test, whether the browser's story is consistent, what fingerprinting
  * means for the visitor, how to avoid it, how the page works under the hood, and further reading, as one
  * scrolling page of sections.
  */
@@ -25,9 +25,9 @@ export function HomeView() {
       <SectionRule />
       <SignalExplorer />
       <SectionRule />
-      <GpuTimingCard />
-      <SectionRule />
       <BehaviourDemo />
+      <SectionRule />
+      <GpuTimingCard />
       <SectionRule />
       <CheckList />
       <SectionRule />

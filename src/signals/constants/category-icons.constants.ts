@@ -2,7 +2,7 @@ import { GlobeIcon, LaptopIcon, LinkIcon, PaletteIcon, PanelLeftIcon, SettingsIc
 import type { SignalCategory } from '@/signals/types/signal.types'
 
 /**
- * The icon of each signal category, on the filter chips and the signal cards. They help to scan; the
+ * The icon of each signal category, in the category filter and the signal cards. They help to scan; the
  * category's name always says the same in words.
  */
 export const CATEGORY_ICONS = {
