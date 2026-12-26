@@ -365,3 +365,21 @@ test('lists the section links in the order of the sections on the page', async (
 
   expect(tops).toEqual([...tops].sort((a, b) => a - b))
 })
+
+for (const width of [320, 1280]) {
+  test(`keeps the bar at the top and at both sides at ${width}px, also after scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    const bar = page.getByRole('banner')
+    await expect(bar).toBeVisible()
+
+    for (const top of [0, 1500]) {
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top)
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(top)
+      const box = await bar.boundingBox()
+      expect(box).toMatchObject({ x: 0, y: 0 })
+      // Without a scrollbar that takes room, the page is as wide as the window.
+      expect(box?.width).toBe(await page.evaluate(() => document.documentElement.clientWidth))
+    }
+  })
+}

@@ -28,7 +28,7 @@ export function GpuTimingCard() {
   return (
     <Section id={SECTION_IDS.gpuTiming} aria-labelledby={titleId}>
       <Container>
-        <Card className="mx-auto max-w-3xl">
+        <Card className="max-w-3xl">
           <CardHeader>
             <div>
               <InfoFlag>{t('gpuTiming.badge')}</InfoFlag>
@@ -89,7 +89,9 @@ export function GpuTimingCard() {
             </div>
           </CardContent>
           <CardFooter className="flex-col items-start">
-            <h3 className="font-medium">{t('gpuTiming.blockTitle')}</h3>
+            <Heading level={3} size="lead">
+              {t('gpuTiming.blockTitle')}
+            </Heading>
             <ul className="list-disc ps-5 text-label">
               {block.map((line) => (
                 <li key={line}>{line}</li>

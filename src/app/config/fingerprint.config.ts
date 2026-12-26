@@ -1,12 +1,6 @@
 /** Longest a single signal may take before it counts as `failed`, in milliseconds. */
 export const SIGNAL_TIMEOUT_MS = 3000
 
-/**
- * Bits at the end of the hero's "identifying power" scale. A little above what all signals add up to,
- * so even a browser that gives away everything still has its place on it.
- */
-export const MAX_IDENTIFYING_BITS = 110
-
 /** Number of hex characters of the SHA-256 shown as the browser ID (48 bits, `xxxx xxxx xxxx`). */
 export const FINGERPRINT_ID_LENGTH = 12
 

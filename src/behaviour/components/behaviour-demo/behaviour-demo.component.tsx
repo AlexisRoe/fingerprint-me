@@ -58,7 +58,7 @@ export function BehaviourDemo() {
   return (
     <Section id={SECTION_IDS.behaviour} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
-        <div className="flex flex-col items-center gap-4 text-center">
+        <div className="flex flex-col gap-4">
           <SectionHeader eyebrow={t('behaviour.eyebrow')} title={t('behaviour.title')} titleId={titleId}>
             {t('behaviour.lead')}
           </SectionHeader>
@@ -107,7 +107,7 @@ export function BehaviourDemo() {
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               <div
-                className="grid h-56 touch-none place-items-center rounded-lg border border-dashed border-input p-4 select-none"
+                className="grid h-56 touch-none place-items-center border border-dashed border-input p-4 select-none"
                 aria-describedby={areaHintId}
                 {...demo.areaHandlers}
               >

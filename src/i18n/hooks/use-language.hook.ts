@@ -1,57 +1,38 @@
-import { useCallback, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-import { DEFAULT_LANGUAGE, LANGUAGE_DETAILS, SUPPORTED_LANGUAGES } from '@/i18n/constants/languages.constants'
+import { type LanguageOption, useLanguage as useLibraryLanguage } from 'minerva-ui-lib/hooks/use-language'
+import { useCallback } from 'react'
 import { isLanguage } from '@/i18n/services/language-detection.service'
-import type { Language, LanguageDetails } from '@/i18n/types/language.types'
 import { useSettings } from '@/settings/hooks/use-settings.hook'
-
-/** One entry of the language switcher. */
-export interface LanguageOption extends LanguageDetails {
-  /** The language code the option switches to. */
-  code: Language
-}
 
 /** What {@link useLanguage} returns. */
 export interface UseLanguageReturn {
-  /** The language the interface is shown in right now. */
-  language: Language
-  /** Every supported language, in switcher order. */
+  /** The code of the language the interface is shown in right now. */
+  language: string
+  /** Every supported language with its native name, in switcher order. */
   options: readonly LanguageOption[]
-  /** Shows the interface in another language at once and remembers the choice on this device. */
-  setLanguage: (language: Language) => void
+  /** Shows the interface in another language at once and remembers the choice on this device. Ignores an unknown code. */
+  setLanguage: (code: string) => void
 }
 
-/** The switcher entries; static, so every caller gets the same array. */
-const OPTIONS: readonly LanguageOption[] = SUPPORTED_LANGUAGES.map((code) => ({
-  code,
-  ...LANGUAGE_DETAILS[code],
-}))
-
 /**
- * The interface language and the way to change it, for any component under the app's i18n and
- * settings providers. While mounted it keeps `<html lang>` in sync with the shown language, so screen
- * readers pronounce the texts correctly.
+ * The interface language and the way to change it, for any component under the app's providers. The library's hook
+ * switches, and this one remembers the choice. `<html lang>` follows by itself.
  *
  * @example
  * const { language, options, setLanguage } = useLanguage();
  * setLanguage("de");
  */
 export function useLanguage(): UseLanguageReturn {
-  const { i18n } = useTranslation()
+  const { language, options, setLanguage: show } = useLibraryLanguage()
   const { setSetting } = useSettings()
-  const language = isLanguage(i18n.language) ? i18n.language : DEFAULT_LANGUAGE
-
-  useEffect(() => {
-    document.documentElement.lang = language
-  }, [language])
 
   const setLanguage = useCallback(
-    (next: Language) => {
-      setSetting('language', next)
-      void i18n.changeLanguage(next)
+    (code: string) => {
+      if (!isLanguage(code)) return
+      setSetting('language', code)
+      void show(code)
     },
-    [i18n, setSetting],
+    [show, setSetting],
   )
 
-  return { language, options: OPTIONS, setLanguage }
+  return { language, options, setLanguage }
 }

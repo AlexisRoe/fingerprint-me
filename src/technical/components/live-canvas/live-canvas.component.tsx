@@ -6,7 +6,8 @@ import { useLiveReading } from '@/technical/hooks/use-live-reading.hook'
 
 /**
  * The two test images of the canvas signal, drawn by the visitor's browser. They appear only after the
- * reading, so they cannot disturb it.
+ * reading, so they cannot disturb it. They always stand on the light ground: their colours are measurement input, are made
+ * for white and must never follow the mode.
  */
 export function LiveCanvas() {
   const { t } = useTranslation()
@@ -16,7 +17,7 @@ export function LiveCanvas() {
 
   return (
     <LiveView ready={ready}>
-      <div className="flex flex-wrap items-center gap-6">
+      <div data-ground="light" className="flex flex-wrap items-center gap-6 bg-background p-4">
         <canvas ref={textRef} role="img" aria-label={t('technical.underTheHood.live.canvasText')} className="max-w-full" />
         <canvas ref={shapesRef} role="img" aria-label={t('technical.underTheHood.live.canvasShapes')} className="max-w-full" />
       </div>

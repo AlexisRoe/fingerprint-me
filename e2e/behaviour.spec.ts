@@ -99,7 +99,7 @@ test('keeps the demo out of the copied report until the visitor ticks the box', 
 
   expect(await copy()).not.toHaveProperty('behaviour')
 
-  await demo(page).getByRole('checkbox', { name: 'Include in my copied report' }).check()
+  await demo(page).getByRole('checkbox', { name: 'Include in my report' }).check()
   const report = await copy()
 
   expect(report.behaviour).toMatchObject({ typing: { keys: 15 } })

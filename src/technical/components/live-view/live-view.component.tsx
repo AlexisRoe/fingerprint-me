@@ -20,7 +20,7 @@ export function LiveView({ ready, children }: LiveViewProps) {
   const { t } = useTranslation()
 
   return (
-    <FeatureCardView className="flex flex-col gap-4 rounded-lg border border-border p-4" data-testid="live-view">
+    <FeatureCardView className="flex flex-col gap-4 border border-border p-4" data-testid="live-view">
       <Text size="caption" className="text-muted-foreground">
         {t('technical.underTheHood.live.label')}
       </Text>

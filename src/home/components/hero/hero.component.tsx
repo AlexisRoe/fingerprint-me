@@ -25,12 +25,12 @@ export function Hero() {
     <Section id={SECTION_IDS.fingerprint} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-start">
+          <div className="flex flex-col items-start gap-6">
             <Heading level={1} size="display" stepDown id={titleId}>
               {t('hero.title')}
             </Heading>
             <Text className="max-w-2xl text-muted-foreground">{t('hero.lead')}</Text>
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Link href={`#${SECTION_IDS.signals}`} className={`${buttonVariants()} no-underline`}>
                 {t('hero.inspect', { count: total })}
               </Link>

@@ -57,7 +57,7 @@ describe('BehaviourDemo', () => {
     expect(screen.getByText('0 of 10 keystrokes measured')).toBeInTheDocument()
     expect(screen.getByText('Keep typing and moving to get a verdict')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Type it again' })).toBeDisabled()
-    expect(screen.getByRole('checkbox', { name: 'Include in my copied report' })).not.toBeChecked()
+    expect(screen.getByRole('checkbox', { name: 'Include in my report' })).not.toBeChecked()
   })
 
   it("shows a person's typing rhythm and calls it human", () => {
@@ -113,7 +113,7 @@ describe('BehaviourDemo', () => {
     const { behaviourStore } = renderWithProviders(<BehaviourDemo />)
     await userEvent.type(screen.getByRole('textbox', FIELD), 'the quick')
 
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Include in my copied report' }))
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Include in my report' }))
     expect(behaviourStore.getState().includeInReport).toBe(true)
     await userEvent.click(screen.getByRole('button', { name: 'Forget my input' }))
 

@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next'
 const DISCLAIMER_PARAGRAPHS = ['footer.disclaimer.note', 'footer.disclaimer.requests', 'footer.disclaimer.cssProbe'] as const
 
 /**
- * The "Disclaimer" button under the footer's build line. Pressing it opens a popover above it with what
+ * The "Disclaimer" button in the last row of the footer. Pressing it opens a popover above it with what
  * happens to the visitor's data, which outside requests the page makes (its own server and
  * Cloudflare's STUN server) and what the CSS-only probe keeps. The × in its top right corner, Escape
  * (both return focus to the button), pressing the button again or a click anywhere else closes it.

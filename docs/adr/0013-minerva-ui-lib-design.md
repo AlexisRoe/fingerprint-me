@@ -3,7 +3,8 @@
 - Status: accepted
 - Date: 2026-12-25
 - Supersedes: [0008](0008-bold-design-system.md)
-- Amended by: [0016](0016-headers-from-minerva-ui-lib.md), which uses `defineMinervaConfig`
+- Amended by: [0016](0016-headers-from-minerva-ui-lib.md), which uses `defineMinervaConfig`, and
+  [0017](0017-black-and-white-design-with-a-dark-mode.md), which brings the dark mode and a colour for "Mismatch"
 
 ## Context
 

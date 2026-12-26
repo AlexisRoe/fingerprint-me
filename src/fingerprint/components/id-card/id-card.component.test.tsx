@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { IdCard } from '@/fingerprint/components/id-card/id-card.component'
 import { createFingerprintStore } from '@/fingerprint/store/fingerprint.store'
@@ -82,9 +82,8 @@ describe('IdCard', () => {
   it('shows the identifying power on its scale', async () => {
     renderCard([CPU, version(FIREFOX_UA)])
 
-    const meter = await screen.findByRole('meter', { name: 'Identifying power: 38 of 110 bits' })
-    await waitFor(() => expect(meter).toHaveAttribute('aria-valuenow', '38'))
-    expect(meter).toHaveAttribute('aria-valuemax', '110')
+    expect(await screen.findByText('≈ 38 bits')).toBeInTheDocument()
+    expect(screen.getByRole('list')).toHaveTextContent(/You38 bits$/)
   })
 
   it('shows the location seen by the server', async () => {

@@ -45,6 +45,19 @@ describe('CheckList', () => {
     expect(screen.getByText(/your address points to America\/New_York \(UTC-05:00\)/)).toBeInTheDocument()
   })
 
+  it('gives only a mismatch a colour, and keeps its words and icon', () => {
+    renderWithProviders(<CheckList />, {
+      fingerprintStore: readStore((info) => (info.location.timezone = 'America/New_York')),
+    })
+
+    const mismatch = screen.getByText('Mismatch')
+    expect(mismatch).toHaveAttribute('data-variant', 'warning')
+    expect(mismatch.querySelector('svg')).toBeInTheDocument()
+    const others = ['Consistent', 'Hint', 'Not checked'].flatMap((outcome) => screen.queryAllByText(outcome))
+    expect(others).toHaveLength(11)
+    for (const badge of others) expect(['default', 'secondary', 'outline']).toContain(badge.dataset.variant)
+  })
+
   it('shows request data as text, never as markup', () => {
     const { container } = renderWithProviders(<CheckList />, {
       fingerprintStore: readStore((info) => (info.headers = [['accept-language', '<img src=x onerror="alert(1)">']])),

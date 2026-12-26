@@ -37,12 +37,13 @@ Types shared by the app and the Worker are in `src/shared/types/api.types.ts`.
 
 ## Interface
 
-The design comes from `minerva-ui-lib` ([ADR 0013](../adr/0013-minerva-ui-lib-design.md)). Read `node_modules/minerva-ui-lib/docs/agents.md` first; its documents come with the package.
+The design comes from `minerva-ui-lib` ([ADR 0013](../adr/0013-minerva-ui-lib-design.md), [ADR 0017](../adr/0017-black-and-white-design-with-a-dark-mode.md)). Read `node_modules/minerva-ui-lib/docs/agents.md` first; its documents come with the package.
 
 - **Use the library's component** for everything it offers, imported from its own path (`minerva-ui-lib/components/button`). Icons come only from `minerva-ui-lib/icons`. If something is missing, propose it there instead of building a workaround.
 - **Tailwind classes are for layout:** grid, flex, spacing, width. `className` on a library component never changes its colours, shadows or focus style.
 - **Never write a colour, font or font size.** Use token classes such as `bg-card`, `text-muted-foreground`, `text-label` or `border-border`.
-- **No colour for a verdict.** Words and icons carry the meaning. One primary button per view.
+- **No colour for a verdict, with one exception:** "Mismatch" is amber, because it asks people to look closer. Never red, which would call a hint a proof, and never green, which could sound like "you are safe". Words and icons carry the meaning. One primary button per view, and one in the footer.
+- **Check both grounds.** The page follows the system between light and dark. Colours that are measurement input stay on the light one.
 - **Own CSS only where classes cannot do it.** Today that is the animation of `fingerprint-drawing`: one `<name>.component.css`, imported by its component, with BEM classes that start with `fpm-` and values from the library's variables.
 - **Join conditional classes with `cx`** from `shared/utils`, never with `.filter(Boolean).join(" ")`.
 - **Texts** come from `src/i18n/locales/`, also those in `aria-label` ([translations](../../README.md#translations)).

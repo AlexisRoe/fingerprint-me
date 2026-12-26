@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { App } from '@/app/app.component'
@@ -76,5 +76,19 @@ describe('App', () => {
       }),
     ).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('es')
+  })
+
+  it('follows the system between light and dark while it is open, and stores nothing about it', () => {
+    const media = installMatchMedia(false)
+    loadPage()
+    expect(document.documentElement).toHaveAttribute('data-ground', 'light')
+    const stored = JSON.stringify(localStorage)
+
+    act(() => media.setMatches(true))
+    expect(document.documentElement).toHaveAttribute('data-ground', 'dark')
+
+    act(() => media.setMatches(false))
+    expect(document.documentElement).toHaveAttribute('data-ground', 'light')
+    expect(JSON.stringify(localStorage)).toBe(stored)
   })
 })

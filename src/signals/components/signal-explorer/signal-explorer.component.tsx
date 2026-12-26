@@ -42,7 +42,7 @@ export function SignalExplorer() {
   return (
     <Section id={SECTION_IDS.signals} aria-labelledby={titleId}>
       <Container className="flex flex-col gap-12">
-        <SectionHeader eyebrow={t('signals.eyebrow')} title={t('signals.title', { count: explorer.total })} titleId={titleId} align="start">
+        <SectionHeader eyebrow={t('signals.eyebrow')} title={t('signals.title', { count: explorer.total })} titleId={titleId}>
           {t('signals.lead')}
         </SectionHeader>
 

@@ -1,5 +1,4 @@
 import { Logo } from 'minerva-ui-lib/brand'
-import { Container } from 'minerva-ui-lib/components/container'
 import { Link } from 'minerva-ui-lib/components/link'
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from 'minerva-ui-lib/components/navigation-menu'
 import { SkipLink } from 'minerva-ui-lib/components/skip-link'
@@ -7,7 +6,7 @@ import { SiteNav, SiteNavActions, SiteNavBrand, SiteNavLinks, SiteNavMenu } from
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '@/i18n/components/language-switcher/language-switcher.component'
 import { NAVIGATION_ITEMS } from '@/layout/constants/navigation.constants'
-import { MAIN_CONTENT_ID, SECTION_IDS } from '@/shared/constants/sections.constants'
+import { MAIN_CONTENT_ID, PAGE_TOP_ID, SECTION_IDS } from '@/shared/constants/sections.constants'
 
 /** Props of {@link SectionLinks}. */
 interface SectionLinksProps {
@@ -35,7 +34,7 @@ function SectionLinks({ stacked = false }: SectionLinksProps) {
 }
 
 /**
- * The page header, a bar that stays in view: a "skip to content" link for keyboard users, the
+ * The page header, a bar over the full width that stays in view: a "skip to content" link for keyboard users, the
  * Minerva owl with the app's name (a link to the top), the section navigation and the language
  * switcher. Below 1024px the section links move into a menu.
  */
@@ -45,25 +44,23 @@ export function SiteHeader() {
   return (
     <>
       <SkipLink targetId={MAIN_CONTENT_ID}>{t('app.skipToContent')}</SkipLink>
-      <Container className="sticky top-0 z-40 pt-4">
-        <SiteNav>
-          <SiteNavBrand>
-            <Link href={`#${SECTION_IDS.fingerprint}`} className="flex min-h-9 items-center gap-2 no-underline">
-              <Logo variant="mark" size={24} />
-              <span className="font-body text-label font-medium">{t('app.name')}</span>
-            </Link>
-          </SiteNavBrand>
-          <SiteNavLinks>
-            <SectionLinks />
-          </SiteNavLinks>
-          <SiteNavActions>
-            <LanguageSwitcher />
-            <SiteNavMenu>
-              <SectionLinks stacked />
-            </SiteNavMenu>
-          </SiteNavActions>
-        </SiteNav>
-      </Container>
+      <SiteNav>
+        <SiteNavBrand>
+          <Link id={PAGE_TOP_ID} href={`#${SECTION_IDS.fingerprint}`} className="flex min-h-9 items-center gap-2 no-underline">
+            <Logo variant="mark" size={24} />
+            <span className="text-label font-bold">{t('app.name')}</span>
+          </Link>
+        </SiteNavBrand>
+        <SiteNavLinks>
+          <SectionLinks />
+        </SiteNavLinks>
+        <SiteNavActions>
+          <LanguageSwitcher />
+          <SiteNavMenu>
+            <SectionLinks stacked />
+          </SiteNavMenu>
+        </SiteNavActions>
+      </SiteNav>
     </>
   )
 }

@@ -16,7 +16,10 @@
     "protect": "Schutz",
     "how": "So funktioniert es",
     "technical": "Unter der Haube",
-    "furtherReading": "Weiterlesen"
+    "furtherReading": "Weiterlesen",
+    "gpuTiming": "GPU-Zeitmessung",
+    "behaviour": "Wie du tippst",
+    "checks": "Stimmigkeit"
   },
   "hero": {
     "title": "Das verrät dein Browser jeder Website, die du besuchst",
@@ -143,7 +146,15 @@
       "note": "Nichts über dich wird gespeichert: keine Datenbank, keine Logs, keine Cookies. Grundlage ist öffentliche Forschung von Mozilla, Apple, Brave, CISPA und UC San Diego.",
       "requests": "Für die WebRTC-Adresse fragt dein Browser den öffentlichen STUN-Server von Cloudflare (stun.cloudflare.com), welche Adresse er sieht, und diese Seite fragt einmal ihren eigenen Server. Keine Antwort wird gespeichert.",
       "cssProbe": "Die zwei „Nur CSS“-Signale laden ein Stylesheet vom eigenen Server dieser Seite; allein die Darstellung deines Browsers entscheidet, welche winzigen Bilder er dann anfordert. Diese Bilder sind einfache Dateien: Cloudflare liefert sie aus, die Seite liest in deinem Browser ab, welche geladen wurden, und nichts wird gespeichert."
-    }
+    },
+    "label": "Alle Bereiche",
+    "columns": {
+      "browser": "Dein Browser",
+      "meaning": "Was es bedeutet",
+      "background": "Hintergrund"
+    },
+    "github": "Quellcode auf GitHub",
+    "backToTop": "Nach oben"
   },
   "loading": {
     "reading": "Dein Browser wird gelesen…"
@@ -162,18 +173,22 @@
     "reading": "Dein Browser wird gelesen…",
     "unknownBrowser": "Unbekannter Browser",
     "browserValue": "{{browser}} auf {{os}}",
-    "powerMeter": "Erkennungskraft: {{bits}} von {{max}} Bit",
     "you": "Du",
-    "landmarksTitle": "Genug, um einen Menschen herauszufinden in",
-    "landmarkBits_one": "{{count}} Bit",
-    "landmarkBits_other": "{{count}} Bit",
     "landmarks": {
-      "village": "einem Dorf mit 1.000 Menschen",
-      "city": "einer Millionenstadt",
-      "world": "der ganzen Welt mit 8 Milliarden Menschen"
+      "village": {
+        "name": "Ein Dorf mit 1.000 Menschen",
+        "short": "Dorf"
+      },
+      "city": {
+        "name": "Eine Millionenstadt",
+        "short": "Großstadt"
+      },
+      "world": {
+        "name": "Die ganze Welt, 8 Milliarden Menschen",
+        "short": "Welt"
+      }
     },
-    "reached": "Erreicht",
-    "notReached": "Nicht erreicht"
+    "landmarksNote": "Eine Zeile über deiner ist eine Gruppe, in der dein Browser reicht, um dich herauszufinden."
   },
   "signals": {
     "eyebrow": "Signale",
@@ -738,7 +753,7 @@
       "curvedStrokes": "Deine Striche sind gebogen, wie bei Händen."
     },
     "heuristic": "Eine einfache Faustregel für diese Demo, kein Beweis. Echte Bot-Erkennung kombiniert viel mehr Signale.",
-    "include": "In meinen kopierten Bericht aufnehmen",
+    "include": "In meinen Bericht aufnehmen",
     "clear": "Meine Eingaben vergessen"
   },
   "values": {
@@ -930,7 +945,9 @@
     "toastCopyFailed": "Kopieren nicht möglich: dein Browser hat den Zugriff auf die Zwischenablage nicht erlaubt.",
     "toastSame": "Neu ausgelesen: deine ID hat sich nicht geändert.",
     "toastChanged": "Neu ausgelesen: deine ID hat sich geändert, etwas verfälscht also deine Signale.",
-    "toastNoId": "Neu ausgelesen, aber es ließ sich keine ID berechnen."
+    "toastNoId": "Neu ausgelesen, aber es ließ sich keine ID berechnen.",
+    "download": "Bericht herunterladen",
+    "downloadNote": "Die Datei enthält alles, was diese Seite gelesen hat, auch deine IP-Adresse. Sie bleibt auf diesem Gerät. Überlege gut, mit wem du sie teilst."
   },
   "technical": {
     "underTheHood": {

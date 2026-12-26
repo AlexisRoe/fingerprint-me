@@ -17,6 +17,16 @@ class ResizeObserverStub implements ResizeObserver {
 
 globalThis.ResizeObserver ??= ResizeObserverStub
 
+// What `defineMinervaConfig` builds into the page, with fixed values, so tests of the build line always read the same.
+Object.assign(globalThis, {
+  __MINERVA_BUILD_INFO__: {
+    version: '0.0.0-test',
+    commit: '0000000',
+    commitUrl: 'https://github.com/AlexisRoe/minerva-fingerprint-me/commit/0000000',
+    builtAt: '2026-01-01 00:00 UTC',
+  },
+})
+
 beforeEach(() => {
   localStorage.clear()
 })

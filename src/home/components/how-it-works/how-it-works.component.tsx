@@ -26,7 +26,7 @@ export function HowItWorks() {
   return (
     <Section id={SECTION_IDS.how} aria-labelledby={titleId}>
       <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-        <SectionHeader eyebrow={t('how.eyebrow')} title={t('how.title')} titleId={titleId} align="start">
+        <SectionHeader eyebrow={t('how.eyebrow')} title={t('how.title')} titleId={titleId}>
           {t('how.lead')}
         </SectionHeader>
         <WorkflowSteps>

@@ -16,7 +16,10 @@
     "protect": "Protégete",
     "how": "Cómo funciona",
     "technical": "Bajo el capó",
-    "furtherReading": "Para saber más"
+    "furtherReading": "Para saber más",
+    "gpuTiming": "Tiempo de la GPU",
+    "behaviour": "Cómo escribes",
+    "checks": "Coherencia"
   },
   "hero": {
     "title": "Esto es lo que tu navegador cuenta a cada web que visitas",
@@ -144,7 +147,15 @@
       "note": "No se guarda nada sobre ti: ni base de datos, ni registros, ni cookies. Basado en investigación pública de Mozilla, Apple, Brave, CISPA y UC San Diego.",
       "requests": "Para probar la dirección WebRTC, tu navegador pregunta al servidor STUN público de Cloudflare (stun.cloudflare.com) qué dirección ve, y esta página consulta una vez su propio servidor. No se guarda ninguna respuesta.",
       "cssProbe": "Las dos señales «solo CSS» cargan una hoja de estilos del propio servidor de esta página; solo el estilo de tu navegador decide qué imágenes diminutas pide después. Esas imágenes son archivos simples: Cloudflare las entrega, la página lee en tu navegador cuáles se cargaron y no se guarda nada."
-    }
+    },
+    "label": "Todas las secciones",
+    "columns": {
+      "browser": "Tu navegador",
+      "meaning": "Qué significa",
+      "background": "Contexto"
+    },
+    "github": "Código fuente en GitHub",
+    "backToTop": "Volver arriba"
   },
   "loading": {
     "reading": "Leyendo tu navegador…"
@@ -164,19 +175,22 @@
     "reading": "Leyendo tu navegador…",
     "unknownBrowser": "Navegador desconocido",
     "browserValue": "{{browser}} en {{os}}",
-    "powerMeter": "Poder de identificación: {{bits}} de {{max}} bits",
     "you": "Tú",
-    "landmarksTitle": "Suficiente para distinguir a una persona en",
-    "landmarkBits_one": "{{count}} bit",
-    "landmarkBits_many": "{{count}} bits",
-    "landmarkBits_other": "{{count}} bits",
     "landmarks": {
-      "village": "un pueblo de 1.000 habitantes",
-      "city": "una ciudad de 1 millón",
-      "world": "todo el mundo, 8.000 millones de personas"
+      "village": {
+        "name": "Un pueblo de 1.000 habitantes",
+        "short": "Pueblo"
+      },
+      "city": {
+        "name": "Una ciudad de 1 millón",
+        "short": "Ciudad"
+      },
+      "world": {
+        "name": "Todo el mundo, 8.000 millones de personas",
+        "short": "Mundo"
+      }
     },
-    "reached": "Alcanzado",
-    "notReached": "No alcanzado"
+    "landmarksNote": "Una fila por encima de la tuya es un grupo en el que tu navegador basta para distinguirte."
   },
   "signals": {
     "eyebrow": "Señales",
@@ -749,7 +763,7 @@
       "curvedStrokes": "Tus trazos se curvan, como los de una mano."
     },
     "heuristic": "Una regla sencilla para esta demo, no una prueba. La detección real de bots combina muchas más señales.",
-    "include": "Incluir en mi informe copiado",
+    "include": "Incluir en mi informe",
     "clear": "Olvidar lo que he introducido"
   },
   "values": {
@@ -952,7 +966,9 @@
     "toastCopyFailed": "No se pudo copiar: tu navegador no permitió acceder al portapapeles.",
     "toastSame": "Leído de nuevo: tu ID no ha cambiado.",
     "toastChanged": "Leído de nuevo: tu ID ha cambiado, así que algo altera tus señales al azar.",
-    "toastNoId": "Leído de nuevo, pero no se pudo calcular ningún ID."
+    "toastNoId": "Leído de nuevo, pero no se pudo calcular ningún ID.",
+    "download": "Descargar informe",
+    "downloadNote": "El archivo contiene todo lo que esta página ha leído, también tu dirección IP. Se queda en este dispositivo: compártelo con cuidado."
   },
   "technical": {
     "underTheHood": {

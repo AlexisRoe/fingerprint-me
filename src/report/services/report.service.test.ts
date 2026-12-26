@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildReport, formatReport } from '@/report/services/report.service'
+import { buildReport, formatReport, reportFileName } from '@/report/services/report.service'
 import type { ReportInput } from '@/report/types/report.types'
 import { INFO_GERMAN_HOME_LINE } from '@/server-info/fixtures/info.fixtures'
 import type { SignalDefinition } from '@/signals/types/signal.types'
@@ -118,5 +118,11 @@ describe('formatReport', () => {
 
     expect(text.split('\n')[1]).toBe('  "generator": "minerva-fingerprint-me",')
     expect(JSON.parse(text)).toEqual(report)
+  })
+})
+
+describe('reportFileName', () => {
+  it('names the file after the day in UTC, the same day as in the report', () => {
+    expect(reportFileName(new Date('2026-12-26T23:59:59Z'))).toBe('fingerprint-report-2026-12-26.json')
   })
 })

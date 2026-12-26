@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react'
+import { MinervaProviders } from 'minerva-ui-lib/app'
 import type { ReactNode } from 'react'
-import { I18nextProvider } from 'react-i18next'
 import { describe, expect, it } from 'vitest'
 import { useLanguage } from '@/i18n/hooks/use-language.hook'
 import type { Language } from '@/i18n/types/language.types'
@@ -13,9 +13,9 @@ function renderLanguageHook(language: Language = 'en') {
   const i18n = createI18n(language)
   const settingsStore = createSettingsStore()
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <I18nextProvider i18n={i18n}>
+    <MinervaProviders i18n={i18n}>
       <SettingsStoreContext value={settingsStore}>{children}</SettingsStoreContext>
-    </I18nextProvider>
+    </MinervaProviders>
   )
   return { ...renderHook(() => useLanguage(), { wrapper }), i18n, settingsStore }
 }
@@ -36,6 +36,15 @@ describe('useLanguage', () => {
     expect(result.current.language).toBe('es')
     expect(i18n.t('nav.signals')).toBe('Señales')
     expect(settingsStore.getState().settings.language).toBe('es')
+  })
+
+  it('ignores a language the app does not have', () => {
+    const { result, settingsStore } = renderLanguageHook('de')
+
+    act(() => result.current.setLanguage('fr'))
+
+    expect(result.current.language).toBe('de')
+    expect(settingsStore.getState().settings.language).not.toBe('fr')
   })
 
   it('keeps the document language in sync for screen readers', () => {
